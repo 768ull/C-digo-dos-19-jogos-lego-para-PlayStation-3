@@ -15,7 +15,7 @@ jobs:
       - name: Checkout original repository files
         uses: actions/checkout@v4
 
-      - name: Inventory original ZIP archives
+      - name: Inventory ORIGINAL ZIP archives and folders
         shell: bash
         run: |
           set -euo pipefail
