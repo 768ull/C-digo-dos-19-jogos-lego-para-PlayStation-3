@@ -139,22 +139,32 @@ jobs:
             "https://upload.wikimedia.org/wikipedia/commons/d/d9/PlayStation_3_wordmark.png" \
             -o "$DEST/playstation_3_wordmark.png"
 
-          # Rebuild the user's uploaded square PS3 Fat/LEGO artwork from verified base64 chunks.
-          ICON_DIR="tools/launcher_icon"
-          cat "$ICON_DIR"/icon-part-*.b64 | base64 --decode > "app/src/main/assets/ps3_app_icon_source.webp"
-          file "app/src/main/assets/ps3_app_icon_source.webp" | grep -qi 'Web/P'
+          # Validate and sharpen the launcher artwork already stored in the app assets.
           python3 - <<'PY'
-          from PIL import Image
           from pathlib import Path
+          from PIL import Image, ImageFilter
 
-          source = Path("app/src/main/assets/ps3_app_icon_source.webp")
-          with Image.open(source) as image:
+          source_path = Path("app/src/main/assets/ps3_app_icon_source.webp")
+          with Image.open(source_path) as image:
               image.verify()
-          with Image.open(source) as image:
-              if image.format != "WEBP" or image.size != (384, 384):
+          with Image.open(source_path) as image:
+              if image.format != "WEBP" or image.width != image.height or image.width < 160:
                   raise SystemExit(f"Invalid PS3 launcher source: {image.format} {image.size}")
-          print("Verified complete 384x384 PS3 Fat launcher source image.")
+              source = image.convert("RGB")
+
+          # Enlarge with a high-quality filter and restore edge crispness for launcher-sized display.
+          source = source.resize((384, 384), Image.Resampling.LANCZOS)
+          source = source.filter(ImageFilter.UnsharpMask(radius=1.2, percent=135, threshold=2))
+          source.save(source_path, format="WEBP", quality=96, method=6)
+
+          with Image.open(source_path) as result:
+              result.verify()
+          with Image.open(source_path) as result:
+              if result.format != "WEBP" or result.size != (384, 384):
+                  raise SystemExit(f"Launcher source processing failed: {result.format} {result.size}")
+          print("Verified sharpened PS3 Fat launcher artwork at 384x384.")
           PY
+          file "app/src/main/assets/ps3_app_icon_source.webp" | grep -qi 'Web/P'
           file "app/src/main/assets/ps3_app_icon_source.webp" | grep -qi 'Web/P'
 
           # Generate square, round and adaptive Android launcher artwork from the exact user image.
@@ -231,9 +241,7 @@ jobs:
           print("Verified square, round and adaptive PS3 Fat/LEGO icons at all five Android densities.")
           PY
 
-          # Remove temporary chunks and failed earlier transfer attempts.
-          rm -f "$ICON_DIR"/icon-part-*.b64 "$ICON_DIR"/part-*.txt
-          rmdir "$ICON_DIR" 2>/dev/null || true
+          # Remove any obsolete partial source file left by the earlier icon experiment.
           rm -f "app/src/main/assets/ps3_app_icon_source.jpg"
 
           file "$DEST/lego_logo.png" "$DEST/playstation_3_logo.png" "$DEST/playstation_3_wordmark.png" "$DEST/ps3_superslim_console.jpg" "$DEST/red_power_brick.webp" app/src/main/res/drawable-nodpi/code_input_guide.webp
@@ -248,7 +256,7 @@ jobs:
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "$DEST/lego_logo.png" "$DEST/playstation_3_logo.png" "$DEST/playstation_3_wordmark.png" "$DEST/ps3_superslim_console.jpg" "$DEST/red_power_brick.webp" app/src/main/res/drawable-nodpi/code_input_guide.webp app/src/main/assets/ps3_app_icon_source.webp app/src/main/assets/ps3_app_icon_source.jpg app/src/main/res/mipmap-* tools/launcher_icon
+          git add "$DEST/lego_logo.png" "$DEST/playstation_3_logo.png" "$DEST/playstation_3_wordmark.png" "$DEST/ps3_superslim_console.jpg" "$DEST/red_power_brick.webp" app/src/main/res/drawable-nodpi/code_input_guide.webp app/src/main/assets/ps3_app_icon_source.webp app/src/main/assets/ps3_app_icon_source.jpg app/src/main/res/mipmap-*
           if ! git diff --cached --quiet; then
             git commit -m "Add offline LEGO and PlayStation 3 image resources [skip ci]"
             git fetch origin "${GITHUB_REF_NAME}"
