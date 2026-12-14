@@ -78,7 +78,9 @@ data class CodeItem(
 data class RegionalRelease(
     val region: String,
     val date: String,
-    val edition: String = ""
+    val edition: String = "",
+    val sourceName: String = "",
+    val sourceUrl: String = ""
 )
 
 data class LegoGame(
@@ -630,7 +632,9 @@ class MainActivity : ComponentActivity() {
                                 RegionalRelease(
                                     region = regional.getString("region"),
                                     date = regional.getString("date"),
-                                    edition = regional.optString("edition", "")
+                                    edition = regional.optString("edition", ""),
+                                    sourceName = regional.optString("sourceName", ""),
+                                    sourceUrl = regional.optString("sourceUrl", "")
                                 )
                             )
                         }
@@ -2060,6 +2064,20 @@ private fun ReleaseDatesDialog(
             if (initialExpandedGameId != null) put(initialExpandedGameId, true)
         }
     }
+    var selectedRegion by remember { mutableStateOf("Todos") }
+    var regionMenuExpanded by remember { mutableStateOf(false) }
+    val availableRegions = remember(games) {
+        games.flatMap { it.regionalDates }
+            .map { it.region.replace(Regex("\\s*\\([^)]*\\)$"), "") }
+            .distinct()
+            .sorted()
+    }
+    val visibleGames = remember(orderedGames, selectedRegion) {
+        if (selectedRegion == "Todos") orderedGames
+        else orderedGames.filter { game ->
+            game.regionalDates.any { it.region.replace(Regex("\\s*\\([^)]*\\)$"), "") == selectedRegion }
+        }
+    }
 
     Dialog(onDismissRequest = onDismiss) {
         Surface(
@@ -2096,14 +2114,48 @@ private fun ReleaseDatesDialog(
                     lineHeight = 14.sp
                 )
 
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Text("Filtrar país/região:", color = Color(0xFFCBD5E1), fontSize = 10.sp)
+                    Box {
+                        TextButton(onClick = { regionMenuExpanded = true }) {
+                            Text(selectedRegion, color = Color(0xFFFCD34D), fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                            Text(" ▾", color = Color(0xFFFCD34D), fontSize = 11.sp)
+                        }
+                        DropdownMenu(
+                            expanded = regionMenuExpanded,
+                            onDismissRequest = { regionMenuExpanded = false },
+                            modifier = Modifier.heightIn(max = 340.dp).background(Color(0xFF1E293B))
+                        ) {
+                            (listOf("Todos") + availableRegions).forEach { region ->
+                                DropdownMenuItem(
+                                    text = { Text(region, color = if (selectedRegion == region) Color(0xFFFCD34D) else Color.White, fontSize = 12.sp) },
+                                    onClick = {
+                                        selectedRegion = region
+                                        regionMenuExpanded = false
+                                    }
+                                )
+                            }
+                        }
+                    }
+                    Spacer(modifier = Modifier.weight(1f))
+                    Text("${visibleGames.size} jogos", color = Color(0xFF94A3B8), fontSize = 10.sp)
+                }
+
                 HorizontalDivider(color = Color(0xFF334155))
 
                 LazyColumn(
                     modifier = Modifier.fillMaxWidth().weight(1f),
                     verticalArrangement = Arrangement.spacedBy(7.dp)
                 ) {
-                    orderedGames.forEachIndexed { index, game ->
+                    visibleGames.forEachIndexed { index, game ->
                         val isExpanded = expandedGames[game.id] ?: false
+                        val visibleRegionalDates = if (selectedRegion == "Todos") game.regionalDates else game.regionalDates.filter {
+                            it.region.replace(Regex("\\s*\\([^)]*\\)$"), "") == selectedRegion
+                        }
 
                         item(key = "release-game-${game.id}") {
                             Surface(
@@ -2158,7 +2210,7 @@ private fun ReleaseDatesDialog(
                             }
 
                             items(
-                                game.regionalDates,
+                                visibleRegionalDates,
                                 key = { release -> "release-${game.id}-${release.region}-${release.date}-${release.edition}" }
                             ) { release ->
                                 Surface(
@@ -2183,6 +2235,18 @@ private fun ReleaseDatesDialog(
                                             color = Color(0xFF93C5FD),
                                             fontSize = 11.sp,
                                             fontWeight = FontWeight.Bold
+                                        )
+                                    }
+                                }
+                                if (release.sourceUrl.isNotBlank()) {
+                                    TextButton(
+                                        onClick = { onOpenSource(release.sourceUrl) },
+                                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp)
+                                    ) {
+                                        Text(
+                                            "Fonte desta data: ${release.sourceName.ifBlank { "Consulta regional" }} ↗",
+                                            color = Color(0xFF93C5FD),
+                                            fontSize = 9.sp
                                         )
                                     }
                                 }
