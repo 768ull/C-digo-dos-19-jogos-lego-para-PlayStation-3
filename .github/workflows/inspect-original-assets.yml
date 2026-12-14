@@ -26,6 +26,30 @@ jobs:
             unzip -Z1 "$archive" | sed -n '1,180p'
           done
 
+      - name: Extract original Android source for review
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="./codigos-lego-ps3-android-nativo (1).zip"
+          mkdir -p /tmp/lego-original
+          unzip -q "$archive" -d /tmp/lego-original
+          root="/tmp/lego-original/codigos-lego-ps3-android-nativo"
+          for source in \
+            "$root/settings.gradle.kts" \
+            "$root/build.gradle.kts" \
+            "$root/gradle.properties" \
+            "$root/app/build.gradle.kts" \
+            "$root/app/src/main/AndroidManifest.xml" \
+            "$root/app/src/main/res/values/strings.xml" \
+            "$root/app/src/main/res/values/colors.xml" \
+            "$root/app/src/main/res/values/themes.xml" \
+            "$root/app/src/main/java/com/legops3/codigos/MainActivity.kt" \
+            "$root/app/src/main/assets/games_data.json"; do
+            echo
+            echo "========== ${source#"$root/"} =========="
+            cat "$source"
+          done
+
       - name: Inventory PDFs
         run: |
           find . -maxdepth 1 -type f -iname '*.pdf' -printf '%f (%s bytes)\n'
