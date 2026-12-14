@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -51,3 +51,15 @@ jobs:
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
+
+      - name: Publish APK in GitHub Releases (Versions)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0-test
+          name: "APK de teste v1.0.0"
+          body: |
+            Primeira versão de teste do aplicativo Códigos LEGO para PlayStation 3.
+            APK de depuração gerado automaticamente pelo GitHub Actions.
+          files: app/build/outputs/apk/debug/app-debug.apk
+          draft: false
+          prerelease: false
