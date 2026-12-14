@@ -639,7 +639,7 @@ class MainActivity : ComponentActivity() {
 private fun Ps3ConsoleArtwork(modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val consoleBitmap = remember(context) {
-        val source = BitmapFactory.decodeResource(context.resources, R.drawable.ps3_superslim_console)
+        val source = BitmapFactory.decodeResource(context.resources, R.drawable.ps3_fat)
         val bitmap = source.copy(Bitmap.Config.ARGB_8888, true)
         source.recycle()
 
@@ -698,7 +698,7 @@ private fun Ps3ConsoleArtwork(modifier: Modifier = Modifier) {
 
     Image(
         bitmap = consoleBitmap,
-        contentDescription = "Console PlayStation 3 Super Slim",
+        contentDescription = "Console PlayStation 3 Fat",
         modifier = modifier,
         contentScale = ContentScale.Fit
     )
