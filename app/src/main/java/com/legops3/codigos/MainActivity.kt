@@ -50,6 +50,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import coil.compose.AsyncImage
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
@@ -359,7 +360,7 @@ private fun GameGuideDialog(
     onDismiss: () -> Unit
 ) {
     val uriHandler = LocalUriHandler.current
-    Dialog(onDismissRequest = onDismiss) {
+    Dialog(onDismissRequest = onDismiss, properties = DialogProperties(dismissOnBackPress = false, dismissOnClickOutside = false)) {
         Surface(
             modifier = Modifier
                 .fillMaxWidth()
@@ -2054,7 +2055,7 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
     }
 
     selectedCoverGame?.let { game ->
-        Dialog(onDismissRequest = { selectedCoverGame = null }) {
+        Dialog(onDismissRequest = { selectedCoverGame = null }, properties = DialogProperties(dismissOnBackPress = false, dismissOnClickOutside = false)) {
             Surface(
                 color = Color(0xFF0F172A),
                 shape = RoundedCornerShape(20.dp),
@@ -2124,7 +2125,7 @@ private fun ReleaseDatesDialog(
         }
     }
 
-    Dialog(onDismissRequest = onDismiss) {
+    Dialog(onDismissRequest = onDismiss, properties = DialogProperties(dismissOnBackPress = false, dismissOnClickOutside = false)) {
         Surface(
             color = Color(0xFF0F172A),
             shape = RoundedCornerShape(20.dp),
@@ -2348,7 +2349,7 @@ private fun SavedCodesDialog(
     val expandedGames = remember { mutableStateMapOf<String, Boolean>() }
     val totalSaved = savedCodeKeys.size
 
-    Dialog(onDismissRequest = onDismiss) {
+    Dialog(onDismissRequest = onDismiss, properties = DialogProperties(dismissOnBackPress = false, dismissOnClickOutside = false)) {
         Surface(
             color = Color(0xFF0F172A),
             shape = RoundedCornerShape(20.dp),
@@ -2561,7 +2562,7 @@ private fun CodeSafetyWarningDialog(onDismiss: () -> Unit) {
     val screenHeight = LocalConfiguration.current.screenHeightDp.dp
     val dialogMaxHeight = (screenHeight * 0.84f).coerceAtMost(640.dp).coerceAtLeast(320.dp)
 
-    Dialog(onDismissRequest = onDismiss) {
+    Dialog(onDismissRequest = onDismiss, properties = DialogProperties(dismissOnBackPress = false, dismissOnClickOutside = false)) {
         Surface(
             color = Color(0xFF0F172A),
             shape = RoundedCornerShape(18.dp),
