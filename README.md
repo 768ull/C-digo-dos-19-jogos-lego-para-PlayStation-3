@@ -18,7 +18,7 @@ Aplicativo Android nativo feito com Kotlin e Jetpack Compose para consultar cód
 
 ## Versão atual
 
-**1.2.8** — categoria dedicada de Blocos Dourados para os dois jogos Harry Potter e correção da lista para manter somente os códigos aplicáveis ao PS3.
+**1.2.9** — imagem do Tijolo Vermelho com o fundo branco substituído pelo azul-marinho do aplicativo (#0F172A), preservando a peça.
 
 ## Compilação
 
