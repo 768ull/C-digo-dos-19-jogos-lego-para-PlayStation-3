@@ -77,7 +77,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        // Tela cheia real cobrindo a área da câmera frontal (sem borda preta no notch/punch-hole)
+        // Tela imersiva nativa, respeitando a área segura do recorte da câmera.
         enableEdgeToEdge()
         WindowCompat.setDecorFitsSystemWindows(window, false)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
