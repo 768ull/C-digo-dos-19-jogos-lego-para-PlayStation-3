@@ -648,91 +648,158 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
                         }
                     }
 
-                    items(itemsForGame, key = { "${game.id}::${it.code}::${it.name}" }) { item ->
-                        val cat = categories.find { it.id == item.category }
-                        val key = "${game.id}::${item.code}::${item.name}"
-                        val isUsed = usedCodes[key] == true
-
-                        Surface(
-                            color = if (isUsed) Color(0x33022C22) else Color(0xFF0F172A),
-                            shape = RoundedCornerShape(14.dp),
-                            border = BorderStroke(1.dp, if (isUsed) Color(0x6610B981) else Color(0xFF1E293B)),
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
-                            Column(
-                                modifier = Modifier.padding(12.dp),
-                                verticalArrangement = Arrangement.spacedBy(8.dp)
-                            ) {
-                                Row(
-                                    modifier = Modifier.fillMaxWidth(),
-                                    horizontalArrangement = Arrangement.SpaceBetween,
-                                    verticalAlignment = Alignment.CenterVertically
+                    categories.forEach { category ->
+                        val categoryItems = itemsForGame.filter { it.category == category.id }
+                        if (categoryItems.isNotEmpty()) {
+                            item(key = "category-${game.id}-${category.id}") {
+                                Surface(
+                                    color = Color(0xFF0F172A),
+                                    shape = RoundedCornerShape(14.dp),
+                                    border = BorderStroke(1.dp, Color(0x66334155)),
+                                    modifier = Modifier.fillMaxWidth()
                                 ) {
                                     Row(
-                                        modifier = Modifier.weight(1f),
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .background(Color(0x1AFBBF24))
+                                            .padding(horizontal = 14.dp, vertical = 11.dp),
                                         verticalAlignment = Alignment.CenterVertically,
-                                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                                        horizontalArrangement = Arrangement.SpaceBetween
                                     ) {
-                                        Text(cat?.emoji ?: "🧱", fontSize = 15.sp)
-                                        Text(
-                                            text = item.name,
-                                            color = if (isUsed) Color(0xFF94A3B8) else Color.White,
-                                            fontSize = 14.sp,
-                                            fontWeight = FontWeight.Bold,
-                                            textDecoration = if (isUsed) TextDecoration.LineThrough else TextDecoration.None
-                                        )
-                                    }
-                                    Row(
-                                        verticalAlignment = Alignment.CenterVertically,
-                                        modifier = Modifier.clickable { toggleUsed(key) }
-                                    ) {
-                                        Checkbox(
-                                            checked = isUsed,
-                                            onCheckedChange = { toggleUsed(key) },
-                                            colors = CheckboxDefaults.colors(checkedColor = Color(0xFF10B981))
-                                        )
-                                        Text("Usado", fontSize = 11.sp, color = Color(0xFF94A3B8))
+                                        Row(
+                                            verticalAlignment = Alignment.CenterVertically,
+                                            horizontalArrangement = Arrangement.spacedBy(9.dp)
+                                        ) {
+                                            Text(category.emoji, fontSize = 21.sp)
+                                            Text(
+                                                category.label,
+                                                color = Color.White,
+                                                fontSize = 15.sp,
+                                                fontWeight = FontWeight.ExtraBold
+                                            )
+                                        }
+                                        Surface(
+                                            color = Color(0xFF1E293B),
+                                            shape = RoundedCornerShape(999.dp),
+                                            border = BorderStroke(1.dp, Color(0xFF334155))
+                                        ) {
+                                            Text(
+                                                "${categoryItems.size}",
+                                                color = Color(0xFFFCD34D),
+                                                fontSize = 12.sp,
+                                                fontWeight = FontWeight.Bold,
+                                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 3.dp)
+                                            )
+                                        }
                                     }
                                 }
+                            }
 
-                                Text(item.description, color = Color(0xFFCBD5E1), fontSize = 12.sp, lineHeight = 17.sp)
+                            items(
+                                categoryItems,
+                                key = { "${game.id}::${it.code}::${it.name}" }
+                            ) { item ->
+                                val key = "${game.id}::${item.code}::${item.name}"
+                                val isUsed = usedCodes[key] == true
 
-                                Row(
-                                    modifier = Modifier.fillMaxWidth(),
-                                    horizontalArrangement = Arrangement.SpaceBetween,
-                                    verticalAlignment = Alignment.CenterVertically
+                                Surface(
+                                    color = if (isUsed) Color(0x33022C22) else Color(0xFF0F172A),
+                                    shape = RoundedCornerShape(14.dp),
+                                    border = BorderStroke(1.dp, if (isUsed) Color(0x6610B981) else Color(0xFF1E293B)),
+                                    modifier = Modifier.fillMaxWidth()
                                 ) {
-                                    Surface(
-                                        color = Color(0xFF020617),
-                                        shape = RoundedCornerShape(8.dp),
-                                        border = BorderStroke(1.dp, Color(0xFF334155))
+                                    Column(
+                                        modifier = Modifier.padding(12.dp),
+                                        verticalArrangement = Arrangement.spacedBy(8.dp)
                                     ) {
-                                        Text(
-                                            text = item.code,
-                                            color = Color(0xFFFCD34D),
-                                            fontFamily = FontFamily.Monospace,
-                                            fontWeight = FontWeight.Bold,
-                                            fontSize = 15.sp,
-                                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
-                                        )
-                                    }
+                                        Row(
+                                            modifier = Modifier.fillMaxWidth(),
+                                            horizontalArrangement = Arrangement.SpaceBetween,
+                                            verticalAlignment = Alignment.CenterVertically
+                                        ) {
+                                            Column(
+                                                modifier = Modifier.weight(1f),
+                                                verticalArrangement = Arrangement.spacedBy(4.dp)
+                                            ) {
+                                                Text(
+                                                    text = item.name,
+                                                    color = if (isUsed) Color(0xFF94A3B8) else Color.White,
+                                                    fontSize = 14.sp,
+                                                    fontWeight = FontWeight.Bold,
+                                                    textDecoration = if (isUsed) TextDecoration.LineThrough else TextDecoration.None
+                                                )
+                                                Surface(
+                                                    color = Color(0xFF1E293B),
+                                                    shape = RoundedCornerShape(999.dp),
+                                                    border = BorderStroke(1.dp, Color(0xFF334155))
+                                                ) {
+                                                    Text(
+                                                        "${category.emoji} ${category.label}",
+                                                        color = Color(0xFFCBD5E1),
+                                                        fontSize = 10.sp,
+                                                        fontWeight = FontWeight.Bold,
+                                                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                                                    )
+                                                }
+                                            }
+                                            Row(
+                                                verticalAlignment = Alignment.CenterVertically,
+                                                modifier = Modifier.clickable { toggleUsed(key) }
+                                            ) {
+                                                Checkbox(
+                                                    checked = isUsed,
+                                                    onCheckedChange = { toggleUsed(key) },
+                                                    colors = CheckboxDefaults.colors(checkedColor = Color(0xFF10B981))
+                                                )
+                                                Text("Usado", fontSize = 11.sp, color = Color(0xFF94A3B8))
+                                            }
+                                        }
 
-                                    Button(
-                                        onClick = {
-                                            val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                                            cm.setPrimaryClip(ClipData.newPlainText("LEGO Code", item.code))
-                                            Toast.makeText(context, "Código ${item.code} copiado!", Toast.LENGTH_SHORT).show()
-                                        },
-                                        colors = ButtonDefaults.buttonColors(
-                                            containerColor = Color(0xFF1E293B),
-                                            contentColor = Color(0xFFE2E8F0)
-                                        ),
-                                        shape = RoundedCornerShape(8.dp),
-                                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp)
-                                    ) {
-                                        Icon(Icons.Default.ContentCopy, contentDescription = null, modifier = Modifier.size(14.dp))
-                                        Spacer(Modifier.width(6.dp))
-                                        Text("Copiar", fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                                        Text(
+                                            item.description,
+                                            color = Color(0xFFCBD5E1),
+                                            fontSize = 12.sp,
+                                            lineHeight = 17.sp
+                                        )
+
+                                        Row(
+                                            modifier = Modifier.fillMaxWidth(),
+                                            horizontalArrangement = Arrangement.SpaceBetween,
+                                            verticalAlignment = Alignment.CenterVertically
+                                        ) {
+                                            Surface(
+                                                color = Color(0xFF020617),
+                                                shape = RoundedCornerShape(8.dp),
+                                                border = BorderStroke(1.dp, Color(0xFF334155))
+                                            ) {
+                                                Text(
+                                                    text = item.code,
+                                                    color = Color(0xFFFCD34D),
+                                                    fontFamily = FontFamily.Monospace,
+                                                    fontWeight = FontWeight.Bold,
+                                                    fontSize = 15.sp,
+                                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
+                                                )
+                                            }
+
+                                            Button(
+                                                onClick = {
+                                                    val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+                                                    cm.setPrimaryClip(ClipData.newPlainText("LEGO Code", item.code))
+                                                    Toast.makeText(context, "Código ${item.code} copiado!", Toast.LENGTH_SHORT).show()
+                                                },
+                                                colors = ButtonDefaults.buttonColors(
+                                                    containerColor = Color(0xFF1E293B),
+                                                    contentColor = Color(0xFFE2E8F0)
+                                                ),
+                                                shape = RoundedCornerShape(8.dp),
+                                                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp)
+                                            ) {
+                                                Icon(Icons.Default.ContentCopy, contentDescription = null, modifier = Modifier.size(14.dp))
+                                                Spacer(Modifier.width(6.dp))
+                                                Text("Copiar", fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                                            }
+                                        }
                                     }
                                 }
                             }
