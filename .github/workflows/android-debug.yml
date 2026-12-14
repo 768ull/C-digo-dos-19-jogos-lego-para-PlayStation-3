@@ -388,12 +388,13 @@ jobs:
           # Remove any obsolete partial source file left by the earlier icon experiment.
           rm -f "app/src/main/assets/ps3_app_icon_source.jpg"
 
-          file "$DEST/lego_logo.png" "$DEST/playstation_3_logo.png" "$DEST/playstation_3_wordmark.png" "$DEST/ps3_superslim_console.jpg" "$DEST/ps3_fat_prepared.webp" "$DEST/red_power_brick.webp" app/src/main/res/drawable-nodpi/code_input_guide.webp
+          file "$DEST/lego_logo.png" "$DEST/playstation_3_logo.png" "$DEST/playstation_3_wordmark.png" "$DEST/ps3_superslim_console.jpg" "$DEST/ps3_fat_prepared.webp" "$DEST/xbox_360_console.webp" "$DEST/red_power_brick.webp" app/src/main/res/drawable-nodpi/code_input_guide.webp
           test -s "$DEST/lego_logo.png"
           test -s "$DEST/playstation_3_logo.png"
           test -s "$DEST/playstation_3_wordmark.png"
           test -s "$DEST/ps3_superslim_console.jpg"
           test -s "$DEST/ps3_fat_prepared.webp"
+          test -s "$DEST/xbox_360_console.webp"
           test -s "$DEST/red_power_brick.webp"
           test -s app/src/main/res/drawable-nodpi/code_input_guide.webp
           file "$DEST/red_power_brick.webp" | grep -qi 'Web/P'
@@ -424,6 +425,7 @@ jobs:
           unzip -Z1 "$APK" | grep -q "mipmap-xxxhdpi-v4/ic_launcher_foreground.png"
           unzip -Z1 "$APK" | grep -q "assets/ps3_app_icon_source.webp"
            unzip -Z1 "$APK" | grep -q "ps3_fat_prepared"
+           unzip -Z1 "$APK" | grep -q "xbox_360_console"
 
           APK_ENTRIES="$(unzip -Z1 "$APK")"
           CODE_IMAGE_PATH="$(printf '%s\n' "$APK_ENTRIES" | grep -E '(^|/)code_input_guide\.webp$' | head -n 1)"
@@ -443,7 +445,7 @@ jobs:
       - name: Upload native debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: LEGO-PS3-native-compose-debug-apk-v1.4.4
+          name: LEGO-PS3-native-compose-debug-apk-v1.4.5
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
@@ -451,16 +453,16 @@ jobs:
       - name: Publish native APK in Versions
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.4.4-native
-          name: "Códigos LEGO PS3 — Android nativo 1.4.4"
+          tag_name: v1.4.5-native
+          name: "Códigos LEGO PS3 — Android nativo 1.4.5"
           body: |
-            Versão Android nativa 1.4.4 com ajustes adicionais de fluidez:
-            - Indicador visual de carregamento removido; leitura offline permanece fora da thread de interface.
-            - Imagem do PS3 Fat processada na compilação; o celular não percorre pixels nem faz flood-fill ao abrir a tela.
-            - Grupos de códigos por categoria pré-calculados após pesquisa/filtro, sem refiltragem em recomposições não relacionadas.
-            - Tipos de item definidos na LazyColumn para reaproveitamento de cartões e cabeçalhos durante a rolagem.
-            - Persistência dos códigos usados/salvos executada no dispatcher de IO.
-            Todos os 19 jogos, dados, códigos, capas e recursos são mantidos. O APK não foi reduzido como estratégia de desempenho.
+            Versão Android nativa 1.4.5 — primeira interface visual Xbox 360:
+            - Seletor deslizável Xbox 360 / PS3 no cabeçalho; Xbox 360 é a interface inicial padrão.
+            - Durante o arrasto do seletor, dois pontos indicadores aparecem e desaparecem após a seleção.
+            - Interface Xbox com paleta verde, título LEGO + Xbox 360 e a imagem do console enviada.
+            - Interface PlayStation 3 original continua selecionável pela mesma barrinha.
+            Esta etapa altera apenas a interface. Os códigos e os dados cadastrados continuam sendo a base PS3; não são apresentados como códigos Xbox verificados.
+            Os 19 jogos, registros offline, pesquisa, Save Code, guias e demais recursos foram preservados.
           files: app/build/outputs/apk/debug/app-debug.apk
           draft: false
           prerelease: false

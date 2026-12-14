@@ -20,7 +20,7 @@ Aplicativo Android nativo feito com Kotlin e Jetpack Compose para consultar cód
 
 ## Versão atual
 
-**1.4.4** — removed the startup spinner, moved PS3 Fat image processing into the APK build, precomputed category groups for the main list, declared LazyColumn content types for row reuse, and moved used/saved-code preference writes to IO. All 19 games, data, codes, covers and assets are preserved.
+**1.4.5** — primeira interface Xbox 360 com paleta verde e imagem do console enviada, seletor deslizável Xbox 360/PS3 no cabeçalho e dois pontos indicadores temporários durante o arrasto. Xbox 360 é a interface inicial; a interface PS3 original permanece selecionável. Nesta etapa somente a identidade visual muda: a base de códigos continua sendo a já cadastrada para PS3. Todos os 19 jogos e recursos permanecem.
 
 ## Compilação
 

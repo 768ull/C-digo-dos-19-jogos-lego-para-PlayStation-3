@@ -16,6 +16,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -31,19 +32,26 @@ import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.snapshotFlow
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -56,6 +64,7 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.FlowPreview
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -589,10 +598,23 @@ class MainActivity : ComponentActivity() {
         val activityContext = this
 
         setContent {
+            val platformPrefs = remember {
+                activityContext.getSharedPreferences("lego_ps3_native_prefs", Context.MODE_PRIVATE)
+            }
+            var isXbox360Interface by remember {
+                mutableStateOf(platformPrefs.getString("interfacePlatform", "xbox360") != "ps3")
+            }
             var offlineData by remember {
                 mutableStateOf<Pair<List<CategoryInfo>, List<LegoGame>>?>(null)
             }
             var loadError by remember { mutableStateOf<String?>(null) }
+
+            LaunchedEffect(isXbox360Interface) {
+                val platformValue = if (isXbox360Interface) "xbox360" else "ps3"
+                withContext(Dispatchers.IO) {
+                    platformPrefs.edit().putString("interfacePlatform", platformValue).apply()
+                }
+            }
 
             LaunchedEffect(Unit) {
                 runCatching {
@@ -603,20 +625,28 @@ class MainActivity : ComponentActivity() {
 
             MaterialTheme(
                 colorScheme = darkColorScheme(
-                    background = Color(0xFF020617),
-                    surface = Color(0xFF0F172A),
-                    primary = Color(0xFFFBBF24),
-                    onPrimary = Color(0xFF020617),
+                    background = if (isXbox360Interface) Color(0xFF031009) else Color(0xFF020617),
+                    surface = if (isXbox360Interface) Color(0xFF0B1D10) else Color(0xFF0F172A),
+                    primary = if (isXbox360Interface) Color(0xFF42D15D) else Color(0xFFFBBF24),
+                    secondary = if (isXbox360Interface) Color(0xFF8BF0A5) else Color(0xFFFCD34D),
+                    onPrimary = if (isXbox360Interface) Color(0xFF031009) else Color(0xFF020617),
                     onBackground = Color(0xFFF1F5F9),
                     onSurface = Color(0xFFF1F5F9)
                 )
             ) {
                 val data = offlineData
                 if (data != null) {
-                    LegoCodesApp(categories = data.first, games = data.second)
+                    LegoCodesApp(
+                        categories = data.first,
+                        games = data.second,
+                        isXbox360Ui = isXbox360Interface,
+                        onPlatformChange = { isXbox360Interface = it }
+                    )
                 } else {
                     Box(
-                        modifier = Modifier.fillMaxSize().background(Color(0xFF020617)),
+                        modifier = Modifier.fillMaxSize().background(
+                            if (isXbox360Interface) Color(0xFF031009) else Color(0xFF020617)
+                        ),
                         contentAlignment = Alignment.Center
                     ) {
                         if (loadError != null) {
@@ -725,7 +755,11 @@ private fun Ps3ConsoleArtwork(modifier: Modifier = Modifier) {
     )
 }
 @Composable
-private fun CodesInventorySummary(categories: List<CategoryInfo>, games: List<LegoGame>) {
+private fun CodesInventorySummary(
+    categories: List<CategoryInfo>,
+    games: List<LegoGame>,
+    accentColor: Color
+) {
     val allItems = remember(games) { games.flatMap { it.items } }
     val codeEntries = remember(allItems) { allItems.filter { it.isDigitavel } }
     val specialEntries = remember(allItems) { allItems.filterNot { it.isDigitavel } }
@@ -765,7 +799,7 @@ private fun CodesInventorySummary(categories: List<CategoryInfo>, games: List<Le
         ) {
             Text(
                 "RESUMO DOS 19 JOGOS",
-                color = Color(0xFFFCD34D),
+                color = accentColor,
                 fontSize = 12.sp,
                 fontWeight = FontWeight.ExtraBold
             )
@@ -799,7 +833,7 @@ private fun CodesInventorySummary(categories: List<CategoryInfo>, games: List<Le
             )
 
             HorizontalDivider(color = Color(0xFF334155))
-            Text("TOTAL POR CATEGORIA", color = Color(0xFFFCD34D), fontSize = 11.sp, fontWeight = FontWeight.ExtraBold)
+            Text("TOTAL POR CATEGORIA", color = accentColor, fontSize = 11.sp, fontWeight = FontWeight.ExtraBold)
             categories.forEach { category ->
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -821,7 +855,7 @@ private fun CodesInventorySummary(categories: List<CategoryInfo>, games: List<Le
             }
 
             HorizontalDivider(color = Color(0xFF334155))
-            Text("TOTAL POR JOGO", color = Color(0xFFFCD34D), fontSize = 11.sp, fontWeight = FontWeight.ExtraBold)
+            Text("TOTAL POR JOGO", color = accentColor, fontSize = 11.sp, fontWeight = FontWeight.ExtraBold)
             games.forEachIndexed { index, game ->
                 val stats = gameStats[index]
                 val gameCodeCount = stats.first
@@ -860,7 +894,7 @@ private fun CodesInventorySummary(categories: List<CategoryInfo>, games: List<Le
                     Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(2.dp)) {
                         Text(
                             "${gameCodeCount} códigos",
-                            color = Color(0xFFFCD34D),
+                            color = accentColor,
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Bold
                         )
@@ -894,11 +928,24 @@ private fun CodesInventorySummary(categories: List<CategoryInfo>, games: List<Le
 
 @OptIn(FlowPreview::class)
 @Composable
-fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
+fun LegoCodesApp(
+    categories: List<CategoryInfo>,
+    games: List<LegoGame>,
+    isXbox360Ui: Boolean,
+    onPlatformChange: (Boolean) -> Unit
+) {
     val context = LocalContext.current
     val uriHandler = LocalUriHandler.current
     val prefs = remember { context.getSharedPreferences("lego_ps3_native_prefs", Context.MODE_PRIVATE) }
     val scope = rememberCoroutineScope()
+
+    val platformBackground = if (isXbox360Ui) Color(0xFF031009) else platformBackground
+    val platformSurface = if (isXbox360Ui) Color(0xFF0B1D10) else platformSurface
+    val platformCard = if (isXbox360Ui) Color(0xFF102719) else platformCard
+    val platformBorder = if (isXbox360Ui) Color(0xFF28633A) else platformBorder
+    val platformAccent = if (isXbox360Ui) Color(0xFF42D15D) else platformAccent
+    val platformAccentBright = if (isXbox360Ui) Color(0xFF8BF0A5) else platformAccentBright
+    val platformLink = if (isXbox360Ui) Color(0xFF86EFAC) else platformLink
 
     var selectedGameId by remember {
         mutableStateOf(prefs.getString("selectedGameId", games.firstOrNull()?.id ?: "all") ?: "all")
@@ -1015,7 +1062,7 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
         drawerState = drawerState,
         drawerContent = {
             ModalDrawerSheet(
-                drawerContainerColor = Color(0xFF0F172A),
+                drawerContainerColor = platformSurface,
                 modifier = Modifier.width(310.dp).fillMaxHeight()
             ) {
                 Column(
@@ -1035,8 +1082,8 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(
-                                text = "🎮 19 JOGOS LEGO (PS3)",
-                                color = Color(0xFFFBBF24),
+                                text = if (isXbox360Ui) "🎮 LEGO • XBOX 360" else "🎮 19 JOGOS LEGO (PS3)",
+                                color = platformAccent,
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.ExtraBold
                             )
@@ -1062,7 +1109,7 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
                         }
                     }
 
-                    HorizontalDivider(color = Color(0xFF1E293B))
+                    HorizontalDivider(color = platformCard)
 
                     OutlinedTextField(
                         value = menuFilter,
@@ -1074,14 +1121,14 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
                             .padding(10.dp),
                         shape = RoundedCornerShape(10.dp),
                         colors = OutlinedTextFieldDefaults.colors(
-                            focusedBorderColor = Color(0xFFFBBF24),
-                            unfocusedBorderColor = Color(0xFF334155),
-                            focusedContainerColor = Color(0xFF020617),
-                            unfocusedContainerColor = Color(0xFF020617)
+                            focusedBorderColor = platformAccent,
+                            unfocusedBorderColor = platformBorder,
+                            focusedContainerColor = platformBackground,
+                            unfocusedContainerColor = platformBackground
                         )
                     )
 
-                    HorizontalDivider(color = Color(0xFF1E293B))
+                    HorizontalDivider(color = platformCard)
 
                     val filteredGames = remember(menuFilter, games) {
                         val q = menuFilter.trim().lowercase()
@@ -1092,7 +1139,7 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
                     var resourcesExpanded by remember { mutableStateOf(false) }
                     Surface(
                         onClick = { resourcesExpanded = !resourcesExpanded },
-                        color = Color(0xFF1E293B),
+                        color = platformCard,
                         shape = RoundedCornerShape(12.dp),
                         border = BorderStroke(1.dp, Color(0x6670A5FA)),
                         modifier = Modifier
@@ -1113,7 +1160,7 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
                                     fontSize = 10.sp
                                 )
                             }
-                            Text(if (resourcesExpanded) "⌃" else "⌄", color = Color(0xFFFCD34D), fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                            Text(if (resourcesExpanded) "⌃" else "⌄", color = platformAccentBright, fontSize = 20.sp, fontWeight = FontWeight.Bold)
                         }
                     }
 
@@ -1251,7 +1298,7 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
                                     },
                                     color = if (isAll) Color(0x33FBBF24) else Color(0x801E293B),
                                     shape = RoundedCornerShape(12.dp),
-                                    border = BorderStroke(1.dp, if (isAll) Color(0xFFFBBF24) else Color(0xFF334155)),
+                                    border = BorderStroke(1.dp, if (isAll) platformAccent else platformBorder),
                                     modifier = Modifier.fillMaxWidth().padding(bottom = 4.dp)
                                 ) {
                                     Row(
@@ -1261,10 +1308,10 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
                                     ) {
                                         Column(modifier = Modifier.weight(1f)) {
                                             Text("📚 Todos os Jogos", color = Color.White, fontWeight = FontWeight.ExtraBold, fontSize = 14.sp)
-                                            Text("Ordem cronológica (2007–2016)", color = if (isAll) Color(0xFFFCD34D) else Color(0xFF94A3B8), fontSize = 11.sp)
+                                            Text("Ordem cronológica (2007–2016)", color = if (isAll) platformAccentBright else Color(0xFF94A3B8), fontSize = 11.sp)
                                         }
-                                        Badge(containerColor = if (isAll) Color(0xFFFBBF24) else Color(0xFF1E293B)) {
-                                            Text("$totalCodes", color = if (isAll) Color(0xFF020617) else Color(0xFFCBD5E1), fontWeight = FontWeight.Bold)
+                                        Badge(containerColor = if (isAll) platformAccent else platformCard) {
+                                            Text("$totalCodes", color = if (isAll) platformBackground else Color(0xFFCBD5E1), fontWeight = FontWeight.Bold)
                                         }
                                     }
                                 }
@@ -1296,7 +1343,7 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
                                     Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
                                         Text(
                                             text = "#${idx.toString().padStart(2, '0')} • ${game.year}",
-                                            color = if (isSelected) Color(0xFFFCD34D) else Color(0xFF64748B),
+                                            color = if (isSelected) platformAccentBright else Color(0xFF64748B),
                                             fontSize = 11.sp,
                                             fontWeight = FontWeight.Bold
                                         )
@@ -1308,12 +1355,12 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
                                         )
                                     }
                                     Surface(
-                                        color = if (isSelected) Color(0xFFFBBF24) else Color(0xFF1E293B),
+                                        color = if (isSelected) platformAccent else platformCard,
                                         shape = RoundedCornerShape(999.dp)
                                     ) {
                                         Text(
                                             text = countText,
-                                            color = if (isSelected) Color(0xFF020617) else Color(0xFF94A3B8),
+                                            color = if (isSelected) platformBackground else Color(0xFF94A3B8),
                                             fontSize = 11.sp,
                                             fontWeight = FontWeight.Bold,
                                             modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
@@ -1328,11 +1375,11 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
         }
     ) {
         Scaffold(
-            containerColor = Color(0xFF020617),
+            containerColor = platformBackground,
             topBar = {
                 Surface(
                     color = Color(0xF20F172A),
-                    border = BorderStroke(1.dp, Color(0xFF1E293B))
+                    border = BorderStroke(1.dp, platformCard)
                 ) {
                     Row(
                         modifier = Modifier
@@ -1351,14 +1398,14 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
                                 onClick = { scope.launch { drawerState.open() } },
                                 modifier = Modifier
                                     .clip(RoundedCornerShape(10.dp))
-                                    .background(Color(0xFF1E293B))
-                                    .border(1.dp, Color(0xFF334155), RoundedCornerShape(10.dp))
+                                    .background(platformCard)
+                                    .border(1.dp, platformBorder, RoundedCornerShape(10.dp))
                             ) {
-                                Icon(Icons.Default.Menu, contentDescription = "Abrir menu", tint = Color(0xFFFBBF24))
+                                Icon(Icons.Default.Menu, contentDescription = "Abrir menu", tint = platformAccent)
                             }
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
-                                    text = "Códigos LEGO — PS3",
+                                    text = if (isXbox360Ui) "Códigos LEGO — Xbox 360" else "Códigos LEGO — PS3",
                                     color = Color.White,
                                     fontSize = 16.sp,
                                     fontWeight = FontWeight.ExtraBold,
@@ -1375,9 +1422,9 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
                             }
                         }
                         Surface(
-                            color = Color(0xFF1E293B),
+                            color = platformCard,
                             shape = RoundedCornerShape(999.dp),
-                            border = BorderStroke(1.dp, Color(0xFF334155))
+                            border = BorderStroke(1.dp, platformBorder)
                         ) {
                             Text(
                                 text = "$totalCodes códigos",
@@ -1447,10 +1494,18 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
                 verticalArrangement = Arrangement.spacedBy(12.dp),
                 contentPadding = PaddingValues(top = 12.dp, bottom = 28.dp)
             ) {
-                // Identidade visual nativa: logos transparentes e console sobre o azul do app.
+                item(key = "platform-selector") {
+                    PlatformSwipeSelector(
+                        isXbox360 = isXbox360Ui,
+                        onPlatformChange = onPlatformChange,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
+
+                // Identidade visual nativa: interface visual alterna entre Xbox 360 e PS3.
                 item(key = "brand-hero") {
                     Surface(
-                        color = Color(0xFF0F172A),
+                        color = platformSurface,
                         shape = RoundedCornerShape(16.dp),
                         border = BorderStroke(1.dp, Color(0x66FBBF24)),
                         modifier = Modifier.fillMaxWidth()
@@ -1462,58 +1517,113 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
                             horizontalAlignment = Alignment.CenterHorizontally,
                             verticalArrangement = Arrangement.spacedBy(10.dp)
                         ) {
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.Center,
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Image(
-                                    painter = painterResource(id = R.drawable.lego_logo),
-                                    contentDescription = "Logo LEGO",
-                                    modifier = Modifier.size(52.dp),
-                                    contentScale = ContentScale.Fit
-                                )
-                                Spacer(modifier = Modifier.width(10.dp))
-                                Image(
-                                    painter = painterResource(id = R.drawable.playstation_3_logo),
-                                    contentDescription = "Logo PS3",
-                                    modifier = Modifier
-                                        .width(76.dp)
-                                        .height(34.dp),
-                                    contentScale = ContentScale.Fit,
-                                    colorFilter = ColorFilter.tint(Color(0xFFF1F5F9))
-                                )
-                                Spacer(modifier = Modifier.width(10.dp))
-                                Image(
-                                    painter = painterResource(id = R.drawable.playstation_3_wordmark),
-                                    contentDescription = "Logotipo escrito PlayStation 3",
-                                    modifier = Modifier
-                                        .width(130.dp)
-                                        .height(28.dp),
-                                    contentScale = ContentScale.Fit,
-                                    colorFilter = ColorFilter.tint(Color(0xFFF1F5F9))
-                                )
+                            if (isXbox360Ui) {
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.Center,
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Image(
+                                        painter = painterResource(id = R.drawable.lego_logo),
+                                        contentDescription = "Logo LEGO",
+                                        modifier = Modifier.size(54.dp),
+                                        contentScale = ContentScale.Fit
+                                    )
+                                    Spacer(Modifier.width(12.dp))
+                                    Column(verticalArrangement = Arrangement.spacedBy(1.dp)) {
+                                        Text(
+                                            "XBOX",
+                                            color = platformAccentBright,
+                                            fontSize = 12.sp,
+                                            fontWeight = FontWeight.Bold,
+                                            letterSpacing = 3.sp
+                                        )
+                                        Text(
+                                            "360",
+                                            color = Color.White,
+                                            fontSize = 27.sp,
+                                            fontWeight = FontWeight.Black,
+                                            letterSpacing = 1.sp
+                                        )
+                                    }
+                                }
+                            } else {
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.Center,
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Image(
+                                        painter = painterResource(id = R.drawable.lego_logo),
+                                        contentDescription = "Logo LEGO",
+                                        modifier = Modifier.size(52.dp),
+                                        contentScale = ContentScale.Fit
+                                    )
+                                    Spacer(modifier = Modifier.width(10.dp))
+                                    Image(
+                                        painter = painterResource(id = R.drawable.playstation_3_logo),
+                                        contentDescription = "Logo PS3",
+                                        modifier = Modifier
+                                            .width(76.dp)
+                                            .height(34.dp),
+                                        contentScale = ContentScale.Fit,
+                                        colorFilter = ColorFilter.tint(Color(0xFFF1F5F9))
+                                    )
+                                    Spacer(modifier = Modifier.width(10.dp))
+                                    Image(
+                                        painter = painterResource(id = R.drawable.playstation_3_wordmark),
+                                        contentDescription = "Logotipo escrito PlayStation 3",
+                                        modifier = Modifier
+                                            .width(130.dp)
+                                            .height(28.dp),
+                                        contentScale = ContentScale.Fit,
+                                        colorFilter = ColorFilter.tint(Color(0xFFF1F5F9))
+                                    )
+                                }
+
+
                             }
 
                             Surface(
-                                color = Color(0xFF020617),
+                                color = platformBackground,
                                 shape = RoundedCornerShape(12.dp),
                                 modifier = Modifier.fillMaxWidth()
                             ) {
-                                Ps3ConsoleArtwork(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .height(156.dp)
-                                        .padding(6.dp)
-                                )
+                                if (isXbox360Ui) {
+                                    Image(
+                                        painter = painterResource(id = R.drawable.xbox_360_console),
+                                        contentDescription = "Console Xbox 360 branco",
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .height(156.dp)
+                                            .padding(6.dp),
+                                        contentScale = ContentScale.Fit
+                                    )
+                                } else {
+                                    Ps3ConsoleArtwork(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .height(156.dp)
+                                            .padding(6.dp)
+                                    )
+                                }
                             }
 
                             Text(
-                                text = "19 JOGOS LEGO PARA PLAYSTATION 3",
-                                color = Color(0xFFFCD34D),
+                                text = if (isXbox360Ui) "INTERFACE LEGO • XBOX 360" else "19 JOGOS LEGO PARA PLAYSTATION 3",
+                                color = platformAccentBright,
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.ExtraBold
                             )
+                            if (isXbox360Ui) {
+                                Text(
+                                    "Interface visual Xbox 360 • nesta etapa, os códigos exibidos continuam sendo os dados cadastrados para PS3.",
+                                    color = Color(0xFFB7C9BC),
+                                    fontSize = 9.sp,
+                                    lineHeight = 13.sp,
+                                    textAlign = TextAlign.Center
+                                )
+                            }
                         }
                     }
                 }
@@ -1521,9 +1631,9 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
                 // Search & Scope + Categories
                 item {
                     Surface(
-                        color = Color(0xFF0F172A),
+                        color = platformSurface,
                         shape = RoundedCornerShape(16.dp),
-                        border = BorderStroke(1.dp, Color(0xFF1E293B))
+                        border = BorderStroke(1.dp, platformCard)
                     ) {
                         Column(
                             modifier = Modifier.padding(12.dp),
@@ -1545,10 +1655,10 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
                                 modifier = Modifier.fillMaxWidth(),
                                 shape = RoundedCornerShape(12.dp),
                                 colors = OutlinedTextFieldDefaults.colors(
-                                    focusedBorderColor = Color(0xFFFBBF24),
-                                    unfocusedBorderColor = Color(0xFF334155),
-                                    focusedContainerColor = Color(0xFF020617),
-                                    unfocusedContainerColor = Color(0xFF020617)
+                                    focusedBorderColor = platformAccent,
+                                    unfocusedBorderColor = platformBorder,
+                                    focusedContainerColor = platformBackground,
+                                    unfocusedContainerColor = platformBackground
                                 )
                             )
 
@@ -1600,7 +1710,7 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
                 if (isAllMode) {
                     item(key = "all-games-summary") {
                         Surface(
-                            color = Color(0xFF0F172A),
+                            color = platformSurface,
                             shape = RoundedCornerShape(16.dp),
                             border = BorderStroke(1.dp, Color(0x66FBBF24)),
                             modifier = Modifier.fillMaxWidth()
@@ -1611,7 +1721,7 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
                             ) {
                                 Text(
                                     "📚 ORDEM CRONOLÓGICA • 2007 → 2016",
-                                    color = Color(0xFFFBBF24),
+                                    color = platformAccent,
                                     fontSize = 11.sp,
                                     fontWeight = FontWeight.ExtraBold
                                 )
@@ -1634,16 +1744,16 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
 
                 if (isAllMode) {
                     item(key = "code-inventory-summary") {
-                        CodesInventorySummary(categories = categories, games = games)
+                        CodesInventorySummary(categories = categories, games = games, accentColor = platformAccent)
                     }
                 }
 
                 if (totalVisibleRecords == 0) {
                     item(key = "no-results") {
                         Surface(
-                            color = Color(0xFF0F172A),
+                            color = platformSurface,
                             shape = RoundedCornerShape(16.dp),
-                            border = BorderStroke(1.dp, Color(0xFF334155)),
+                            border = BorderStroke(1.dp, platformBorder),
                             modifier = Modifier.fillMaxWidth()
                         ) {
                             Text(
@@ -1665,7 +1775,7 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
                     item(key = "header-${game.id}", contentType = "game-header") {
                         val idx = games.indexOfFirst { it.id == game.id } + 1
                         Surface(
-                            color = Color(0xFF0F172A),
+                            color = platformSurface,
                             shape = RoundedCornerShape(16.dp),
                             border = BorderStroke(1.dp, Color(0x66FBBF24))
                         ) {
@@ -1693,7 +1803,7 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
                                     ) {
                                         Text(
                                             text = "JOGO #${idx.toString().padStart(2, '0')} • ${game.year}",
-                                            color = Color(0xFFFBBF24),
+                                            color = platformAccent,
                                             fontSize = 11.sp,
                                             fontWeight = FontWeight.ExtraBold
                                         )
@@ -1705,9 +1815,9 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
                                         )
                                     }
                                     Surface(
-                                        color = Color(0xFF1E293B),
+                                        color = platformCard,
                                         shape = RoundedCornerShape(999.dp),
-                                        border = BorderStroke(1.dp, Color(0xFF334155))
+                                        border = BorderStroke(1.dp, platformBorder)
                                     ) {
                                         val gameCodeCount = if (isAllMode) {
                                             categoryGroups.sumOf { (_, categoryItems) ->
@@ -1718,7 +1828,7 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
                                         }
                                         Text(
                                             if (gameCodeCount == 0) "Sem códigos" else "${gameCodeCount} códigos",
-                                            color = Color(0xFFFCD34D),
+                                            color = platformAccentBright,
                                             fontSize = 10.sp,
                                             fontWeight = FontWeight.Bold,
                                             modifier = Modifier.padding(horizontal = 9.dp, vertical = 5.dp)
@@ -1727,9 +1837,9 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
                                 }
                                 if (game.releaseDate.isNotBlank()) {
                                     Surface(
-                                        color = Color(0xFF020617),
+                                        color = platformBackground,
                                         shape = RoundedCornerShape(10.dp),
-                                        border = BorderStroke(1.dp, Color(0xFF334155)),
+                                        border = BorderStroke(1.dp, platformBorder),
                                         modifier = Modifier.fillMaxWidth()
                                     ) {
                                         Row(
@@ -1740,7 +1850,7 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
                                             Column(modifier = Modifier.weight(1f)) {
                                                 Text(
                                                     "📅 Lançamento original no PS3",
-                                                    color = Color(0xFFFCD34D),
+                                                    color = platformAccentBright,
                                                     fontSize = 10.sp,
                                                     fontWeight = FontWeight.Bold
                                                 )
@@ -1758,7 +1868,7 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
                                                 },
                                                 contentPadding = PaddingValues(horizontal = 7.dp, vertical = 3.dp)
                                             ) {
-                                                Text("Outros países", color = Color(0xFF93C5FD), fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                                                Text("Outros países", color = platformLink, fontSize = 10.sp, fontWeight = FontWeight.Bold)
                                             }
                                         }
                                     }
@@ -1766,10 +1876,10 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
                                 Surface(
                                     color = Color(0xB3020617),
                                     shape = RoundedCornerShape(12.dp),
-                                    border = BorderStroke(1.dp, Color(0xFF1E293B))
+                                    border = BorderStroke(1.dp, platformCard)
                                 ) {
                                     Column(modifier = Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                                        Text("🕹️ COMO INSERIR CÓDIGOS NO PS3", color = Color(0xFFFCD34D), fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                                        Text("🕹️ COMO INSERIR CÓDIGOS NO PS3", color = platformAccentBright, fontSize = 11.sp, fontWeight = FontWeight.Bold)
                                         Text(game.howTo, color = Color(0xFFCBD5E1), fontSize = 12.sp, lineHeight = 18.sp)
                                         if (game.note.isNotEmpty()) {
                                             Text("💡 ${game.note}", color = Color(0xFF94A3B8), fontSize = 11.sp, lineHeight = 16.sp)
@@ -1783,7 +1893,7 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
                     categoryGroups.forEach { (category, categoryItems) ->
                             item(key = "category-${game.id}-${category.id}", contentType = "category-header") {
                                 Surface(
-                                    color = Color(0xFF0F172A),
+                                    color = platformSurface,
                                     shape = RoundedCornerShape(14.dp),
                                     border = BorderStroke(1.dp, Color(0x66334155)),
                                     modifier = Modifier.fillMaxWidth()
@@ -1809,13 +1919,13 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
                                             )
                                         }
                                         Surface(
-                                            color = Color(0xFF1E293B),
+                                            color = platformCard,
                                             shape = RoundedCornerShape(999.dp),
-                                            border = BorderStroke(1.dp, Color(0xFF334155))
+                                            border = BorderStroke(1.dp, platformBorder)
                                         ) {
                                             Text(
                                                 "${categoryItems.size}",
-                                                color = Color(0xFFFCD34D),
+                                                color = platformAccentBright,
                                                 fontSize = 12.sp,
                                                 fontWeight = FontWeight.Bold,
                                                 modifier = Modifier.padding(horizontal = 10.dp, vertical = 3.dp)
@@ -1834,9 +1944,9 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
                                 val isUsed = usedCodes[key] == true
 
                                 Surface(
-                                    color = if (isUsed) Color(0x33022C22) else Color(0xFF0F172A),
+                                    color = if (isUsed) Color(0x33022C22) else platformSurface,
                                     shape = RoundedCornerShape(14.dp),
-                                    border = BorderStroke(1.dp, if (isUsed) Color(0x6610B981) else Color(0xFF1E293B)),
+                                    border = BorderStroke(1.dp, if (isUsed) Color(0x6610B981) else platformCard),
                                     modifier = Modifier.fillMaxWidth()
                                 ) {
                                     Column(
@@ -1860,9 +1970,9 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
                                                     textDecoration = if (isUsed) TextDecoration.LineThrough else TextDecoration.None
                                                 )
                                                 Surface(
-                                                    color = Color(0xFF1E293B),
+                                                    color = platformCard,
                                                     shape = RoundedCornerShape(999.dp),
-                                                    border = BorderStroke(1.dp, Color(0xFF334155))
+                                                    border = BorderStroke(1.dp, platformBorder)
                                                 ) {
                                                     Text(
                                                         "${category.emoji} ${category.label}",
@@ -1901,13 +2011,13 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
                                             verticalAlignment = Alignment.CenterVertically
                                         ) {
                                             Surface(
-                                                color = Color(0xFF020617),
+                                                color = platformBackground,
                                                 shape = RoundedCornerShape(8.dp),
-                                                border = BorderStroke(1.dp, Color(0xFF334155))
+                                                border = BorderStroke(1.dp, platformBorder)
                                             ) {
                                                 Text(
                                                     text = if (item.isDigitavel) item.code else "Desbloqueio especial • sem código",
-                                                    color = if (item.isDigitavel) Color(0xFFFCD34D) else Color(0xFF94A3B8),
+                                                    color = if (item.isDigitavel) platformAccentBright else Color(0xFF94A3B8),
                                                     fontFamily = if (item.isDigitavel) FontFamily.Monospace else FontFamily.Default,
                                                     fontWeight = FontWeight.Bold,
                                                     fontSize = if (item.isDigitavel) 15.sp else 10.sp,
@@ -1935,7 +2045,7 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
                                                     ) {
                                                         Text(
                                                             if (savedCodes[key] == true) "✓ Salvo" else "🔖 Salvar",
-                                                            color = if (savedCodes[key] == true) Color(0xFF6EE7B7) else Color(0xFFFCD34D),
+                                                            color = if (savedCodes[key] == true) Color(0xFF6EE7B7) else platformAccentBright,
                                                             fontSize = 11.sp,
                                                             fontWeight = FontWeight.Bold
                                                         )
@@ -1947,7 +2057,7 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
                                                             Toast.makeText(context, "Código ${item.code} copiado!", Toast.LENGTH_SHORT).show()
                                                         },
                                                         colors = ButtonDefaults.buttonColors(
-                                                            containerColor = Color(0xFF1E293B),
+                                                            containerColor = platformCard,
                                                             contentColor = Color(0xFFE2E8F0)
                                                         ),
                                                         shape = RoundedCornerShape(8.dp),
@@ -2017,7 +2127,7 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
     selectedCoverGame?.let { game ->
         Dialog(onDismissRequest = { selectedCoverGame = null }, properties = DialogProperties(dismissOnBackPress = false, dismissOnClickOutside = false)) {
             Surface(
-                color = Color(0xFF0F172A),
+                color = platformSurface,
                 shape = RoundedCornerShape(20.dp),
                 border = BorderStroke(1.dp, Color(0x66FBBF24)),
                 modifier = Modifier.fillMaxWidth()
@@ -2054,6 +2164,145 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
     }
 }
 
+
+@Composable
+private fun PlatformSwipeSelector(
+    isXbox360: Boolean,
+    onPlatformChange: (Boolean) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val density = LocalDensity.current
+    val scope = rememberCoroutineScope()
+    val dragThreshold = with(density) { 38.dp.toPx() }
+    var dragging by remember { mutableStateOf(false) }
+    var showDots by remember { mutableStateOf(false) }
+    var dragDistance by remember { mutableFloatStateOf(0f) }
+    var dotsGeneration by remember { mutableIntStateOf(0) }
+
+    val trackWidth = 280.dp
+    val thumbWidth = trackWidth / 2
+    val thumbOffset by animateDpAsState(
+        targetValue = if (isXbox360) 0.dp else thumbWidth,
+        label = "platform-selector-thumb"
+    )
+    val previewXbox = if (dragging && kotlin.math.abs(dragDistance) > 5f) {
+        dragDistance < 0f
+    } else {
+        isXbox360
+    }
+
+    Column(
+        modifier = modifier,
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(3.dp)
+    ) {
+        Box(
+            modifier = Modifier
+                .width(trackWidth)
+                .height(42.dp)
+                .clip(RoundedCornerShape(999.dp))
+                .background(if (isXbox360) Color(0xFF0A1B10) else Color(0xFF101827))
+                .border(
+                    1.dp,
+                    if (isXbox360) Color(0xFF28633A) else Color(0xFF334155),
+                    RoundedCornerShape(999.dp)
+                )
+                .pointerInput(isXbox360) {
+                    detectDragGestures(
+                        onDragStart = {
+                            dragging = true
+                            showDots = true
+                            dragDistance = 0f
+                            dotsGeneration++
+                        },
+                        onDragEnd = {
+                            dragging = false
+                            when {
+                                dragDistance > dragThreshold -> onPlatformChange(false)
+                                dragDistance < -dragThreshold -> onPlatformChange(true)
+                            }
+                            val generation = ++dotsGeneration
+                            scope.launch {
+                                delay(650)
+                                if (dotsGeneration == generation) showDots = false
+                            }
+                        },
+                        onDragCancel = {
+                            dragging = false
+                            val generation = ++dotsGeneration
+                            scope.launch {
+                                delay(350)
+                                if (dotsGeneration == generation) showDots = false
+                            }
+                        },
+                        onDrag = { change, amount ->
+                            change.consume()
+                            dragDistance += amount.x
+                        }
+                    )
+                }
+        ) {
+            Box(
+                modifier = Modifier
+                    .align(Alignment.CenterStart)
+                    .offset(x = thumbOffset)
+                    .width(thumbWidth)
+                    .fillMaxHeight()
+                    .padding(3.dp)
+                    .clip(RoundedCornerShape(999.dp))
+                    .background(if (isXbox360) Color(0xFF107C10) else Color(0xFF39465A))
+            )
+            Row(modifier = Modifier.fillMaxSize()) {
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight()
+                        .clickable { onPlatformChange(true) },
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        "XBOX 360",
+                        color = if (isXbox360) Color.White else Color(0xFF94A3B8),
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.ExtraBold,
+                        letterSpacing = 0.5.sp
+                    )
+                }
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight()
+                        .clickable { onPlatformChange(false) },
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        "PS3",
+                        color = if (!isXbox360) Color.White else Color(0xFF94A3B8),
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.ExtraBold,
+                        letterSpacing = 0.5.sp
+                    )
+                }
+            }
+        }
+
+        AnimatedVisibility(visible = showDots, enter = fadeIn(), exit = fadeOut()) {
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                repeat(2) { index ->
+                    val selected = (index == 0) == previewXbox
+                    Box(
+                        modifier = Modifier
+                            .size(6.dp)
+                            .background(
+                                if (selected) Color(0xFF42D15D) else Color(0xFF64748B),
+                                RoundedCornerShape(50)
+                            )
+                    )
+                }
+            }
+        }
+    }
+}
 
 @Composable
 private fun ReleaseDatesDialog(
