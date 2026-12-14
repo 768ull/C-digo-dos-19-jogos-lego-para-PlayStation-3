@@ -323,6 +323,19 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
                         modifier = Modifier.weight(1f).padding(8.dp),
                         verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
+                        if (filteredGames.isEmpty()) {
+                            item(key = "menu-no-results") {
+                                Text(
+                                    "Nenhum jogo encontrado.",
+                                    color = Color(0xFF94A3B8),
+                                    fontSize = 12.sp,
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(horizontal = 12.dp, vertical = 18.dp)
+                                )
+                            }
+                        }
+
                         if (menuFilter.isBlank()) {
                             item {
                                 val isAll = selectedGameId == "all" || searchScope == "all"
@@ -463,7 +476,7 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
                             border = BorderStroke(1.dp, Color(0xFF334155))
                         ) {
                             Text(
-                                text = "19 jogos",
+                                text = "$totalCodes códigos",
                                 color = Color(0xFFCBD5E1),
                                 fontSize = 11.sp,
                                 fontWeight = FontWeight.Bold,
