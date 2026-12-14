@@ -141,6 +141,7 @@ jobs:
 
           # Validate and sharpen the launcher artwork already stored in the app assets.
           python3 - <<'PY'
+          from collections import deque
           from pathlib import Path
           from PIL import Image, ImageFilter
 
@@ -151,6 +152,52 @@ jobs:
               if image.format != "WEBP" or image.width != image.height or image.width < 160:
                   raise SystemExit(f"Invalid PS3 launcher source: {image.format} {image.size}")
               source = image.convert("RGB")
+
+          # Remove only the connected white frame outside the rounded navy artwork.
+          # White details inside the LEGO logo and PS3 wordmark stay untouched.
+          width, height = source.size
+          pixels = source.load()
+          visited = bytearray(width * height)
+          queue = deque()
+          navy = (2, 6, 23)
+
+          def is_outer_white(pixel):
+              red, green, blue = pixel
+              return min(red, green, blue) >= 165 and max(pixel) - min(pixel) <= 100
+
+          for x in range(width):
+              for y in (0, height - 1):
+                  index = y * width + x
+                  if not visited[index] and is_outer_white(pixels[x, y]):
+                      visited[index] = 1
+                      queue.append((x, y))
+          for y in range(height):
+              for x in (0, width - 1):
+                  index = y * width + x
+                  if not visited[index] and is_outer_white(pixels[x, y]):
+                      visited[index] = 1
+                      queue.append((x, y))
+
+          while queue:
+              x, y = queue.popleft()
+              for nx, ny in ((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)):
+                  if 0 <= nx < width and 0 <= ny < height:
+                      index = ny * width + nx
+                      if not visited[index] and is_outer_white(pixels[nx, ny]):
+                          visited[index] = 1
+                          queue.append((nx, ny))
+
+          removed = 0
+          for y in range(height):
+              for x in range(width):
+                  if visited[y * width + x]:
+                      pixels[x, y] = navy
+                      removed += 1
+
+          if removed < 10:
+              raise SystemExit("The external white frame was not detected; refusing to publish an unchanged icon.")
+
+          print(f"Removed {removed} connected external white-frame pixels; preserved inner white lettering and LEGO logo.")
 
           # Enlarge with a high-quality filter and restore edge crispness for launcher-sized display.
           source = source.resize((384, 384), Image.Resampling.LANCZOS)
@@ -297,7 +344,7 @@ jobs:
       - name: Upload native debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: LEGO-PS3-native-compose-debug-apk-v1.4.1
+          name: LEGO-PS3-native-compose-debug-apk-v1.4.2
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
@@ -305,10 +352,10 @@ jobs:
       - name: Publish native APK in Versions
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.4.1-native
-          name: "Códigos LEGO PS3 — Android nativo 1.4.1"
+          tag_name: v1.4.2-native
+          name: "Códigos LEGO PS3 — Android nativo 1.4.2"
           body: |
-            Versão Android nativa 1.4.1. Ícone PS3 Fat/LEGO corrigido com fonte 384x384:
+            Versão Android nativa 1.4.2. Ícone PS3 Fat/LEGO corrigido com fonte 384x384:
             margens internas nos ícones quadrado e redondo e área segura central de 64% no ícone adaptativo,
             evitando corte da palavra PS3 pela máscara do launcher Android.
             Menu regional ampliado: 81 datas de lançamento documentadas em 8 países/regiões para os 19 jogos, com filtro por país/região, datas brasileiras, fontes por registro e distinção entre lançamentos digitais e físicos.
