@@ -602,7 +602,7 @@ class MainActivity : ComponentActivity() {
                 activityContext.getSharedPreferences("lego_ps3_native_prefs", Context.MODE_PRIVATE)
             }
             var isXbox360Interface by remember {
-                mutableStateOf(platformPrefs.getString("interfacePlatform", "xbox360") != "ps3")
+                mutableStateOf(platformPrefs.getString("interfacePlatformV2", "ps3") == "xbox360")
             }
             var offlineData by remember {
                 mutableStateOf<Pair<List<CategoryInfo>, List<LegoGame>>?>(null)
@@ -612,7 +612,7 @@ class MainActivity : ComponentActivity() {
             LaunchedEffect(isXbox360Interface) {
                 val platformValue = if (isXbox360Interface) "xbox360" else "ps3"
                 withContext(Dispatchers.IO) {
-                    platformPrefs.edit().putString("interfacePlatform", platformValue).apply()
+                    platformPrefs.edit().putString("interfacePlatformV2", platformValue).apply()
                 }
             }
 
@@ -2176,12 +2176,12 @@ private fun PlatformSwipeSelector(
     var dragging by remember { mutableStateOf(false) }
     var dragDistance by remember { mutableFloatStateOf(0f) }
 
-    // Xbox 360 fica primeiro (à esquerda); arraste a barra para a esquerda
-    // para abrir a interface verde do Xbox, ou para a direita para voltar ao PS3.
+    // PS3 fica primeiro (à esquerda); arraste a barra para a direita
+    // para abrir a interface verde do Xbox, ou para a esquerda para voltar ao PS3.
     val trackWidth = 280.dp
     val thumbWidth = trackWidth / 2
     val thumbOffset by animateDpAsState(
-        targetValue = if (isXbox360) 0.dp else thumbWidth,
+        targetValue = if (isXbox360) thumbWidth else 0.dp,
         label = "platform-selector-thumb"
     )
 
@@ -2209,8 +2209,8 @@ private fun PlatformSwipeSelector(
                         onDragEnd = {
                             dragging = false
                             when {
-                                dragDistance > dragThreshold -> onPlatformChange(false)
-                                dragDistance < -dragThreshold -> onPlatformChange(true)
+                                dragDistance > dragThreshold -> onPlatformChange(true)
+                                dragDistance < -dragThreshold -> onPlatformChange(false)
                             }
                             dragDistance = 0f
                         },
