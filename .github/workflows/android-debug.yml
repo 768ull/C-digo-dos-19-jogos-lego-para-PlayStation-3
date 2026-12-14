@@ -75,6 +75,8 @@ jobs:
           git add "$DEST/lego_logo.png" "$DEST/playstation_3_logo.png" "$DEST/ps3_superslim_console.jpg"
           if ! git diff --cached --quiet; then
             git commit -m "Add offline LEGO and PlayStation 3 image resources [skip ci]"
+            git fetch origin "${GITHUB_REF_NAME}"
+            git rebase "origin/${GITHUB_REF_NAME}"
             git push origin "HEAD:${GITHUB_REF_NAME}"
           fi
 
