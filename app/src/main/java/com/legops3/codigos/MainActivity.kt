@@ -954,6 +954,7 @@ private fun CodesInventorySummary(categories: List<CategoryInfo>, games: List<Le
 @Composable
 fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
     val context = LocalContext.current
+    val uriHandler = LocalUriHandler.current
     val prefs = remember { context.getSharedPreferences("lego_ps3_native_prefs", Context.MODE_PRIVATE) }
 
     var selectedGameId by remember {
