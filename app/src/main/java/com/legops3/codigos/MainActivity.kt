@@ -11,6 +11,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -35,6 +36,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
@@ -529,6 +531,75 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
                 verticalArrangement = Arrangement.spacedBy(12.dp),
                 contentPadding = PaddingValues(top = 12.dp, bottom = 28.dp)
             ) {
+                // Identidade visual nativa: os três recursos ficam empacotados no APK.
+                item(key = "brand-hero") {
+                    Surface(
+                        color = Color(0xFF0F172A),
+                        shape = RoundedCornerShape(16.dp),
+                        border = BorderStroke(1.dp, Color(0x66FBBF24)),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(12.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(10.dp)
+                        ) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.Center,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Image(
+                                    painter = painterResource(id = R.drawable.lego_logo),
+                                    contentDescription = "Logo LEGO",
+                                    modifier = Modifier.size(58.dp),
+                                    contentScale = ContentScale.Fit
+                                )
+                                Spacer(modifier = Modifier.width(16.dp))
+                                Surface(
+                                    color = Color.White,
+                                    shape = RoundedCornerShape(8.dp)
+                                ) {
+                                    Image(
+                                        painter = painterResource(id = R.drawable.playstation_3_logo),
+                                        contentDescription = "Logo PlayStation 3",
+                                        modifier = Modifier
+                                            .width(148.dp)
+                                            .height(42.dp)
+                                            .padding(horizontal = 10.dp, vertical = 7.dp),
+                                        contentScale = ContentScale.Fit
+                                    )
+                                }
+                            }
+
+                            Surface(
+                                color = Color.White,
+                                shape = RoundedCornerShape(12.dp),
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Image(
+                                    painter = painterResource(id = R.drawable.ps3_superslim_console),
+                                    contentDescription = "Console PlayStation 3 Super Slim",
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .height(132.dp)
+                                        .padding(6.dp),
+                                    contentScale = ContentScale.Fit
+                                )
+                            }
+
+                            Text(
+                                text = "19 JOGOS LEGO PARA PLAYSTATION 3",
+                                color = Color(0xFFFCD34D),
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.ExtraBold
+                            )
+                        }
+                    }
+                }
+
                 // Search & Scope + Categories
                 item {
                     Surface(
