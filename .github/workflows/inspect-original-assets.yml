@@ -1,0 +1,31 @@
+name: Inspect original LEGO project files
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout original repository files
+        uses: actions/checkout@v4
+
+      - name: Inventory original ZIP archives
+        shell: bash
+        run: |
+          set -euo pipefail
+          for archive in ./*.zip; do
+            [ -f "$archive" ] || continue
+            echo
+            echo "========== $archive =========="
+            unzip -Z1 "$archive" | sed -n '1,180p'
+          done
+
+      - name: Inventory PDFs
+        run: |
+          find . -maxdepth 1 -type f -iname '*.pdf' -printf '%f (%s bytes)\n'
