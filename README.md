@@ -18,7 +18,7 @@ Aplicativo Android nativo feito com Kotlin e Jetpack Compose para consultar cód
 
 ## Versão atual
 
-**1.3.0** — substituição da imagem do PlayStation 3 Super Slim pelo PlayStation 3 Fat enviado, com o fundo branco removido e substituído pelo azul-marinho do aplicativo.
+**1.3.1** — recorte automático do espaço vazio do PlayStation 3 Fat, remoção do fundo embutido para usar exatamente o azul do painel e aumento do tamanho do console na tela inicial.
 
 ## Compilação
 
