@@ -1,30 +1,25 @@
-# Códigos LEGO PS3 — APK baseado no projeto-fonte original
+# Códigos LEGO PS3 — Android nativo
 
-O aplicativo Android empacota localmente o projeto Web/PWA fornecido no
-arquivo codigos-lego-ps3-projeto-fonte.zip, sem recriar a interface em telas
-simplificadas. Os arquivos HTML, CSS, JavaScript, manifesto, Service Worker
-e ícones são copiados para app/src/main/assets/www/.
+Aplicativo Android nativo feito com Kotlin e Jetpack Compose para consultar códigos dos 19 jogos LEGO de PlayStation 3.
 
-## Recursos do projeto-fonte preservados no APK
-- Menu lateral com os 19 jogos, filtro e navegação por gesto.
-- Pesquisa de códigos por nome, descrição e código, neste jogo ou em todos.
-- Filtros por categoria com contagens.
-- Capas dos jogos, fallback de imagem e modal para ampliar a capa.
-- Marcação de códigos usados, progresso global e salvamento local.
-- Restauração de pesquisa, filtros, jogo selecionado e posição de rolagem.
-- Renderização em lotes, cache de imagens por IndexedDB e Service Worker.
-- Layout, estilos e interações da versão Web/PWA original.
+## Recursos
 
-## Android
-O APK usa um WebView local com WebViewAssetLoader em origem HTTPS
-appassets.androidplatform.net, para manter armazenamento do navegador,
-IndexedDB e Service Worker. O conteúdo principal é carregado dos arquivos
-dentro do APK; não depende de hospedar o site.
+- Banco de códigos offline, armazenado em `app/src/main/assets/games_data.json`.
+- Pesquisa, filtros por jogo e categoria, contagens e visualização das capas.
+- Categorias de personagens, veículos terrestres, veículos voadores, barcos, Blocos Dourados, vantagens e extras.
+- Marcação de códigos usados, progresso salvo localmente e botão para copiar códigos.
+- Guia nativo com instruções para inserir códigos e consultar coletáveis especiais.
+- Interface Android nativa: não usa WebView nem carrega a interface como site.
 
-As capas e logos remotos ainda precisam de conexão na primeira carga.
-O cache de imagens do projeto-fonte pode manter offline as imagens que
-o servidor permita armazenar.
+## LEGO Harry Potter
+
+- **Years 1–4:** 11 códigos de PS3 confirmados que adicionam Blocos Dourados individuais. O código do detector fica em Vantagens, pois apenas ajuda a localizar blocos.
+- **Years 5–7:** cinco códigos oficiais de recuperação de Blocos Dourados ausentes. Eles só funcionam com o save em pelo menos 90% de conclusão; as instruções completas aparecem no próprio aplicativo.
+
+## Versão atual
+
+**1.2.8** — categoria dedicada de Blocos Dourados para os dois jogos Harry Potter e correção da lista para manter somente os códigos aplicáveis ao PS3.
 
 ## Compilação
-GitHub Actions → Android Debug APK. O artefato é
-LEGO-PS3-web-source-debug-apk; a versão publicada fica em Releases.
+
+O workflow **Native Android APK** compila o aplicativo com Gradle e publica o APK na seção Releases do GitHub.
