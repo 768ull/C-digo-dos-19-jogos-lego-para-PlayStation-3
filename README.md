@@ -7,7 +7,7 @@ Aplicativo Android nativo feito com Kotlin e Jetpack Compose para consultar cód
 - Banco de códigos offline, armazenado em `app/src/main/assets/games_data.json`.
 - Pesquisa, filtros por jogo e categoria, contagens e visualização das capas.
 - Categorias de personagens, veículos terrestres, veículos voadores, barcos, Blocos Dourados, vantagens e extras.
-- Marcação de códigos usados, progresso salvo localmente e botão para copiar códigos.
+- Marcação de códigos usados, progresso salvo localmente, botão para copiar e Save Code para guardar códigos favoritos separados por jogo, com categoria e descrição.
 - Guia nativo com instruções para inserir códigos e consultar coletáveis especiais.
 - Interface Android nativa: não usa WebView nem carrega a interface como site.
 
@@ -18,7 +18,7 @@ Aplicativo Android nativo feito com Kotlin e Jetpack Compose para consultar cód
 
 ## Versão atual
 
-**1.3.1** — recorte automático do espaço vazio do PlayStation 3 Fat, remoção do fundo embutido para usar exatamente o azul do painel e aumento do tamanho do console na tela inicial.
+**1.3.2** — menu Save Code: salva códigos individualmente, agrupa os favoritos nas 19 seções de jogos e exibe código, categoria, descrição, cópia e remoção.
 
 ## Compilação
 
