@@ -1014,7 +1014,10 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
 
     val totalReleaseEntries = remember(games) { games.sumOf { it.regionalDates.size } }
     val totalReleaseRegions = remember(games) {
-        games.flatMap { it.regionalDates }.map { it.region }.distinct().size
+        games.flatMap { it.regionalDates }
+            .map { it.region.replace(Regex("\\s*\\([^)]*\\)$"), "") }
+            .distinct()
+            .size
     }
 
     val totalCodes = remember(games) {
