@@ -1,20 +1,16 @@
-# Códigos LEGO — PlayStation 3
+# Códigos LEGO PS3 — Projeto Nativo Android (Kotlin + Jetpack Compose)
 
-Aplicativo Android nativo para consultar e organizar códigos dos jogos LEGO lançados para PlayStation 3.
+Este é um projeto **100% nativo para Android** (sem WebView), construído com **Kotlin + Jetpack Compose + Material 3**.
 
-## Versão de teste
-- Catálogo navegável de 19 jogos.
-- Pesquisa por nome e universo.
-- Favoritos salvos no aparelho.
-- Tela individual de cada jogo.
-- Tema claro e escuro.
-- Categorias preparadas para personagens, veículos e extras.
+## Recursos incluídos
+- **100% Offline**: todos os 19 jogos e 894+ códigos estão embutidos em `app/src/main/assets/games_data.json`.
+- **Tela cheia real (Edge-to-Edge sem borda preta na câmera frontal)**: configurado com `LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES` (`android:windowLayoutInDisplayCutoutMode="shortEdges"`) e barras do sistema ocultas em modo imersivo.
+- **Ícone personalizado do aplicativo**: gerado em todas as densidades (`mipmap-mdpi` até `mipmap-xxxhdpi` + `ic_launcher_foreground`) combinando o emblema **LEGO**, o selo **PS3** e o console **PlayStation 3**.
+- **Progresso salvo offline**: marcações de códigos usados (`0/894 usados`) e último jogo aberto salvos via `SharedPreferences`.
 
-**Atenção:** esta primeira versão implementa o catálogo e a navegação. Os códigos específicos ainda não foram cadastrados; o aplicativo não inventa códigos.
-
-## Gerar APK
-Cada envio para a branch `main` inicia a ação **Android Debug APK**. Quando terminar com sucesso, abra **Actions**, selecione a execução mais recente e baixe `LEGO-PS3-debug-apk`.
-
-Também é possível iniciar manualmente em **Actions → Android Debug APK → Run workflow**.
-
-Compilação: JDK 17, Gradle 8.9, Android Gradle Plugin 8.7.3 e Android SDK 35. O APK é de depuração para testes.
+## Como gerar o APK no Android Studio
+1. Extraia o arquivo `.zip`.
+2. Abra o **Android Studio** e clique em **Open** selecionando a pasta extraída.
+3. Aguarde a sincronização do Gradle.
+4. No menu superior, clique em **Build > Build Bundle(s) / APK(s) > Build APK(s)**.
+5. Quando finalizar, clique em **locate** para pegar o arquivo `app-debug.apk` pronto para instalar no seu celular Android.
