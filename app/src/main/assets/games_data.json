@@ -3727,6 +3727,12 @@
           "Skip Cutscenes (Pular Cenas)",
           "N0CUT5",
           "Permite pular todas as cutscenes do jogo (deve ser inserido a cada inicialização)."
+        ],
+        [
+          "vantagens",
+          "999.999.999 Studs",
+          "NEO2HI",
+          "Adiciona 999.999.999 Studs (moedas) ao saldo do jogo. Insira no menu de pausa > Extras > Enter Code."
         ]
       ],
       "releaseInfo": {
