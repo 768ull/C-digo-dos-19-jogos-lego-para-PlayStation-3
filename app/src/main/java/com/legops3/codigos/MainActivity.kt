@@ -13,6 +13,7 @@ import android.webkit.WebResourceResponse
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
@@ -66,7 +67,25 @@ class MainActivity : Activity() {
             }
         }
 
+        // Keep the WebView immersive, but never place the page controls beneath
+        // the front-camera cutout or Android's gesture/navigation areas.
+        ViewCompat.setOnApplyWindowInsetsListener(webView) { view, insets ->
+            val cutoutInsets = insets.getInsets(WindowInsetsCompat.Type.displayCutout())
+            val systemInsets = insets.getInsetsIgnoringVisibility(
+                WindowInsetsCompat.Type.systemBars()
+            )
+
+            val safeLeft = maxOf(cutoutInsets.left, systemInsets.left)
+            val safeTop = maxOf(cutoutInsets.top, systemInsets.top)
+            val safeRight = maxOf(cutoutInsets.right, systemInsets.right)
+            val safeBottom = maxOf(cutoutInsets.bottom, systemInsets.bottom)
+
+            view.setPadding(safeLeft, safeTop, safeRight, safeBottom)
+            insets
+        }
+
         setContentView(webView)
+        ViewCompat.requestApplyInsets(webView)
 
         if (savedInstanceState != null) {
             val restored = webView.restoreState(savedInstanceState)
@@ -104,8 +123,9 @@ class MainActivity : Activity() {
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
             window.attributes = window.attributes.apply {
+                // DEFAULT avoids extending the app into the display cutout.
                 layoutInDisplayCutoutMode =
-                    WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+                    WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_DEFAULT
             }
         }
 
