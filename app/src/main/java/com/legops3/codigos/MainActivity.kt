@@ -1133,48 +1133,10 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
                         games.filter { q.isEmpty() || it.title.lowercase().contains(q) || it.year.toString().contains(q) }
                     }
 
+                    // The three utility shortcuts live inside one expandable Recursos section.
+                    var resourcesExpanded by remember { mutableStateOf(false) }
                     Surface(
-                        onClick = {
-                            scope.launch {
-                                drawerState.close()
-                                showSavedCodes = true
-                            }
-                        },
-                        color = Color(0xFF1E293B),
-                        shape = RoundedCornerShape(12.dp),
-                        border = BorderStroke(1.dp, Color(0x6634D399)),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 10.dp, vertical = 6.dp)
-                    ) {
-                        Row(
-                            modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(10.dp)
-                        ) {
-                            Text("🔖", fontSize = 19.sp)
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text("Save Code", color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.ExtraBold)
-                                Text(
-                                    "${savedCodes.size} códigos guardados • separados por jogo",
-                                    color = Color(0xFF94A3B8),
-                                    fontSize = 10.sp
-                                )
-                            }
-                            Badge(containerColor = Color(0xFF065F46)) {
-                                Text(savedCodes.size.toString(), color = Color.White, fontWeight = FontWeight.Bold)
-                            }
-                        }
-                    }
-
-                    Surface(
-                        onClick = {
-                            scope.launch {
-                                drawerState.close()
-                                releaseDialogGameId = null
-                                showReleaseDates = true
-                            }
-                        },
+                        onClick = { resourcesExpanded = !resourcesExpanded },
                         color = Color(0xFF1E293B),
                         shape = RoundedCornerShape(12.dp),
                         border = BorderStroke(1.dp, Color(0x6670A5FA)),
@@ -1187,45 +1149,98 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(10.dp)
                         ) {
-                            Text("📅", fontSize = 19.sp)
+                            Text("🧰", fontSize = 19.sp)
                             Column(modifier = Modifier.weight(1f)) {
-                                Text("Datas de lançamento", color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.ExtraBold)
+                                Text("Recursos", color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.ExtraBold)
                                 Text(
-                                    "19 jogos • $totalReleaseRegions países/regiões",
+                                    "Save Code • Datas de lançamento • Guia",
                                     color = Color(0xFF94A3B8),
                                     fontSize = 10.sp
                                 )
                             }
-                            Badge(containerColor = Color(0xFF1D4ED8)) {
-                                Text(totalReleaseEntries.toString(), color = Color.White, fontWeight = FontWeight.Bold)
-                            }
+                            Text(if (resourcesExpanded) "⌃" else "⌄", color = Color(0xFFFCD34D), fontSize = 20.sp, fontWeight = FontWeight.Bold)
                         }
                     }
 
-                    Surface(
-                        onClick = {
-                            scope.launch {
-                                drawerState.close()
-                                guideTab = 0
-                                showGuide = true
-                            }
-                        },
-                        color = Color(0xFF1E293B),
-                        shape = RoundedCornerShape(12.dp),
-                        border = BorderStroke(1.dp, Color(0x66FBBF24)),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 10.dp, vertical = 8.dp)
-                    ) {
-                        Row(
-                            modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    if (resourcesExpanded) {
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(start = 22.dp, end = 10.dp, bottom = 6.dp),
+                            verticalArrangement = Arrangement.spacedBy(5.dp)
                         ) {
-                            Text("📘", fontSize = 19.sp)
-                            Column {
-                                Text("Guia", color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.ExtraBold)
-                                Text("Onde inserir códigos e encontrar Red Bricks", color = Color(0xFF94A3B8), fontSize = 10.sp)
+                            Surface(
+                                onClick = {
+                                    scope.launch {
+                                        drawerState.close()
+                                        showSavedCodes = true
+                                    }
+                                },
+                                color = Color(0xFF111C30),
+                                shape = RoundedCornerShape(9.dp),
+                                border = BorderStroke(1.dp, Color(0x6634D399)),
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Row(
+                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 9.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(9.dp)
+                                ) {
+                                    Text("🔖", fontSize = 16.sp)
+                                    Text("Save Code", color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+                                    Badge(containerColor = Color(0xFF065F46)) {
+                                        Text(savedCodes.size.toString(), color = Color.White, fontWeight = FontWeight.Bold)
+                                    }
+                                }
+                            }
+
+                            Surface(
+                                onClick = {
+                                    scope.launch {
+                                        drawerState.close()
+                                        releaseDialogGameId = null
+                                        showReleaseDates = true
+                                    }
+                                },
+                                color = Color(0xFF111C30),
+                                shape = RoundedCornerShape(9.dp),
+                                border = BorderStroke(1.dp, Color(0x6670A5FA)),
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Row(
+                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 9.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(9.dp)
+                                ) {
+                                    Text("📅", fontSize = 16.sp)
+                                    Text("Datas de lançamento", color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+                                    Badge(containerColor = Color(0xFF1D4ED8)) {
+                                        Text(totalReleaseEntries.toString(), color = Color.White, fontWeight = FontWeight.Bold)
+                                    }
+                                }
+                            }
+
+                            Surface(
+                                onClick = {
+                                    scope.launch {
+                                        drawerState.close()
+                                        guideTab = 0
+                                        showGuide = true
+                                    }
+                                },
+                                color = Color(0xFF111C30),
+                                shape = RoundedCornerShape(9.dp),
+                                border = BorderStroke(1.dp, Color(0x66FBBF24)),
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Row(
+                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 9.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(9.dp)
+                                ) {
+                                    Text("📘", fontSize = 16.sp)
+                                    Text("Guia", color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+                                }
                             }
                         }
                     }
