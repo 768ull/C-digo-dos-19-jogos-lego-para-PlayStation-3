@@ -601,7 +601,8 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
                         items(filteredGames, key = { it.id }) { game ->
                             val idx = games.indexOfFirst { it.id == game.id } + 1
                             val isSelected = game.id == selectedGameId && searchScope == "game"
-                            val countText = if (game.id == "lego-rock-band") "Info" else "${game.items.size}"
+                            val gameCodeCount = game.items.count { it.isDigitavel }
+                            val countText = if (gameCodeCount == 0) "Info" else gameCodeCount.toString()
                             Surface(
                                 onClick = {
                                     selectedGameId = game.id
