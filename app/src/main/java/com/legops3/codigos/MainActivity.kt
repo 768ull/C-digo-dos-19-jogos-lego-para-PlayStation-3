@@ -980,6 +980,7 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
     var showGuide by remember { mutableStateOf(false) }
     var showSavedCodes by remember { mutableStateOf(false) }
     var showReleaseDates by remember { mutableStateOf(false) }
+    var showCodeSafetyWarning by remember { mutableStateOf(!prefs.getBoolean("codeSafetyWarningSeen", false)) }
     var releaseDialogGameId by remember { mutableStateOf<String?>(null) }
     var guideTab by remember { mutableIntStateOf(0) }
 
@@ -1240,6 +1241,28 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
                                 ) {
                                     Text("📘", fontSize = 16.sp)
                                     Text("Guia", color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+                                }
+                            }
+
+                            Surface(
+                                onClick = {
+                                    scope.launch {
+                                        drawerState.close()
+                                        showCodeSafetyWarning = true
+                                    }
+                                },
+                                color = Color(0xFF111C30),
+                                shape = RoundedCornerShape(9.dp),
+                                border = BorderStroke(1.dp, Color(0x66F87171)),
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Row(
+                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 9.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(9.dp)
+                                ) {
+                                    Text("⚠️", fontSize = 16.sp)
+                                    Text("Aviso sobre códigos e troféus", color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
                                 }
                             }
                         }
@@ -1984,6 +2007,15 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
         }
     }
 
+    if (showCodeSafetyWarning) {
+        CodeSafetyWarningDialog(
+            onDismiss = {
+                showCodeSafetyWarning = false
+                prefs.edit().putBoolean("codeSafetyWarningSeen", true).apply()
+            }
+        )
+    }
+
     if (showGuide) {
         GameGuideDialog(
             selectedTab = guideTab,
@@ -2503,4 +2535,73 @@ private fun LegoCoverImage(
             }
         }
     )
+}
+
+@Composable
+private fun CodeSafetyWarningDialog(onDismiss: () -> Unit) {
+    val gameNotes = listOf(
+        "01 • LEGO Star Wars: The Complete Saga — efeito dos códigos nos troféus PS3 não confirmado por fonte específica confiável.",
+        "02 • LEGO Indiana Jones: The Original Adventures — efeito dos códigos nos troféus não confirmado.",
+        "03 • LEGO Batman: The Videogame — efeito dos códigos nos troféus não confirmado.",
+        "04 • LEGO Rock Band — não possui sistema tradicional de códigos digitáveis; desbloqueios vêm da progressão.",
+        "05 • LEGO Indiana Jones 2 — guia de troféus informa que códigos não desativam troféus.",
+        "06 • LEGO Harry Potter: Years 1–4 — códigos não desativam troféus. Algumas alterações só são gravadas após uma ação de progresso.",
+        "07 • LEGO Star Wars III: The Clone Wars — somente a invencibilidade pode bloquear o troféu “The Force is With You” na fase indicada.",
+        "08 • LEGO Pirates of the Caribbean — invencibilidade impede o troféu “The Best Pirate in the Business”.",
+        "09 • LEGO Harry Potter: Years 5–7 — códigos não anulam troféus nem 100%; marcadores/ícones de tijolos vermelhos podem ficar visualmente incorretos.",
+        "10 • LEGO Batman 2: DC Super Heroes — guia de troféus informa que códigos não desativam troféus.",
+        "11 • LEGO The Lord of the Rings — guia informa que códigos não desativam troféus. Há relatos de falhas de colecionáveis ligadas a salvar/sair durante fases, não comprovadamente aos códigos.",
+        "12 • LEGO Marvel Super Heroes — guia de troféus informa que códigos não desativam troféus.",
+        "13 • The LEGO Movie Videogame — guia de troféus informa que códigos não desativam troféus.",
+        "14 • LEGO The Hobbit — efeito dos códigos nos troféus PS3 não confirmado por fonte específica confiável.",
+        "15 • LEGO Batman 3: Beyond Gotham — códigos não desativam troféus, mas há relato de personagem liberado por código causar erro em estatísticas/colecionáveis e impedir o registro de um bloco dourado.",
+        "16 • LEGO Jurassic World — tijolos vermelhos por código não desativam troféus; o contador do tijolo ainda pode exigir coleta normal para completar o registro.",
+        "17 • LEGO Dimensions — guia de troféus informa que códigos de tijolos vermelhos não desativam troféus.",
+        "18 • LEGO Marvel's Avengers — guia de troféus informa que tijolos vermelhos não desativam troféus.",
+        "19 • LEGO Star Wars: The Force Awakens — guia de troféus informa que tijolos vermelhos não desativam troféus."
+    )
+    Dialog(onDismissRequest = onDismiss) {
+        Surface(
+            color = Color(0xFF0F172A),
+            shape = RoundedCornerShape(18.dp),
+            border = BorderStroke(1.dp, Color(0x66FBBF24)),
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text("⚠️ AVISO IMPORTANTE", color = Color(0xFFFCD34D), fontSize = 16.sp, fontWeight = FontWeight.ExtraBold, modifier = Modifier.weight(1f))
+                    IconButton(onClick = onDismiss) {
+                        Icon(Icons.Default.Close, contentDescription = "Fechar aviso", tint = Color.White)
+                    }
+                }
+                Text(
+                    "Os códigos não têm o mesmo efeito em todos os jogos. Na maioria dos títulos pesquisados, eles NÃO desativam troféus. Porém, códigos específicos podem impedir um troféu ou causar inconsistências em contadores e colecionáveis.",
+                    color = Color(0xFFE2E8F0), fontSize = 12.sp, lineHeight = 17.sp
+                )
+                Surface(color = Color(0xFF172554), shape = RoundedCornerShape(10.dp)) {
+                    Column(modifier = Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                        Text("SALVAMENTO AUTOMÁTICO", color = Color(0xFF93C5FD), fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                        Text(
+                            "Não há evidência de que inserir códigos desligue o salvamento automático dos 19 jogos. Alguns jogos só gravam alterações após concluir uma fase, comprar algo ou realizar outra ação. Isso varia conforme o jogo.",
+                            color = Color(0xFFDBEAFE), fontSize = 11.sp, lineHeight = 16.sp
+                        )
+                    }
+                }
+                Text("O QUE A PESQUISA ENCONTROU EM CADA JOGO", color = Color(0xFFFCD34D), fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                LazyColumn(modifier = Modifier.fillMaxWidth().heightIn(max = 330.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
+                    items(gameNotes) { note ->
+                        Text(note, color = Color(0xFFCBD5E1), fontSize = 10.sp, lineHeight = 15.sp)
+                        HorizontalDivider(color = Color(0xFF263449))
+                    }
+                }
+                Text(
+                    "Recomendação: salve manualmente antes de testar códigos, faça uma cópia do save pelo menu do PS3 quando possível e evite usar invencibilidade em desafios de troféu. Os efeitos podem variar por jogo e versão.",
+                    color = Color(0xFF94A3B8), fontSize = 10.sp, lineHeight = 15.sp
+                )
+                Button(onClick = onDismiss, modifier = Modifier.fillMaxWidth(), colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFFBBF24), contentColor = Color(0xFF111827))) {
+                    Text("Entendi", fontWeight = FontWeight.Bold)
+                }
+            }
+        }
+    }
 }
