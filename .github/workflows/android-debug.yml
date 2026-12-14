@@ -51,14 +51,21 @@ jobs:
         run: |
           set -euo pipefail
           APK="app/build/outputs/apk/debug/app-debug.apk"
-          for asset in             assets/www/index.html             assets/www/css/styles.css             assets/www/js/app.js             assets/www/manifest.json             assets/www/sw.js             assets/www/icons/icon-192.png             assets/www/icons/icon-512.png; do
+          for asset in \
+            assets/www/index.html \
+            assets/www/css/styles.css \
+            assets/www/js/app.js \
+            assets/www/manifest.json \
+            assets/www/sw.js \
+            assets/www/icons/icon-192.png \
+            assets/www/icons/icon-512.png; do
             unzip -l "$APK" "$asset" | grep -q "$asset"
           done
 
       - name: Upload full-source debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: LEGO-PS3-web-source-debug-apk
+          name: LEGO-PS3-web-source-debug-apk-v1.1.1
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
@@ -66,12 +73,12 @@ jobs:
       - name: Publish full-source APK in Versions
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.1.0-test
-          name: "Códigos LEGO PS3 — Projeto-fonte completo"
+          tag_name: v1.1.1-camera-safe
+          name: "Códigos LEGO PS3 — Correção da câmera frontal"
           body: |
-            APK Android empacotando o HTML, CSS, JavaScript, Service Worker,
-            manifesto e ícones do projeto-fonte Web/PWA original.
-            A interface e as interações são carregadas localmente de dentro do APK.
+            Versão 1.1.1 — corrige a área segura da tela em celulares com câmera frontal
+            embutida no display. A interface respeita o recorte e as áreas de navegação,
+            mantendo o modo imersivo e o projeto-fonte Web/PWA completo dentro do APK.
           files: app/build/outputs/apk/debug/app-debug.apk
           draft: false
           prerelease: false
