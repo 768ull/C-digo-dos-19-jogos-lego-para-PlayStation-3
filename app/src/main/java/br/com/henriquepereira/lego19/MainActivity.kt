@@ -49,7 +49,7 @@ class MainActivity : Activity() {
 
     private val bg get() = if (darkMode) Color.rgb(20, 22, 27) else Color.rgb(246, 246, 242)
     private val card get() = if (darkMode) Color.rgb(34, 38, 45) else Color.WHITE
-    private val foreground get() = if (darkMode) Color.WHITE else Color.rgb(28, 30, 34)
+    private val primaryTextColor get() = if (darkMode) Color.WHITE else Color.rgb(28, 30, 34)
     private val muted get() = if (darkMode) Color.rgb(180, 186, 195) else Color.rgb(95, 99, 105)
     private val accent = Color.rgb(244, 196, 48)
 
@@ -69,7 +69,7 @@ class MainActivity : Activity() {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
         }
-        header.addView(label("CÓDIGOS LEGO", 25f, foreground).apply {
+        header.addView(label("CÓDIGOS LEGO", 25f, primaryTextColor).apply {
             typeface = Typeface.DEFAULT_BOLD
         }, LinearLayout.LayoutParams(0, dp(44), 1f))
         header.addView(button(if (darkMode) "☀" else "☾") {
@@ -84,7 +84,7 @@ class MainActivity : Activity() {
             hint = "Pesquisar jogo..."
             setSingleLine(true)
             textSize = 15f
-            setTextColor(foreground)
+            setTextColor(primaryTextColor)
             setHintTextColor(muted)
             setPadding(dp(14), 0, dp(14), 0)
             background = rounded(card, 14)
@@ -150,7 +150,7 @@ class MainActivity : Activity() {
             setPadding(dp(16), dp(14), dp(16), dp(14))
             background = rounded(card, 16)
         }
-        box.addView(label(game.title, 17f, foreground).apply { typeface = Typeface.DEFAULT_BOLD })
+        box.addView(label(game.title, 17f, primaryTextColor).apply { typeface = Typeface.DEFAULT_BOLD })
         val meta = label("${game.year}  •  ${game.universe}", 13f, muted)
         val metaParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
         metaParams.topMargin = dp(5)
@@ -187,14 +187,18 @@ class MainActivity : Activity() {
             orientation = LinearLayout.VERTICAL
             setPadding(0, dp(20), 0, dp(24))
         }
-        content.addView(label(game.title, 25f, foreground).apply { typeface = Typeface.DEFAULT_BOLD })
+        content.addView(label(game.title, 25f, primaryTextColor).apply { typeface = Typeface.DEFAULT_BOLD })
         content.addView(label("${game.year}  •  ${game.universe}", 14f, muted))
         val favParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(46))
         favParams.topMargin = dp(18)
-        content.addView(button(if (prefs.getBoolean(favKey(game), false)) "★ Remover dos favoritos" else "☆ Adicionar aos favoritos") {
-            prefs.edit().putBoolean(favKey(game), !prefs.getBoolean(favKey(game), false)).apply()
-            showGame(game)
-        }, favParams))
+        val favoriteButton = button(
+            if (prefs.getBoolean(favKey(game), false)) "★ Remover dos favoritos" else "☆ Adicionar aos favoritos",
+            {
+                prefs.edit().putBoolean(favKey(game), !prefs.getBoolean(favKey(game), false)).apply()
+                showGame(game)
+            }
+        )
+        content.addView(favoriteButton, favParams)
         content.addView(label("CÓDIGOS E DESBLOQUEIOS", 14f, accent).apply {
             typeface = Typeface.DEFAULT_BOLD
             val p = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
@@ -219,7 +223,7 @@ class MainActivity : Activity() {
             setPadding(dp(15), dp(13), dp(15), dp(13))
             background = rounded(card, 14)
         }
-        box.addView(label(title, 16f, foreground).apply { typeface = Typeface.DEFAULT_BOLD })
+        box.addView(label(title, 16f, primaryTextColor).apply { typeface = Typeface.DEFAULT_BOLD })
         box.addView(label(message, 13f, muted).apply {
             val p = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
             p.topMargin = dp(5)
