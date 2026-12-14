@@ -148,7 +148,7 @@ private val GAME_GUIDE_ENTRIES = listOf(
         "Os códigos ficam no menu Extras da pausa; não há uma sala única de digitação como no primeiro Indiana Jones.",
         "https://gamefaqs.gamespot.com/ps3/960443-lego-indiana-jones-2-the-adventure-continues/cheats",
         "Tijolos coloridos (vermelhos, verdes e azuis)", "Mundo aberto / hubs",
-        "Os tijolos estão distribuídos pelos seis mapas-hub das aventuras. Cada mapa tem conjuntos de tijolos vermelhos, verdes e azuis; explore os ambientes e complete os desafios locais para recolhê-los.",
+        "Cada um dos seis mapas-hub tem 30 tijolos: 10 vermelhos, 10 verdes e 10 azuis. Ao reunir os 10 de uma cor, um pacote de Extra cai do céu no próprio hub; aproxime-se e compre-o com Studs.",
         "https://www.ps4trophiesgaming.com/video/lego-the-hobbit-all-32-red-bricks-locations-x2-x4-x6-x8-x10-studs-invincibility-more/"
     ),
     GameGuideEntry(
@@ -158,8 +158,8 @@ private val GAME_GUIDE_ENTRIES = listOf(
         "Não confunda a loja Wiseacre's (códigos) com Eeylops Owl Emporium (compra dos extras liberados pelos pacotes).",
         "https://cheatarcade.com/lego-harry-potter-years-1-4-cheats",
         "Pacotes / Red Bricks", "Hogwarts e áreas de exploração",
-        "Os pacotes vermelhos ficam escondidos em salas e áreas de Hogwarts, não nas fases lineares. Pegue cada pacote, entregue-o à coruja no poleiro indicado e depois compre o extra em Eeylops Owl Emporium.",
-        "https://www.truetrophies.com/game/LEGO-Dimensions/walkthrough/3"
+        "São 20 pacotes escondidos no mundo explorável de Hogwarts; nenhum fica nas fases lineares. Pegue cada pacote, leve-o até Hedwig no poleiro/correio mais próximo e depois compre o Extra no Owlery, no segundo piso de Eeylops Owl Emporium. Quatro Extras estão disponíveis desde o início.",
+        "https://www.gamepressure.com/legoharrypotteryears1-4/items/zf1163d"
     ),
     GameGuideEntry(
         "lsw-3", "LEGO Star Wars III: The Clone Wars",
@@ -169,7 +169,7 @@ private val GAME_GUIDE_ENTRIES = listOf(
         "https://strategywiki.org/wiki/LEGO_Star_Wars_III:_The_Clone_Wars/Secret_Codes",
         "Red Power Bricks", "Salas dos navios-hub",
         "São 18 Red Bricks no total: 12 no Resolute e 6 na Invisible Hand. Ficam escondidos em salas interiores desses dois navios-hub; explore corredores, hangares, ponte e salas laterais. Vários exigem habilidades específicas de personagem.",
-        "https://steamcommunity.com/sharedfiles/filedetails/?id=3655500868"
+        "https://www.trueachievements.com/game/lego-star-wars-3/walkthrough/8"
     ),
     GameGuideEntry(
         "lego-potc", "LEGO Pirates of the Caribbean: The Video Game",
@@ -188,7 +188,7 @@ private val GAME_GUIDE_ENTRIES = listOf(
         "A placa Jack-in-the-box na Weasleys' Wizard Wheezes, em Diagon Alley, aparece em um procedimento específico de suporte para recuperar um colecionável/100%; não substitui o menu normal de códigos.",
         "https://cheatarcade.com/lego-harry-potter-years-5-7-cheats",
         "Red Bricks", "Hogwarts, Hogsmeade e áreas de exploração",
-        "São 20 Red Bricks no mundo explorável de Hogwarts e áreas próximas (Hogsmeade, King's Cross, Londres e arredores); nenhum fica nas fases lineares. Quatro extras estão disponíveis desde o início. O guia externo mostra cada localização.",
+        "São 20 Red Bricks no mundo explorável de Hogwarts e áreas próximas; nenhum fica nas fases lineares. As localizações incluem Weasley Courtyard, Divination, Library, Great Hall, Hogsmeade, King's Cross, Astronomy Tower e The Grounds. Quatro Extras (Comedy Specs, Advanced Guide, Disguise e Carrot Wands) estão disponíveis desde o início.",
         "https://www.supercheats.com/guides/lego-harry-potter-years-5-7/red-bricks"
     ),
     GameGuideEntry(
@@ -208,8 +208,8 @@ private val GAME_GUIDE_ENTRIES = listOf(
         "A opção de códigos fica dentro de Extras no menu de pausa.",
         "https://steamcommunity.com/sharedfiles/filedetails/?id=121750747",
         "Red Power Bricks", "Misto: regiões de Middle-earth e áreas de história",
-        "Os 20 Red Bricks ficam no mundo aberto de Middle-earth, não nas fases. Alguns aparecem em regiões como Edoras, Rivendell, Bree, Lothlórien e Weathertop; outros são recompensa de Fetch Quests (missões secundárias) ou exigem habilidades de personagens.",
-        "https://legogames.fandom.com/wiki/Power_Brick"
+        "São 20 Red Bricks, todos no mundo aberto de Middle-earth e nenhum nas fases. Alguns ficam em regiões como Edoras, Rivendell, Bree, Lothlórien e Weathertop; outros são recompensas de Fetch Quests (missões secundárias) ou exigem habilidades/itens específicos.",
+        "https://www.videogamesblogger.com/2012/11/17/lego-lord-of-the-rings-red-bricks-locations-guide.htm"
     ),
     GameGuideEntry(
         "lego-marvel-sh", "LEGO Marvel Super Heroes",
@@ -218,7 +218,7 @@ private val GAME_GUIDE_ENTRIES = listOf(
         "As duas rotas são válidas: menu de pausa ou sala do Deadpool no Helicarrier.",
         "https://cheatarcade.com/lego-marvel-super-heroes-cheats",
         "Deadpool Bricks", "Missões secundárias e fases específicas",
-        "Existem 11 Deadpool Bricks, um em cada uma das 11 missões bônus/secretas que se abrem no mapa de Manhattan depois da história. Muitos só podem ser coletados em Free Play. Depois, volte à sala de Deadpool no Helicarrier para comprá-los.",
+        "Há 11 Deadpool Bricks, um em cada uma das 11 missões bônus/secretas que aparecem no mapa de Manhattan depois da história. Muitos exigem Free Play. Depois, volte à sala de Deadpool no Helicarrier para comprá-los e ativá-los.",
         "https://www.gamepressure.com/legomarvelsuperheroes/deadpool-bonus-missions-walkthrough/z45ae9"
     ),
     GameGuideEntry(
@@ -238,8 +238,8 @@ private val GAME_GUIDE_ENTRIES = listOf(
         "O FAQ da Feral confirma a rota Pause > Extras > Enter Code.",
         "https://www.feralinteractive.com/en/faqs/legohobbit/latest/steam/",
         "Red Power Bricks", "Regiões exploráveis da Terra-média",
-        "São 32 Red Bricks nas regiões exploráveis da Terra-média (Hobbiton, Bree, Erebor, Lake-town, Mirkwood, Rivendell, High Fells e outras). Alguns só aparecem depois de missões secundárias ou de obter itens/armas de Mithril; o guia lista os 32 locais.",
-        "https://legogames.fandom.com/wiki/Power_Brick"
+        "São 32 Red Bricks nas regiões exploráveis da Terra-média (Hobbiton, Bree, Erebor, Lake-town, Mirkwood, Rivendell, High Fells e outras). Alguns exigem missões secundárias próximas ou itens/armas de Mithril; o guia mostra a localização individual de cada um.",
+        "https://www.ps4trophiesgaming.com/video/lego-the-hobbit-all-32-red-bricks-locations-x2-x4-x6-x8-x10-studs-invincibility-more/"
     ),
     GameGuideEntry(
         "lego-batman-3", "LEGO Batman 3: Beyond Gotham",
@@ -248,7 +248,7 @@ private val GAME_GUIDE_ENTRIES = listOf(
         "Use o menu de pausa como rota mais direta; a sala de troféus é uma alternativa dentro dos hubs.",
         "https://legobatmanwiki.com/lego-batman-3/cheat-codes/",
         "Red Power Bricks", "Fases + salas de troféus",
-        "São 20 no total: 16 ficam escondidos nas 16 fases (incluindo o nível bônus) e podem ser encontrados em Free Play; os outros quatro são comprados nas salas de troféus da Batcaverna e da Watchtower.",
+        "São 20 no total: 16 ficam escondidos nas 16 fases (incluindo o nível bônus) e só podem ser encontrados em Free Play; os outros quatro são comprados nos terminais das salas de troféus da Batcaverna e da Watchtower.",
         "https://www.xboxachievements.com/game/lego-batman-3-beyond-gotham-xbox-one/guide/"
     ),
     GameGuideEntry(
@@ -258,7 +258,7 @@ private val GAME_GUIDE_ENTRIES = listOf(
         "Não confunda Red Bricks com Amber Bricks: os códigos entram em Extras; os Amber Bricks são coletáveis diferentes.",
         "https://www.freetins.com/cheats/lego-jurassic-world/",
         "Red Bricks", "Hubs / parques abertos",
-        "Os 20 Red Bricks ficam escondidos nas quatro áreas-hub dos parques (Visitor Center, Hunting Plains, Isla Sorna e Jurassic World). Os 20 Amber Bricks são outra coleção: há um em cada fase de história.",
+        "Os 20 Red Bricks ficam nas áreas dos quatro hubs: Visitor Center, Hunting Plains, Isla Sorna e Jurassic World. Amber Bricks são outra coleção: há um em cada fase de história; não os confunda com Red Bricks.",
         "https://primagames.com/eguides/lego-jurassic-world-eguide/console/checklists/red-bricks"
     ),
     GameGuideEntry(
@@ -268,8 +268,8 @@ private val GAME_GUIDE_ENTRIES = listOf(
         "A rota de PS3 é Pause > Extras > Input Code.",
         "https://www.supercheats.com/playstation3/lego-dimensions/6051/codes/",
         "Power Bricks", "Adventure Worlds",
-        "Os tijolos são encontrados nos mundos de aventura temáticos (por exemplo, Back to the Future, LEGO Movie, Doctor Who e outros). Explore os mapas abertos e complete desafios locais; a lista por mundo está no guia de Power Bricks.",
-        "https://legogames.fandom.com/wiki/Power_Brick"
+        "Há um Red Brick em cada Adventure World (mundo aberto temático). Normalmente é preciso localizar um pequeno robô protegido por escudo e vencê-lo numa corrida/perseguição; depois compre o Extra no computador/Extras. O guia lista cada mundo e a atividade.",
+        "https://www.truetrophies.com/game/LEGO-Dimensions/walkthrough/3"
     ),
     GameGuideEntry(
         "lego-avengers", "LEGO Marvel's Avengers",
@@ -278,8 +278,8 @@ private val GAME_GUIDE_ENTRIES = listOf(
         "O desbloqueio de códigos é separado da coleta de Red Bricks.",
         "https://cheatarcade.com/lego-marvels-avengers-cheats",
         "Red Bricks", "Fases + pedidos do Collector",
-        "Há 18 Red Bricks: 15 são obtidos nas fases principais em Free Play, localizando o Collector, recuperando o item que ele pede e entregando-o; 3 ficam disponíveis imediatamente na sala do Collector no Helicarrier. Depois compre os extras nessa sala.",
-        "https://www.xboxachievements.com/game/lego-marvels-avengers/guide/"
+        "Há 18 Red Bricks: 15 são obtidos nas fases principais em Free Play. Em cada uma, encontre o Collector, recupere o item que ele pede e entregue-o. Os outros 3 ficam disponíveis imediatamente na sala do Collector no Helicarrier; todos são comprados/ativados nessa sala.",
+        "https://www.supercheats.com/lego-marvel-avengers/walkthrough/red-bricks"
     ),
     GameGuideEntry(
         "lego-sw-tfa", "LEGO Star Wars: The Force Awakens",
