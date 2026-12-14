@@ -139,6 +139,80 @@ jobs:
             "https://upload.wikimedia.org/wikipedia/commons/d/d9/PlayStation_3_wordmark.png" \
             -o "$DEST/playstation_3_wordmark.png"
 
+          # Rebuild the user's uploaded square PS3 Fat/LEGO artwork from verified base64 chunks.
+          ICON_DIR="tools/launcher_icon"
+          cat "$ICON_DIR"/icon-part-*.b64 | base64 --decode > "app/src/main/assets/ps3_app_icon_source.webp"
+          echo "d36c532bceedaf5d0bb880685ccf8bf53f95d0ee703bb916712a0e43b0601a99  app/src/main/assets/ps3_app_icon_source.webp" | sha256sum -c -
+          file "app/src/main/assets/ps3_app_icon_source.webp" | grep -qi 'Web/P'
+
+          # Generate square, round and adaptive Android launcher artwork from the exact user image.
+          python3 - <<'PY'
+          from pathlib import Path
+          from PIL import Image, ImageDraw
+
+          source_path = Path("app/src/main/assets/ps3_app_icon_source.webp")
+          source = Image.open(source_path).convert("RGB")
+          if source.size != (192, 192):
+              raise SystemExit(f"Unexpected launcher source dimensions: {source.size}")
+
+          root = Path("app/src/main/res")
+          legacy_sizes = {
+              "mipmap-mdpi": 48,
+              "mipmap-hdpi": 72,
+              "mipmap-xhdpi": 96,
+              "mipmap-xxhdpi": 144,
+              "mipmap-xxxhdpi": 192,
+          }
+          adaptive_sizes = {
+              "mipmap-mdpi": 108,
+              "mipmap-hdpi": 162,
+              "mipmap-xhdpi": 216,
+              "mipmap-xxhdpi": 324,
+              "mipmap-xxxhdpi": 432,
+          }
+
+          for folder, icon_size in legacy_sizes.items():
+              directory = root / folder
+              directory.mkdir(parents=True, exist_ok=True)
+
+              icon = source.resize((icon_size, icon_size), Image.Resampling.LANCZOS)
+              icon.save(directory / "ic_launcher.png", format="PNG", optimize=True)
+
+              round_icon = icon.convert("RGBA")
+              circle_mask = Image.new("L", (icon_size, icon_size), 0)
+              ImageDraw.Draw(circle_mask).ellipse((0, 0, icon_size - 1, icon_size - 1), fill=255)
+              round_icon.putalpha(circle_mask)
+              round_icon.save(directory / "ic_launcher_round.png", format="PNG", optimize=True)
+
+              adaptive_size = adaptive_sizes[folder]
+              background = Image.new("RGBA", (adaptive_size, adaptive_size), (2, 6, 23, 255))
+              background.save(directory / "ic_launcher_background.png", format="PNG", optimize=True)
+
+              foreground = source.resize((adaptive_size, adaptive_size), Image.Resampling.LANCZOS).convert("RGBA")
+              foreground.save(directory / "ic_launcher_foreground.png", format="PNG", optimize=True)
+
+              # Preserve the existing system-themed monochrome asset; the normal launcher uses the full artwork.
+              for filename, expected_size in (
+                  ("ic_launcher.png", icon_size),
+                  ("ic_launcher_round.png", icon_size),
+                  ("ic_launcher_background.png", adaptive_size),
+                  ("ic_launcher_foreground.png", adaptive_size),
+              ):
+                  path = directory / filename
+                  if not path.is_file() or path.stat().st_size == 0:
+                      raise SystemExit(f"Missing launcher image: {path}")
+                  with Image.open(path) as check:
+                      if check.size != (expected_size, expected_size):
+                          raise SystemExit(f"Wrong dimensions in {path}: {check.size}")
+
+          print("Verified square, round and adaptive PS3 Fat/LEGO icons at all five Android densities.")
+          PY
+
+          # Remove temporary chunks and failed earlier transfer attempts.
+          rm -f "$ICON_DIR"/icon-part-*.b64 "$ICON_DIR"/part-*.txt
+          rmdir "$ICON_DIR" 2>/dev/null || true
+          rm -f "app/src/main/assets/ps3_app_icon_source.jpg"
+
           file "$DEST/lego_logo.png" "$DEST/playstation_3_logo.png" "$DEST/playstation_3_wordmark.png" "$DEST/ps3_superslim_console.jpg" "$DEST/red_power_brick.webp" app/src/main/res/drawable-nodpi/code_input_guide.webp
           test -s "$DEST/lego_logo.png"
           test -s "$DEST/playstation_3_logo.png"
@@ -151,7 +225,7 @@ jobs:
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "$DEST/lego_logo.png" "$DEST/playstation_3_logo.png" "$DEST/playstation_3_wordmark.png" "$DEST/ps3_superslim_console.jpg" "$DEST/red_power_brick.webp" app/src/main/res/drawable-nodpi/code_input_guide.webp
+          git add "$DEST/lego_logo.png" "$DEST/playstation_3_logo.png" "$DEST/playstation_3_wordmark.png" "$DEST/ps3_superslim_console.jpg" "$DEST/red_power_brick.webp" app/src/main/res/drawable-nodpi/code_input_guide.webp app/src/main/assets/ps3_app_icon_source.webp app/src/main/assets/ps3_app_icon_source.jpg app/src/main/res/mipmap-* tools/launcher_icon
           if ! git diff --cached --quiet; then
             git commit -m "Add offline LEGO and PlayStation 3 image resources [skip ci]"
             git fetch origin "${GITHUB_REF_NAME}"
@@ -169,6 +243,10 @@ jobs:
           APK="app/build/outputs/apk/debug/app-debug.apk"
           unzip -l "$APK" | grep -q "classes.dex"
           unzip -l "$APK" | grep -q "assets/games_data.json"
+          unzip -Z1 "$APK" | grep -q "mipmap-xxxhdpi-v4/ic_launcher.png"
+          unzip -Z1 "$APK" | grep -q "mipmap-xxxhdpi-v4/ic_launcher_round.png"
+          unzip -Z1 "$APK" | grep -q "mipmap-xxxhdpi-v4/ic_launcher_foreground.png"
+          unzip -Z1 "$APK" | grep -q "assets/ps3_app_icon_source.webp"
 
           APK_ENTRIES="$(unzip -Z1 "$APK")"
           CODE_IMAGE_PATH="$(printf '%s\n' "$APK_ENTRIES" | grep -E '(^|/)code_input_guide\.webp$' | head -n 1)"
@@ -188,7 +266,7 @@ jobs:
       - name: Upload native debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: LEGO-PS3-native-compose-debug-apk-v1.3.9
+          name: LEGO-PS3-native-compose-debug-apk-v1.4.0
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
@@ -196,16 +274,16 @@ jobs:
       - name: Publish native APK in Versions
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.3.9-native
-          name: "Códigos LEGO PS3 — Android nativo 1.3.9"
+          tag_name: v1.4.0-native
+          name: "Códigos LEGO PS3 — Android nativo 1.4.0"
           body: |
-            Versão Android nativa 1.3.9 com Kotlin e Jetpack Compose. Todas as janelas modais ignoram toques fora e o botão Voltar; somente o X interno fecha cada janela.
+            Versão Android nativa 1.4.0 com Kotlin e Jetpack Compose. Novo ícone oficial baseado na arte enviada: PS3 Fat, LEGO e textura de peças, em formatos quadrado, redondo e adaptativo para todas as densidades Android. Todas as janelas modais ignoram toques fora e o botão Voltar; somente o X interno fecha cada janela.
             Menu regional ampliado: 81 datas de lançamento documentadas em 8 países/regiões para os 19 jogos, com filtro por país/região, datas brasileiras, fontes por registro e distinção entre lançamentos digitais e físicos.
             A fonte Web/PWA original foi restaurada em reference/original-web-source e permanece fora do APK.
             Não usa WebView nem carrega a interface como site.
             Inclui dados offline dos 19 jogos e as capas nativas carregadas
             por Coil, com filtros, pesquisa, categorias agrupadas, capas, estado e rolagem salvos,
-            códigos usados e cópia. O APK inclui localmente a logo LEGO, a marca PlayStation 3 e uma foto do console PS3 Super Slim com fundo azul nativo e o wordmark escrito PlayStation 3.
+            códigos usados e cópia. O ícone do aplicativo agora usa o PS3 Fat com LEGO, exatamente conforme a imagem fornecida.
           files: app/build/outputs/apk/debug/app-debug.apk
           draft: false
           prerelease: false
