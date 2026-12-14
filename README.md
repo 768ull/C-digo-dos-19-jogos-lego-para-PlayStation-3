@@ -9,7 +9,7 @@ Aplicativo Android nativo feito com Kotlin e Jetpack Compose para consultar cód
 - Categorias de personagens, veículos terrestres, veículos voadores, barcos, Blocos Dourados, vantagens e extras.
 - Marcação de códigos usados, progresso salvo localmente, botão para copiar e Save Code para guardar códigos favoritos separados por jogo, com categoria e descrição.
 - Guia nativo com instruções para inserir códigos e consultar coletáveis especiais.
-- Menu de datas de lançamento: primeira data registrada para PS3 em cada jogo, 80 datas regionais documentadas, incluindo o Brasil em 7 jogos, filtro por país/região, fontes individuais para registros novos e distinção entre lançamentos digitais e físicos.
+- Menu de datas de lançamento: primeira data registrada para PS3 em cada jogo, 81 datas regionais documentadas em 8 países/regiões, incluindo o Brasil em 7 jogos, filtro por país/região, fontes individuais para registros novos e distinção entre lançamentos digitais e físicos.
 - Interface Android nativa: não usa WebView nem carrega a interface como site.
 
 ## LEGO Harry Potter
