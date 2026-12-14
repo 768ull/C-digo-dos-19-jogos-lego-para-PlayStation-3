@@ -67,8 +67,8 @@ class MainActivity : Activity() {
             }
         }
 
-        // Keep the WebView immersive, but never place the page controls beneath
-        // the front-camera cutout or Android's gesture/navigation areas.
+        // Recalculate safe space whenever Android dispatches insets, including when
+        // transient system bars appear; page controls stay clear of the camera cutout.
         ViewCompat.setOnApplyWindowInsetsListener(webView) { view, insets ->
             val cutoutInsets = insets.getInsets(WindowInsetsCompat.Type.displayCutout())
             val systemInsets = insets.getInsetsIgnoringVisibility(
