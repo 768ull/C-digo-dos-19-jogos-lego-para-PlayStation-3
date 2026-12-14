@@ -2172,36 +2172,29 @@ private fun PlatformSwipeSelector(
     modifier: Modifier = Modifier
 ) {
     val density = LocalDensity.current
-    val scope = rememberCoroutineScope()
     val dragThreshold = with(density) { 38.dp.toPx() }
     var dragging by remember { mutableStateOf(false) }
-    var showDots by remember { mutableStateOf(false) }
     var dragDistance by remember { mutableFloatStateOf(0f) }
-    var dotsGeneration by remember { mutableIntStateOf(0) }
 
+    // Xbox 360 fica primeiro (à esquerda); arraste a barra para a esquerda
+    // para abrir a interface verde do Xbox, ou para a direita para voltar ao PS3.
     val trackWidth = 280.dp
     val thumbWidth = trackWidth / 2
     val thumbOffset by animateDpAsState(
         targetValue = if (isXbox360) 0.dp else thumbWidth,
         label = "platform-selector-thumb"
     )
-    val previewXbox = if (dragging && kotlin.math.abs(dragDistance) > 5f) {
-        dragDistance < 0f
-    } else {
-        isXbox360
-    }
 
     Column(
         modifier = modifier,
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(3.dp)
+        horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Box(
             modifier = Modifier
                 .width(trackWidth)
-                .height(42.dp)
+                .height(44.dp)
                 .clip(RoundedCornerShape(999.dp))
-                .background(if (isXbox360) Color(0xFF0A1B10) else Color(0xFF101827))
+                .background(if (isXbox360) Color(0xFF071A0B) else Color(0xFF101827))
                 .border(
                     1.dp,
                     if (isXbox360) Color(0xFF28633A) else Color(0xFF334155),
@@ -2211,9 +2204,7 @@ private fun PlatformSwipeSelector(
                     detectDragGestures(
                         onDragStart = {
                             dragging = true
-                            showDots = true
                             dragDistance = 0f
-                            dotsGeneration++
                         },
                         onDragEnd = {
                             dragging = false
@@ -2221,19 +2212,11 @@ private fun PlatformSwipeSelector(
                                 dragDistance > dragThreshold -> onPlatformChange(false)
                                 dragDistance < -dragThreshold -> onPlatformChange(true)
                             }
-                            val generation = ++dotsGeneration
-                            scope.launch {
-                                delay(650)
-                                if (dotsGeneration == generation) showDots = false
-                            }
+                            dragDistance = 0f
                         },
                         onDragCancel = {
                             dragging = false
-                            val generation = ++dotsGeneration
-                            scope.launch {
-                                delay(350)
-                                if (dotsGeneration == generation) showDots = false
-                            }
+                            dragDistance = 0f
                         },
                         onDrag = { change, amount ->
                             change.consume()
@@ -2285,24 +2268,9 @@ private fun PlatformSwipeSelector(
                 }
             }
         }
-
-        AnimatedVisibility(visible = showDots, enter = fadeIn(), exit = fadeOut()) {
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                repeat(2) { index ->
-                    val selected = (index == 0) == previewXbox
-                    Box(
-                        modifier = Modifier
-                            .size(6.dp)
-                            .background(
-                                if (selected) Color(0xFF42D15D) else Color(0xFF64748B),
-                                RoundedCornerShape(50)
-                            )
-                    )
-                }
-            }
-        }
     }
 }
+
 
 @Composable
 private fun ReleaseDatesDialog(
