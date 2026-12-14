@@ -168,12 +168,12 @@ private val GAME_GUIDE_ENTRIES = listOf(
         "Depois de inserir códigos de extras, volte ao menu Extras para ativá-los.",
         "https://strategywiki.org/wiki/LEGO_Star_Wars_III:_The_Clone_Wars/Secret_Codes",
         "Red Power Bricks", "Salas dos navios-hub",
-        "Os tijolos aparecem em salas e áreas internas dos navios Resolute e Invisible Hand. Explore os corredores, hangares, pontes e salas laterais; alguns exigem habilidades de personagens.",
+        "São 18 Red Bricks no total: 12 no Resolute e 6 na Invisible Hand. Ficam escondidos em salas interiores desses dois navios-hub; explore corredores, hangares, ponte e salas laterais. Vários exigem habilidades específicas de personagem.",
         "https://steamcommunity.com/sharedfiles/filedetails/?id=3655500868"
     ),
     GameGuideEntry(
         "lego-potc", "LEGO Pirates of the Caribbean: The Video Game",
-        "No PS3, abra o menu de pausa e entre em Extras para acessar a opção de inserir código. Alguns guias também descrevem Options > Codes no menu inicial; use a rota de Extras se a primeira não aparecer.",
+        "Na página específica de PlayStation 3 do GameFAQs, a seção de códigos aparece como Cheat Mode/Unlock no menu inicial. Em outros guias, o mesmo campo é descrito como Options > Codes ou Extras > Enter Code; procure a opção Unlock/Codes no menu inicial da sua edição.",
         "6 caracteres",
         "Códigos de personagens não liberam Red Hats; os chapéus são coletáveis separados no porto.",
         "https://gamefaqs.gamespot.com/ps3/612245-lego-pirates-of-the-caribbean-the-video-game/faqs/62361",
@@ -278,7 +278,7 @@ private val GAME_GUIDE_ENTRIES = listOf(
         "O desbloqueio de códigos é separado da coleta de Red Bricks.",
         "https://cheatarcade.com/lego-marvels-avengers-cheats",
         "Red Bricks", "Fases + pedidos do Collector",
-        "Em cada fase principal, procure o Collector e encontre o item que ele está pedindo. Entregue-o para receber o Red Brick; depois visite a sala do Collector no Helicarrier para comprar o extra.",
+        "Há 18 Red Bricks: 15 são obtidos nas fases principais em Free Play, localizando o Collector, recuperando o item que ele pede e entregando-o; 3 ficam disponíveis imediatamente na sala do Collector no Helicarrier. Depois compre os extras nessa sala.",
         "https://steamcommunity.com/sharedfiles/filedetails/?id=837235091"
     ),
     GameGuideEntry(
