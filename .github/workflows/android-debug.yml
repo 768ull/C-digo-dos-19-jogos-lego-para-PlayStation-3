@@ -344,7 +344,7 @@ jobs:
       - name: Upload native debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: LEGO-PS3-native-compose-debug-apk-v1.4.2
+          name: LEGO-PS3-native-compose-debug-apk-v1.4.3
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
@@ -352,18 +352,18 @@ jobs:
       - name: Publish native APK in Versions
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.4.2-native
-          name: "Códigos LEGO PS3 — Android nativo 1.4.2"
+          tag_name: v1.4.3-native
+          name: "Códigos LEGO PS3 — Android nativo 1.4.3"
           body: |
-            Versão Android nativa 1.4.2. Ícone PS3 Fat/LEGO corrigido com fonte 384x384:
-            margens internas nos ícones quadrado e redondo e área segura central de 64% no ícone adaptativo,
-            evitando corte da palavra PS3 pela máscara do launcher Android.
-            Menu regional ampliado: 81 datas de lançamento documentadas em 8 países/regiões para os 19 jogos, com filtro por país/região, datas brasileiras, fontes por registro e distinção entre lançamentos digitais e físicos.
-            A fonte Web/PWA original foi restaurada em reference/original-web-source e permanece fora do APK.
+            Versão Android nativa 1.4.3 com otimizações de fluidez:
+            - Leitura do banco JSON e criação dos dados dos 19 jogos fora da thread de interface.
+            - Processamento da imagem principal em segundo plano e decodificação limitada à resolução necessária para a tela.
+            - Pesquisa pré-indexada, evitando normalizar descrições grandes a cada tecla.
+            - Estatísticas do inventário memorizadas, sem recalcular todo o resumo a cada recomposição.
+            - Gravação das preferências e da posição da lista agrupada após a pausa da digitação/rolagem, evitando escrita contínua.
+            Todos os 19 jogos, códigos, capas, imagens, menus e dados offline foram preservados.
+            O APK não foi reduzido como tentativa de corrigir desempenho.
             Não usa WebView nem carrega a interface como site.
-            Inclui dados offline dos 19 jogos e as capas nativas carregadas
-            por Coil, com filtros, pesquisa, categorias agrupadas, capas, estado e rolagem salvos,
-            códigos usados e cópia. O ícone do aplicativo agora usa o PS3 Fat com LEGO, exatamente conforme a imagem fornecida.
           files: app/build/outputs/apk/debug/app-debug.apk
           draft: false
           prerelease: false

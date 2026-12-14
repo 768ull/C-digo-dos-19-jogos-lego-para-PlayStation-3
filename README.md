@@ -20,7 +20,7 @@ Aplicativo Android nativo feito com Kotlin e Jetpack Compose para consultar cód
 
 ## Versão atual
 
-**1.4.2** — ícone PS3 Fat/LEGO com faixa branca externa removida e preenchida em azul-marinho, preservando os detalhes brancos internos (logo LEGO e inscrição PS3) e mantendo área segura contra cortes do launcher Android.
+**1.4.3** — otimizações de fluidez no Android: leitura do banco offline e processamento da imagem principal fora da thread de interface, pesquisa pré-indexada, estatísticas memorizadas e gravações das preferências/rolagem com debounce. Mantidos todos os 19 jogos, dados e recursos do APK.
 
 ## Compilação
 
