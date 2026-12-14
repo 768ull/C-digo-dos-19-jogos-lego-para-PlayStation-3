@@ -49,7 +49,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
-import androidx.compose.ui.window.DialogProperties
 import coil.compose.AsyncImage
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
@@ -296,6 +295,42 @@ private val GAME_GUIDE_ENTRIES = listOf(
 private fun GameGuideEntryById(id: String): GameGuideEntry? =
     GAME_GUIDE_ENTRIES.firstOrNull { it.id == id }
 
+@Composable
+private fun SafeGuideImage(
+    resourceId: Int,
+    contentDescription: String,
+    modifier: Modifier = Modifier,
+    contentScale: ContentScale = ContentScale.Fit
+) {
+    val context = LocalContext.current
+    val imageBitmap = remember(context, resourceId) {
+        runCatching {
+            BitmapFactory.decodeResource(context.resources, resourceId)?.asImageBitmap()
+        }.getOrNull()
+    }
+
+    if (imageBitmap != null) {
+        Image(
+            bitmap = imageBitmap,
+            contentDescription = contentDescription,
+            modifier = modifier,
+            contentScale = contentScale
+        )
+    } else {
+        Box(
+            modifier = modifier
+                .background(Color(0xFF0F172A), RoundedCornerShape(10.dp)),
+            contentAlignment = Alignment.Center
+        ) {
+            Text(
+                "Imagem indisponível",
+                color = Color(0xFF94A3B8),
+                fontSize = 11.sp
+            )
+        }
+    }
+}
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun GameGuideDialog(
@@ -304,14 +339,11 @@ private fun GameGuideDialog(
     onDismiss: () -> Unit
 ) {
     val uriHandler = LocalUriHandler.current
-    Dialog(
-        onDismissRequest = onDismiss,
-        properties = DialogProperties(usePlatformDefaultWidth = false)
-    ) {
+    Dialog(onDismissRequest = onDismiss) {
         Surface(
             modifier = Modifier
-                .fillMaxWidth(0.96f)
-                .fillMaxHeight(0.93f),
+                .fillMaxWidth()
+                .fillMaxHeight(0.90f),
             color = Color(0xFF020617),
             shape = RoundedCornerShape(20.dp),
             border = BorderStroke(1.dp, Color(0x66FBBF24))
@@ -352,7 +384,7 @@ private fun GameGuideDialog(
 
                 if (selectedTab == 0) {
                     LazyColumn(
-                        modifier = Modifier.fillMaxSize(),
+                        modifier = Modifier.weight(1f).fillMaxWidth(),
                         contentPadding = PaddingValues(12.dp),
                         verticalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
@@ -366,9 +398,9 @@ private fun GameGuideDialog(
                                     modifier = Modifier.padding(10.dp),
                                     verticalArrangement = Arrangement.spacedBy(8.dp)
                                 ) {
-                                    Image(
-                                        painter = painterResource(id = R.drawable.code_input_guide),
-                                        contentDescription = "Simulação da tela de inserção de um código de seis caracteres",
+                                    SafeGuideImage(
+                                        resourceId = R.drawable.code_input_guide,
+                                        contentDescription = "Imagem de instrução para inserir códigos com seis caracteres",
                                         modifier = Modifier.fillMaxWidth().height(174.dp),
                                         contentScale = ContentScale.Fit
                                     )
@@ -423,7 +455,7 @@ private fun GameGuideDialog(
                     }
                 } else {
                     LazyColumn(
-                        modifier = Modifier.fillMaxSize(),
+                        modifier = Modifier.weight(1f).fillMaxWidth(),
                         contentPadding = PaddingValues(12.dp),
                         verticalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
@@ -437,8 +469,8 @@ private fun GameGuideDialog(
                                     modifier = Modifier.padding(10.dp),
                                     verticalArrangement = Arrangement.spacedBy(8.dp)
                                 ) {
-                                    Image(
-                                        painter = painterResource(id = R.drawable.red_power_brick),
+                                    SafeGuideImage(
+                                        resourceId = R.drawable.red_power_brick,
                                         contentDescription = "Red Power Brick de quatro pinos usado como coletável nos jogos LEGO",
                                         modifier = Modifier
                                             .fillMaxWidth()
@@ -980,9 +1012,11 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
 
                     Surface(
                         onClick = {
-                            showGuide = true
-                            guideTab = 0
-                            scope.launch { drawerState.close() }
+                            scope.launch {
+                                drawerState.close()
+                                guideTab = 0
+                                showGuide = true
+                            }
                         },
                         color = Color(0xFF1E293B),
                         shape = RoundedCornerShape(12.dp),
