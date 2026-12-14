@@ -1,4 +1,4 @@
-name: Restore original Android app and build APK
+name: Restore supplied original Android app and build APK
 
 on:
   push:
