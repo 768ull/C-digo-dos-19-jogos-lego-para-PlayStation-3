@@ -75,6 +75,12 @@ data class CodeItem(
         get() = DIGITABLE_CODE_REGEX.matches(code.trim())
 }
 
+data class RegionalRelease(
+    val region: String,
+    val date: String,
+    val edition: String = ""
+)
+
 data class LegoGame(
     val id: String,
     val title: String,
@@ -83,8 +89,19 @@ data class LegoGame(
     val coverFallback: String,
     val howTo: String,
     val note: String,
+    val releaseDate: String,
+    val releaseRegion: String,
+    val regionalDates: List<RegionalRelease>,
+    val releaseSourceName: String,
+    val releaseSourceUrl: String,
+    val releaseNote: String,
     val items: List<CodeItem>
 )
+
+private fun formatReleaseDate(isoDate: String): String {
+    val parts = isoDate.split("-")
+    return if (parts.size == 3) "${parts[2]}/${parts[1]}/${parts[0]}" else isoDate
+}
 
 private data class GameGuideEntry(
     val id: String,
@@ -603,6 +620,22 @@ class MainActivity : ComponentActivity() {
         val games = buildList {
             for (i in 0 until gamesJson.length()) {
                 val g = gamesJson.getJSONObject(i)
+                val releaseInfo = g.optJSONObject("releaseInfo") ?: JSONObject()
+                val regionalJson = releaseInfo.optJSONArray("regionalDates")
+                val regionalDates = buildList {
+                    if (regionalJson != null) {
+                        for (k in 0 until regionalJson.length()) {
+                            val regional = regionalJson.getJSONObject(k)
+                            add(
+                                RegionalRelease(
+                                    region = regional.getString("region"),
+                                    date = regional.getString("date"),
+                                    edition = regional.optString("edition", "")
+                                )
+                            )
+                        }
+                    }
+                }
                 val itemsJson = g.getJSONArray("items")
                 val items = buildList {
                     for (j in 0 until itemsJson.length()) {
@@ -626,12 +659,18 @@ class MainActivity : ComponentActivity() {
                         coverFallback = g.optString("coverFallback", ""),
                         howTo = g.getString("howTo"),
                         note = g.optString("note", ""),
+                        releaseDate = releaseInfo.optString("originalDate", ""),
+                        releaseRegion = releaseInfo.optString("originalRegion", ""),
+                        regionalDates = regionalDates.sortedBy { it.date },
+                        releaseSourceName = releaseInfo.optString("sourceName", ""),
+                        releaseSourceUrl = releaseInfo.optString("sourceUrl", ""),
+                        releaseNote = releaseInfo.optString("note", ""),
                         items = items
                     )
                 )
             }
         }
-        return categories to games
+        return categories to games.sortedBy { it.releaseDate }
     }
 }
 
@@ -935,6 +974,8 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
     var selectedCoverGame by remember { mutableStateOf<LegoGame?>(null) }
     var showGuide by remember { mutableStateOf(false) }
     var showSavedCodes by remember { mutableStateOf(false) }
+    var showReleaseDates by remember { mutableStateOf(false) }
+    var releaseDialogGameId by remember { mutableStateOf<String?>(null) }
     var guideTab by remember { mutableIntStateOf(0) }
 
     LaunchedEffect(selectedGameId, searchScope, activeCategory, searchQuery, menuFilter) {
@@ -968,6 +1009,11 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
     fun toggleSaved(key: String) {
         if (savedCodes[key] == true) savedCodes.remove(key) else savedCodes[key] = true
         prefs.edit().putStringSet("savedCodes", savedCodes.keys.toSet()).apply()
+    }
+
+    val totalReleaseEntries = remember(games) { games.sumOf { it.regionalDates.size } }
+    val totalReleaseRegions = remember(games) {
+        games.flatMap { it.regionalDates }.map { it.region }.distinct().size
     }
 
     val totalCodes = remember(games) {
@@ -1109,6 +1155,41 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
                             }
                             Badge(containerColor = Color(0xFF065F46)) {
                                 Text(savedCodes.size.toString(), color = Color.White, fontWeight = FontWeight.Bold)
+                            }
+                        }
+                    }
+
+                    Surface(
+                        onClick = {
+                            scope.launch {
+                                drawerState.close()
+                                releaseDialogGameId = null
+                                showReleaseDates = true
+                            }
+                        },
+                        color = Color(0xFF1E293B),
+                        shape = RoundedCornerShape(12.dp),
+                        border = BorderStroke(1.dp, Color(0x6670A5FA)),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 10.dp, vertical = 6.dp)
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(10.dp)
+                        ) {
+                            Text("📅", fontSize = 19.sp)
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text("Datas de lançamento", color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.ExtraBold)
+                                Text(
+                                    "19 jogos • $totalReleaseRegions países/regiões",
+                                    color = Color(0xFF94A3B8),
+                                    fontSize = 10.sp
+                                )
+                            }
+                            Badge(containerColor = Color(0xFF1D4ED8)) {
+                                Text(totalReleaseEntries.toString(), color = Color.White, fontWeight = FontWeight.Bold)
                             }
                         }
                     }
@@ -1634,6 +1715,44 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
                                         )
                                     }
                                 }
+                                if (game.releaseDate.isNotBlank()) {
+                                    Surface(
+                                        color = Color(0xFF020617),
+                                        shape = RoundedCornerShape(10.dp),
+                                        border = BorderStroke(1.dp, Color(0xFF334155)),
+                                        modifier = Modifier.fillMaxWidth()
+                                    ) {
+                                        Row(
+                                            modifier = Modifier.padding(start = 10.dp, end = 5.dp, top = 5.dp, bottom = 5.dp),
+                                            verticalAlignment = Alignment.CenterVertically,
+                                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                                        ) {
+                                            Column(modifier = Modifier.weight(1f)) {
+                                                Text(
+                                                    "📅 Lançamento original no PS3",
+                                                    color = Color(0xFFFCD34D),
+                                                    fontSize = 10.sp,
+                                                    fontWeight = FontWeight.Bold
+                                                )
+                                                Text(
+                                                    "${formatReleaseDate(game.releaseDate)} • ${game.releaseRegion}",
+                                                    color = Color(0xFFCBD5E1),
+                                                    fontSize = 11.sp,
+                                                    fontWeight = FontWeight.SemiBold
+                                                )
+                                            }
+                                            TextButton(
+                                                onClick = {
+                                                    releaseDialogGameId = game.id
+                                                    showReleaseDates = true
+                                                },
+                                                contentPadding = PaddingValues(horizontal = 7.dp, vertical = 3.dp)
+                                            ) {
+                                                Text("Outros países", color = Color(0xFF93C5FD), fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                                            }
+                                        }
+                                    }
+                                }
                                 Surface(
                                     color = Color(0xB3020617),
                                     shape = RoundedCornerShape(12.dp),
@@ -1865,6 +1984,22 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
         )
     }
 
+    if (showReleaseDates) {
+        ReleaseDatesDialog(
+            games = games,
+            initialExpandedGameId = releaseDialogGameId,
+            totalRegions = totalReleaseRegions,
+            totalRegionalRecords = totalReleaseEntries,
+            onOpenSource = { url ->
+                if (url.isNotBlank()) runCatching { uriHandler.openUri(url) }
+            },
+            onDismiss = {
+                showReleaseDates = false
+                releaseDialogGameId = null
+            }
+        )
+    }
+
     selectedCoverGame?.let { game ->
         Dialog(onDismissRequest = { selectedCoverGame = null }) {
             Surface(
@@ -1905,6 +2040,188 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
     }
 }
 
+
+@Composable
+private fun ReleaseDatesDialog(
+    games: List<LegoGame>,
+    initialExpandedGameId: String?,
+    totalRegions: Int,
+    totalRegionalRecords: Int,
+    onOpenSource: (String) -> Unit,
+    onDismiss: () -> Unit
+) {
+    val orderedGames = remember(games) { games.sortedBy { it.releaseDate } }
+    val expandedGames = remember(initialExpandedGameId) {
+        mutableStateMapOf<String, Boolean>().apply {
+            if (initialExpandedGameId != null) put(initialExpandedGameId, true)
+        }
+    }
+
+    Dialog(onDismissRequest = onDismiss) {
+        Surface(
+            color = Color(0xFF0F172A),
+            shape = RoundedCornerShape(20.dp),
+            border = BorderStroke(1.dp, Color(0xFF334155)),
+            modifier = Modifier.fillMaxWidth().heightIn(max = 720.dp)
+        ) {
+            Column(
+                modifier = Modifier.fillMaxWidth().padding(14.dp),
+                verticalArrangement = Arrangement.spacedBy(9.dp)
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text("📅 DATAS DE LANÇAMENTO", color = Color(0xFFFCD34D), fontSize = 16.sp, fontWeight = FontWeight.ExtraBold)
+                        Text(
+                            "${orderedGames.size} jogos • ${totalRegions} países/regiões • ${totalRegionalRecords} datas registradas",
+                            color = Color(0xFF94A3B8),
+                            fontSize = 10.sp
+                        )
+                    }
+                    IconButton(onClick = onDismiss) {
+                        Icon(Icons.Default.Close, contentDescription = "Fechar datas de lançamento", tint = Color.White)
+                    }
+                }
+
+                Text(
+                    "Ordem cronológica pela primeira data regional registrada para PS3. Abra cada jogo para ver quando chegou a outros mercados.",
+                    color = Color(0xFFCBD5E1),
+                    fontSize = 10.sp,
+                    lineHeight = 14.sp
+                )
+
+                HorizontalDivider(color = Color(0xFF334155))
+
+                LazyColumn(
+                    modifier = Modifier.fillMaxWidth().weight(1f),
+                    verticalArrangement = Arrangement.spacedBy(7.dp)
+                ) {
+                    orderedGames.forEachIndexed { index, game ->
+                        val isExpanded = expandedGames[game.id] ?: false
+
+                        item(key = "release-game-${game.id}") {
+                            Surface(
+                                onClick = { expandedGames[game.id] = !isExpanded },
+                                color = if (isExpanded) Color(0xFF1E293B) else Color(0xFF111C30),
+                                shape = RoundedCornerShape(12.dp),
+                                border = BorderStroke(1.dp, if (isExpanded) Color(0x80FBBF24) else Color(0xFF334155)),
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Row(
+                                    modifier = Modifier.padding(horizontal = 11.dp, vertical = 10.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                ) {
+                                    Text(
+                                        "${(index + 1).toString().padStart(2, '0')}.",
+                                        color = Color(0xFFFCD34D),
+                                        fontSize = 11.sp,
+                                        fontWeight = FontWeight.ExtraBold
+                                    )
+                                    Column(modifier = Modifier.weight(1f)) {
+                                        Text(game.title, color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                                        Text(
+                                            "${formatReleaseDate(game.releaseDate)} • ${game.releaseRegion}",
+                                            color = Color(0xFFCBD5E1),
+                                            fontSize = 10.sp
+                                        )
+                                    }
+                                    Surface(color = Color(0xFF020617), shape = RoundedCornerShape(999.dp)) {
+                                        Text(
+                                            game.regionalDates.size.toString(),
+                                            color = Color(0xFF93C5FD),
+                                            fontSize = 10.sp,
+                                            fontWeight = FontWeight.Bold,
+                                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                                        )
+                                    }
+                                    Text(if (isExpanded) "−" else "+", color = Color(0xFFFCD34D), fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                                }
+                            }
+                        }
+
+                        if (isExpanded) {
+                            item(key = "release-original-${game.id}") {
+                                Text(
+                                    "Primeiro lançamento registrado para PS3: ${formatReleaseDate(game.releaseDate)} • ${game.releaseRegion}",
+                                    color = Color(0xFFFCD34D),
+                                    fontSize = 10.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    modifier = Modifier.padding(start = 11.dp, top = 2.dp, bottom = 2.dp)
+                                )
+                            }
+
+                            items(
+                                game.regionalDates,
+                                key = { release -> "release-${game.id}-${release.region}-${release.date}-${release.edition}" }
+                            ) { release ->
+                                Surface(
+                                    color = Color(0xFF020617),
+                                    shape = RoundedCornerShape(9.dp),
+                                    border = BorderStroke(1.dp, Color(0xFF334155)),
+                                    modifier = Modifier.fillMaxWidth().padding(start = 8.dp)
+                                ) {
+                                    Row(
+                                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                                    ) {
+                                        Column(modifier = Modifier.weight(1f)) {
+                                            Text(release.region, color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+                                            if (release.edition.isNotBlank()) {
+                                                Text(release.edition, color = Color(0xFF94A3B8), fontSize = 9.sp)
+                                            }
+                                        }
+                                        Text(
+                                            formatReleaseDate(release.date),
+                                            color = Color(0xFF93C5FD),
+                                            fontSize = 11.sp,
+                                            fontWeight = FontWeight.Bold
+                                        )
+                                    }
+                                }
+                            }
+
+                            if (game.releaseNote.isNotBlank()) {
+                                item(key = "release-note-${game.id}") {
+                                    Text(
+                                        game.releaseNote,
+                                        color = Color(0xFF94A3B8),
+                                        fontSize = 10.sp,
+                                        lineHeight = 14.sp,
+                                        modifier = Modifier.padding(start = 10.dp, top = 3.dp)
+                                    )
+                                }
+                            }
+
+                            item(key = "release-source-${game.id}") {
+                                TextButton(
+                                    onClick = { onOpenSource(game.releaseSourceUrl) },
+                                    contentPadding = PaddingValues(horizontal = 8.dp, vertical = 2.dp)
+                                ) {
+                                    Text(
+                                        "Consultar fonte: ${game.releaseSourceName} ↗",
+                                        color = Color(0xFF93C5FD),
+                                        fontSize = 10.sp
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+
+                Text(
+                    "Os dados mostram os países/regiões com datas encontradas nas fontes consultadas; não representam necessariamente todos os países do mundo.",
+                    color = Color(0xFF64748B),
+                    fontSize = 9.sp,
+                    lineHeight = 13.sp
+                )
+            }
+        }
+    }
+}
 
 @Composable
 private fun SavedCodesDialog(
