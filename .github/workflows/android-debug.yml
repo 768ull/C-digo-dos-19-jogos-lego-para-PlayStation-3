@@ -69,27 +69,29 @@ jobs:
           # The red Power Brick image is a community-wiki game asset (CC BY-SA).
           if ! curl -fL --retry 3 --retry-all-errors --connect-timeout 20 \
             "https://vignette.wikia.nocookie.net/legogames/images/1/15/Red_brick.jpeg/revision/latest?cb=20200606034628" \
-            -o "$DEST/red_power_brick.jpeg"; then
+            -o "$DEST/red_power_brick.webp"; then
             curl -fL --retry 3 --retry-all-errors --connect-timeout 20 \
               "https://static.wikia.nocookie.net/legogames/images/1/15/Red_brick.jpeg/revision/latest?cb=20200606034628" \
-              -o "$DEST/red_power_brick.jpeg"
+              -o "$DEST/red_power_brick.webp"
           fi
 
           curl -fL --retry 3 --retry-all-errors --connect-timeout 20 \
             "https://upload.wikimedia.org/wikipedia/commons/d/d9/PlayStation_3_wordmark.png" \
             -o "$DEST/playstation_3_wordmark.png"
 
-          file "$DEST/lego_logo.png" "$DEST/playstation_3_logo.png" "$DEST/playstation_3_wordmark.png" "$DEST/ps3_superslim_console.jpg" "$DEST/red_power_brick.jpeg" app/src/main/res/drawable-nodpi/code_input_guide.jpg
+          file "$DEST/lego_logo.png" "$DEST/playstation_3_logo.png" "$DEST/playstation_3_wordmark.png" "$DEST/ps3_superslim_console.jpg" "$DEST/red_power_brick.webp" app/src/main/res/drawable-nodpi/code_input_guide.webp
           test -s "$DEST/lego_logo.png"
           test -s "$DEST/playstation_3_logo.png"
           test -s "$DEST/playstation_3_wordmark.png"
           test -s "$DEST/ps3_superslim_console.jpg"
-          test -s "$DEST/red_power_brick.jpeg"
-          test -s app/src/main/res/drawable-nodpi/code_input_guide.jpg
+          test -s "$DEST/red_power_brick.webp"
+          test -s app/src/main/res/drawable-nodpi/code_input_guide.webp
+          file "$DEST/red_power_brick.webp" | grep -qi 'Web/P'
+          file app/src/main/res/drawable-nodpi/code_input_guide.webp | grep -qi 'Web/P'
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "$DEST/lego_logo.png" "$DEST/playstation_3_logo.png" "$DEST/playstation_3_wordmark.png" "$DEST/ps3_superslim_console.jpg" "$DEST/red_power_brick.jpeg" app/src/main/res/drawable-nodpi/code_input_guide.jpg
+          git add "$DEST/lego_logo.png" "$DEST/playstation_3_logo.png" "$DEST/playstation_3_wordmark.png" "$DEST/ps3_superslim_console.jpg" "$DEST/red_power_brick.webp" app/src/main/res/drawable-nodpi/code_input_guide.webp
           if ! git diff --cached --quiet; then
             git commit -m "Add offline LEGO and PlayStation 3 image resources [skip ci]"
             git fetch origin "${GITHUB_REF_NAME}"
@@ -107,8 +109,68 @@ jobs:
           APK="app/build/outputs/apk/debug/app-debug.apk"
           unzip -l "$APK" | grep -q "classes.dex"
           unzip -l "$APK" | grep -q "assets/games_data.json"
-          unzip -l "$APK" | grep -q "code_input_guide.jpg"
-          unzip -l "$APK" | grep -q "red_power_brick.jpeg"
+          unzip -l "$APK" | grep -q "code_input_guide.webp"
+          unzip -l "$APK" | grep -q "red_power_brick.webp"
+          unzip -p "$APK" "$(unzip -Z1 "$APK" | grep 'code_input_guide.webp          if unzip -l "$APK" | grep -q "assets/www/index.html"; then
+            echo "Unexpected WebView/PWA web bundle found in native APK"
+            exit 1
+          fi
+          echo "Verified: native DEX, offline data, both guide images and no WebView/PWA bundle."
+
+      - name: Upload native debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: LEGO-PS3-native-compose-debug-apk-v1.2.7
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Publish native APK in Versions
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.2.7-native
+          name: "Códigos LEGO PS3 — Android nativo 1.2.7"
+          body: |
+            Versão Android nativa 1.2.7 com Kotlin e Jetpack Compose.
+            A fonte Web/PWA original foi restaurada em reference/original-web-source e permanece fora do APK.
+            Não usa WebView nem carrega a interface como site.
+            Inclui dados offline dos 19 jogos e as capas nativas carregadas
+            por Coil, com filtros, pesquisa, categorias agrupadas, capas, estado e rolagem salvos,
+            códigos usados e cópia. O APK inclui localmente a logo LEGO, a marca PlayStation 3 e uma foto do console PS3 Super Slim com fundo azul nativo e o wordmark escrito PlayStation 3.
+          files: app/build/outputs/apk/debug/app-debug.apk
+          draft: false
+          prerelease: false
+ | head -n 1)" | file - | grep -qi 'Web/P'
+          unzip -p "$APK" "$(unzip -Z1 "$APK" | grep 'red_power_brick.webp          if unzip -l "$APK" | grep -q "assets/www/index.html"; then
+            echo "Unexpected WebView/PWA web bundle found in native APK"
+            exit 1
+          fi
+          echo "Verified: native DEX, offline data, both guide images and no WebView/PWA bundle."
+
+      - name: Upload native debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: LEGO-PS3-native-compose-debug-apk-v1.2.7
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Publish native APK in Versions
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.2.7-native
+          name: "Códigos LEGO PS3 — Android nativo 1.2.7"
+          body: |
+            Versão Android nativa 1.2.7 com Kotlin e Jetpack Compose.
+            A fonte Web/PWA original foi restaurada em reference/original-web-source e permanece fora do APK.
+            Não usa WebView nem carrega a interface como site.
+            Inclui dados offline dos 19 jogos e as capas nativas carregadas
+            por Coil, com filtros, pesquisa, categorias agrupadas, capas, estado e rolagem salvos,
+            códigos usados e cópia. O APK inclui localmente a logo LEGO, a marca PlayStation 3 e uma foto do console PS3 Super Slim com fundo azul nativo e o wordmark escrito PlayStation 3.
+          files: app/build/outputs/apk/debug/app-debug.apk
+          draft: false
+          prerelease: false
+ | head -n 1)" | file - | grep -qi 'Web/P'
           if unzip -l "$APK" | grep -q "assets/www/index.html"; then
             echo "Unexpected WebView/PWA web bundle found in native APK"
             exit 1
@@ -118,7 +180,7 @@ jobs:
       - name: Upload native debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: LEGO-PS3-native-compose-debug-apk-v1.2.6
+          name: LEGO-PS3-native-compose-debug-apk-v1.2.7
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
@@ -126,10 +188,10 @@ jobs:
       - name: Publish native APK in Versions
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.2.6-native
-          name: "Códigos LEGO PS3 — Android nativo 1.2.6"
+          tag_name: v1.2.7-native
+          name: "Códigos LEGO PS3 — Android nativo 1.2.7"
           body: |
-            Versão Android nativa 1.2.6 com Kotlin e Jetpack Compose.
+            Versão Android nativa 1.2.7 com Kotlin e Jetpack Compose.
             A fonte Web/PWA original foi restaurada em reference/original-web-source e permanece fora do APK.
             Não usa WebView nem carrega a interface como site.
             Inclui dados offline dos 19 jogos e as capas nativas carregadas
