@@ -55,10 +55,14 @@ jobs:
           git add -A
           if ! git diff --cached --quiet; then
             git commit -m "Restore original native Android LEGO PS3 project"
+            # Other automated commits may land while this workflow is running.
+            git fetch origin main
+            git rebase origin/main
             git push origin HEAD:main
           fi
 
           # Repoint the existing test-version tag at the restored source.
+          git fetch origin main
           git tag -f v1.0.0-test HEAD
           git push --force origin refs/tags/v1.0.0-test
 
