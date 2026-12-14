@@ -722,7 +722,8 @@ class MainActivity : ComponentActivity() {
 private fun Ps3ConsoleArtwork(modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val consoleBitmap by produceState<androidx.compose.ui.graphics.ImageBitmap?>(null, context) {
-        value = withContext(Dispatchers.Default) {            val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        value = withContext(Dispatchers.Default) {
+            val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
             BitmapFactory.decodeResource(context.resources, R.drawable.ps3_fat, bounds)
             var sampleSize = 1
             while (maxOf(bounds.outWidth, bounds.outHeight) / sampleSize > 900) {
@@ -858,12 +859,7 @@ private fun Ps3ConsoleArtwork(modifier: Modifier = Modifier) {
             modifier = modifier.background(Color(0xFF020617)),
             contentAlignment = Alignment.Center
         ) {}
-    }    Image(
-        bitmap = consoleBitmap,
-        contentDescription = "Console PlayStation 3 Fat",
-        modifier = modifier,
-        contentScale = ContentScale.Fit
-    )
+    }
 }
 
 @Composable
