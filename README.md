@@ -19,7 +19,7 @@ Aplicativo Android nativo feito com Kotlin e Jetpack Compose para consultar cód
 
 ## Versão atual
 
-**1.3.7** — datas de lançamento PS3 dos 19 jogos em ordem cronológica, com menu para consultar 74 datas por países/regiões, data original, categoria regional e links das fontes; mantém o Save Code.
+**1.3.8** — datas de lançamento PS3 dos 19 jogos em ordem cronológica, com menu para consultar 74 datas por países/regiões, data original, categoria regional e links das fontes; mantém o Save Code.
 
 ## Compilação
 
