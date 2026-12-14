@@ -142,7 +142,7 @@ jobs:
           # Rebuild the user's uploaded square PS3 Fat/LEGO artwork from verified base64 chunks.
           ICON_DIR="tools/launcher_icon"
           cat "$ICON_DIR"/icon-part-*.b64 | base64 --decode > "app/src/main/assets/ps3_app_icon_source.webp"
-          echo "d36c532bceedaf5d0bb880685ccf8bf53f95d0ee703bb916712a0e43b0601a99  app/src/main/assets/ps3_app_icon_source.webp" | sha256sum -c -
+          echo "6dd10f24123c4391bcbedb87dedfb704a6fd1bb6f429c978f9c53a5a6b279d91  app/src/main/assets/ps3_app_icon_source.webp" | sha256sum -c -
           file "app/src/main/assets/ps3_app_icon_source.webp" | grep -qi 'Web/P'
 
           # Generate square, round and adaptive Android launcher artwork from the exact user image.
@@ -152,7 +152,7 @@ jobs:
 
           source_path = Path("app/src/main/assets/ps3_app_icon_source.webp")
           source = Image.open(source_path).convert("RGB")
-          if source.size != (192, 192):
+          if source.size != (384, 384):
               raise SystemExit(f"Unexpected launcher source dimensions: {source.size}")
 
           root = Path("app/src/main/res")
@@ -175,10 +175,15 @@ jobs:
               directory = root / folder
               directory.mkdir(parents=True, exist_ok=True)
 
-              icon = source.resize((icon_size, icon_size), Image.Resampling.LANCZOS)
-              icon.save(directory / "ic_launcher.png", format="PNG", optimize=True)
+              # Keep the full PS3 wordmark away from legacy round launcher masks.
+              legacy_canvas = Image.new("RGBA", (icon_size, icon_size), (2, 6, 23, 255))
+              legacy_side = int(icon_size * 0.80)
+              legacy_art = source.resize((legacy_side, legacy_side), Image.Resampling.LANCZOS).convert("RGBA")
+              legacy_offset = ((icon_size - legacy_side) // 2, (icon_size - legacy_side) // 2)
+              legacy_canvas.alpha_composite(legacy_art, legacy_offset)
+              legacy_canvas.save(directory / "ic_launcher.png", format="PNG", optimize=True)
 
-              round_icon = icon.convert("RGBA")
+              round_icon = legacy_canvas.copy()
               circle_mask = Image.new("L", (icon_size, icon_size), 0)
               ImageDraw.Draw(circle_mask).ellipse((0, 0, icon_size - 1, icon_size - 1), fill=255)
               round_icon.putalpha(circle_mask)
@@ -188,7 +193,13 @@ jobs:
               background = Image.new("RGBA", (adaptive_size, adaptive_size), (2, 6, 23, 255))
               background.save(directory / "ic_launcher_background.png", format="PNG", optimize=True)
 
-              foreground = source.resize((adaptive_size, adaptive_size), Image.Resampling.LANCZOS).convert("RGBA")
+              # Android launcher masks crop foreground edges. Keep the complete artwork,
+              # including the PS3 wordmark, inside a centered 64% mask-safe area.
+              foreground = Image.new("RGBA", (adaptive_size, adaptive_size), (0, 0, 0, 0))
+              safe_side = int(adaptive_size * 0.64)
+              safe_art = source.resize((safe_side, safe_side), Image.Resampling.LANCZOS).convert("RGBA")
+              safe_offset = ((adaptive_size - safe_side) // 2, (adaptive_size - safe_side) // 2)
+              foreground.alpha_composite(safe_art, safe_offset)
               foreground.save(directory / "ic_launcher_foreground.png", format="PNG", optimize=True)
 
               # Preserve the existing system-themed monochrome asset; the normal launcher uses the full artwork.
@@ -266,7 +277,7 @@ jobs:
       - name: Upload native debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: LEGO-PS3-native-compose-debug-apk-v1.4.0
+          name: LEGO-PS3-native-compose-debug-apk-v1.4.1
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
@@ -274,10 +285,12 @@ jobs:
       - name: Publish native APK in Versions
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.4.0-native
-          name: "Códigos LEGO PS3 — Android nativo 1.4.0"
+          tag_name: v1.4.1-native
+          name: "Códigos LEGO PS3 — Android nativo 1.4.1"
           body: |
-            Versão Android nativa 1.4.0 com Kotlin e Jetpack Compose. Novo ícone oficial baseado na arte enviada: PS3 Fat, LEGO e textura de peças, em formatos quadrado, redondo e adaptativo para todas as densidades Android. Todas as janelas modais ignoram toques fora e o botão Voltar; somente o X interno fecha cada janela.
+            Versão Android nativa 1.4.1. Ícone PS3 Fat/LEGO corrigido com fonte 384x384:
+            margens internas nos ícones quadrado e redondo e área segura central de 64% no ícone adaptativo,
+            evitando corte da palavra PS3 pela máscara do launcher Android.
             Menu regional ampliado: 81 datas de lançamento documentadas em 8 países/regiões para os 19 jogos, com filtro por país/região, datas brasileiras, fontes por registro e distinção entre lançamentos digitais e físicos.
             A fonte Web/PWA original foi restaurada em reference/original-web-source e permanece fora do APK.
             Não usa WebView nem carrega a interface como site.
