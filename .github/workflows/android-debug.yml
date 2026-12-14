@@ -225,101 +225,23 @@ jobs:
             "https://upload.wikimedia.org/wikipedia/commons/d/d9/PlayStation_3_wordmark.png" \
             -o "$DEST/playstation_3_wordmark.png"
 
-          # Validate and sharpen the launcher artwork already stored in the app assets.
-          python3 - <<'PY'
-          from collections import deque
-          from pathlib import Path
-          from PIL import Image, ImageFilter
+          # Restore the combined PS3 + Xbox 360 + LEGO icon uploaded by the user.
+          # The original WebP is reconstructed from text chunks, preserving it in source control.
+          mkdir -p app/src/main/assets tools/new_launcher_icon
+          cat tools/new_launcher_icon/part-*.b64 | tr -d '\r\n ' | base64 --decode > app/src/main/assets/ps3_xbox_launcher_source.webp
+          echo "1b37b5cd064217da3a5139329705713796cd4251b399354b385291f83119f851  app/src/main/assets/ps3_xbox_launcher_source.webp" | sha256sum -c -
 
-          source_path = Path("app/src/main/assets/ps3_app_icon_source.webp")
-          with Image.open(source_path) as image:
-              image.verify()
-          with Image.open(source_path) as image:
-              if image.format != "WEBP" or image.width != image.height or image.width < 160:
-                  raise SystemExit(f"Invalid PS3 launcher source: {image.format} {image.size}")
-              source = image.convert("RGB")
-
-          # Remove only the connected white frame outside the rounded navy artwork.
-          # White details inside the LEGO logo and PS3 wordmark stay untouched.
-          width, height = source.size
-          pixels = source.load()
-          visited = bytearray(width * height)
-          queue = deque()
-          navy = (2, 6, 23)
-
-          def is_outer_white(pixel):
-              red, green, blue = pixel
-              return min(red, green, blue) >= 165 and max(pixel) - min(pixel) <= 100
-
-          for x in range(width):
-              for y in (0, height - 1):
-                  index = y * width + x
-                  if not visited[index] and is_outer_white(pixels[x, y]):
-                      visited[index] = 1
-                      queue.append((x, y))
-          for y in range(height):
-              for x in (0, width - 1):
-                  index = y * width + x
-                  if not visited[index] and is_outer_white(pixels[x, y]):
-                      visited[index] = 1
-                      queue.append((x, y))
-
-          while queue:
-              x, y = queue.popleft()
-              for nx, ny in ((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)):
-                  if 0 <= nx < width and 0 <= ny < height:
-                      index = ny * width + nx
-                      if not visited[index] and is_outer_white(pixels[nx, ny]):
-                          visited[index] = 1
-                          queue.append((nx, ny))
-
-          removed = 0
-          for y in range(height):
-              for x in range(width):
-                  if visited[y * width + x]:
-                      pixels[x, y] = navy
-                      removed += 1
-
-          if removed < 10:
-              # The source may already have been cleaned by a previous successful build.
-              corners = [pixels[0, 0], pixels[width - 1, 0],
-                         pixels[0, height - 1], pixels[width - 1, height - 1]]
-              navy_is_already_applied = all(
-                  max(abs(channel - expected) for channel, expected in zip(corner, navy)) <= 8
-                  for corner in corners
-              )
-              if not navy_is_already_applied:
-                  raise SystemExit(
-                      f"External frame not found and navy edges are not verified: {corners}"
-                  )
-              print("External white frame was already removed; verified navy artwork edges.")
-          else:
-              print(f"Removed {removed} connected external white-frame pixels; preserved inner white lettering and LEGO logo.")
-
-          # Enlarge with a high-quality filter and restore edge crispness for launcher-sized display.
-          source = source.resize((384, 384), Image.Resampling.LANCZOS)
-          source = source.filter(ImageFilter.UnsharpMask(radius=1.2, percent=135, threshold=2))
-          source.save(source_path, format="WEBP", quality=96, method=6)
-
-          with Image.open(source_path) as result:
-              result.verify()
-          with Image.open(source_path) as result:
-              if result.format != "WEBP" or result.size != (384, 384):
-                  raise SystemExit(f"Launcher source processing failed: {result.format} {result.size}")
-          print("Verified sharpened PS3 Fat launcher artwork at 384x384.")
-          PY
-          file "app/src/main/assets/ps3_app_icon_source.webp" | grep -qi 'Web/P'
-          file "app/src/main/assets/ps3_app_icon_source.webp" | grep -qi 'Web/P'
-
-          # Generate square, round and adaptive Android launcher artwork from the exact user image.
           python3 - <<'PY'
           from pathlib import Path
-          from PIL import Image, ImageDraw
+          from PIL import Image, ImageChops, ImageDraw
 
-          source_path = Path("app/src/main/assets/ps3_app_icon_source.webp")
-          source = Image.open(source_path).convert("RGB")
-          if source.size != (384, 384):
-              raise SystemExit(f"Unexpected launcher source dimensions: {source.size}")
+          source_path = Path("app/src/main/assets/ps3_xbox_launcher_source.webp")
+          with Image.open(source_path) as check:
+              check.verify()
+          with Image.open(source_path) as image:
+              if image.format != "WEBP" or image.size != (256, 256):
+                  raise SystemExit(f"Invalid combined PS3/Xbox icon: {image.format} {image.size}")
+              source = image.convert("RGBA")
 
           root = Path("app/src/main/res")
           legacy_sizes = {
@@ -341,34 +263,27 @@ jobs:
               directory = root / folder
               directory.mkdir(parents=True, exist_ok=True)
 
-              # Keep the full PS3 wordmark away from legacy round launcher masks.
-              legacy_canvas = Image.new("RGBA", (icon_size, icon_size), (2, 6, 23, 255))
-              legacy_side = int(icon_size * 0.80)
-              legacy_art = source.resize((legacy_side, legacy_side), Image.Resampling.LANCZOS).convert("RGBA")
-              legacy_offset = ((icon_size - legacy_side) // 2, (icon_size - legacy_side) // 2)
-              legacy_canvas.alpha_composite(legacy_art, legacy_offset)
-              legacy_canvas.save(directory / "ic_launcher.png", format="PNG", optimize=True)
+              square = source.resize((icon_size, icon_size), Image.Resampling.LANCZOS)
+              square.save(directory / "ic_launcher.png", format="PNG", optimize=True)
 
-              round_icon = legacy_canvas.copy()
+              round_icon = square.copy()
               circle_mask = Image.new("L", (icon_size, icon_size), 0)
               ImageDraw.Draw(circle_mask).ellipse((0, 0, icon_size - 1, icon_size - 1), fill=255)
-              round_icon.putalpha(circle_mask)
+              round_icon.putalpha(ImageChops.multiply(round_icon.getchannel("A"), circle_mask))
               round_icon.save(directory / "ic_launcher_round.png", format="PNG", optimize=True)
 
               adaptive_size = adaptive_sizes[folder]
-              background = Image.new("RGBA", (adaptive_size, adaptive_size), (2, 6, 23, 255))
+              background = Image.new("RGBA", (adaptive_size, adaptive_size), (0, 0, 0, 0))
               background.save(directory / "ic_launcher_background.png", format="PNG", optimize=True)
 
-              # Android launcher masks crop foreground edges. Keep the complete artwork,
-              # including the PS3 wordmark, inside a centered 64% mask-safe area.
+              # Keep the full artwork, including both console marks, inside Android's adaptive safe zone.
               foreground = Image.new("RGBA", (adaptive_size, adaptive_size), (0, 0, 0, 0))
-              safe_side = int(adaptive_size * 0.64)
-              safe_art = source.resize((safe_side, safe_side), Image.Resampling.LANCZOS).convert("RGBA")
-              safe_offset = ((adaptive_size - safe_side) // 2, (adaptive_size - safe_side) // 2)
-              foreground.alpha_composite(safe_art, safe_offset)
+              safe_side = round(adaptive_size * (2 / 3))
+              safe_art = source.resize((safe_side, safe_side), Image.Resampling.LANCZOS)
+              offset = ((adaptive_size - safe_side) // 2, (adaptive_size - safe_side) // 2)
+              foreground.alpha_composite(safe_art, offset)
               foreground.save(directory / "ic_launcher_foreground.png", format="PNG", optimize=True)
 
-              # Preserve the existing system-themed monochrome asset; the normal launcher uses the full artwork.
               for filename, expected_size in (
                   ("ic_launcher.png", icon_size),
                   ("ic_launcher_round.png", icon_size),
@@ -382,8 +297,22 @@ jobs:
                       if check.size != (expected_size, expected_size):
                           raise SystemExit(f"Wrong dimensions in {path}: {check.size}")
 
-          print("Verified square, round and adaptive PS3 Fat/LEGO icons at all five Android densities.")
+          adaptive_xml = """<?xml version="1.0" encoding="utf-8"?>
+          <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+              <background android:drawable="@android:color/transparent" />
+              <foreground android:drawable="@mipmap/ic_launcher_foreground" />
+          </adaptive-icon>
+          """
+          adaptive_dir = root / "mipmap-anydpi-v26"
+          adaptive_dir.mkdir(parents=True, exist_ok=True)
+          (adaptive_dir / "ic_launcher.xml").write_text(adaptive_xml, encoding="utf-8")
+          (adaptive_dir / "ic_launcher_round.xml").write_text(adaptive_xml, encoding="utf-8")
+
+          with Image.open(source_path) as check:
+              check.verify()
+          print("Verified combined PS3 + Xbox 360 + LEGO icon in square, round and adaptive formats at all five densities.")
           PY
+          file app/src/main/assets/ps3_xbox_launcher_source.webp | grep -qi 'Web/P'
 
           # Remove any obsolete partial source file left by the earlier icon experiment.
           rm -f "app/src/main/assets/ps3_app_icon_source.jpg"
@@ -402,7 +331,7 @@ jobs:
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "$DEST/lego_logo.png" "$DEST/playstation_3_logo.png" "$DEST/playstation_3_wordmark.png" "$DEST/ps3_superslim_console.jpg" "$DEST/ps3_fat_prepared.webp" "$DEST/red_power_brick.webp" app/src/main/res/drawable-nodpi/code_input_guide.webp app/src/main/assets/ps3_app_icon_source.webp app/src/main/res/mipmap-*
+          git add "$DEST/lego_logo.png" "$DEST/playstation_3_logo.png" "$DEST/playstation_3_wordmark.png" "$DEST/ps3_superslim_console.jpg" "$DEST/ps3_fat_prepared.webp" "$DEST/red_power_brick.webp" app/src/main/res/drawable-nodpi/code_input_guide.webp app/src/main/assets/ps3_app_icon_source.webp app/src/main/assets/ps3_xbox_launcher_source.webp app/src/main/res/mipmap-* tools/new_launcher_icon/part-*.b64
           if ! git diff --cached --quiet; then
             git commit -m "Add offline LEGO and PlayStation 3 image resources [skip ci]"
             git fetch origin "${GITHUB_REF_NAME}"
@@ -423,7 +352,7 @@ jobs:
           unzip -Z1 "$APK" | grep -q "mipmap-xxxhdpi-v4/ic_launcher.png"
           unzip -Z1 "$APK" | grep -q "mipmap-xxxhdpi-v4/ic_launcher_round.png"
           unzip -Z1 "$APK" | grep -q "mipmap-xxxhdpi-v4/ic_launcher_foreground.png"
-          unzip -Z1 "$APK" | grep -q "assets/ps3_app_icon_source.webp"
+          unzip -Z1 "$APK" | grep -q "assets/ps3_xbox_launcher_source.webp"
            unzip -Z1 "$APK" | grep -q "ps3_fat_prepared"
            unzip -Z1 "$APK" | grep -q "xbox_360_console"
 
@@ -445,7 +374,7 @@ jobs:
       - name: Upload native debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: LEGO-PS3-native-compose-debug-apk-v1.4.5
+          name: LEGO-PS3-native-compose-debug-apk-v1.4.6
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
@@ -453,15 +382,14 @@ jobs:
       - name: Publish native APK in Versions
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.4.5-native
-          name: "Códigos LEGO PS3 — Android nativo 1.4.5"
+          tag_name: v1.4.6-native
+          name: "Códigos LEGO PS3 — Android nativo 1.4.6"
           body: |
-            Versão Android nativa 1.4.5 — primeira interface visual Xbox 360:
-            - Seletor deslizável Xbox 360 / PS3 no cabeçalho; Xbox 360 é a interface inicial padrão.
-            - Durante o arrasto do seletor, dois pontos indicadores aparecem e desaparecem após a seleção.
-            - Interface Xbox com paleta verde, título LEGO + Xbox 360 e a imagem do console enviada.
-            - Interface PlayStation 3 original continua selecionável pela mesma barrinha.
-            Esta etapa altera apenas a interface. Os códigos e os dados cadastrados continuam sendo a base PS3; não são apresentados como códigos Xbox verificados.
+            Versão Android nativa 1.4.6 — novo ícone combinado PS3 + Xbox 360 + LEGO:
+            - Ícone quadrado, redondo e adaptativo baseado no pacote enviado, gerado nas cinco densidades Android.
+            - O ícone contém as identidades visuais PS3, Xbox 360 e LEGO.
+            - A interface PlayStation 3 permanece selecionada por padrão e como primeira opção; Xbox 360 continua disponível como segunda interface.
+            Os códigos continuam cadastrados como dados PS3; não são apresentados como códigos Xbox verificados.
             Os 19 jogos, registros offline, pesquisa, Save Code, guias e demais recursos foram preservados.
           files: app/build/outputs/apk/debug/app-debug.apk
           draft: false
