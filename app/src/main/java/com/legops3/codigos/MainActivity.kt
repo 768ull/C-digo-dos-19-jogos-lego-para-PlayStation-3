@@ -939,13 +939,13 @@ fun LegoCodesApp(
     val prefs = remember { context.getSharedPreferences("lego_ps3_native_prefs", Context.MODE_PRIVATE) }
     val scope = rememberCoroutineScope()
 
-    val platformBackground = if (isXbox360Ui) Color(0xFF031009) else platformBackground
-    val platformSurface = if (isXbox360Ui) Color(0xFF0B1D10) else platformSurface
-    val platformCard = if (isXbox360Ui) Color(0xFF102719) else platformCard
-    val platformBorder = if (isXbox360Ui) Color(0xFF28633A) else platformBorder
-    val platformAccent = if (isXbox360Ui) Color(0xFF42D15D) else platformAccent
-    val platformAccentBright = if (isXbox360Ui) Color(0xFF8BF0A5) else platformAccentBright
-    val platformLink = if (isXbox360Ui) Color(0xFF86EFAC) else platformLink
+    val platformBackground = if (isXbox360Ui) Color(0xFF031009) else Color(0xFF020617)
+    val platformSurface = if (isXbox360Ui) Color(0xFF0B1D10) else Color(0xFF0F172A)
+    val platformCard = if (isXbox360Ui) Color(0xFF102719) else Color(0xFF111C30)
+    val platformBorder = if (isXbox360Ui) Color(0xFF28633A) else Color(0xFF334155)
+    val platformAccent = if (isXbox360Ui) Color(0xFF42D15D) else Color(0xFFFBBF24)
+    val platformAccentBright = if (isXbox360Ui) Color(0xFF8BF0A5) else Color(0xFFFCD34D)
+    val platformLink = if (isXbox360Ui) Color(0xFF86EFAC) else Color(0xFF93C5FD)
 
     var selectedGameId by remember {
         mutableStateOf(prefs.getString("selectedGameId", games.firstOrNull()?.id ?: "all") ?: "all")
