@@ -109,13 +109,21 @@ jobs:
           APK="app/build/outputs/apk/debug/app-debug.apk"
           unzip -l "$APK" | grep -q "classes.dex"
           unzip -l "$APK" | grep -q "assets/games_data.json"
-          unzip -l "$APK" | grep -q "code_input_guide.webp"
-          unzip -l "$APK" | grep -q "red_power_brick.webp"
-          unzip -p "$APK" "$(unzip -Z1 "$APK" | grep 'code_input_guide.webp          if unzip -l "$APK" | grep -q "assets/www/index.html"; then
+
+          APK_ENTRIES="$(unzip -Z1 "$APK")"
+          CODE_IMAGE_PATH="$(printf '%s\n' "$APK_ENTRIES" | grep -E '(^|/)code_input_guide\.webp$' | head -n 1)"
+          BRICK_IMAGE_PATH="$(printf '%s\n' "$APK_ENTRIES" | grep -E '(^|/)red_power_brick\.webp$' | head -n 1)"
+          test -n "$CODE_IMAGE_PATH"
+          test -n "$BRICK_IMAGE_PATH"
+
+          unzip -p "$APK" "$CODE_IMAGE_PATH" | file - | grep -qi 'Web/P'
+          unzip -p "$APK" "$BRICK_IMAGE_PATH" | file - | grep -qi 'Web/P'
+
+          if printf '%s\n' "$APK_ENTRIES" | grep -q "assets/www/index.html"; then
             echo "Unexpected WebView/PWA web bundle found in native APK"
             exit 1
           fi
-          echo "Verified: native DEX, offline data, both guide images and no WebView/PWA bundle."
+          echo "Verified: native DEX, offline data, valid WebP guide images and no WebView/PWA bundle."
 
       - name: Upload native debug APK
         uses: actions/upload-artifact@v4
