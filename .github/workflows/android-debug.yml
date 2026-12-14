@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   build:
-    name: Build original Android debug APK
+    name: Build full Web-source debug APK
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -27,42 +27,51 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Set up Gradle 8.7
+      - name: Set up Gradle 8.9
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: "8.7"
+          gradle-version: "8.9"
 
-      - name: Set up Android SDK 34
+      - name: Set up Android SDK 35
         uses: android-actions/setup-android@v4
         with:
-          packages: 'platform-tools platforms;android-34 build-tools;34.0.0'
+          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
           accept-android-sdk-licenses: true
 
-      - name: Verify Android SDK 34
+      - name: Verify Android SDK 35
         run: |
-          test -d "$ANDROID_HOME/platforms/android-34"
-          test -d "$ANDROID_HOME/build-tools/34.0.0"
+          test -d "$ANDROID_HOME/platforms/android-35"
+          test -d "$ANDROID_HOME/build-tools/35.0.0"
 
-      - name: Build debug APK
+      - name: Build full-source debug APK
         run: gradle --no-daemon :app:assembleDebug
 
-      - name: Upload original debug APK
+      - name: Verify original Web/PWA resources are inside APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK="app/build/outputs/apk/debug/app-debug.apk"
+          for asset in             assets/www/index.html             assets/www/css/styles.css             assets/www/js/app.js             assets/www/manifest.json             assets/www/sw.js             assets/www/icons/icon-192.png             assets/www/icons/icon-512.png; do
+            unzip -l "$APK" "$asset" | grep -q "$asset"
+          done
+
+      - name: Upload full-source debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: LEGO-PS3-original-debug-apk
+          name: LEGO-PS3-web-source-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
 
-      - name: Publish APK in GitHub Releases (Versions)
+      - name: Publish full-source APK in Versions
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.0-test
-          name: "Códigos LEGO PS3 — APK de teste original"
+          tag_name: v1.1.0-test
+          name: "Códigos LEGO PS3 — Projeto-fonte completo"
           body: |
-            APK de teste compilado a partir do projeto Android nativo fornecido no repositório.
-            Inclui o código original, os 19 jogos, a base offline de códigos, o tema e os ícones originais.
+            APK Android empacotando o HTML, CSS, JavaScript, Service Worker,
+            manifesto e ícones do projeto-fonte Web/PWA original.
+            A interface e as interações são carregadas localmente de dentro do APK.
           files: app/build/outputs/apk/debug/app-debug.apk
-          overwrite_files: true
           draft: false
           prerelease: false
