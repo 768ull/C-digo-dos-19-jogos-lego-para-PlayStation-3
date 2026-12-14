@@ -195,9 +195,20 @@ jobs:
                       removed += 1
 
           if removed < 10:
-              raise SystemExit("The external white frame was not detected; refusing to publish an unchanged icon.")
-
-          print(f"Removed {removed} connected external white-frame pixels; preserved inner white lettering and LEGO logo.")
+              # The source may already have been cleaned by a previous successful build.
+              corners = [pixels[0, 0], pixels[width - 1, 0],
+                         pixels[0, height - 1], pixels[width - 1, height - 1]]
+              navy_is_already_applied = all(
+                  max(abs(channel - expected) for channel, expected in zip(corner, navy)) <= 8
+                  for corner in corners
+              )
+              if not navy_is_already_applied:
+                  raise SystemExit(
+                      f"External frame not found and navy edges are not verified: {corners}"
+                  )
+              print("External white frame was already removed; verified navy artwork edges.")
+          else:
+              print(f"Removed {removed} connected external white-frame pixels; preserved inner white lettering and LEGO logo.")
 
           # Enlarge with a high-quality filter and restore edge crispness for launcher-sized display.
           source = source.resize((384, 384), Image.Resampling.LANCZOS)
