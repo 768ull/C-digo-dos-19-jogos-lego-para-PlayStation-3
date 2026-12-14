@@ -65,16 +65,76 @@ jobs:
             "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Sony-PlayStation-PS3-SuperSlim-Console-FL.jpg/1280px-Sony-PlayStation-PS3-SuperSlim-Console-FL.jpg" \
             -o "$DEST/ps3_superslim_console.jpg"
 
-          # Generated six-character code-entry mockup is already in the repository.
-          # The red Power Brick image is a community-wiki game asset (CC BY-SA).
+          # The red Power Brick community-wiki image is recolored to the app's navy background.
+          # Only the connected near-white backdrop is replaced; the red LEGO brick is preserved.
           if ! curl -fL --retry 3 --retry-all-errors --connect-timeout 20 \
             "https://vignette.wikia.nocookie.net/legogames/images/1/15/Red_brick.jpeg/revision/latest?cb=20200606034628" \
-            -o "$DEST/red_power_brick.webp"; then
+            -o "$DEST/red_power_brick_source.webp"; then
             curl -fL --retry 3 --retry-all-errors --connect-timeout 20 \
               "https://static.wikia.nocookie.net/legogames/images/1/15/Red_brick.jpeg/revision/latest?cb=20200606034628" \
-              -o "$DEST/red_power_brick.webp"
+              -o "$DEST/red_power_brick_source.webp"
           fi
 
+          python3 -m pip install --quiet Pillow
+          python3 - <<'PY'
+          from collections import deque
+          from PIL import Image
+
+          source = "app/src/main/res/drawable-nodpi/red_power_brick_source.webp"
+          target = "app/src/main/res/drawable-nodpi/red_power_brick.webp"
+          app_navy = (15, 23, 42)  # #0F172A, same navy used by the app cards
+
+          image = Image.open(source).convert("RGB")
+          width, height = image.size
+          pixels = image.load()
+          visited = bytearray(width * height)
+          queue = deque()
+
+          def is_backdrop(pixel):
+              red, green, blue = pixel
+              return min(red, green, blue) >= 165 and max(pixel) - min(pixel) <= 100
+
+          # Seed the flood fill from all four image borders.
+          for x in range(width):
+              for y in (0, height - 1):
+                  index = y * width + x
+                  if not visited[index] and is_backdrop(pixels[x, y]):
+                      visited[index] = 1
+                      queue.append((x, y))
+          for y in range(height):
+              for x in (0, width - 1):
+                  index = y * width + x
+                  if not visited[index] and is_backdrop(pixels[x, y]):
+                      visited[index] = 1
+                      queue.append((x, y))
+
+          # Follow only connected near-white pixels, preserving highlights inside the brick.
+          while queue:
+              x, y = queue.popleft()
+              for nx, ny in ((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)):
+                  if 0 <= nx < width and 0 <= ny < height:
+                      index = ny * width + nx
+                      if not visited[index] and is_backdrop(pixels[nx, ny]):
+                          visited[index] = 1
+                          queue.append((nx, ny))
+
+          replaced = 0
+          for y in range(height):
+              for x in range(width):
+                  if visited[y * width + x]:
+                      pixels[x, y] = app_navy
+                      replaced += 1
+
+          image.save(target, format="WEBP", quality=96, method=6)
+          check = Image.open(target).convert("RGB")
+          corners = [check.getpixel((0, 0)), check.getpixel((width - 1, 0)),
+                     check.getpixel((0, height - 1)), check.getpixel((width - 1, height - 1))]
+          if not all(max(abs(channel - expected) for channel, expected in zip(corner, app_navy)) <= 3
+                     for corner in corners):
+              raise SystemExit(f"Background verification failed: {corners}")
+          print(f"Replaced {replaced} connected background pixels with app navy #0F172A; preserved brick artwork.")
+          PY
+          rm -f "$DEST/red_power_brick_source.webp"
           curl -fL --retry 3 --retry-all-errors --connect-timeout 20 \
             "https://upload.wikimedia.org/wikipedia/commons/d/d9/PlayStation_3_wordmark.png" \
             -o "$DEST/playstation_3_wordmark.png"
@@ -128,7 +188,7 @@ jobs:
       - name: Upload native debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: LEGO-PS3-native-compose-debug-apk-v1.2.8
+          name: LEGO-PS3-native-compose-debug-apk-v1.2.9
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
@@ -136,10 +196,10 @@ jobs:
       - name: Publish native APK in Versions
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.2.8-native
-          name: "Códigos LEGO PS3 — Android nativo 1.2.8"
+          tag_name: v1.2.9-native
+          name: "Códigos LEGO PS3 — Android nativo 1.2.9"
           body: |
-            Versão Android nativa 1.2.8 com Kotlin e Jetpack Compose.
+            Versão Android nativa 1.2.9 com Kotlin e Jetpack Compose.
             A fonte Web/PWA original foi restaurada em reference/original-web-source e permanece fora do APK.
             Não usa WebView nem carrega a interface como site.
             Inclui dados offline dos 19 jogos e as capas nativas carregadas
