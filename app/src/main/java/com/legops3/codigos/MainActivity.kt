@@ -129,7 +129,7 @@ private val GAME_GUIDE_ENTRIES = listOf(
         "https://cheatarcade.com/lego-batman-the-videogame-cheats",
         "Red Power Bricks", "Fases",
         "Há um Power Brick escondido em cada fase. Nas fases dos heróis, alguns liberam melhorias de traje; nas fases dos vilões, liberam extras. Procure durante a fase e use os extras no hub.",
-        "https://legogames.fandom.com/wiki/Power_Brick"
+        "https://www.videogamesblogger.com/2012/11/17/lego-lord-of-the-rings-red-bricks-locations-guide.htm"
     ),
     GameGuideEntry(
         "lego-rock-band", "LEGO Rock Band",
@@ -149,7 +149,7 @@ private val GAME_GUIDE_ENTRIES = listOf(
         "https://gamefaqs.gamespot.com/ps3/960443-lego-indiana-jones-2-the-adventure-continues/cheats",
         "Tijolos coloridos (vermelhos, verdes e azuis)", "Mundo aberto / hubs",
         "Os tijolos estão distribuídos pelos seis mapas-hub das aventuras. Cada mapa tem conjuntos de tijolos vermelhos, verdes e azuis; explore os ambientes e complete os desafios locais para recolhê-los.",
-        "https://legogames.fandom.com/wiki/Power_Brick"
+        "https://www.ps4trophiesgaming.com/video/lego-the-hobbit-all-32-red-bricks-locations-x2-x4-x6-x8-x10-studs-invincibility-more/"
     ),
     GameGuideEntry(
         "lego-hp-1-4", "LEGO Harry Potter: Years 1–4",
@@ -159,7 +159,7 @@ private val GAME_GUIDE_ENTRIES = listOf(
         "https://cheatarcade.com/lego-harry-potter-years-1-4-cheats",
         "Pacotes / Red Bricks", "Hogwarts e áreas de exploração",
         "Os pacotes vermelhos ficam escondidos em salas e áreas de Hogwarts, não nas fases lineares. Pegue cada pacote, entregue-o à coruja no poleiro indicado e depois compre o extra em Eeylops Owl Emporium.",
-        "https://legogames.fandom.com/wiki/Power_Brick"
+        "https://www.truetrophies.com/game/LEGO-Dimensions/walkthrough/3"
     ),
     GameGuideEntry(
         "lsw-3", "LEGO Star Wars III: The Clone Wars",
@@ -173,12 +173,12 @@ private val GAME_GUIDE_ENTRIES = listOf(
     ),
     GameGuideEntry(
         "lego-potc", "LEGO Pirates of the Caribbean: The Video Game",
-        "Na página específica de PlayStation 3 do GameFAQs, a seção de códigos aparece como Cheat Mode/Unlock no menu inicial. Em outros guias, o mesmo campo é descrito como Options > Codes ou Extras > Enter Code; procure a opção Unlock/Codes no menu inicial da sua edição.",
+        "No PS3, o GameFAQs lista a opção Cheat Mode/Unlock no menu inicial. Outros guias descrevem a mesma entrada como Options > Codes; se o menu da sua edição for diferente, procure Unlock/Codes no menu principal.",
         "6 caracteres",
         "Códigos de personagens não liberam Red Hats; os chapéus são coletáveis separados no porto.",
-        "https://gamefaqs.gamespot.com/ps3/612245-lego-pirates-of-the-caribbean-the-video-game/faqs/62361",
+        "https://gamefaqs.gamespot.com/ps3/612245-lego-pirates-of-the-caribbean-the-video-game/cheats",
         "Red Hats (chapéus vermelhos)", "Porto / mundo aberto",
-        "Os 20 Red Hats ficam escondidos pelo Port/Hub. Explore as áreas à esquerda, à direita e a entrada do porto; encontre e compre cada chapéu para ativar o extra.",
+        "Os 20 Red Hats ficam escondidos no Port/Hub, fora das fases principais. O guia externo organiza cada chapéu por área do porto; encontre-os e compre-os para ativar os extras.",
         "https://www.playstationtrophies.org/game/lego-pirates-of-the-caribbean/guide/"
     ),
     GameGuideEntry(
@@ -188,8 +188,8 @@ private val GAME_GUIDE_ENTRIES = listOf(
         "A placa Jack-in-the-box na Weasleys' Wizard Wheezes, em Diagon Alley, aparece em um procedimento específico de suporte para recuperar um colecionável/100%; não substitui o menu normal de códigos.",
         "https://cheatarcade.com/lego-harry-potter-years-5-7-cheats",
         "Red Bricks", "Hogwarts, Hogsmeade e áreas de exploração",
-        "Os tijolos ficam em pontos escondidos do mundo explorável: pátios e salas de Hogwarts, Hogsmeade, Plataforma 9¾, Londres e áreas próximas. A lista completa por local está no guia externo.",
-        "https://www.gamesradar.com/lego-harry-potter-years-5-7-red-brick-collectibles-guide/"
+        "São 20 Red Bricks no mundo explorável de Hogwarts e áreas próximas (Hogsmeade, King's Cross, Londres e arredores); nenhum fica nas fases lineares. Quatro extras estão disponíveis desde o início. O guia externo mostra cada localização.",
+        "https://www.supercheats.com/guides/lego-harry-potter-years-5-7/red-bricks"
     ),
     GameGuideEntry(
         "lego-batman-2", "LEGO Batman 2: DC Super Heroes",
@@ -198,8 +198,8 @@ private val GAME_GUIDE_ENTRIES = listOf(
         "Não siga instruções de DS/PS Vita que mandam usar o Batcomputador: a rota de PS3 é Pause > Extras.",
         "https://www.supercheats.com/playstation3/legobatman2dcsuperheroes.htm",
         "Red Power Bricks", "Mundo aberto de Gotham City",
-        "Os 20 tijolos ficam espalhados pelos setores de Gotham City (Norte, Central e Sul). Alguns exigem personagens específicos, desafios de veículos ou painéis de habilidade; não ficam escondidos nas fases principais.",
-        "https://www.youtube.com/watch?v=I2kUN1AXQME"
+        "O jogo tem 20 extras chamados Red Bricks: 15 podem ser liberados por códigos em Extras; 5 são coletáveis no mundo aberto de Gotham City. Eles ficam na Batcaverna, Amusement Mile, Metro Central, Arkham Asylum e Wayne Tower e podem exigir personagens específicos.",
+        "https://legobatmanwiki.com/lego-batman-2/"
     ),
     GameGuideEntry(
         "lego-lotr", "LEGO The Lord of the Rings",
@@ -208,7 +208,7 @@ private val GAME_GUIDE_ENTRIES = listOf(
         "A opção de códigos fica dentro de Extras no menu de pausa.",
         "https://steamcommunity.com/sharedfiles/filedetails/?id=121750747",
         "Red Power Bricks", "Misto: regiões de Middle-earth e áreas de história",
-        "Os tijolos estão espalhados por regiões exploráveis como Hobbiton, Bree, Rivendell e Lothlórien, além de locais associados à jornada. O guia da Power Brick Wiki organiza cada recompensa por região/fase.",
+        "Os 20 Red Bricks ficam no mundo aberto de Middle-earth, não nas fases. Alguns aparecem em regiões como Edoras, Rivendell, Bree, Lothlórien e Weathertop; outros são recompensa de Fetch Quests (missões secundárias) ou exigem habilidades de personagens.",
         "https://legogames.fandom.com/wiki/Power_Brick"
     ),
     GameGuideEntry(
@@ -218,8 +218,8 @@ private val GAME_GUIDE_ENTRIES = listOf(
         "As duas rotas são válidas: menu de pausa ou sala do Deadpool no Helicarrier.",
         "https://cheatarcade.com/lego-marvel-super-heroes-cheats",
         "Deadpool Bricks", "Missões secundárias e fases específicas",
-        "Os Deadpool Bricks são ganhos ao concluir tarefas e encontrar itens pedidos por Deadpool em missões especiais/áreas de Manhattan e em fases específicas. Depois, use a sala do Deadpool no Helicarrier para comprar os extras.",
-        "https://www.distractify.com/p/how-to-unlock-deadpool-in-lego-marvel-super-heroes"
+        "Existem 11 Deadpool Bricks, um em cada uma das 11 missões bônus/secretas que se abrem no mapa de Manhattan depois da história. Muitos só podem ser coletados em Free Play. Depois, volte à sala de Deadpool no Helicarrier para comprá-los.",
+        "https://www.gamepressure.com/legomarvelsuperheroes/deadpool-bonus-missions-walkthrough/z45ae9"
     ),
     GameGuideEntry(
         "lego-movie", "The LEGO Movie Videogame",
@@ -238,7 +238,7 @@ private val GAME_GUIDE_ENTRIES = listOf(
         "O FAQ da Feral confirma a rota Pause > Extras > Enter Code.",
         "https://www.feralinteractive.com/en/faqs/legohobbit/latest/steam/",
         "Red Power Bricks", "Regiões exploráveis da Terra-média",
-        "Os tijolos são distribuídos por regiões como Hobbiton, Bree, Rivendell, Erebor, Mirkwood e outras áreas exploráveis. A página Power Brick lista as recompensas por região.",
+        "São 32 Red Bricks nas regiões exploráveis da Terra-média (Hobbiton, Bree, Erebor, Lake-town, Mirkwood, Rivendell, High Fells e outras). Alguns só aparecem depois de missões secundárias ou de obter itens/armas de Mithril; o guia lista os 32 locais.",
         "https://legogames.fandom.com/wiki/Power_Brick"
     ),
     GameGuideEntry(
@@ -248,8 +248,8 @@ private val GAME_GUIDE_ENTRIES = listOf(
         "Use o menu de pausa como rota mais direta; a sala de troféus é uma alternativa dentro dos hubs.",
         "https://legobatmanwiki.com/lego-batman-3/cheat-codes/",
         "Red Power Bricks", "Fases + salas de troféus",
-        "A maior parte dos 16 tijolos é encontrada em fases no modo Free Play. Quatro extras também podem ser comprados nas salas de troféus da Batcaverna/Watchtower.",
-        "https://www.playstationtrophies.org/game/lego-batman-3-beyond-gotham/guide/"
+        "São 20 no total: 16 ficam escondidos nas 16 fases (incluindo o nível bônus) e podem ser encontrados em Free Play; os outros quatro são comprados nas salas de troféus da Batcaverna e da Watchtower.",
+        "https://www.xboxachievements.com/game/lego-batman-3-beyond-gotham-xbox-one/guide/"
     ),
     GameGuideEntry(
         "lego-jw", "LEGO Jurassic World",
@@ -279,7 +279,7 @@ private val GAME_GUIDE_ENTRIES = listOf(
         "https://cheatarcade.com/lego-marvels-avengers-cheats",
         "Red Bricks", "Fases + pedidos do Collector",
         "Há 18 Red Bricks: 15 são obtidos nas fases principais em Free Play, localizando o Collector, recuperando o item que ele pede e entregando-o; 3 ficam disponíveis imediatamente na sala do Collector no Helicarrier. Depois compre os extras nessa sala.",
-        "https://steamcommunity.com/sharedfiles/filedetails/?id=837235091"
+        "https://www.xboxachievements.com/game/lego-marvels-avengers/guide/"
     ),
     GameGuideEntry(
         "lego-sw-tfa", "LEGO Star Wars: The Force Awakens",
@@ -452,7 +452,7 @@ private fun GameGuideDialog(
                                         lineHeight = 16.sp
                                     )
                                     Text(
-                                        "Imagem: LEGO Games Wiki / Fandom, CC BY-SA. Ver a página e atribuição ↗",
+                                        "Imagem de referência: LEGO Games Wiki / Fandom. Arte e marcas pertencem aos seus titulares; ver a página original ↗",
                                         color = Color(0xFF93C5FD),
                                         fontSize = 10.sp,
                                         modifier = Modifier.clickable { uriHandler.openUri("https://legogames.fandom.com/wiki/Power_Brick") }
