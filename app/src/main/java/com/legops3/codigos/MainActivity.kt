@@ -652,48 +652,104 @@ private fun Ps3ConsoleArtwork(modifier: Modifier = Modifier) {
         var queueStart = 0
         var queueEnd = 0
 
-        fun isWhiteBackdrop(pixel: Int): Boolean {
+        val cornerIndices = intArrayOf(0, width - 1, (height - 1) * width, pixels.lastIndex)
+        val cornerColors = cornerIndices.map { pixels[it] }
+        val alreadyTransparent = cornerColors.all { android.graphics.Color.alpha(it) == 0 }
+        val averageRed = cornerColors.map { android.graphics.Color.red(it) }.average().toInt()
+        val averageGreen = cornerColors.map { android.graphics.Color.green(it) }.average().toInt()
+        val averageBlue = cornerColors.map { android.graphics.Color.blue(it) }.average().toInt()
+        val lightBackdrop = minOf(averageRed, averageGreen, averageBlue) >= 150
+
+        fun isBackdrop(pixel: Int): Boolean {
+            if (android.graphics.Color.alpha(pixel) == 0) return true
             val red = android.graphics.Color.red(pixel)
             val green = android.graphics.Color.green(pixel)
             val blue = android.graphics.Color.blue(pixel)
-            val brightest = maxOf(red, green, blue)
-            val darkest = minOf(red, green, blue)
-            return darkest >= 218 && brightest - darkest <= 32
-        }
 
-        fun enqueueIfBackdrop(index: Int) {
-            if (!backgroundMask[index] && isWhiteBackdrop(pixels[index])) {
-                backgroundMask[index] = true
-                queue[queueEnd++] = index
+            return if (lightBackdrop) {
+                val brightest = maxOf(red, green, blue)
+                val darkest = minOf(red, green, blue)
+                darkest >= 150 && brightest - darkest <= 100
+            } else {
+                // A imagem anterior tinha um retângulo azul próprio. Remove somente
+                // a cor uniforme que toca as bordas, sem apagar o console preto.
+                maxOf(
+                    kotlin.math.abs(red - averageRed),
+                    kotlin.math.abs(green - averageGreen),
+                    kotlin.math.abs(blue - averageBlue)
+                ) <= 22
             }
         }
 
-        // Começa pelas bordas e percorre somente o fundo branco conectado.
-        for (x in 0 until width) {
-            enqueueIfBackdrop(x)
-            enqueueIfBackdrop((height - 1) * width + x)
-        }
-        for (y in 0 until height) {
-            enqueueIfBackdrop(y * width)
-            enqueueIfBackdrop(y * width + width - 1)
+        if (!alreadyTransparent) {
+            fun enqueueIfBackdrop(index: Int) {
+                if (!backgroundMask[index] && isBackdrop(pixels[index])) {
+                    backgroundMask[index] = true
+                    queue[queueEnd++] = index
+                }
+            }
+
+            for (x in 0 until width) {
+                enqueueIfBackdrop(x)
+                enqueueIfBackdrop((height - 1) * width + x)
+            }
+            for (y in 0 until height) {
+                enqueueIfBackdrop(y * width)
+                enqueueIfBackdrop(y * width + width - 1)
+            }
+
+            while (queueStart < queueEnd) {
+                val index = queue[queueStart++]
+                val x = index % width
+                val y = index / width
+                if (x > 0) enqueueIfBackdrop(index - 1)
+                if (x < width - 1) enqueueIfBackdrop(index + 1)
+                if (y > 0) enqueueIfBackdrop(index - width)
+                if (y < height - 1) enqueueIfBackdrop(index + width)
+            }
         }
 
-        while (queueStart < queueEnd) {
-            val index = queue[queueStart++]
-            val x = index % width
-            val y = index / width
-            if (x > 0) enqueueIfBackdrop(index - 1)
-            if (x < width - 1) enqueueIfBackdrop(index + 1)
-            if (y > 0) enqueueIfBackdrop(index - width)
-            if (y < height - 1) enqueueIfBackdrop(index + width)
-        }
-
-        val appBlue = android.graphics.Color.rgb(2, 6, 23)
+        var left = width
+        var top = height
+        var right = -1
+        var bottom = -1
         for (index in pixels.indices) {
-            if (backgroundMask[index]) pixels[index] = appBlue
+            if (backgroundMask[index]) {
+                pixels[index] = 0x00000000
+            } else if (android.graphics.Color.alpha(pixels[index]) > 12) {
+                val x = index % width
+                val y = index / width
+                left = minOf(left, x)
+                top = minOf(top, y)
+                right = maxOf(right, x)
+                bottom = maxOf(bottom, y)
+            }
         }
-        bitmap.setPixels(pixels, 0, width, 0, 0, width, height)
-        bitmap.asImageBitmap()
+
+        if (right < left || bottom < top) {
+            bitmap.asImageBitmap()
+        } else {
+            // Recorta o espaço vazio da foto e cria uma tela panorâmica transparente.
+            // A transparência deixa aparecer o mesmo azul exato do painel do aplicativo.
+            val cropWidth = right - left + 1
+            val cropHeight = bottom - top + 1
+            val paddingY = (cropHeight * 0.035f).toInt().coerceAtLeast(8)
+            val outputHeight = cropHeight + paddingY * 2
+            val outputWidth = (outputHeight * 2.3f).toInt().coerceAtLeast(cropWidth)
+            val paddingX = (outputWidth - cropWidth) / 2
+            val outputPixels = IntArray(outputWidth * outputHeight)
+
+            for (y in 0 until cropHeight) {
+                val sourceOffset = (top + y) * width + left
+                val targetOffset = (paddingY + y) * outputWidth + paddingX
+                System.arraycopy(pixels, sourceOffset, outputPixels, targetOffset, cropWidth)
+            }
+
+            val output = Bitmap.createBitmap(outputWidth, outputHeight, Bitmap.Config.ARGB_8888)
+            output.setPixels(outputPixels, 0, outputWidth, 0, 0, outputWidth, outputHeight)
+            bitmap.recycle()
+            output.asImageBitmap()
+        }
     }
 
     Image(
@@ -1311,7 +1367,7 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
                                 Ps3ConsoleArtwork(
                                     modifier = Modifier
                                         .fillMaxWidth()
-                                        .height(132.dp)
+                                        .height(156.dp)
                                         .padding(6.dp)
                                 )
                             }
