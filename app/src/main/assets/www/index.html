@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Códigos LEGO PS3 — Guia Completo dos 19 Jogos</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-30 bg-slate-900/95 backdrop-blur border-b border-slate-800 lego-studs">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <button id="mobileMenuBtn" type="button" class="lg:hidden inline-flex items-center justify-center p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-400 border border-slate-700" aria-label="Abrir menu de jogos">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-10 h-10 rounded-md overflow-hidden shadow-md shadow-red-600/30 shrink-0 border border-red-400/30" aria-label="Logo oficial LEGO">
+            <svg viewBox="0 0 100 100" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="LEGO">
+              <rect width="100" height="100" fill="#D01012"/>
+              <g transform="translate(50,50)">
+                <text x="0" y="11" text-anchor="middle" font-family="'Arial Black', 'Inter', Impact, sans-serif" font-weight="900" font-size="31" letter-spacing="-0.5" fill="none" stroke="#FFCF00" stroke-width="10" stroke-linejoin="round">LEGO</text>
+                <text x="0" y="11" text-anchor="middle" font-family="'Arial Black', 'Inter', Impact, sans-serif" font-weight="900" font-size="31" letter-spacing="-0.5" fill="none" stroke="#000000" stroke-width="5" stroke-linejoin="round">LEGO</text>
+                <text x="0" y="11" text-anchor="middle" font-family="'Arial Black', 'Inter', Impact, sans-serif" font-weight="900" font-size="31" letter-spacing="-0.5" fill="#FFFFFF">LEGO</text>
+              </g>
+            </svg>
+          </div>
+          <div class="flex items-center px-1.5 sm:px-2 py-1 rounded-md bg-slate-800/90 border border-slate-700/80 shrink-0 select-none pointer-events-none" aria-label="Logo oficial PlayStation 3">
+            <img src="https://logos-world.net/wp-content/uploads/2023/03/PS3-Logo.png" alt="PlayStation 3" draggable="false" referrerpolicy="no-referrer" onerror="this.parentElement.style.display='none'" class="h-5 sm:h-7 w-auto object-contain brightness-0 invert pointer-events-none select-none" />
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white truncate">Códigos LEGO — PlayStation 3</h1>
+            <p class="text-xs text-slate-400 truncate">Todos os 19 jogos • Categorias separadas • Descrições completas</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5 text-xs shrink-0">
+        <div class="flex items-center justify-center shrink-0 select-none pointer-events-none" title="Console PlayStation 3">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/9/91/Ps3-fat-console.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original" alt="Console PlayStation 3 recortado" draggable="false" referrerpolicy="no-referrer" onerror="this.parentElement.style.display='none'" class="h-9 sm:h-11 w-auto object-contain drop-shadow-[0_2px_6px_rgba(0,0,0,0.85)] pointer-events-none select-none" />
+        </div>
+        <span class="hidden sm:inline-flex px-2.5 py-1 rounded-full bg-slate-800 border border-slate-700 text-slate-300 font-medium" id="globalStatsBadge">19 jogos</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="mobileBackdrop" class="fixed inset-0 bg-black/70 z-40 hidden lg:hidden"></div>
+
+  <!-- Main Layout -->
+  <div class="flex-1 max-w-7xl w-full mx-auto flex relative">
+
+    <!-- Left Sidebar Menu (19 Games) -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 lg:top-[61px] left-0 z-50 lg:z-20 w-80 max-w-[85vw] h-screen lg:h-[calc(100vh-61px)] bg-slate-900 border-r border-slate-800 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out">
+      <div class="p-3 border-b border-slate-800 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-400">🎮 19 Jogos LEGO (PS3)</span>
+          <button id="closeMobileMenuBtn" type="button" class="lg:hidden p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800" aria-label="Fechar menu">✕</button>
+        </div>
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <span id="menuUsedBadge" class="inline-flex px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs font-bold">0/894 usados (0%)</span>
+          <button id="installPwaBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-400/15 hover:bg-amber-400 hover:text-slate-950 border border-amber-400/40 text-amber-300 text-xs font-bold transition">📲 Instalar App</button>
+        </div>
+      </div>
+      <div class="p-2.5 border-b border-slate-800">
+        <input id="gameFilterInput" type="text" placeholder="Filtrar jogo no menu..." class="w-full px-3 py-1.5 text-sm rounded-lg bg-slate-950 border border-slate-700 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-amber-400" />
+      </div>
+      <nav id="gameMenuList" class="flex-1 overflow-y-auto p-2 space-y-1" aria-label="Lista dos 19 jogos LEGO de PS3">
+        <!-- Populated by JS -->
+      </nav>
+      <div class="p-3 border-t border-slate-800 bg-slate-950/70 flex items-center justify-between gap-3 select-none pointer-events-none">
+        <img src="https://logos-world.net/wp-content/uploads/2023/03/PS3-Logo.png" alt="Logo oficial PlayStation 3" draggable="false" referrerpolicy="no-referrer" onerror="this.style.display='none'" class="h-6 w-auto object-contain brightness-0 invert opacity-90 pointer-events-none select-none" />
+        <img src="https://upload.wikimedia.org/wikipedia/commons/9/91/Ps3-fat-console.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original" alt="Console PlayStation 3" draggable="false" referrerpolicy="no-referrer" onerror="this.style.display='none'" class="h-12 w-auto object-contain drop-shadow-[0_4px_10px_rgba(0,0,0,0.85)] pointer-events-none select-none" />
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 min-w-0 p-4 sm:p-6 space-y-5">
+
+      <!-- Search & Global Filter Bar -->
+      <section class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 space-y-3">
+        <div class="flex flex-col sm:flex-row gap-3">
+          <div class="relative flex-1">
+            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">🔍</span>
+            <input id="codeSearchInput" type="text" placeholder="Buscar personagem, veículo, vantagem, extra ou código..." class="w-full pl-9 pr-9 py-2.5 text-sm rounded-xl bg-slate-950 border border-slate-700 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-amber-400" />
+            <button id="clearSearchBtn" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-sm px-1.5 py-0.5 rounded" aria-label="Limpar busca">✕</button>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button id="scopeGameBtn" type="button" class="px-3 py-2 text-xs font-semibold rounded-xl border transition bg-amber-400 text-slate-950 border-amber-400">Neste jogo</button>
+            <button id="scopeAllBtn" type="button" class="px-3 py-2 text-xs font-semibold rounded-xl border transition bg-slate-800 text-slate-300 border-slate-700 hover:bg-slate-700">Todos os 19 jogos</button>
+          </div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div id="categoryFilterBar" class="flex flex-wrap gap-2">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- Game Header & Instructions -->
+      <section id="gameHeaderCard" class="bg-gradient-to-br from-slate-900 to-slate-900/70 border border-slate-800 rounded-2xl p-5 space-y-3">
+        <!-- Populated by JS -->
+      </section>
+
+      <!-- Codes Sections Container -->
+      <div id="codesContainer" class="space-y-6">
+        <!-- Populated by JS -->
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Cover Lightbox Modal -->
+  <div id="coverModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4" onclick="closeCoverModal()">
+    <div class="relative max-w-sm w-full bg-slate-900 border border-slate-700 rounded-2xl p-3 shadow-2xl" onclick="event.stopPropagation()">
+      <button type="button" onclick="closeCoverModal()" aria-label="Fechar capa" class="absolute -top-3 -right-3 w-8 h-8 rounded-full bg-slate-800 border border-slate-600 text-white hover:bg-slate-700 flex items-center justify-center text-sm font-bold shadow-lg">✕</button>
+      <div class="relative rounded-xl overflow-hidden bg-slate-950 shadow-md select-none" oncontextmenu="return false;">
+        <img id="coverModalImg" src="" alt="" draggable="false" referrerpolicy="no-referrer" onerror="handleCoverError(this)" class="w-full h-auto object-cover pointer-events-none select-none" />
+        <div class="absolute inset-0 z-10" oncontextmenu="return false;"></div>
+      </div>
+      <div class="mt-2.5 px-1 flex items-center justify-between gap-2">
+        <span id="coverModalTitle" class="text-sm font-bold text-white truncate"></span>
+        <span id="coverModalYear" class="text-xs font-bold text-amber-400 shrink-0"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PWA Install Modal -->
+  <div id="pwaInstallModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4" onclick="closePwaModal()">
+    <div class="max-w-sm w-full bg-slate-900 border border-slate-700 rounded-2xl p-5 shadow-2xl space-y-3" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between gap-2">
+        <h3 class="text-base font-extrabold text-white">📲 Instalar App (PWA)</h3>
+        <button type="button" onclick="closePwaModal()" class="w-8 h-8 rounded-full bg-slate-800 border border-slate-600 text-white hover:bg-slate-700 flex items-center justify-center text-sm font-bold" aria-label="Fechar">✕</button>
+      </div>
+      <p class="text-xs text-slate-300 leading-relaxed">Para instalar no Android como aplicativo (PWA) e usar offline:</p>
+      <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-3 text-xs text-slate-300 space-y-1.5 leading-relaxed">
+        <p><strong class="text-amber-300">1.</strong> Baixe o pacote <code class="text-amber-300">codigos-lego-ps3-pwa.zip</code> e publique a pasta em um host HTTPS gratuito (ex.: Netlify Drop ou GitHub Pages).</p>
+        <p><strong class="text-amber-300">2.</strong> Abra o link no Chrome do celular e toque em <strong>Instalar App</strong> (ou menu ⋮ &gt; <em>Instalar aplicativo</em>).</p>
+        <p><strong class="text-amber-300">3.</strong> Se quiser gerar um arquivo <strong>.apk</strong>, cole o link HTTPS no site <strong>pwabuilder.com</strong> e baixe o pacote Android.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200 bg-emerald-500 text-slate-950 font-bold text-sm px-4 py-2.5 rounded-xl shadow-lg shadow-emerald-500/25 flex items-center gap-2">
+    <span>✅</span>
+    <span id="toastMsg">Código copiado!</span>
+  </div>
+
+  <script src="./js/app.js"></script>
+</body>
+</html>
