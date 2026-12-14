@@ -62,12 +62,17 @@ data class CategoryInfo(
     val emoji: String
 )
 
+private val DIGITABLE_CODE_REGEX = Regex("^[A-Z0-9]{4,10}$", RegexOption.IGNORE_CASE)
+
 data class CodeItem(
     val category: String,
     val name: String,
     val code: String,
     val description: String
-)
+) {
+    val isDigitavel: Boolean
+        get() = DIGITABLE_CODE_REGEX.matches(code.trim())
+}
 
 data class LegoGame(
     val id: String,
@@ -241,6 +246,158 @@ private fun Ps3ConsoleArtwork(modifier: Modifier = Modifier) {
 }
 
 @Composable
+private fun CodesInventorySummary(categories: List<CategoryInfo>, games: List<LegoGame>) {
+    val allItems = games.flatMap { it.items }
+    val codeEntries = allItems.filter { it.isDigitavel }
+    val specialEntries = allItems.filterNot { it.isDigitavel }
+    val uniqueSequencesAcrossGames = games.sumOf { game ->
+        game.items.filter { it.isDigitavel }
+            .map { it.code.trim().uppercase() }
+            .distinct()
+            .size
+    }
+    val categoryTotals = codeEntries.groupingBy { it.category }.eachCount()
+    val totalRepeatedUnlockEntries = codeEntries.size - uniqueSequencesAcrossGames
+
+    Surface(
+        color = Color(0xFF0F172A),
+        shape = RoundedCornerShape(16.dp),
+        border = BorderStroke(1.dp, Color(0x66FBBF24)),
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Column(
+            modifier = Modifier.padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            Text(
+                "RESUMO DOS 19 JOGOS",
+                color = Color(0xFFFCD34D),
+                fontSize = 12.sp,
+                fontWeight = FontWeight.ExtraBold
+            )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        codeEntries.size.toString(),
+                        color = Color.White,
+                        fontSize = 25.sp,
+                        fontWeight = FontWeight.ExtraBold
+                    )
+                    Text("entradas com código", color = Color(0xFF94A3B8), fontSize = 10.sp)
+                }
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        uniqueSequencesAcrossGames.toString(),
+                        color = Color.White,
+                        fontSize = 25.sp,
+                        fontWeight = FontWeight.ExtraBold
+                    )
+                    Text("sequências únicas por jogo", color = Color(0xFF94A3B8), fontSize = 10.sp)
+                }
+            }
+            Text(
+                "${allItems.size} registros no banco • ${specialEntries.size} desbloqueios sem código",
+                color = Color(0xFFCBD5E1),
+                fontSize = 11.sp
+            )
+
+            HorizontalDivider(color = Color(0xFF334155))
+            Text("TOTAL POR CATEGORIA", color = Color(0xFFFCD34D), fontSize = 11.sp, fontWeight = FontWeight.ExtraBold)
+            categories.forEach { category ->
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        "${category.emoji} ${category.label}",
+                        color = Color(0xFFE2E8F0),
+                        fontSize = 12.sp
+                    )
+                    Text(
+                        (categoryTotals[category.id] ?: 0).toString(),
+                        color = Color.White,
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+            }
+
+            HorizontalDivider(color = Color(0xFF334155))
+            Text("TOTAL POR JOGO", color = Color(0xFFFCD34D), fontSize = 11.sp, fontWeight = FontWeight.ExtraBold)
+            games.forEachIndexed { index, game ->
+                val gameCodes = game.items.filter { it.isDigitavel }
+                val uniqueGameSequences = gameCodes.map { it.code.trim().uppercase() }.distinct().size
+                val gameSpecials = game.items.count { !it.isDigitavel }
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        "${(index + 1).toString().padStart(2, '0')}.",
+                        color = Color(0xFF64748B),
+                        fontSize = 10.sp
+                    )
+                    Column(
+                        modifier = Modifier.weight(1f),
+                        verticalArrangement = Arrangement.spacedBy(2.dp)
+                    ) {
+                        Text(
+                            game.title,
+                            color = Color(0xFFE2E8F0),
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                        if (gameSpecials > 0) {
+                            Text(
+                                "$gameSpecials desbloqueios especiais",
+                                color = Color(0xFF94A3B8),
+                                fontSize = 9.sp
+                            )
+                        }
+                    }
+                    Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        Text(
+                            "${gameCodes.size} códigos",
+                            color = Color(0xFFFCD34D),
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.Bold
+                        )
+                        if (uniqueGameSequences < gameCodes.size) {
+                            Text(
+                                "${uniqueGameSequences} sequências únicas",
+                                color = Color(0xFF94A3B8),
+                                fontSize = 9.sp
+                            )
+                        }
+                    }
+                }
+            }
+
+            HorizontalDivider(color = Color(0xFF334155))
+            Text(
+                "As contagens incluem códigos principais e variantes encontrados em fontes diferentes. Variantes do mesmo efeito são listadas separadamente; uma sequência que libera mais de um item conta como uma sequência única.",
+                color = Color(0xFF94A3B8),
+                fontSize = 10.sp,
+                lineHeight = 14.sp
+            )
+            Text(
+                "$totalRepeatedUnlockEntries entradas compartilham sequência com outro item no mesmo jogo. Os códigos alternativos ainda precisam de teste no console PS3.",
+                color = Color(0xFF94A3B8),
+                fontSize = 10.sp,
+                lineHeight = 14.sp
+            )
+        }
+    }
+}
+
+@Composable
 fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
     val context = LocalContext.current
     val prefs = remember { context.getSharedPreferences("lego_ps3_native_prefs", Context.MODE_PRIVATE) }
@@ -284,15 +441,13 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
     }
 
     val totalCodes = remember(games) {
-        games.sumOf { if (it.id == "lego-rock-band") 0 else it.items.size }
+        games.sumOf { game -> game.items.count { it.isDigitavel } }
     }
     val usedCount = remember(usedCodes.size, games) {
         var count = 0
-        games.forEach { g ->
-            if (g.id != "lego-rock-band") {
-                g.items.forEach { item ->
-                    if (usedCodes["${g.id}::${item.code}::${item.name}"] == true) count++
-                }
+        games.forEach { game ->
+            game.items.filter { it.isDigitavel }.forEach { item ->
+                if (usedCodes["${game.id}::${item.code}::${item.name}"] == true) count++
             }
         }
         count
@@ -582,18 +737,24 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
             // The original app keeps category counts based on the search term,
             // even while one category chip is selected.
             val categoryCounts = remember(queryMatchedGames) {
-                queryMatchedGames.flatMap { it.second }.groupingBy { it.category }.eachCount()
+                queryMatchedGames.flatMap { it.second }
+                    .filter { it.isDigitavel }
+                    .groupingBy { it.category }
+                    .eachCount()
             }
             val totalMatchedItems = categoryCounts.values.sum()
             val visibleGames = remember(queryMatchedGames, activeCategory, isAllMode) {
                 queryMatchedGames.mapNotNull { (game, matchedItems) ->
-                    val filtered = matchedItems.filter {
-                        activeCategory == "all" || it.category == activeCategory
+                    val filtered = if (activeCategory == "all") {
+                        matchedItems
+                    } else {
+                        matchedItems.filter { it.isDigitavel && it.category == activeCategory }
                     }
                     if (filtered.isEmpty() && isAllMode) null else game to filtered
                 }
             }
-            val totalVisibleItems = visibleGames.sumOf { it.second.size }
+            val totalVisibleRecords = visibleGames.sumOf { it.second.size }
+            val totalVisibleItems = visibleGames.sumOf { (_, items) -> items.count { it.isDigitavel } }
 
             LazyColumn(
                 state = listState,
@@ -789,7 +950,13 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
                     }
                 }
 
-                if (totalVisibleItems == 0) {
+                if (isAllMode) {
+                    item(key = "code-inventory-summary") {
+                        CodesInventorySummary(categories = categories, games = games)
+                    }
+                }
+
+                if (totalVisibleRecords == 0) {
                     item(key = "no-results") {
                         Surface(
                             color = Color(0xFF0F172A),
@@ -860,9 +1027,13 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
                                         shape = RoundedCornerShape(999.dp),
                                         border = BorderStroke(1.dp, Color(0xFF334155))
                                     ) {
+                                        val gameCodeCount = if (isAllMode) {
+                                            itemsForGame.count { it.isDigitavel }
+                                        } else {
+                                            game.items.count { it.isDigitavel }
+                                        }
                                         Text(
-                                            if (game.id == "lego-rock-band") "Sem códigos" else
-                                                if (isAllMode) "${itemsForGame.size} códigos" else "${game.items.size} códigos",
+                                            if (gameCodeCount == 0) "Sem códigos" else "${gameCodeCount} códigos",
                                             color = Color(0xFFFCD34D),
                                             fontSize = 10.sp,
                                             fontWeight = FontWeight.Bold,
@@ -981,16 +1152,18 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
                                                     )
                                                 }
                                             }
-                                            Row(
-                                                verticalAlignment = Alignment.CenterVertically,
-                                                modifier = Modifier.clickable { toggleUsed(key) }
-                                            ) {
-                                                Checkbox(
-                                                    checked = isUsed,
-                                                    onCheckedChange = { toggleUsed(key) },
-                                                    colors = CheckboxDefaults.colors(checkedColor = Color(0xFF10B981))
-                                                )
-                                                Text("Usado", fontSize = 11.sp, color = Color(0xFF94A3B8))
+                                            if (item.isDigitavel) {
+                                                Row(
+                                                    verticalAlignment = Alignment.CenterVertically,
+                                                    modifier = Modifier.clickable { toggleUsed(key) }
+                                                ) {
+                                                    Checkbox(
+                                                        checked = isUsed,
+                                                        onCheckedChange = { toggleUsed(key) },
+                                                        colors = CheckboxDefaults.colors(checkedColor = Color(0xFF10B981))
+                                                    )
+                                                    Text("Usado", fontSize = 11.sp, color = Color(0xFF94A3B8))
+                                                }
                                             }
                                         }
 
@@ -1012,31 +1185,33 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
                                                 border = BorderStroke(1.dp, Color(0xFF334155))
                                             ) {
                                                 Text(
-                                                    text = item.code,
-                                                    color = Color(0xFFFCD34D),
-                                                    fontFamily = FontFamily.Monospace,
+                                                    text = if (item.isDigitavel) item.code else "Desbloqueio especial • sem código",
+                                                    color = if (item.isDigitavel) Color(0xFFFCD34D) else Color(0xFF94A3B8),
+                                                    fontFamily = if (item.isDigitavel) FontFamily.Monospace else FontFamily.Default,
                                                     fontWeight = FontWeight.Bold,
-                                                    fontSize = 15.sp,
+                                                    fontSize = if (item.isDigitavel) 15.sp else 10.sp,
                                                     modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
                                                 )
                                             }
 
-                                            Button(
-                                                onClick = {
-                                                    val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                                                    cm.setPrimaryClip(ClipData.newPlainText("LEGO Code", item.code))
-                                                    Toast.makeText(context, "Código ${item.code} copiado!", Toast.LENGTH_SHORT).show()
-                                                },
-                                                colors = ButtonDefaults.buttonColors(
-                                                    containerColor = Color(0xFF1E293B),
-                                                    contentColor = Color(0xFFE2E8F0)
-                                                ),
-                                                shape = RoundedCornerShape(8.dp),
-                                                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp)
-                                            ) {
-                                                Icon(Icons.Default.ContentCopy, contentDescription = null, modifier = Modifier.size(14.dp))
-                                                Spacer(Modifier.width(6.dp))
-                                                Text("Copiar", fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                                            if (item.isDigitavel) {
+                                                Button(
+                                                    onClick = {
+                                                        val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+                                                        cm.setPrimaryClip(ClipData.newPlainText("LEGO Code", item.code))
+                                                        Toast.makeText(context, "Código ${item.code} copiado!", Toast.LENGTH_SHORT).show()
+                                                    },
+                                                    colors = ButtonDefaults.buttonColors(
+                                                        containerColor = Color(0xFF1E293B),
+                                                        contentColor = Color(0xFFE2E8F0)
+                                                    ),
+                                                    shape = RoundedCornerShape(8.dp),
+                                                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp)
+                                                ) {
+                                                    Icon(Icons.Default.ContentCopy, contentDescription = null, modifier = Modifier.size(14.dp))
+                                                    Spacer(Modifier.width(6.dp))
+                                                    Text("Copiar", fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                                                }
                                             }
                                         }
                                     }
