@@ -4299,6 +4299,13 @@
         "originalRegion": "Estados Unidos",
         "regionalDates": [
           {
+            "region": "Canadá",
+            "date": "2012-06-19",
+            "edition": "Lançamento norte-americano (mesma data dos EUA)",
+            "sourceName": "Push Square • perfil de lançamento PS3",
+            "sourceUrl": "https://www.pushsquare.com/reviews/ps3/lego_batman_2_dc_super_heroes"
+          },
+          {
             "region": "Estados Unidos",
             "date": "2012-06-19"
           },
