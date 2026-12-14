@@ -829,7 +829,31 @@
           "JKJ589",
           "Substitui os blasters dos soldados por walkie-talkies inofensivos."
         ]
-      ]
+      ],
+      "releaseInfo": {
+        "originalDate": "2007-11-06",
+        "originalRegion": "Estados Unidos",
+        "regionalDates": [
+          {
+            "region": "Estados Unidos",
+            "date": "2007-11-06"
+          },
+          {
+            "region": "Austrália",
+            "date": "2007-11-07"
+          },
+          {
+            "region": "Europa",
+            "date": "2007-11-09"
+          },
+          {
+            "region": "Japão",
+            "date": "2008-03-27"
+          }
+        ],
+        "sourceName": "GameFAQs • registro de lançamento PS3",
+        "sourceUrl": "https://gamefaqs.gamespot.com/ps3/939576-lego-star-wars-the-complete-saga/data"
+      }
     },
     {
       "id": "lego-indy-1",
@@ -1338,7 +1362,27 @@
           "0P1TA5",
           "Substitui o soco normal por um tapa super forte e engraçado."
         ]
-      ]
+      ],
+      "releaseInfo": {
+        "originalDate": "2008-06-03",
+        "originalRegion": "Estados Unidos",
+        "regionalDates": [
+          {
+            "region": "Estados Unidos",
+            "date": "2008-06-03"
+          },
+          {
+            "region": "Austrália",
+            "date": "2008-06-04"
+          },
+          {
+            "region": "Europa",
+            "date": "2008-06-06"
+          }
+        ],
+        "sourceName": "GameFAQs • registro de lançamento PS3",
+        "sourceUrl": "https://gamefaqs.gamespot.com/ps3/942420-lego-indiana-jones-the-original-adventures/data"
+      }
     },
     {
       "id": "lego-batman-1",
@@ -1853,7 +1897,31 @@
           "YK4TPH",
           "Transforma os personagens em silhuetas pretas."
         ]
-      ]
+      ],
+      "releaseInfo": {
+        "originalDate": "2008-09-23",
+        "originalRegion": "Estados Unidos",
+        "regionalDates": [
+          {
+            "region": "Estados Unidos",
+            "date": "2008-09-23"
+          },
+          {
+            "region": "Europa",
+            "date": "2008-10-10"
+          },
+          {
+            "region": "Austrália",
+            "date": "2008-10-15"
+          },
+          {
+            "region": "Japão",
+            "date": "2008-12-18"
+          }
+        ],
+        "sourceName": "GameFAQs • registro de lançamento PS3",
+        "sourceUrl": "https://gamefaqs.gamespot.com/ps3/943951-lego-batman-the-videogame/data"
+      }
     },
     {
       "id": "lego-rock-band",
@@ -1900,7 +1968,27 @@
           "SEM CÓDIGO",
           "Este título não tem códigos secretos de 6 dígitos no PS3; use os desafios de Rock Power e troféus para completar 100%."
         ]
-      ]
+      ],
+      "releaseInfo": {
+        "originalDate": "2009-11-03",
+        "originalRegion": "Estados Unidos",
+        "regionalDates": [
+          {
+            "region": "Estados Unidos",
+            "date": "2009-11-03"
+          },
+          {
+            "region": "Austrália",
+            "date": "2009-11-25"
+          },
+          {
+            "region": "Europa",
+            "date": "2009-11-27"
+          }
+        ],
+        "sourceName": "MobyGames / TT Games",
+        "sourceUrl": "https://www.mobygames.com/game/45906/lego-rock-band/releases/"
+      }
     },
     {
       "id": "lego-indy-2",
@@ -2187,7 +2275,27 @@
           "2U7YCV",
           "Transforma o chicote de Indiana Jones em uma cobra viva."
         ]
-      ]
+      ],
+      "releaseInfo": {
+        "originalDate": "2009-11-17",
+        "originalRegion": "Estados Unidos",
+        "regionalDates": [
+          {
+            "region": "Estados Unidos",
+            "date": "2009-11-17"
+          },
+          {
+            "region": "Europa",
+            "date": "2009-11-20"
+          },
+          {
+            "region": "Austrália",
+            "date": "2009-11-25"
+          }
+        ],
+        "sourceName": "GameFAQs • registro de lançamento PS3",
+        "sourceUrl": "https://gamefaqs.gamespot.com/ps3/960443-lego-indiana-jones-2-the-adventure-continues/data"
+      }
     },
     {
       "id": "lego-hp-1-4",
@@ -2516,7 +2624,32 @@
           "KWWQ44",
           "Faz o alvo dançar incontrolavelmente."
         ]
-      ]
+      ],
+      "releaseInfo": {
+        "originalDate": "2010-06-25",
+        "originalRegion": "Europa",
+        "regionalDates": [
+          {
+            "region": "Europa",
+            "date": "2010-06-25"
+          },
+          {
+            "region": "Estados Unidos",
+            "date": "2010-06-29"
+          },
+          {
+            "region": "Austrália",
+            "date": "2010-06-29"
+          },
+          {
+            "region": "Japão",
+            "date": "2011-04-21"
+          }
+        ],
+        "sourceName": "GameFAQs • registro de lançamento PS3",
+        "sourceUrl": "https://gamefaqs.gamespot.com/ps3/960494-lego-harry-potter-years-1-4/data",
+        "note": "A edição de PS3 chegou primeiro à Europa; o lançamento listado pela TT Games para outros mercados foi 29/06/2010."
+      }
     },
     {
       "id": "lsw-3",
@@ -3595,7 +3728,27 @@
           "N0CUT5",
           "Permite pular todas as cutscenes do jogo (deve ser inserido a cada inicialização)."
         ]
-      ]
+      ],
+      "releaseInfo": {
+        "originalDate": "2011-03-22",
+        "originalRegion": "Estados Unidos",
+        "regionalDates": [
+          {
+            "region": "Estados Unidos",
+            "date": "2011-03-22"
+          },
+          {
+            "region": "Europa",
+            "date": "2011-03-25"
+          },
+          {
+            "region": "Austrália",
+            "date": "2011-03-30"
+          }
+        ],
+        "sourceName": "GameFAQs • registro de lançamento PS3",
+        "sourceUrl": "https://gamefaqs.gamespot.com/ps3/988766-lego-star-wars-iii-the-clone-wars/data"
+      }
     },
     {
       "id": "lego-potc",
@@ -3726,7 +3879,27 @@
           "KDLFKD",
           "Desbloqueia Twigg, pirata amaldiçoado da tripulação do Pérola Negra."
         ]
-      ]
+      ],
+      "releaseInfo": {
+        "originalDate": "2011-05-10",
+        "originalRegion": "Estados Unidos",
+        "regionalDates": [
+          {
+            "region": "Estados Unidos",
+            "date": "2011-05-10"
+          },
+          {
+            "region": "Europa",
+            "date": "2011-05-13"
+          },
+          {
+            "region": "Austrália",
+            "date": "2011-05-19"
+          }
+        ],
+        "sourceName": "GameFAQs • registro de lançamento PS3",
+        "sourceUrl": "https://gamefaqs.gamespot.com/ps3/612245-lego-pirates-of-the-caribbean-the-video-game/data"
+      }
     },
     {
       "id": "lego-hp-5-7",
@@ -3947,7 +4120,31 @@
           "WLGDBB",
           "Código oficial de recuperação para um Bloco Dourado que ficou impossível ou faltando no save. Só funciona quando o arquivo de jogo já alcançou pelo menos 90% de conclusão. No Beco Diagonal, entre na loja Gemialidades Weasley (Weasley's Wizard Wheezes) e use o quadro de códigos do Jack-in-the-box no térreo. Para recuperar vários coletáveis, insira um código por item, em sequência, sem sair da loja."
         ]
-      ]
+      ],
+      "releaseInfo": {
+        "originalDate": "2011-11-11",
+        "originalRegion": "Estados Unidos",
+        "regionalDates": [
+          {
+            "region": "Estados Unidos",
+            "date": "2011-11-11"
+          },
+          {
+            "region": "Europa",
+            "date": "2011-11-18"
+          },
+          {
+            "region": "Ásia",
+            "date": "2011-11-18"
+          },
+          {
+            "region": "Austrália",
+            "date": "2011-11-23"
+          }
+        ],
+        "sourceName": "GameFAQs • registro de lançamento PS3",
+        "sourceUrl": "https://gamefaqs.gamespot.com/ps3/631936-lego-harry-potter-years-5-7/data"
+      }
     },
     {
       "id": "lego-batman-2",
@@ -4090,7 +4287,35 @@
           "BWQ2MS",
           "Coloca óculos e bigodes cômicos nos personagens."
         ]
-      ]
+      ],
+      "releaseInfo": {
+        "originalDate": "2012-06-19",
+        "originalRegion": "Estados Unidos",
+        "regionalDates": [
+          {
+            "region": "Estados Unidos",
+            "date": "2012-06-19"
+          },
+          {
+            "region": "Ásia",
+            "date": "2012-06-20"
+          },
+          {
+            "region": "Europa",
+            "date": "2012-06-22"
+          },
+          {
+            "region": "Austrália",
+            "date": "2012-06-27"
+          },
+          {
+            "region": "Coreia do Sul",
+            "date": "2012-08-14"
+          }
+        ],
+        "sourceName": "GameFAQs • registro de lançamento PS3",
+        "sourceUrl": "https://gamefaqs.gamespot.com/ps3/655774-lego-batman-2-dc-super-heroes/data"
+      }
     },
     {
       "id": "lego-lotr",
@@ -4311,7 +4536,31 @@
           "D49TXY",
           "Faz cavalos e animais soltarem Studs no chão."
         ]
-      ]
+      ],
+      "releaseInfo": {
+        "originalDate": "2012-11-13",
+        "originalRegion": "Estados Unidos",
+        "regionalDates": [
+          {
+            "region": "Estados Unidos",
+            "date": "2012-11-13"
+          },
+          {
+            "region": "Europa",
+            "date": "2012-11-23"
+          },
+          {
+            "region": "Coreia do Sul",
+            "date": "2012-11-23"
+          },
+          {
+            "region": "Austrália",
+            "date": "2012-12-05"
+          }
+        ],
+        "sourceName": "GameFAQs • registro de lançamento PS3",
+        "sourceUrl": "https://gamefaqs.gamespot.com/ps3/672705-lego-the-lord-of-the-rings/data"
+      }
     },
     {
       "id": "lego-marvel-sh",
@@ -4442,7 +4691,36 @@
           "7VKCT2",
           "Mostra setas indicadoras na tela apontando para todos os Minikits escondidos."
         ]
-      ]
+      ],
+      "releaseInfo": {
+        "originalDate": "2013-10-22",
+        "originalRegion": "Estados Unidos",
+        "regionalDates": [
+          {
+            "region": "Estados Unidos",
+            "date": "2013-10-22"
+          },
+          {
+            "region": "Brasil",
+            "date": "2013-10-22"
+          },
+          {
+            "region": "Austrália",
+            "date": "2013-11-13"
+          },
+          {
+            "region": "Europa",
+            "date": "2013-11-15"
+          },
+          {
+            "region": "Japão",
+            "date": "2015-01-22"
+          }
+        ],
+        "sourceName": "GameFAQs • registro de lançamento PS3",
+        "sourceUrl": "https://gamefaqs.gamespot.com/ps3/696965-lego-marvel-super-heroes/data",
+        "note": "O registro da região SA identifica a distribuição da Sony DADC Brasil."
+      }
     },
     {
       "id": "lego-movie",
@@ -4615,7 +4893,35 @@
           "HVL4TB94",
           "Código alternativo para desbloquear Robo Pilot + Calças Espaciais."
         ]
-      ]
+      ],
+      "releaseInfo": {
+        "originalDate": "2014-02-07",
+        "originalRegion": "Estados Unidos",
+        "regionalDates": [
+          {
+            "region": "Estados Unidos",
+            "date": "2014-02-07"
+          },
+          {
+            "region": "Europa",
+            "date": "2014-02-14"
+          },
+          {
+            "region": "Ásia",
+            "date": "2014-02-26"
+          },
+          {
+            "region": "Austrália",
+            "date": "2014-04-03"
+          },
+          {
+            "region": "Japão",
+            "date": "2014-11-06"
+          }
+        ],
+        "sourceName": "GameFAQs • registro de lançamento PS3",
+        "sourceUrl": "https://gamefaqs.gamespot.com/ps3/722936-the-lego-movie-videogame/data"
+      }
     },
     {
       "id": "lego-hobbit",
@@ -4788,7 +5094,32 @@
           "UZFBG4",
           "Multiplica por 2 todos os Studs coletados no jogo."
         ]
-      ]
+      ],
+      "releaseInfo": {
+        "originalDate": "2014-04-08",
+        "originalRegion": "Estados Unidos",
+        "regionalDates": [
+          {
+            "region": "Estados Unidos",
+            "date": "2014-04-08"
+          },
+          {
+            "region": "Brasil",
+            "date": "2014-04-08"
+          },
+          {
+            "region": "Europa",
+            "date": "2014-04-11"
+          },
+          {
+            "region": "Austrália",
+            "date": "2014-04-16"
+          }
+        ],
+        "sourceName": "GameFAQs • registro de lançamento PS3",
+        "sourceUrl": "https://gamefaqs.gamespot.com/ps3/739677-lego-the-hobbit/data",
+        "note": "O lançamento brasileiro aparece no registro de distribuição Sony DADC Brasil."
+      }
     },
     {
       "id": "lego-batman-3",
@@ -4955,7 +5286,31 @@
           "N0CUT5",
           "Permite pular todas as cutscenes do jogo (precisa ser inserido novamente ao reiniciar o jogo)."
         ]
-      ]
+      ],
+      "releaseInfo": {
+        "originalDate": "2014-11-11",
+        "originalRegion": "Estados Unidos",
+        "regionalDates": [
+          {
+            "region": "Estados Unidos",
+            "date": "2014-11-11"
+          },
+          {
+            "region": "Europa",
+            "date": "2014-11-14"
+          },
+          {
+            "region": "Austrália",
+            "date": "2014-11-26"
+          },
+          {
+            "region": "Japão",
+            "date": "2015-04-02"
+          }
+        ],
+        "sourceName": "GameFAQs • registro de lançamento PS3",
+        "sourceUrl": "https://gamefaqs.gamespot.com/ps3/800926-lego-batman-3-beyond-gotham/data"
+      }
     },
     {
       "id": "lego-jw",
@@ -5176,7 +5531,38 @@
           "JYJAFX",
           "Mostra indicadores na tela apontando para todos os Minikits escondidos."
         ]
-      ]
+      ],
+      "releaseInfo": {
+        "originalDate": "2015-06-09",
+        "originalRegion": "Estados Unidos (digital)",
+        "regionalDates": [
+          {
+            "region": "Estados Unidos (PSN)",
+            "date": "2015-06-09",
+            "edition": "Digital"
+          },
+          {
+            "region": "Estados Unidos (lojas)",
+            "date": "2015-06-12",
+            "edition": "Físico"
+          },
+          {
+            "region": "Europa",
+            "date": "2015-06-12"
+          },
+          {
+            "region": "Austrália",
+            "date": "2015-06-17"
+          },
+          {
+            "region": "Japão",
+            "date": "2015-11-05"
+          }
+        ],
+        "sourceName": "GameFAQs • registro de lançamento PS3",
+        "sourceUrl": "https://gamefaqs.gamespot.com/ps3/119319-lego-jurassic-world/data",
+        "note": "A versão digital da PSN nos EUA foi listada em 09/06/2015; a edição física chegou às lojas em 12/06/2015."
+      }
     },
     {
       "id": "lego-dimensions",
@@ -5385,7 +5771,27 @@
           "HY83NB",
           "Tijolo Vermelho de De Volta para o Futuro: adiciona efeitos especiais de raios elétricos nos veículos."
         ]
-      ]
+      ],
+      "releaseInfo": {
+        "originalDate": "2015-09-27",
+        "originalRegion": "Estados Unidos",
+        "regionalDates": [
+          {
+            "region": "Estados Unidos",
+            "date": "2015-09-27"
+          },
+          {
+            "region": "Austrália",
+            "date": "2015-09-28"
+          },
+          {
+            "region": "Europa",
+            "date": "2015-09-29"
+          }
+        ],
+        "sourceName": "GameFAQs • registro de lançamento PS3",
+        "sourceUrl": "https://gamefaqs.gamespot.com/ps3/144668-lego-dimensions/data"
+      }
     },
     {
       "id": "lego-avengers",
@@ -5534,7 +5940,31 @@
           "JYJAFX",
           "Mostra indicadores na tela apontando para Minikits escondidos."
         ]
-      ]
+      ],
+      "releaseInfo": {
+        "originalDate": "2016-01-26",
+        "originalRegion": "Estados Unidos",
+        "regionalDates": [
+          {
+            "region": "Estados Unidos",
+            "date": "2016-01-26"
+          },
+          {
+            "region": "Austrália",
+            "date": "2016-01-27"
+          },
+          {
+            "region": "Europa",
+            "date": "2016-01-29"
+          },
+          {
+            "region": "Japão",
+            "date": "2016-04-28"
+          }
+        ],
+        "sourceName": "GameFAQs • registro de lançamento PS3",
+        "sourceUrl": "https://gamefaqs.gamespot.com/ps3/119311-lego-marvels-avengers/data"
+      }
     },
     {
       "id": "lego-sw-tfa",
@@ -5743,7 +6173,31 @@
           "J3GMHE",
           "Usa escotilhas de acesso pequenas e atira em alvos LEGO."
         ]
-      ]
+      ],
+      "releaseInfo": {
+        "originalDate": "2016-06-28",
+        "originalRegion": "Estados Unidos",
+        "regionalDates": [
+          {
+            "region": "Estados Unidos",
+            "date": "2016-06-28"
+          },
+          {
+            "region": "Europa",
+            "date": "2016-06-28"
+          },
+          {
+            "region": "Austrália",
+            "date": "2016-06-29"
+          },
+          {
+            "region": "Japão",
+            "date": "2016-10-13"
+          }
+        ],
+        "sourceName": "GameFAQs • registro de lançamento PS3",
+        "sourceUrl": "https://gamefaqs.gamespot.com/ps3/186212-lego-star-wars-the-force-awakens/data"
+      }
     }
   ]
 }
