@@ -1710,7 +1710,9 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
                                         border = BorderStroke(1.dp, Color(0xFF334155))
                                     ) {
                                         val gameCodeCount = if (isAllMode) {
-                                            itemsForGame.count { it.isDigitavel }
+                                            categoryGroups.sumOf { (_, categoryItems) ->
+                                                categoryItems.count { it.isDigitavel }
+                                            }
                                         } else {
                                             game.items.count { it.isDigitavel }
                                         }
