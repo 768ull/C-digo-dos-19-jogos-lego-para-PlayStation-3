@@ -76,6 +76,92 @@ jobs:
           fi
 
           python3 -m pip install --quiet Pillow
+
+          # Prepare PS3 Fat artwork during the APK build. The phone only paints the finished image.
+          python3 - <<'PY'
+          from collections import deque
+          from pathlib import Path
+          from PIL import Image
+
+          base = Path("app/src/main/res/drawable-nodpi")
+          source_path = base / "ps3_fat.webp"
+          target_path = base / "ps3_fat_prepared.webp"
+          image = Image.open(source_path).convert("RGBA")
+          image.thumbnail((900, 900), Image.Resampling.LANCZOS)
+          width, height = image.size
+          pixels = image.load()
+          corners = [
+              pixels[0, 0], pixels[width - 1, 0],
+              pixels[0, height - 1], pixels[width - 1, height - 1]
+          ]
+          already_transparent = all(pixel[3] == 0 for pixel in corners)
+          average = tuple(round(sum(pixel[channel] for pixel in corners) / 4) for channel in range(3))
+          light_backdrop = min(average) >= 150
+          visited = bytearray(width * height)
+          queue = deque()
+
+          def is_backdrop(pixel):
+              if pixel[3] <= 8:
+                  return True
+              rgb = pixel[:3]
+              if light_backdrop:
+                  return min(rgb) >= 150 and max(rgb) - min(rgb) <= 100
+              return max(abs(rgb[i] - average[i]) for i in range(3)) <= 22
+
+          if not already_transparent:
+              for x in range(width):
+                  for y in (0, height - 1):
+                      index = y * width + x
+                      if not visited[index] and is_backdrop(pixels[x, y]):
+                          visited[index] = 1
+                          queue.append(index)
+              for y in range(height):
+                  for x in (0, width - 1):
+                      index = y * width + x
+                      if not visited[index] and is_backdrop(pixels[x, y]):
+                          visited[index] = 1
+                          queue.append(index)
+
+              while queue:
+                  index = queue.popleft()
+                  x, y = index % width, index // width
+                  for nx, ny in ((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)):
+                      if 0 <= nx < width and 0 <= ny < height:
+                          neighbor = ny * width + nx
+                          if not visited[neighbor] and is_backdrop(pixels[nx, ny]):
+                              visited[neighbor] = 1
+                              queue.append(neighbor)
+
+              for index, remove in enumerate(visited):
+                  if remove:
+                      pixels[index % width, index // width] = (0, 0, 0, 0)
+
+          alpha_bounds = image.getchannel("A").getbbox()
+          if alpha_bounds is None:
+              raise SystemExit("PS3 Fat artwork has no visible pixels after background processing.")
+          cropped = image.crop(alpha_bounds)
+          crop_width, crop_height = cropped.size
+          padding_y = max(int(crop_height * 0.035), 8)
+          output_height = crop_height + padding_y * 2
+          output_width = max(round(output_height * 2.3), crop_width)
+          padding_x = (output_width - crop_width) // 2
+          prepared = Image.new("RGBA", (output_width, output_height), (0, 0, 0, 0))
+          prepared.alpha_composite(cropped, (padding_x, padding_y))
+          if prepared.width > 1100:
+              prepared = prepared.resize(
+                  (1100, round(prepared.height * 1100 / prepared.width)),
+                  Image.Resampling.LANCZOS
+              )
+          prepared.save(target_path, format="WEBP", quality=93, method=6)
+          with Image.open(target_path) as check:
+              check.verify()
+          with Image.open(target_path) as check:
+              if check.format != "WEBP" or check.width < 500:
+                  raise SystemExit(f"Invalid prepared PS3 artwork: {check.format} {check.size}")
+              output_size = check.size
+          print(f"Prepared console artwork at build time: {output_size}; runtime pixel processing removed.")
+          PY
+
           python3 - <<'PY'
           from collections import deque
           from PIL import Image
@@ -302,11 +388,12 @@ jobs:
           # Remove any obsolete partial source file left by the earlier icon experiment.
           rm -f "app/src/main/assets/ps3_app_icon_source.jpg"
 
-          file "$DEST/lego_logo.png" "$DEST/playstation_3_logo.png" "$DEST/playstation_3_wordmark.png" "$DEST/ps3_superslim_console.jpg" "$DEST/red_power_brick.webp" app/src/main/res/drawable-nodpi/code_input_guide.webp
+          file "$DEST/lego_logo.png" "$DEST/playstation_3_logo.png" "$DEST/playstation_3_wordmark.png" "$DEST/ps3_superslim_console.jpg" "$DEST/ps3_fat_prepared.webp" "$DEST/red_power_brick.webp" app/src/main/res/drawable-nodpi/code_input_guide.webp
           test -s "$DEST/lego_logo.png"
           test -s "$DEST/playstation_3_logo.png"
           test -s "$DEST/playstation_3_wordmark.png"
           test -s "$DEST/ps3_superslim_console.jpg"
+          test -s "$DEST/ps3_fat_prepared.webp"
           test -s "$DEST/red_power_brick.webp"
           test -s app/src/main/res/drawable-nodpi/code_input_guide.webp
           file "$DEST/red_power_brick.webp" | grep -qi 'Web/P'
@@ -314,7 +401,7 @@ jobs:
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "$DEST/lego_logo.png" "$DEST/playstation_3_logo.png" "$DEST/playstation_3_wordmark.png" "$DEST/ps3_superslim_console.jpg" "$DEST/red_power_brick.webp" app/src/main/res/drawable-nodpi/code_input_guide.webp app/src/main/assets/ps3_app_icon_source.webp app/src/main/res/mipmap-*
+          git add "$DEST/lego_logo.png" "$DEST/playstation_3_logo.png" "$DEST/playstation_3_wordmark.png" "$DEST/ps3_superslim_console.jpg" "$DEST/ps3_fat_prepared.webp" "$DEST/red_power_brick.webp" app/src/main/res/drawable-nodpi/code_input_guide.webp app/src/main/assets/ps3_app_icon_source.webp app/src/main/res/mipmap-*
           if ! git diff --cached --quiet; then
             git commit -m "Add offline LEGO and PlayStation 3 image resources [skip ci]"
             git fetch origin "${GITHUB_REF_NAME}"
@@ -336,6 +423,7 @@ jobs:
           unzip -Z1 "$APK" | grep -q "mipmap-xxxhdpi-v4/ic_launcher_round.png"
           unzip -Z1 "$APK" | grep -q "mipmap-xxxhdpi-v4/ic_launcher_foreground.png"
           unzip -Z1 "$APK" | grep -q "assets/ps3_app_icon_source.webp"
+           unzip -Z1 "$APK" | grep -q "ps3_fat_prepared"
 
           APK_ENTRIES="$(unzip -Z1 "$APK")"
           CODE_IMAGE_PATH="$(printf '%s\n' "$APK_ENTRIES" | grep -E '(^|/)code_input_guide\.webp$' | head -n 1)"
@@ -355,7 +443,7 @@ jobs:
       - name: Upload native debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: LEGO-PS3-native-compose-debug-apk-v1.4.3
+          name: LEGO-PS3-native-compose-debug-apk-v1.4.4
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
@@ -363,18 +451,16 @@ jobs:
       - name: Publish native APK in Versions
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.4.3-native
-          name: "Códigos LEGO PS3 — Android nativo 1.4.3"
+          tag_name: v1.4.4-native
+          name: "Códigos LEGO PS3 — Android nativo 1.4.4"
           body: |
-            Versão Android nativa 1.4.3 com otimizações de fluidez:
-            - Leitura do banco JSON e criação dos dados dos 19 jogos fora da thread de interface.
-            - Processamento da imagem principal em segundo plano e decodificação limitada à resolução necessária para a tela.
-            - Pesquisa pré-indexada, evitando normalizar descrições grandes a cada tecla.
-            - Estatísticas do inventário memorizadas, sem recalcular todo o resumo a cada recomposição.
-            - Gravação das preferências e da posição da lista agrupada após a pausa da digitação/rolagem, evitando escrita contínua.
-            Todos os 19 jogos, códigos, capas, imagens, menus e dados offline foram preservados.
-            O APK não foi reduzido como tentativa de corrigir desempenho.
-            Não usa WebView nem carrega a interface como site.
+            Versão Android nativa 1.4.4 com ajustes adicionais de fluidez:
+            - Indicador visual de carregamento removido; leitura offline permanece fora da thread de interface.
+            - Imagem do PS3 Fat processada na compilação; o celular não percorre pixels nem faz flood-fill ao abrir a tela.
+            - Grupos de códigos por categoria pré-calculados após pesquisa/filtro, sem refiltragem em recomposições não relacionadas.
+            - Tipos de item definidos na LazyColumn para reaproveitamento de cartões e cabeçalhos durante a rolagem.
+            - Persistência dos códigos usados/salvos executada no dispatcher de IO.
+            Todos os 19 jogos, dados, códigos, capas e recursos são mantidos. O APK não foi reduzido como estratégia de desempenho.
           files: app/build/outputs/apk/debug/app-debug.apk
           draft: false
           prerelease: false

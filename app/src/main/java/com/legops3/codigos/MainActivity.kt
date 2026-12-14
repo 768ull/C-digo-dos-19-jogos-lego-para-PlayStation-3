@@ -3,7 +3,6 @@ package com.legops3.codigos
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
-import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.os.Build
 import android.os.Bundle
@@ -620,14 +619,12 @@ class MainActivity : ComponentActivity() {
                         modifier = Modifier.fillMaxSize().background(Color(0xFF020617)),
                         contentAlignment = Alignment.Center
                     ) {
-                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                            if (loadError == null) {
-                                CircularProgressIndicator(color = Color(0xFFFBBF24))
-                                Spacer(Modifier.height(12.dp))
-                                Text("Carregando banco offline…", color = Color(0xFFCBD5E1), fontSize = 12.sp)
-                            } else {
-                                Text("Não foi possível abrir os dados offline.", color = Color(0xFFFCA5A5), fontSize = 13.sp)
-                            }
+                        if (loadError != null) {
+                            Text(
+                                "Não foi possível abrir os dados offline.",
+                                color = Color(0xFFFCA5A5),
+                                fontSize = 13.sp
+                            )
                         }
                     }
                 }
@@ -720,148 +717,13 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 private fun Ps3ConsoleArtwork(modifier: Modifier = Modifier) {
-    val context = LocalContext.current
-    val consoleBitmap by produceState<androidx.compose.ui.graphics.ImageBitmap?>(null, context) {
-        value = withContext(Dispatchers.Default) {
-            val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-            BitmapFactory.decodeResource(context.resources, R.drawable.ps3_fat, bounds)
-            var sampleSize = 1
-            while (maxOf(bounds.outWidth, bounds.outHeight) / sampleSize > 900) {
-                sampleSize *= 2
-            }
-            val source = BitmapFactory.decodeResource(
-                context.resources,
-                R.drawable.ps3_fat,
-                BitmapFactory.Options().apply { inSampleSize = sampleSize }
-            ) ?: error("Não foi possível carregar a imagem do PS3.")
-            // Reuse this read-only bitmap to avoid a second full-size allocation.
-            val bitmap = source
-
-            val width = bitmap.width
-            val height = bitmap.height
-            val pixels = IntArray(width * height)
-            bitmap.getPixels(pixels, 0, width, 0, 0, width, height)
-            val backgroundMask = BooleanArray(pixels.size)
-            val queue = IntArray(pixels.size)
-            var queueStart = 0
-            var queueEnd = 0
-
-            val cornerIndices = intArrayOf(0, width - 1, (height - 1) * width, pixels.lastIndex)
-            val cornerColors = cornerIndices.map { pixels[it] }
-            val alreadyTransparent = cornerColors.all { android.graphics.Color.alpha(it) == 0 }
-            val averageRed = cornerColors.map { android.graphics.Color.red(it) }.average().toInt()
-            val averageGreen = cornerColors.map { android.graphics.Color.green(it) }.average().toInt()
-            val averageBlue = cornerColors.map { android.graphics.Color.blue(it) }.average().toInt()
-            val lightBackdrop = minOf(averageRed, averageGreen, averageBlue) >= 150
-
-            fun isBackdrop(pixel: Int): Boolean {
-                if (android.graphics.Color.alpha(pixel) == 0) return true
-                val red = android.graphics.Color.red(pixel)
-                val green = android.graphics.Color.green(pixel)
-                val blue = android.graphics.Color.blue(pixel)
-
-                return if (lightBackdrop) {
-                    val brightest = maxOf(red, green, blue)
-                    val darkest = minOf(red, green, blue)
-                    darkest >= 150 && brightest - darkest <= 100
-                } else {
-                    // A imagem anterior tinha um retângulo azul próprio. Remove somente
-                    // a cor uniforme que toca as bordas, sem apagar o console preto.
-                    maxOf(
-                        kotlin.math.abs(red - averageRed),
-                        kotlin.math.abs(green - averageGreen),
-                        kotlin.math.abs(blue - averageBlue)
-                    ) <= 22
-                }
-            }
-
-            if (!alreadyTransparent) {
-                fun enqueueIfBackdrop(index: Int) {
-                    if (!backgroundMask[index] && isBackdrop(pixels[index])) {
-                        backgroundMask[index] = true
-                        queue[queueEnd++] = index
-                    }
-                }
-
-                for (x in 0 until width) {
-                    enqueueIfBackdrop(x)
-                    enqueueIfBackdrop((height - 1) * width + x)
-                }
-                for (y in 0 until height) {
-                    enqueueIfBackdrop(y * width)
-                    enqueueIfBackdrop(y * width + width - 1)
-                }
-
-                while (queueStart < queueEnd) {
-                    val index = queue[queueStart++]
-                    val x = index % width
-                    val y = index / width
-                    if (x > 0) enqueueIfBackdrop(index - 1)
-                    if (x < width - 1) enqueueIfBackdrop(index + 1)
-                    if (y > 0) enqueueIfBackdrop(index - width)
-                    if (y < height - 1) enqueueIfBackdrop(index + width)
-                }
-            }
-
-            var left = width
-            var top = height
-            var right = -1
-            var bottom = -1
-            for (index in pixels.indices) {
-                if (backgroundMask[index]) {
-                    pixels[index] = 0x00000000
-                } else if (android.graphics.Color.alpha(pixels[index]) > 12) {
-                    val x = index % width
-                    val y = index / width
-                    left = minOf(left, x)
-                    top = minOf(top, y)
-                    right = maxOf(right, x)
-                    bottom = maxOf(bottom, y)
-                }
-            }
-
-            if (right < left || bottom < top) {
-                bitmap.asImageBitmap()
-            } else {
-                // Recorta o espaço vazio da foto e cria uma tela panorâmica transparente.
-                // A transparência deixa aparecer o mesmo azul exato do painel do aplicativo.
-                val cropWidth = right - left + 1
-                val cropHeight = bottom - top + 1
-                val paddingY = (cropHeight * 0.035f).toInt().coerceAtLeast(8)
-                val outputHeight = cropHeight + paddingY * 2
-                val outputWidth = (outputHeight * 2.3f).toInt().coerceAtLeast(cropWidth)
-                val paddingX = (outputWidth - cropWidth) / 2
-                val outputPixels = IntArray(outputWidth * outputHeight)
-
-                for (y in 0 until cropHeight) {
-                    val sourceOffset = (top + y) * width + left
-                    val targetOffset = (paddingY + y) * outputWidth + paddingX
-                    System.arraycopy(pixels, sourceOffset, outputPixels, targetOffset, cropWidth)
-                }
-
-                val output = Bitmap.createBitmap(outputWidth, outputHeight, Bitmap.Config.ARGB_8888)
-                output.setPixels(outputPixels, 0, outputWidth, 0, 0, outputWidth, outputHeight)
-                bitmap.recycle()
-                output.asImageBitmap()
-            }
-        }
-    }
-
-    if (consoleBitmap != null) {
-        Image(
-            bitmap = consoleBitmap!!,
-            contentDescription = "Console PlayStation 3 Fat",
-            modifier = modifier,
-            contentScale = ContentScale.Fit
-        )
-    } else {
-        Box(
-            modifier = modifier.background(Color(0xFF020617)),
-            contentAlignment = Alignment.Center
-        ) {}
-    }
+    Image(
+        painter = painterResource(id = R.drawable.ps3_fat_prepared),
+        contentDescription = "Console PlayStation 3 Fat",
+        modifier = modifier,
+        contentScale = ContentScale.Fit
+    )
 }
-
 @Composable
 private fun CodesInventorySummary(categories: List<CategoryInfo>, games: List<LegoGame>) {
     val allItems = remember(games) { games.flatMap { it.items } }
@@ -1036,6 +898,7 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
     val context = LocalContext.current
     val uriHandler = LocalUriHandler.current
     val prefs = remember { context.getSharedPreferences("lego_ps3_native_prefs", Context.MODE_PRIVATE) }
+    val scope = rememberCoroutineScope()
 
     var selectedGameId by remember {
         mutableStateOf(prefs.getString("selectedGameId", games.firstOrNull()?.id ?: "all") ?: "all")
@@ -1092,12 +955,18 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
 
     fun toggleUsed(key: String) {
         if (usedCodes[key] == true) usedCodes.remove(key) else usedCodes[key] = true
-        prefs.edit().putStringSet("usedCodes", usedCodes.keys.toSet()).apply()
+        val snapshot = usedCodes.keys.toSet()
+        scope.launch(Dispatchers.IO) {
+            prefs.edit().putStringSet("usedCodes", snapshot).apply()
+        }
     }
 
     fun toggleSaved(key: String) {
         if (savedCodes[key] == true) savedCodes.remove(key) else savedCodes[key] = true
-        prefs.edit().putStringSet("savedCodes", savedCodes.keys.toSet()).apply()
+        val snapshot = savedCodes.keys.toSet()
+        scope.launch(Dispatchers.IO) {
+            prefs.edit().putStringSet("savedCodes", snapshot).apply()
+        }
     }
 
     val totalReleaseEntries = remember(games) { games.sumOf { it.regionalDates.size } }
@@ -1123,7 +992,6 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
     val usedPct = if (totalCodes > 0) (usedCount * 100) / totalCodes else 0
 
     val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
-    val scope = rememberCoroutineScope()
     val listState = rememberLazyListState(
         initialFirstVisibleItemIndex = prefs.getInt("mainListIndex", 0).coerceAtLeast(0),
         initialFirstVisibleItemScrollOffset = prefs.getInt("mainListOffset", 0).coerceAtLeast(0)
@@ -1557,6 +1425,14 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
                     if (filtered.isEmpty() && isAllMode) null else game to filtered
                 }
             }
+            val visibleCategoryGroups = remember(visibleGames, categories) {
+                visibleGames.map { (game, itemsForGame) ->
+                    game to categories.mapNotNull { category ->
+                        val categoryItems = itemsForGame.filter { it.category == category.id }
+                        if (categoryItems.isEmpty()) null else category to categoryItems
+                    }
+                }
+            }
             val totalVisibleRecords = remember(visibleGames) { visibleGames.sumOf { it.second.size } }
             val totalVisibleItems = remember(visibleGames) {
                 visibleGames.sumOf { (_, items) -> items.count { it.isDigitavel } }
@@ -1785,8 +1661,8 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
                 }
 
                 // Game Sections
-                visibleGames.forEach { (game, itemsForGame) ->
-                    item(key = "header-${game.id}") {
+                visibleCategoryGroups.forEach { (game, categoryGroups) ->
+                    item(key = "header-${game.id}", contentType = "game-header") {
                         val idx = games.indexOfFirst { it.id == game.id } + 1
                         Surface(
                             color = Color(0xFF0F172A),
@@ -1902,10 +1778,8 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
                         }
                     }
 
-                    categories.forEach { category ->
-                        val categoryItems = itemsForGame.filter { it.category == category.id }
-                        if (categoryItems.isNotEmpty()) {
-                            item(key = "category-${game.id}-${category.id}") {
+                    categoryGroups.forEach { (category, categoryItems) ->
+                            item(key = "category-${game.id}-${category.id}", contentType = "category-header") {
                                 Surface(
                                     color = Color(0xFF0F172A),
                                     shape = RoundedCornerShape(14.dp),
@@ -1951,7 +1825,8 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
 
                             items(
                                 categoryItems,
-                                key = { "${game.id}::${it.code}::${it.name}" }
+                                key = { "${game.id}::${it.code}::${it.name}" },
+                                contentType = { "code-card" }
                             ) { item ->
                                 val key = "${game.id}::${item.code}::${item.name}"
                                 val isUsed = usedCodes[key] == true

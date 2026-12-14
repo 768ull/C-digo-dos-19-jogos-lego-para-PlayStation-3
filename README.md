@@ -20,7 +20,7 @@ Aplicativo Android nativo feito com Kotlin e Jetpack Compose para consultar cód
 
 ## Versão atual
 
-**1.4.3** — otimizações de fluidez no Android: leitura do banco offline e processamento da imagem principal fora da thread de interface, pesquisa pré-indexada, estatísticas memorizadas e gravações das preferências/rolagem com debounce. Mantidos todos os 19 jogos, dados e recursos do APK.
+**1.4.4** — removed the startup spinner, moved PS3 Fat image processing into the APK build, precomputed category groups for the main list, declared LazyColumn content types for row reuse, and moved used/saved-code preference writes to IO. All 19 games, data, codes, covers and assets are preserved.
 
 ## Compilação
 
