@@ -934,6 +934,7 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
     }
     var selectedCoverGame by remember { mutableStateOf<LegoGame?>(null) }
     var showGuide by remember { mutableStateOf(false) }
+    var showSavedCodes by remember { mutableStateOf(false) }
     var guideTab by remember { mutableIntStateOf(0) }
 
     LaunchedEffect(selectedGameId, searchScope, activeCategory, searchQuery, menuFilter) {
@@ -952,9 +953,21 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
         }
     }
 
+    // Save Code is independent from "Usado" and persists by game + item.
+    val savedCodes = remember {
+        mutableStateMapOf<String, Boolean>().apply {
+            prefs.getStringSet("savedCodes", emptySet())?.forEach { put(it, true) }
+        }
+    }
+
     fun toggleUsed(key: String) {
         if (usedCodes[key] == true) usedCodes.remove(key) else usedCodes[key] = true
         prefs.edit().putStringSet("usedCodes", usedCodes.keys.toSet()).apply()
+    }
+
+    fun toggleSaved(key: String) {
+        if (savedCodes[key] == true) savedCodes.remove(key) else savedCodes[key] = true
+        prefs.edit().putStringSet("savedCodes", savedCodes.keys.toSet()).apply()
     }
 
     val totalCodes = remember(games) {
@@ -1064,6 +1077,40 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
                     val filteredGames = remember(menuFilter, games) {
                         val q = menuFilter.trim().lowercase()
                         games.filter { q.isEmpty() || it.title.lowercase().contains(q) || it.year.toString().contains(q) }
+                    }
+
+                    Surface(
+                        onClick = {
+                            scope.launch {
+                                drawerState.close()
+                                showSavedCodes = true
+                            }
+                        },
+                        color = Color(0xFF1E293B),
+                        shape = RoundedCornerShape(12.dp),
+                        border = BorderStroke(1.dp, Color(0x6634D399)),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 10.dp, vertical = 6.dp)
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(10.dp)
+                        ) {
+                            Text("🔖", fontSize = 19.sp)
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text("Save Code", color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.ExtraBold)
+                                Text(
+                                    "${savedCodes.size} códigos guardados • separados por jogo",
+                                    color = Color(0xFF94A3B8),
+                                    fontSize = 10.sp
+                                )
+                            }
+                            Badge(containerColor = Color(0xFF065F46)) {
+                                Text(savedCodes.size.toString(), color = Color.White, fontWeight = FontWeight.Bold)
+                            }
+                        }
                     }
 
                     Surface(
@@ -1741,22 +1788,47 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
                                             }
 
                                             if (item.isDigitavel) {
-                                                Button(
-                                                    onClick = {
-                                                        val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                                                        cm.setPrimaryClip(ClipData.newPlainText("LEGO Code", item.code))
-                                                        Toast.makeText(context, "Código ${item.code} copiado!", Toast.LENGTH_SHORT).show()
-                                                    },
-                                                    colors = ButtonDefaults.buttonColors(
-                                                        containerColor = Color(0xFF1E293B),
-                                                        contentColor = Color(0xFFE2E8F0)
-                                                    ),
-                                                    shape = RoundedCornerShape(8.dp),
-                                                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp)
+                                                Row(
+                                                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                                                    verticalAlignment = Alignment.CenterVertically
                                                 ) {
-                                                    Icon(Icons.Default.ContentCopy, contentDescription = null, modifier = Modifier.size(14.dp))
-                                                    Spacer(Modifier.width(6.dp))
-                                                    Text("Copiar", fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                                                    TextButton(
+                                                        onClick = {
+                                                            val wasSaved = savedCodes[key] == true
+                                                            toggleSaved(key)
+                                                            val message = if (wasSaved) {
+                                                                "Código removido do Save Code."
+                                                            } else {
+                                                                "Código salvo em ${game.title}."
+                                                            }
+                                                            Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
+                                                        },
+                                                        contentPadding = PaddingValues(horizontal = 6.dp, vertical = 4.dp)
+                                                    ) {
+                                                        Text(
+                                                            if (savedCodes[key] == true) "✓ Salvo" else "🔖 Salvar",
+                                                            color = if (savedCodes[key] == true) Color(0xFF6EE7B7) else Color(0xFFFCD34D),
+                                                            fontSize = 11.sp,
+                                                            fontWeight = FontWeight.Bold
+                                                        )
+                                                    }
+                                                    Button(
+                                                        onClick = {
+                                                            val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+                                                            cm.setPrimaryClip(ClipData.newPlainText("LEGO Code", item.code))
+                                                            Toast.makeText(context, "Código ${item.code} copiado!", Toast.LENGTH_SHORT).show()
+                                                        },
+                                                        colors = ButtonDefaults.buttonColors(
+                                                            containerColor = Color(0xFF1E293B),
+                                                            contentColor = Color(0xFFE2E8F0)
+                                                        ),
+                                                        shape = RoundedCornerShape(8.dp),
+                                                        contentPadding = PaddingValues(horizontal = 9.dp, vertical = 6.dp)
+                                                    ) {
+                                                        Icon(Icons.Default.ContentCopy, contentDescription = null, modifier = Modifier.size(14.dp))
+                                                        Spacer(Modifier.width(4.dp))
+                                                        Text("Copiar", fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                                                    }
                                                 }
                                             }
                                         }
@@ -1775,6 +1847,21 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
             selectedTab = guideTab,
             onTabChange = { guideTab = it },
             onDismiss = { showGuide = false }
+        )
+    }
+
+    if (showSavedCodes) {
+        SavedCodesDialog(
+            games = games,
+            categories = categories,
+            savedCodeKeys = savedCodes.keys.toSet(),
+            onCopy = { code ->
+                val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+                cm.setPrimaryClip(ClipData.newPlainText("LEGO Code", code))
+                Toast.makeText(context, "Código $code copiado!", Toast.LENGTH_SHORT).show()
+            },
+            onRemove = { key -> toggleSaved(key) },
+            onDismiss = { showSavedCodes = false }
         )
     }
 
@@ -1818,6 +1905,174 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
     }
 }
 
+
+@Composable
+private fun SavedCodesDialog(
+    games: List<LegoGame>,
+    categories: List<CategoryInfo>,
+    savedCodeKeys: Set<String>,
+    onCopy: (String) -> Unit,
+    onRemove: (String) -> Unit,
+    onDismiss: () -> Unit
+) {
+    val expandedGames = remember { mutableStateMapOf<String, Boolean>() }
+    val totalSaved = savedCodeKeys.size
+
+    Dialog(onDismissRequest = onDismiss) {
+        Surface(
+            color = Color(0xFF0F172A),
+            shape = RoundedCornerShape(20.dp),
+            border = BorderStroke(1.dp, Color(0xFF334155)),
+            modifier = Modifier.fillMaxWidth().heightIn(max = 680.dp)
+        ) {
+            Column(
+                modifier = Modifier.fillMaxWidth().padding(14.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text("🔖 SAVE CODE", color = Color(0xFFFCD34D), fontSize = 18.sp, fontWeight = FontWeight.ExtraBold)
+                        Text("$totalSaved códigos salvos • separados por jogo", color = Color(0xFF94A3B8), fontSize = 11.sp)
+                    }
+                    IconButton(onClick = onDismiss) {
+                        Icon(Icons.Default.Close, contentDescription = "Fechar Save Code", tint = Color.White)
+                    }
+                }
+
+                HorizontalDivider(color = Color(0xFF334155))
+
+                LazyColumn(
+                    modifier = Modifier.fillMaxWidth().weight(1f),
+                    verticalArrangement = Arrangement.spacedBy(7.dp)
+                ) {
+                    games.forEach { game ->
+                        val savedItems = game.items.filter { item ->
+                            item.isDigitavel && savedCodeKeys.contains("${game.id}::${item.code}::${item.name}")
+                        }
+                        val isExpanded = expandedGames[game.id] ?: savedItems.isNotEmpty()
+
+                        item(key = "save-game-${game.id}") {
+                            Surface(
+                                onClick = { expandedGames[game.id] = !isExpanded },
+                                color = if (isExpanded) Color(0xFF1E293B) else Color(0xFF111C30),
+                                shape = RoundedCornerShape(12.dp),
+                                border = BorderStroke(1.dp, if (isExpanded) Color(0x80FBBF24) else Color(0xFF334155)),
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Row(
+                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 11.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(9.dp)
+                                ) {
+                                    Text("🎮", fontSize = 17.sp)
+                                    Column(modifier = Modifier.weight(1f)) {
+                                        Text(game.title, color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                                        Text(
+                                            if (savedItems.isEmpty()) "Nenhum código salvo" else "${savedItems.size} código(s) salvo(s)",
+                                            color = Color(0xFF94A3B8),
+                                            fontSize = 10.sp
+                                        )
+                                    }
+                                    Surface(color = Color(0xFF020617), shape = RoundedCornerShape(999.dp)) {
+                                        Text(
+                                            savedItems.size.toString(),
+                                            color = Color(0xFFFCD34D),
+                                            fontSize = 11.sp,
+                                            fontWeight = FontWeight.Bold,
+                                            modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp)
+                                        )
+                                    }
+                                    Text(if (isExpanded) "−" else "+", color = Color(0xFFFCD34D), fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                                }
+                            }
+                        }
+
+                        if (isExpanded && savedItems.isEmpty()) {
+                            item(key = "save-empty-${game.id}") {
+                                Text(
+                                    "Nenhum código deste jogo foi salvo ainda.",
+                                    color = Color(0xFF64748B),
+                                    fontSize = 11.sp,
+                                    modifier = Modifier.padding(start = 12.dp, top = 2.dp, bottom = 7.dp)
+                                )
+                            }
+                        } else if (isExpanded) {
+                            items(
+                                savedItems,
+                                key = { item -> "saved-${game.id}::${item.code}::${item.name}" }
+                            ) { item ->
+                                val itemKey = "${game.id}::${item.code}::${item.name}"
+                                val category = categories.firstOrNull { it.id == item.category }
+                                Surface(
+                                    color = Color(0xFF020617),
+                                    shape = RoundedCornerShape(12.dp),
+                                    border = BorderStroke(1.dp, Color(0xFF334155)),
+                                    modifier = Modifier.fillMaxWidth().padding(start = 8.dp)
+                                ) {
+                                    Column(
+                                        modifier = Modifier.padding(11.dp),
+                                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                                    ) {
+                                        Text(item.name, color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                                        Row(
+                                            horizontalArrangement = Arrangement.spacedBy(7.dp),
+                                            verticalAlignment = Alignment.CenterVertically
+                                        ) {
+                                            Surface(color = Color(0xFF1E293B), shape = RoundedCornerShape(7.dp)) {
+                                                Text(
+                                                    item.code,
+                                                    color = Color(0xFFFCD34D),
+                                                    fontFamily = FontFamily.Monospace,
+                                                    fontSize = 14.sp,
+                                                    fontWeight = FontWeight.ExtraBold,
+                                                    modifier = Modifier.padding(horizontal = 9.dp, vertical = 5.dp)
+                                                )
+                                            }
+                                            Surface(color = Color(0xFF1E293B), shape = RoundedCornerShape(999.dp)) {
+                                                Text(
+                                                    if (category == null) item.category else "${category.emoji} ${category.label}",
+                                                    color = Color(0xFFCBD5E1),
+                                                    fontSize = 10.sp,
+                                                    fontWeight = FontWeight.Bold,
+                                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                                                )
+                                            }
+                                        }
+                                        Text(item.description, color = Color(0xFFCBD5E1), fontSize = 11.sp, lineHeight = 16.sp)
+                                        Row(
+                                            modifier = Modifier.fillMaxWidth(),
+                                            horizontalArrangement = Arrangement.End,
+                                            verticalAlignment = Alignment.CenterVertically
+                                        ) {
+                                            TextButton(onClick = { onCopy(item.code) }) {
+                                                Icon(Icons.Default.ContentCopy, contentDescription = null, modifier = Modifier.size(14.dp))
+                                                Spacer(Modifier.width(4.dp))
+                                                Text("Copiar", fontSize = 11.sp)
+                                            }
+                                            TextButton(onClick = { onRemove(itemKey) }) {
+                                                Text("Remover", color = Color(0xFFFCA5A5), fontSize = 11.sp)
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
+                Text(
+                    "Cada código fica dentro do jogo ao qual pertence. Salvar ou remover aqui não altera a marcação de código usado.",
+                    color = Color(0xFF64748B),
+                    fontSize = 10.sp,
+                    lineHeight = 14.sp
+                )
+            }
+        }
+    }
+}
 
 @Composable
 private fun LegoCoverImage(
