@@ -478,23 +478,32 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
             val isAllMode = searchScope == "all" || selectedGameId == "all"
             val currentGame = games.find { it.id == selectedGameId } ?: games.first()
 
-            val visibleGames = remember(isAllMode, currentGame, q, activeCategory) {
+            val queryMatchedGames = remember(isAllMode, currentGame, q, games) {
                 val baseList = if (isAllMode) games else listOf(currentGame)
-                baseList.mapNotNull { g ->
+                baseList.map { g ->
                     val filtered = g.items.filter { item ->
-                        val matchQ = q.isEmpty() ||
+                        q.isEmpty() ||
                             item.name.lowercase().contains(q) ||
                             item.code.lowercase().contains(q) ||
                             item.description.lowercase().contains(q) ||
                             (isAllMode && (g.title.lowercase().contains(q) || g.year.toString().contains(q)))
-                        val matchC = activeCategory == "all" || item.category == activeCategory
-                        matchQ && matchC
                     }
-                    if (filtered.isEmpty() && isAllMode) null else g to filtered
+                    g to filtered
                 }
             }
-            val categoryCounts = remember(visibleGames) {
-                visibleGames.flatMap { it.second }.groupingBy { it.category }.eachCount()
+            // The original app keeps category counts based on the search term,
+            // even while one category chip is selected.
+            val categoryCounts = remember(queryMatchedGames) {
+                queryMatchedGames.flatMap { it.second }.groupingBy { it.category }.eachCount()
+            }
+            val totalMatchedItems = categoryCounts.values.sum()
+            val visibleGames = remember(queryMatchedGames, activeCategory, isAllMode) {
+                queryMatchedGames.mapNotNull { (game, matchedItems) ->
+                    val filtered = matchedItems.filter {
+                        activeCategory == "all" || it.category == activeCategory
+                    }
+                    if (filtered.isEmpty() && isAllMode) null else game to filtered
+                }
             }
             val totalVisibleItems = visibleGames.sumOf { it.second.size }
 
@@ -565,7 +574,7 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
                                     selected = activeCategory == "all",
                                     onClick = { activeCategory = "all" },
                                     label = {
-                                        Text("🧱 Todas ($totalVisibleItems)", fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                                        Text("🧱 Todas ($totalMatchedItems)", fontSize = 12.sp, fontWeight = FontWeight.Bold)
                                     }
                                 )
                                 categories.forEach { cat ->
@@ -582,6 +591,63 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
                                     )
                                 }
                             }
+                        }
+                    }
+                }
+
+                if (isAllMode) {
+                    item(key = "all-games-summary") {
+                        Surface(
+                            color = Color(0xFF0F172A),
+                            shape = RoundedCornerShape(16.dp),
+                            border = BorderStroke(1.dp, Color(0x66FBBF24)),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Column(
+                                modifier = Modifier.padding(16.dp),
+                                verticalArrangement = Arrangement.spacedBy(6.dp)
+                            ) {
+                                Text(
+                                    "📚 ORDEM CRONOLÓGICA • 2007 → 2016",
+                                    color = Color(0xFFFBBF24),
+                                    fontSize = 11.sp,
+                                    fontWeight = FontWeight.ExtraBold
+                                )
+                                Text(
+                                    "Todos os 19 Jogos LEGO de PlayStation 3",
+                                    color = Color.White,
+                                    fontSize = 18.sp,
+                                    fontWeight = FontWeight.ExtraBold
+                                )
+                                Text(
+                                    "$totalVisibleItems itens exibidos. Role para navegar pelos jogos, instruções e códigos em ordem de lançamento.",
+                                    color = Color(0xFFCBD5E1),
+                                    fontSize = 12.sp,
+                                    lineHeight = 18.sp
+                                )
+                            }
+                        }
+                    }
+                }
+
+                if (totalVisibleItems == 0) {
+                    item(key = "no-results") {
+                        Surface(
+                            color = Color(0xFF0F172A),
+                            shape = RoundedCornerShape(16.dp),
+                            border = BorderStroke(1.dp, Color(0xFF334155)),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Text(
+                                if (isAllMode) {
+                                    "Nenhum código encontrado para essa busca ou categoria."
+                                } else {
+                                    "Nenhum código nesta categoria ou para o termo pesquisado."
+                                },
+                                color = Color(0xFF94A3B8),
+                                fontSize = 13.sp,
+                                modifier = Modifier.padding(24.dp)
+                            )
                         }
                     }
                 }
@@ -628,6 +694,20 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
                                             color = Color.White,
                                             fontSize = 19.sp,
                                             fontWeight = FontWeight.ExtraBold
+                                        )
+                                    }
+                                    Surface(
+                                        color = Color(0xFF1E293B),
+                                        shape = RoundedCornerShape(999.dp),
+                                        border = BorderStroke(1.dp, Color(0xFF334155))
+                                    ) {
+                                        Text(
+                                            if (game.id == "lego-rock-band") "Sem códigos" else
+                                                if (isAllMode) "${itemsForGame.size} códigos" else "${game.items.size} códigos",
+                                            color = Color(0xFFFCD34D),
+                                            fontSize = 10.sp,
+                                            fontWeight = FontWeight.Bold,
+                                            modifier = Modifier.padding(horizontal = 9.dp, vertical = 5.dp)
                                         )
                                     }
                                 }
