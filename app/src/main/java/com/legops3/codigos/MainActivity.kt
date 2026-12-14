@@ -1968,7 +1968,6 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
                 }
             }
         }
-    }
 
     if (showCodeSafetyWarning) {
         CodeSafetyWarningDialog(
