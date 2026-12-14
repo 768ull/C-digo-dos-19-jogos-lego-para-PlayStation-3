@@ -256,7 +256,7 @@ jobs:
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "$DEST/lego_logo.png" "$DEST/playstation_3_logo.png" "$DEST/playstation_3_wordmark.png" "$DEST/ps3_superslim_console.jpg" "$DEST/red_power_brick.webp" app/src/main/res/drawable-nodpi/code_input_guide.webp app/src/main/assets/ps3_app_icon_source.webp app/src/main/assets/ps3_app_icon_source.jpg app/src/main/res/mipmap-*
+          git add "$DEST/lego_logo.png" "$DEST/playstation_3_logo.png" "$DEST/playstation_3_wordmark.png" "$DEST/ps3_superslim_console.jpg" "$DEST/red_power_brick.webp" app/src/main/res/drawable-nodpi/code_input_guide.webp app/src/main/assets/ps3_app_icon_source.webp app/src/main/res/mipmap-*
           if ! git diff --cached --quiet; then
             git commit -m "Add offline LEGO and PlayStation 3 image resources [skip ci]"
             git fetch origin "${GITHUB_REF_NAME}"
