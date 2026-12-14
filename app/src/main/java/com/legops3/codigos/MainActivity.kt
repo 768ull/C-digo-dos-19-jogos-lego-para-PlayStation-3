@@ -39,6 +39,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
@@ -980,7 +981,7 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
     var showGuide by remember { mutableStateOf(false) }
     var showSavedCodes by remember { mutableStateOf(false) }
     var showReleaseDates by remember { mutableStateOf(false) }
-    var showCodeSafetyWarning by remember { mutableStateOf(!prefs.getBoolean("codeSafetyWarningSeen", false)) }
+    var showCodeSafetyWarning by remember { mutableStateOf(false) }
     var releaseDialogGameId by remember { mutableStateOf<String?>(null) }
     var guideTab by remember { mutableIntStateOf(0) }
 
@@ -2009,10 +2010,7 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
 
     if (showCodeSafetyWarning) {
         CodeSafetyWarningDialog(
-            onDismiss = {
-                showCodeSafetyWarning = false
-                prefs.edit().putBoolean("codeSafetyWarningSeen", true).apply()
-            }
+            onDismiss = { showCodeSafetyWarning = false }
         )
     }
 
@@ -2560,45 +2558,102 @@ private fun CodeSafetyWarningDialog(onDismiss: () -> Unit) {
         "18 • LEGO Marvel's Avengers — guia de troféus informa que tijolos vermelhos não desativam troféus.",
         "19 • LEGO Star Wars: The Force Awakens — guia de troféus informa que tijolos vermelhos não desativam troféus."
     )
+    val screenHeight = LocalConfiguration.current.screenHeightDp.dp
+    val dialogMaxHeight = (screenHeight * 0.84f).coerceAtMost(640.dp).coerceAtLeast(320.dp)
+
     Dialog(onDismissRequest = onDismiss) {
         Surface(
             color = Color(0xFF0F172A),
             shape = RoundedCornerShape(18.dp),
             border = BorderStroke(1.dp, Color(0x66FBBF24)),
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(max = dialogMaxHeight)
         ) {
-            Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(max = dialogMaxHeight)
+                    .padding(14.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                // Header and close button remain fixed.
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("⚠️ AVISO IMPORTANTE", color = Color(0xFFFCD34D), fontSize = 16.sp, fontWeight = FontWeight.ExtraBold, modifier = Modifier.weight(1f))
+                    Text(
+                        "⚠️ AVISO IMPORTANTE",
+                        color = Color(0xFFFCD34D),
+                        fontSize = 15.sp,
+                        fontWeight = FontWeight.ExtraBold,
+                        modifier = Modifier.weight(1f)
+                    )
                     IconButton(onClick = onDismiss) {
                         Icon(Icons.Default.Close, contentDescription = "Fechar aviso", tint = Color.White)
                     }
                 }
+
                 Text(
-                    "Os códigos não têm o mesmo efeito em todos os jogos. Na maioria dos títulos pesquisados, eles NÃO desativam troféus. Porém, códigos específicos podem impedir um troféu ou causar inconsistências em contadores e colecionáveis.",
-                    color = Color(0xFFE2E8F0), fontSize = 12.sp, lineHeight = 17.sp
+                    "Alguns códigos podem impedir troféus específicos ou causar inconsistências em estatísticas e colecionáveis. Isso não acontece da mesma forma em todos os jogos.",
+                    color = Color(0xFFE2E8F0),
+                    fontSize = 11.sp,
+                    lineHeight = 15.sp
                 )
+
                 Surface(color = Color(0xFF172554), shape = RoundedCornerShape(10.dp)) {
-                    Column(modifier = Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
-                        Text("SALVAMENTO AUTOMÁTICO", color = Color(0xFF93C5FD), fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                    Column(
+                        modifier = Modifier.padding(9.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
                         Text(
-                            "Não há evidência de que inserir códigos desligue o salvamento automático dos 19 jogos. Alguns jogos só gravam alterações após concluir uma fase, comprar algo ou realizar outra ação. Isso varia conforme o jogo.",
-                            color = Color(0xFFDBEAFE), fontSize = 11.sp, lineHeight = 16.sp
+                            "SALVAMENTO AUTOMÁTICO",
+                            color = Color(0xFF93C5FD),
+                            fontSize = 10.sp,
+                            fontWeight = FontWeight.Bold
+                        )
+                        Text(
+                            "Não há evidência de que inserir códigos desligue o salvamento automático dos 19 jogos. Algumas alterações só são gravadas após concluir uma fase, comprar algo ou realizar outra ação.",
+                            color = Color(0xFFDBEAFE),
+                            fontSize = 10.sp,
+                            lineHeight = 14.sp
                         )
                     }
                 }
-                Text("O QUE A PESQUISA ENCONTROU EM CADA JOGO", color = Color(0xFFFCD34D), fontSize = 11.sp, fontWeight = FontWeight.Bold)
-                LazyColumn(modifier = Modifier.fillMaxWidth().heightIn(max = 330.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
+
+                Text(
+                    "O QUE A PESQUISA ENCONTROU EM CADA JOGO",
+                    color = Color(0xFFFCD34D),
+                    fontSize = 10.sp,
+                    fontWeight = FontWeight.Bold
+                )
+
+                // Only the 19-game details scroll. The footer button is always visible.
+                LazyColumn(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .weight(1f),
+                    verticalArrangement = Arrangement.spacedBy(5.dp)
+                ) {
                     items(gameNotes) { note ->
-                        Text(note, color = Color(0xFFCBD5E1), fontSize = 10.sp, lineHeight = 15.sp)
+                        Text(note, color = Color(0xFFCBD5E1), fontSize = 10.sp, lineHeight = 14.sp)
                         HorizontalDivider(color = Color(0xFF263449))
                     }
                 }
+
                 Text(
-                    "Recomendação: salve manualmente antes de testar códigos, faça uma cópia do save pelo menu do PS3 quando possível e evite usar invencibilidade em desafios de troféu. Os efeitos podem variar por jogo e versão.",
-                    color = Color(0xFF94A3B8), fontSize = 10.sp, lineHeight = 15.sp
+                    "Recomendação: salve manualmente antes de testar códigos e faça uma cópia do save pelo menu do PS3 quando possível. Evite invencibilidade em desafios de troféu.",
+                    color = Color(0xFF94A3B8),
+                    fontSize = 9.sp,
+                    lineHeight = 13.sp
                 )
-                Button(onClick = onDismiss, modifier = Modifier.fillMaxWidth(), colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFFBBF24), contentColor = Color(0xFF111827))) {
+
+                Button(
+                    onClick = onDismiss,
+                    modifier = Modifier.fillMaxWidth(),
+                    contentPadding = PaddingValues(vertical = 9.dp),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = Color(0xFFFBBF24),
+                        contentColor = Color(0xFF111827)
+                    )
+                ) {
                     Text("Entendi", fontWeight = FontWeight.Bold)
                 }
             }
