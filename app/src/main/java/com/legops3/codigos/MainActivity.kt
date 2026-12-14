@@ -40,6 +40,7 @@ import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -48,6 +49,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import coil.compose.AsyncImage
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
@@ -84,6 +86,431 @@ data class LegoGame(
     val note: String,
     val items: List<CodeItem>
 )
+
+private data class GameGuideEntry(
+    val id: String,
+    val title: String,
+    val codeLocation: String,
+    val codeLength: String,
+    val codeNote: String,
+    val codeSource: String,
+    val brickName: String,
+    val brickType: String,
+    val brickLocation: String,
+    val brickSource: String
+)
+
+private val GAME_GUIDE_ENTRIES = listOf(
+    GameGuideEntry(
+        "lsw-tcs", "LEGO Star Wars: The Complete Saga",
+        "Mos Eisley Cantina: vá até o balcão do bar e escolha Enter Code. Não é um campo no menu de pausa.",
+        "6 caracteres",
+        "Personagens liberados por código ainda precisam ser comprados com Studs no balcão. Extras comprados/obtidos são ativados no menu Extras da pausa.",
+        "https://cheatarcade.com/lego-star-wars-the-complete-saga-cheats",
+        "Red Power Bricks", "Fases",
+        "Há um Red Power Brick escondido em cada fase da campanha. Encontre-o durante a fase e depois compre/ative o extra no bar da Cantina.",
+        "https://cdn.akamai.steamstatic.com/steam/apps/32440/manuals/EN.pdf"
+    ),
+    GameGuideEntry(
+        "lego-indy-1", "LEGO Indiana Jones: The Original Adventures",
+        "Barnett College: entre no corredor principal e abra a porta do meio à esquerda para a Classroom. Fique sobre o círculo verde diante do quadro-negro e interaja com o quadro.",
+        "6 caracteres",
+        "O quadro-negro da sala de aula é o ponto de entrada; não procure a opção no menu de pausa.",
+        "https://strategywiki.org/wiki/LEGO_Indiana_Jones:_The_Original_Adventures/Cheat_codes",
+        "Parcelas (equivalente aos Red Bricks)", "Fases + entrega no hub",
+        "Há uma parcela escondida em cada um dos 18 níveis das três trilogias. Pegue-a e coloque-a na caixa de correio correspondente da própria fase. Depois volte ao Mail Room de Barnett College para pagar e ativar o extra.",
+        "https://brickraiders.net/LegoIndy1/extras.html"
+    ),
+    GameGuideEntry(
+        "lego-batman-1", "LEGO Batman: The Videogame",
+        "Heróis: use o computador da Batcaverna e escolha Enter Code. Vilões: use o computador hackeado do Arkham Asylum. Os dois computadores aceitam os mesmos códigos.",
+        "6 caracteres",
+        "Neste jogo a digitação é feita nos computadores dos hubs; não existe Enter Code no menu de pausa.",
+        "https://cheatarcade.com/lego-batman-the-videogame-cheats",
+        "Red Power Bricks", "Fases",
+        "Há um Power Brick escondido em cada fase. Nas fases dos heróis, alguns liberam melhorias de traje; nas fases dos vilões, liberam extras. Procure durante a fase e use os extras no hub.",
+        "https://legogames.fandom.com/wiki/Power_Brick"
+    ),
+    GameGuideEntry(
+        "lego-rock-band", "LEGO Rock Band",
+        "Este jogo não possui uma caixa de códigos alfanuméricos de batota no PS3. Os desbloqueios são obtidos jogando o modo World Tour.",
+        "Sem código digitável",
+        "Convidados especiais, veículos e conteúdos são liberados ao ganhar estrelas, completar shows e progredir na Turnê Mundial.",
+        "https://gamefaqs.gamespot.com/ps3/958602-lego-rock-band/cheats",
+        "Não há sistema Red Power Brick", "Não se aplica",
+        "LEGO Rock Band usa progressão do World Tour e desafios para liberar conteúdo; não apresenta a coleção tradicional de Red Power Bricks desta série.",
+        "https://gamefaqs.gamespot.com/ps3/958602-lego-rock-band/cheats"
+    ),
+    GameGuideEntry(
+        "lego-indy-2", "LEGO Indiana Jones 2: The Adventure Continues",
+        "Pause o jogo, abra Extras e selecione Enter Code. Digite a sequência e confirme.",
+        "6 caracteres",
+        "Os códigos ficam no menu Extras da pausa; não há uma sala única de digitação como no primeiro Indiana Jones.",
+        "https://gamefaqs.gamespot.com/ps3/960443-lego-indiana-jones-2-the-adventure-continues/cheats",
+        "Tijolos coloridos (vermelhos, verdes e azuis)", "Mundo aberto / hubs",
+        "Os tijolos estão distribuídos pelos seis mapas-hub das aventuras. Cada mapa tem conjuntos de tijolos vermelhos, verdes e azuis; explore os ambientes e complete os desafios locais para recolhê-los.",
+        "https://legogames.fandom.com/wiki/Power_Brick"
+    ),
+    GameGuideEntry(
+        "lego-hp-1-4", "LEGO Harry Potter: Years 1–4",
+        "Diagon Alley: entre em Wiseacre's Wizarding Supplies e suba ao piso superior. Fale com o vendedor para abrir a tela de códigos.",
+        "6 caracteres",
+        "Não confunda a loja Wiseacre's (códigos) com Eeylops Owl Emporium (compra dos extras liberados pelos pacotes).",
+        "https://cheatarcade.com/lego-harry-potter-years-1-4-cheats",
+        "Pacotes / Red Bricks", "Hogwarts e áreas de exploração",
+        "Os pacotes vermelhos ficam escondidos em salas e áreas de Hogwarts, não nas fases lineares. Pegue cada pacote, entregue-o à coruja no poleiro indicado e depois compre o extra em Eeylops Owl Emporium.",
+        "https://legogames.fandom.com/wiki/Power_Brick"
+    ),
+    GameGuideEntry(
+        "lsw-3", "LEGO Star Wars III: The Clone Wars",
+        "Pause o jogo, vá a Extras e escolha Enter Secret Code. A sequência é digitada nessa tela.",
+        "6 caracteres",
+        "Depois de inserir códigos de extras, volte ao menu Extras para ativá-los.",
+        "https://strategywiki.org/wiki/LEGO_Star_Wars_III:_The_Clone_Wars/Secret_Codes",
+        "Red Power Bricks", "Salas dos navios-hub",
+        "Os tijolos aparecem em salas e áreas internas dos navios Resolute e Invisible Hand. Explore os corredores, hangares, pontes e salas laterais; alguns exigem habilidades de personagens.",
+        "https://steamcommunity.com/sharedfiles/filedetails/?id=3655500868"
+    ),
+    GameGuideEntry(
+        "lego-potc", "LEGO Pirates of the Caribbean: The Video Game",
+        "No PS3, abra o menu de pausa e entre em Extras para acessar a opção de inserir código. Alguns guias também descrevem Options > Codes no menu inicial; use a rota de Extras se a primeira não aparecer.",
+        "6 caracteres",
+        "Códigos de personagens não liberam Red Hats; os chapéus são coletáveis separados no porto.",
+        "https://gamefaqs.gamespot.com/ps3/612245-lego-pirates-of-the-caribbean-the-video-game/faqs/62361",
+        "Red Hats (chapéus vermelhos)", "Porto / mundo aberto",
+        "Os 20 Red Hats ficam escondidos pelo Port/Hub. Explore as áreas à esquerda, à direita e a entrada do porto; encontre e compre cada chapéu para ativar o extra.",
+        "https://www.playstationtrophies.org/game/lego-pirates-of-the-caribbean/guide/"
+    ),
+    GameGuideEntry(
+        "lego-hp-5-7", "LEGO Harry Potter: Years 5–7",
+        "Pause o jogo, abra Extras e selecione Enter Code. Esta é a rota normal para os códigos de seis caracteres.",
+        "6 caracteres",
+        "A placa Jack-in-the-box na Weasleys' Wizard Wheezes, em Diagon Alley, aparece em um procedimento específico de suporte para recuperar um colecionável/100%; não substitui o menu normal de códigos.",
+        "https://cheatarcade.com/lego-harry-potter-years-5-7-cheats",
+        "Red Bricks", "Hogwarts, Hogsmeade e áreas de exploração",
+        "Os tijolos ficam em pontos escondidos do mundo explorável: pátios e salas de Hogwarts, Hogsmeade, Plataforma 9¾, Londres e áreas próximas. A lista completa por local está no guia externo.",
+        "https://www.gamesradar.com/lego-harry-potter-years-5-7-red-brick-collectibles-guide/"
+    ),
+    GameGuideEntry(
+        "lego-batman-2", "LEGO Batman 2: DC Super Heroes",
+        "Pause o jogo, escolha Extras e depois Enter Code. No PS3, a entrada é pelo menu; o computador da Batcaverna pertence a versões portáteis.",
+        "6 caracteres",
+        "Não siga instruções de DS/PS Vita que mandam usar o Batcomputador: a rota de PS3 é Pause > Extras.",
+        "https://www.supercheats.com/playstation3/legobatman2dcsuperheroes.htm",
+        "Red Power Bricks", "Mundo aberto de Gotham City",
+        "Os 20 tijolos ficam espalhados pelos setores de Gotham City (Norte, Central e Sul). Alguns exigem personagens específicos, desafios de veículos ou painéis de habilidade; não ficam escondidos nas fases principais.",
+        "https://www.youtube.com/watch?v=I2kUN1AXQME"
+    ),
+    GameGuideEntry(
+        "lego-lotr", "LEGO The Lord of the Rings",
+        "Pause o jogo, abra Extras e selecione Enter Code. Confirme a sequência de seis caracteres.",
+        "6 caracteres",
+        "A opção de códigos fica dentro de Extras no menu de pausa.",
+        "https://steamcommunity.com/sharedfiles/filedetails/?id=121750747",
+        "Red Power Bricks", "Misto: regiões de Middle-earth e áreas de história",
+        "Os tijolos estão espalhados por regiões exploráveis como Hobbiton, Bree, Rivendell e Lothlórien, além de locais associados à jornada. O guia da Power Brick Wiki organiza cada recompensa por região/fase.",
+        "https://legogames.fandom.com/wiki/Power_Brick"
+    ),
+    GameGuideEntry(
+        "lego-marvel-sh", "LEGO Marvel Super Heroes",
+        "Pause > Extras > Enter Code. Alternativamente, vá à sala do Deadpool no Helicarrier e use o terminal de códigos.",
+        "6 caracteres",
+        "As duas rotas são válidas: menu de pausa ou sala do Deadpool no Helicarrier.",
+        "https://cheatarcade.com/lego-marvel-super-heroes-cheats",
+        "Deadpool Bricks", "Missões secundárias e fases específicas",
+        "Os Deadpool Bricks são ganhos ao concluir tarefas e encontrar itens pedidos por Deadpool em missões especiais/áreas de Manhattan e em fases específicas. Depois, use a sala do Deadpool no Helicarrier para comprar os extras.",
+        "https://www.distractify.com/p/how-to-unlock-deadpool-in-lego-marvel-super-heroes"
+    ),
+    GameGuideEntry(
+        "lego-movie", "The LEGO Movie Videogame",
+        "Há dois locais: códigos comuns de 6 caracteres em Pause > Extras > Enter Code; códigos promocionais de conteúdo com 8 caracteres na caixa grande à esquerda da delegacia, no hub Bricksburg.",
+        "6 caracteres (Extras) ou 8 caracteres (caixa de Bricksburg)",
+        "A imagem mostra o formato normal de seis caracteres. Para códigos de conjuntos promocionais, use a caixa de Bricksburg e digite oito caracteres.",
+        "https://cheatarcade.com/lego-movie-videogame-cheats",
+        "Red Power Bricks", "Hubs / mundos abertos",
+        "Os 20 Red Bricks ficam nos hubs Bricksburg, Old West, Cloud Cuckoo Land e Octan Tower. O guia consultado lista todos nos mundos exploráveis, e não nas fases lineares.",
+        "https://legogames.fandom.com/wiki/Power_Brick"
+    ),
+    GameGuideEntry(
+        "lego-hobbit", "LEGO The Hobbit",
+        "Pause o jogo, abra Extras e selecione Enter Code. Digite o código e confirme.",
+        "6 caracteres",
+        "O FAQ da Feral confirma a rota Pause > Extras > Enter Code.",
+        "https://www.feralinteractive.com/en/faqs/legohobbit/latest/steam/",
+        "Red Power Bricks", "Regiões exploráveis da Terra-média",
+        "Os tijolos são distribuídos por regiões como Hobbiton, Bree, Rivendell, Erebor, Mirkwood e outras áreas exploráveis. A página Power Brick lista as recompensas por região.",
+        "https://legogames.fandom.com/wiki/Power_Brick"
+    ),
+    GameGuideEntry(
+        "lego-batman-3", "LEGO Batman 3: Beyond Gotham",
+        "Pause > Extras > Enter Code. Também há máquinas nas salas de troféus da Batcaverna e da Watchtower; a máquina da Watchtower fica disponível após o nível 4.",
+        "6 caracteres",
+        "Use o menu de pausa como rota mais direta; a sala de troféus é uma alternativa dentro dos hubs.",
+        "https://legobatmanwiki.com/lego-batman-3/cheat-codes/",
+        "Red Power Bricks", "Fases + salas de troféus",
+        "A maior parte dos 16 tijolos é encontrada em fases no modo Free Play. Quatro extras também podem ser comprados nas salas de troféus da Batcaverna/Watchtower.",
+        "https://www.playstationtrophies.org/game/lego-batman-3-beyond-gotham/guide/"
+    ),
+    GameGuideEntry(
+        "lego-jw", "LEGO Jurassic World",
+        "Pause o jogo, abra Extras e escolha Enter Code.",
+        "6 caracteres",
+        "Não confunda Red Bricks com Amber Bricks: os códigos entram em Extras; os Amber Bricks são coletáveis diferentes.",
+        "https://www.freetins.com/cheats/lego-jurassic-world/",
+        "Red Bricks", "Hubs / parques abertos",
+        "Os 20 Red Bricks ficam escondidos nas quatro áreas-hub dos parques (Visitor Center, Hunting Plains, Isla Sorna e Jurassic World). Os 20 Amber Bricks são outra coleção: há um em cada fase de história.",
+        "https://primagames.com/eguides/lego-jurassic-world-eguide/console/checklists/red-bricks"
+    ),
+    GameGuideEntry(
+        "lego-dimensions", "LEGO Dimensions",
+        "Pause o jogo, selecione Extras e depois Input Code.",
+        "6 caracteres",
+        "A rota de PS3 é Pause > Extras > Input Code.",
+        "https://www.supercheats.com/playstation3/lego-dimensions/6051/codes/",
+        "Power Bricks", "Adventure Worlds",
+        "Os tijolos são encontrados nos mundos de aventura temáticos (por exemplo, Back to the Future, LEGO Movie, Doctor Who e outros). Explore os mapas abertos e complete desafios locais; a lista por mundo está no guia de Power Bricks.",
+        "https://legogames.fandom.com/wiki/Power_Brick"
+    ),
+    GameGuideEntry(
+        "lego-avengers", "LEGO Marvel's Avengers",
+        "Pause o jogo, abra Extras e selecione Enter Code.",
+        "6 caracteres",
+        "O desbloqueio de códigos é separado da coleta de Red Bricks.",
+        "https://cheatarcade.com/lego-marvels-avengers-cheats",
+        "Red Bricks", "Fases + pedidos do Collector",
+        "Em cada fase principal, procure o Collector e encontre o item que ele está pedindo. Entregue-o para receber o Red Brick; depois visite a sala do Collector no Helicarrier para comprar o extra.",
+        "https://steamcommunity.com/sharedfiles/filedetails/?id=837235091"
+    ),
+    GameGuideEntry(
+        "lego-sw-tfa", "LEGO Star Wars: The Force Awakens",
+        "Pause o jogo, abra Extras, selecione Enter Code e digite a sequência.",
+        "6 caracteres",
+        "Os códigos precisam ser inseridos novamente após reiniciar o jogo, segundo o guia consultado.",
+        "https://cheatarcade.com/lego-star-wars-force-awakens-cheats",
+        "Red Power Bricks", "Fases da história / Free Play",
+        "São 18 tijolos para encontrar nas fases. Volte às fases em Free Play com personagens e habilidades adequadas para alcançar áreas que não ficam acessíveis na primeira visita.",
+        "https://www.nintendo-insider.com/lego-star-wars-the-force-awakens-red-bricks-guide/"
+    )
+)
+
+private fun GameGuideEntryById(id: String): GameGuideEntry? =
+    GAME_GUIDE_ENTRIES.firstOrNull { it.id == id }
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun GameGuideDialog(
+    selectedTab: Int,
+    onTabChange: (Int) -> Unit,
+    onDismiss: () -> Unit
+) {
+    val uriHandler = LocalUriHandler.current
+    Dialog(
+        onDismissRequest = onDismiss,
+        properties = DialogProperties(usePlatformDefaultWidth = false)
+    ) {
+        Surface(
+            modifier = Modifier
+                .fillMaxWidth(0.96f)
+                .fillMaxHeight(0.93f),
+            color = Color(0xFF020617),
+            shape = RoundedCornerShape(20.dp),
+            border = BorderStroke(1.dp, Color(0x66FBBF24))
+        ) {
+            Column(modifier = Modifier.fillMaxSize()) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .background(Color(0xFF0F172A))
+                        .padding(start = 16.dp, end = 8.dp, top = 10.dp, bottom = 8.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text("GUIA DOS 19 JOGOS", color = Color(0xFFFCD34D), fontWeight = FontWeight.ExtraBold, fontSize = 13.sp)
+                        Text("Códigos e coletáveis", color = Color(0xFFCBD5E1), fontSize = 11.sp)
+                    }
+                    IconButton(onClick = onDismiss) {
+                        Icon(Icons.Default.Close, contentDescription = "Fechar guia", tint = Color.White)
+                    }
+                }
+                TabRow(
+                    selectedTabIndex = selectedTab,
+                    containerColor = Color(0xFF0F172A),
+                    contentColor = Color(0xFFFCD34D)
+                ) {
+                    Tab(
+                        selected = selectedTab == 0,
+                        onClick = { onTabChange(0) },
+                        text = { Text("Inserir códigos", fontSize = 12.sp, fontWeight = FontWeight.Bold) }
+                    )
+                    Tab(
+                        selected = selectedTab == 1,
+                        onClick = { onTabChange(1) },
+                        text = { Text("Tijolos vermelhos", fontSize = 12.sp, fontWeight = FontWeight.Bold) }
+                    )
+                }
+
+                if (selectedTab == 0) {
+                    LazyColumn(
+                        modifier = Modifier.fillMaxSize(),
+                        contentPadding = PaddingValues(12.dp),
+                        verticalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        item(key = "code-guide-intro") {
+                            Surface(
+                                color = Color(0xFF0F172A),
+                                shape = RoundedCornerShape(14.dp),
+                                border = BorderStroke(1.dp, Color(0xFF1E293B))
+                            ) {
+                                Column(
+                                    modifier = Modifier.padding(10.dp),
+                                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                                ) {
+                                    Image(
+                                        painter = painterResource(id = R.drawable.code_input_guide),
+                                        contentDescription = "Simulação da tela de inserção de um código de seis caracteres",
+                                        modifier = Modifier.fillMaxWidth().height(174.dp),
+                                        contentScale = ContentScale.Fit
+                                    )
+                                    Text(
+                                        "Na maioria dos jogos, o código tem 6 caracteres (letras e números). A exceção importante é The LEGO Movie Videogame: códigos normais têm 6 caracteres, mas códigos promocionais de conjuntos usam 8 caracteres e uma caixa física no hub de Bricksburg.",
+                                        color = Color(0xFFCBD5E1),
+                                        fontSize = 11.sp,
+                                        lineHeight = 16.sp
+                                    )
+                                    Text(
+                                        "A imagem é uma simulação explicativa; a aparência do menu muda de jogo para jogo.",
+                                        color = Color(0xFF94A3B8),
+                                        fontSize = 10.sp
+                                    )
+                                }
+                            }
+                        }
+                        items(GAME_GUIDE_ENTRIES, key = { "code-${it.id}" }) { entry ->
+                            Surface(
+                                color = Color(0xFF0F172A),
+                                shape = RoundedCornerShape(14.dp),
+                                border = BorderStroke(1.dp, Color(0xFF1E293B)),
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Column(
+                                    modifier = Modifier.padding(12.dp),
+                                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                                ) {
+                                    Text(entry.title, color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.ExtraBold)
+                                    Text("ONDE DIGITAR", color = Color(0xFFFCD34D), fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                                    Text(entry.codeLocation, color = Color(0xFFCBD5E1), fontSize = 11.sp, lineHeight = 16.sp)
+                                    Surface(color = Color(0xFF1E293B), shape = RoundedCornerShape(8.dp)) {
+                                        Text(
+                                            "Tamanho: ${entry.codeLength}",
+                                            color = Color(0xFFFCD34D),
+                                            fontSize = 10.sp,
+                                            fontWeight = FontWeight.Bold,
+                                            modifier = Modifier.padding(horizontal = 9.dp, vertical = 5.dp)
+                                        )
+                                    }
+                                    Text(entry.codeNote, color = Color(0xFF94A3B8), fontSize = 10.sp, lineHeight = 15.sp)
+                                    Text(
+                                        "Abrir fonte de consulta ↗",
+                                        color = Color(0xFF93C5FD),
+                                        fontSize = 11.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        modifier = Modifier.clickable { uriHandler.openUri(entry.codeSource) }
+                                    )
+                                }
+                            }
+                        }
+                    }
+                } else {
+                    LazyColumn(
+                        modifier = Modifier.fillMaxSize(),
+                        contentPadding = PaddingValues(12.dp),
+                        verticalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        item(key = "red-brick-intro") {
+                            Surface(
+                                color = Color(0xFF0F172A),
+                                shape = RoundedCornerShape(14.dp),
+                                border = BorderStroke(1.dp, Color(0xFF1E293B))
+                            ) {
+                                Column(
+                                    modifier = Modifier.padding(10.dp),
+                                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                                ) {
+                                    Image(
+                                        painter = painterResource(id = R.drawable.red_power_brick),
+                                        contentDescription = "Red Power Brick de quatro pinos usado como coletável nos jogos LEGO",
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .height(128.dp),
+                                        contentScale = ContentScale.Fit
+                                    )
+                                    Text(
+                                        "O mesmo coletável aparece com nomes diferentes: Parcel em Indiana Jones 1, Red Hat em Pirates of the Caribbean e Deadpool Brick em Marvel Super Heroes. Em Indiana Jones 1 é preciso levar o pacote até a caixa de correio.",
+                                        color = Color(0xFFCBD5E1),
+                                        fontSize = 11.sp,
+                                        lineHeight = 16.sp
+                                    )
+                                    Text(
+                                        "Imagem: LEGO Games Wiki / Fandom, CC BY-SA. Ver a página e atribuição ↗",
+                                        color = Color(0xFF93C5FD),
+                                        fontSize = 10.sp,
+                                        modifier = Modifier.clickable { uriHandler.openUri("https://legogames.fandom.com/wiki/Power_Brick") }
+                                    )
+                                }
+                            }
+                        }
+                        items(GAME_GUIDE_ENTRIES, key = { "brick-${it.id}" }) { entry ->
+                            Surface(
+                                color = Color(0xFF0F172A),
+                                shape = RoundedCornerShape(14.dp),
+                                border = BorderStroke(1.dp, Color(0xFF1E293B)),
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Column(
+                                    modifier = Modifier.padding(12.dp),
+                                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                                ) {
+                                    Text(entry.title, color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.ExtraBold)
+                                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                        Surface(color = Color(0xFF1E293B), shape = RoundedCornerShape(8.dp)) {
+                                            Text(
+                                                entry.brickType,
+                                                color = Color(0xFFFCD34D),
+                                                fontSize = 9.sp,
+                                                fontWeight = FontWeight.Bold,
+                                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                                            )
+                                        }
+                                        Text(entry.brickName, color = Color(0xFF94A3B8), fontSize = 10.sp)
+                                    }
+                                    Text(entry.brickLocation, color = Color(0xFFCBD5E1), fontSize = 11.sp, lineHeight = 16.sp)
+                                    Text(
+                                        "Abrir guia de localizações ↗",
+                                        color = Color(0xFF93C5FD),
+                                        fontSize = 11.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        modifier = Modifier.clickable { uriHandler.openUri(entry.brickSource) }
+                                    )
+                                }
+                            }
+                        }
+                        item(key = "brick-guide-note") {
+                            Text(
+                                "Nota: quando o guia indica “misto”, há coletáveis em fases e também em áreas exploráveis ou missões secundárias. Os guias externos abrem no navegador e apresentam mapas, imagens e a localização individual de cada coletável.",
+                                color = Color(0xFF94A3B8),
+                                fontSize = 10.sp,
+                                lineHeight = 15.sp,
+                                modifier = Modifier.padding(bottom = 10.dp)
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -418,6 +845,8 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
         mutableStateOf(prefs.getString("menuFilter", "") ?: "")
     }
     var selectedCoverGame by remember { mutableStateOf<LegoGame?>(null) }
+    var showGuide by remember { mutableStateOf(false) }
+    var guideTab by remember { mutableIntStateOf(0) }
 
     LaunchedEffect(selectedGameId, searchScope, activeCategory, searchQuery, menuFilter) {
         prefs.edit()
@@ -547,6 +976,32 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
                     val filteredGames = remember(menuFilter, games) {
                         val q = menuFilter.trim().lowercase()
                         games.filter { q.isEmpty() || it.title.lowercase().contains(q) || it.year.toString().contains(q) }
+                    }
+
+                    Surface(
+                        onClick = {
+                            showGuide = true
+                            guideTab = 0
+                            scope.launch { drawerState.close() }
+                        },
+                        color = Color(0xFF1E293B),
+                        shape = RoundedCornerShape(12.dp),
+                        border = BorderStroke(1.dp, Color(0x66FBBF24)),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 10.dp, vertical = 8.dp)
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(10.dp)
+                        ) {
+                            Text("📘", fontSize = 19.sp)
+                            Column {
+                                Text("Guia", color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.ExtraBold)
+                                Text("Onde inserir códigos e encontrar Red Bricks", color = Color(0xFF94A3B8), fontSize = 10.sp)
+                            }
+                        }
                     }
 
                     LazyColumn(
@@ -1223,6 +1678,14 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
                 }
             }
         }
+    }
+
+    if (showGuide) {
+        GameGuideDialog(
+            selectedTab = guideTab,
+            onTabChange = { guideTab = it },
+            onDismiss = { showGuide = false }
+        )
     }
 
     selectedCoverGame?.let { game ->
