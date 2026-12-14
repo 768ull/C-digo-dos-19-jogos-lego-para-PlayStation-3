@@ -3,6 +3,8 @@ package com.legops3.codigos
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.os.Build
 import android.os.Bundle
 import android.view.WindowManager
@@ -34,6 +36,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -165,6 +169,75 @@ class MainActivity : ComponentActivity() {
         }
         return categories to games
     }
+}
+
+@Composable
+private fun Ps3ConsoleArtwork(modifier: Modifier = Modifier) {
+    val context = LocalContext.current
+    val consoleBitmap = remember(context) {
+        val source = BitmapFactory.decodeResource(context.resources, R.drawable.ps3_superslim_console)
+        val bitmap = source.copy(Bitmap.Config.ARGB_8888, true)
+        source.recycle()
+
+        val width = bitmap.width
+        val height = bitmap.height
+        val pixels = IntArray(width * height)
+        bitmap.getPixels(pixels, 0, width, 0, 0, width, height)
+        val backgroundMask = BooleanArray(pixels.size)
+        val queue = IntArray(pixels.size)
+        var queueStart = 0
+        var queueEnd = 0
+
+        fun isWhiteBackdrop(pixel: Int): Boolean {
+            val red = android.graphics.Color.red(pixel)
+            val green = android.graphics.Color.green(pixel)
+            val blue = android.graphics.Color.blue(pixel)
+            val brightest = maxOf(red, green, blue)
+            val darkest = minOf(red, green, blue)
+            return darkest >= 218 && brightest - darkest <= 32
+        }
+
+        fun enqueueIfBackdrop(index: Int) {
+            if (!backgroundMask[index] && isWhiteBackdrop(pixels[index])) {
+                backgroundMask[index] = true
+                queue[queueEnd++] = index
+            }
+        }
+
+        // Começa pelas bordas e percorre somente o fundo branco conectado.
+        for (x in 0 until width) {
+            enqueueIfBackdrop(x)
+            enqueueIfBackdrop((height - 1) * width + x)
+        }
+        for (y in 0 until height) {
+            enqueueIfBackdrop(y * width)
+            enqueueIfBackdrop(y * width + width - 1)
+        }
+
+        while (queueStart < queueEnd) {
+            val index = queue[queueStart++]
+            val x = index % width
+            val y = index / width
+            if (x > 0) enqueueIfBackdrop(index - 1)
+            if (x < width - 1) enqueueIfBackdrop(index + 1)
+            if (y > 0) enqueueIfBackdrop(index - width)
+            if (y < height - 1) enqueueIfBackdrop(index + width)
+        }
+
+        val appBlue = android.graphics.Color.rgb(2, 6, 23)
+        for (index in pixels.indices) {
+            if (backgroundMask[index]) pixels[index] = appBlue
+        }
+        bitmap.setPixels(pixels, 0, width, 0, 0, width, height)
+        bitmap.asImageBitmap()
+    }
+
+    Image(
+        bitmap = consoleBitmap,
+        contentDescription = "Console PlayStation 3 Super Slim",
+        modifier = modifier,
+        contentScale = ContentScale.Fit
+    )
 }
 
 @Composable
@@ -531,7 +604,7 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
                 verticalArrangement = Arrangement.spacedBy(12.dp),
                 contentPadding = PaddingValues(top = 12.dp, bottom = 28.dp)
             ) {
-                // Identidade visual nativa: os três recursos ficam empacotados no APK.
+                // Identidade visual nativa: logos transparentes e console sobre o azul do app.
                 item(key = "brand-hero") {
                     Surface(
                         color = Color(0xFF0F172A),
@@ -554,39 +627,41 @@ fun LegoCodesApp(categories: List<CategoryInfo>, games: List<LegoGame>) {
                                 Image(
                                     painter = painterResource(id = R.drawable.lego_logo),
                                     contentDescription = "Logo LEGO",
-                                    modifier = Modifier.size(58.dp),
+                                    modifier = Modifier.size(52.dp),
                                     contentScale = ContentScale.Fit
                                 )
-                                Spacer(modifier = Modifier.width(16.dp))
-                                Surface(
-                                    color = Color.White,
-                                    shape = RoundedCornerShape(8.dp)
-                                ) {
-                                    Image(
-                                        painter = painterResource(id = R.drawable.playstation_3_logo),
-                                        contentDescription = "Logo PlayStation 3",
-                                        modifier = Modifier
-                                            .width(148.dp)
-                                            .height(42.dp)
-                                            .padding(horizontal = 10.dp, vertical = 7.dp),
-                                        contentScale = ContentScale.Fit
-                                    )
-                                }
+                                Spacer(modifier = Modifier.width(10.dp))
+                                Image(
+                                    painter = painterResource(id = R.drawable.playstation_3_logo),
+                                    contentDescription = "Logo PS3",
+                                    modifier = Modifier
+                                        .width(76.dp)
+                                        .height(34.dp),
+                                    contentScale = ContentScale.Fit,
+                                    colorFilter = ColorFilter.tint(Color(0xFFF1F5F9))
+                                )
+                                Spacer(modifier = Modifier.width(10.dp))
+                                Image(
+                                    painter = painterResource(id = R.drawable.playstation_3_wordmark),
+                                    contentDescription = "Logotipo escrito PlayStation 3",
+                                    modifier = Modifier
+                                        .width(130.dp)
+                                        .height(28.dp),
+                                    contentScale = ContentScale.Fit,
+                                    colorFilter = ColorFilter.tint(Color(0xFFF1F5F9))
+                                )
                             }
 
                             Surface(
-                                color = Color.White,
+                                color = Color(0xFF020617),
                                 shape = RoundedCornerShape(12.dp),
                                 modifier = Modifier.fillMaxWidth()
                             ) {
-                                Image(
-                                    painter = painterResource(id = R.drawable.ps3_superslim_console),
-                                    contentDescription = "Console PlayStation 3 Super Slim",
+                                Ps3ConsoleArtwork(
                                     modifier = Modifier
                                         .fillMaxWidth()
                                         .height(132.dp)
-                                        .padding(6.dp),
-                                    contentScale = ContentScale.Fit
+                                        .padding(6.dp)
                                 )
                             }
 
