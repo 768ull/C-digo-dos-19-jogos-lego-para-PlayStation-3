@@ -10,6 +10,7 @@ Aplicativo Android nativo feito com Kotlin e Jetpack Compose para consultar cód
 - Marcação de códigos usados, progresso salvo localmente, botão para copiar e Save Code para guardar códigos favoritos separados por jogo, com categoria e descrição.
 - Guia nativo com instruções para inserir códigos e consultar coletáveis especiais.
 - Menu de datas de lançamento: primeira data registrada para PS3 em cada jogo, 81 datas regionais documentadas em 8 países/regiões, incluindo o Brasil em 7 jogos, filtro por país/região, fontes individuais para registros novos e distinção entre lançamentos digitais e físicos.
+- Ícone PS3 Fat/LEGO baseado na imagem fornecida, com recursos quadrados, redondos e adaptativos para todas as densidades Android.
 - Interface Android nativa: não usa WebView nem carrega a interface como site.
 
 ## LEGO Harry Potter
@@ -19,7 +20,7 @@ Aplicativo Android nativo feito com Kotlin e Jetpack Compose para consultar cód
 
 ## Versão atual
 
-**1.3.9** — datas de lançamento PS3 dos 19 jogos em ordem cronológica, com menu para consultar 74 datas por países/regiões, data original, categoria regional e links das fontes; mantém o Save Code.
+**1.4.0** — novo ícone do aplicativo com arte PS3 Fat/LEGO fornecida, gerado em formatos quadrado, redondo e adaptativo nas cinco densidades Android.
 
 ## Compilação
 
