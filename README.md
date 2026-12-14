@@ -18,7 +18,7 @@ Aplicativo Android nativo feito com Kotlin e Jetpack Compose para consultar cód
 
 ## Versão atual
 
-**1.2.9** — imagem do Tijolo Vermelho com o fundo branco substituído pelo azul-marinho do aplicativo (#0F172A), preservando a peça.
+**1.3.0** — substituição da imagem do PlayStation 3 Super Slim pelo PlayStation 3 Fat enviado, com o fundo branco removido e substituído pelo azul-marinho do aplicativo.
 
 ## Compilação
 
