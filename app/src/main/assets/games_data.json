@@ -33,6 +33,14 @@
       "headerBg": "from-cyan-500/15 to-transparent"
     },
     {
+      "id": "blocos_dourados",
+      "label": "Blocos Dourados",
+      "emoji": "🟨",
+      "badgeClass": "bg-yellow-400/20 text-yellow-200 border-yellow-400/50",
+      "borderClass": "border-yellow-400/50",
+      "headerBg": "from-yellow-400/20 to-transparent"
+    },
+    {
       "id": "vantagens",
       "label": "Vantagens no Jogo",
       "emoji": "⭐",
@@ -2187,8 +2195,8 @@
       "year": 2010,
       "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/21130/library_600x900.jpg",
       "coverFallback": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/21130/header.jpg",
-      "howTo": "No Beco Diagonal (Diagon Alley), entre na loja \"Wiseacres Wizarding Supplies\" (Equipamentos Mágicos Wiseacres), suba a escada até o andar superior e interaja com o quadro-negro para inserir os códigos. Para os feitiços, é preciso já ter aprendido Wingardium Leviosa.",
-      "note": "Este jogo não possui códigos de veículos ou personagens diretos; os códigos liberam 11 Tijolos Dourados, 18 Feitiços e 23 Extras/Vantagens.",
+      "howTo": "No Beco Diagonal (Diagon Alley), entre na loja Wiseacre's Wizarding Supplies e suba ao andar superior. Fale com o vendedor para abrir a tela de códigos. Os códigos da categoria Blocos Dourados adicionam cada bloco diretamente; o Detector de Blocos Dourados apenas aponta para os blocos escondidos.",
+      "note": "Inclui 11 códigos de PS3 confirmados que adicionam Blocos Dourados individuais. O código 84QNQN é apenas o detector de localização, não concede um bloco.",
       "items": [
         [
           "vantagens",
@@ -2276,9 +2284,9 @@
         ],
         [
           "vantagens",
-          "Gold Brick Detector",
+          "Detector de Blocos Dourados",
           "84QNQN",
-          "Mostra indicadores apontando para Tijolos Dourados escondidos."
+          "Ativa indicadores para ajudar a localizar Blocos Dourados escondidos. Este código apenas mostra a localização; não adiciona um Bloco Dourado ao contador."
         ],
         [
           "vantagens",
@@ -2293,76 +2301,70 @@
           "Mostra indicadores apontando para os Tijolos Vermelhos escondidos."
         ],
         [
-          "vantagens",
-          "Gold Brick 01",
+          "blocos_dourados",
+          "Bloco Dourado 01",
           "QE4VC7",
-          "Adiciona +1 Tijolo Dourado instantaneamente ao seu total."
+          "Código de PS3 que adiciona o Bloco Dourado 01 ao total do jogo."
         ],
         [
-          "vantagens",
-          "Gold Brick 02",
+          "blocos_dourados",
+          "Bloco Dourado 02",
           "FY8H97",
-          "Adiciona +1 Tijolo Dourado instantaneamente ao seu total."
+          "Código de PS3 que adiciona o Bloco Dourado 02 ao total do jogo."
         ],
         [
-          "vantagens",
-          "Gold Brick 03",
+          "blocos_dourados",
+          "Bloco Dourado 03",
           "3MQT4P",
-          "Adiciona +1 Tijolo Dourado instantaneamente ao seu total."
+          "Código de PS3 que adiciona o Bloco Dourado 03 ao total do jogo."
         ],
         [
-          "vantagens",
-          "Gold Brick 04",
+          "blocos_dourados",
+          "Bloco Dourado 04",
           "PQPM7Z",
-          "Adiciona +1 Tijolo Dourado instantaneamente ao seu total."
+          "Código de PS3 que adiciona o Bloco Dourado 04 ao total do jogo."
         ],
         [
-          "vantagens",
-          "Gold Brick 05",
+          "blocos_dourados",
+          "Bloco Dourado 05",
           "ZY2CPA",
-          "Adiciona +1 Tijolo Dourado instantaneamente ao seu total."
+          "Código de PS3 que adiciona o Bloco Dourado 05 ao total do jogo."
         ],
         [
-          "vantagens",
-          "Gold Brick 06",
+          "blocos_dourados",
+          "Bloco Dourado 06",
           "3GMTP6",
-          "Adiciona +1 Tijolo Dourado instantaneamente ao seu total."
+          "Código de PS3 que adiciona o Bloco Dourado 06 ao total do jogo."
         ],
         [
-          "vantagens",
-          "Gold Brick 07",
+          "blocos_dourados",
+          "Bloco Dourado 07",
           "XY6VYZ",
-          "Adiciona +1 Tijolo Dourado instantaneamente ao seu total."
+          "Código de PS3 que adiciona o Bloco Dourado 07 ao total do jogo."
         ],
         [
-          "vantagens",
-          "Gold Brick 08",
+          "blocos_dourados",
+          "Bloco Dourado 08",
           "TUNC4W",
-          "Adiciona +1 Tijolo Dourado instantaneamente ao seu total."
+          "Código de PS3 que adiciona o Bloco Dourado 08 ao total do jogo."
         ],
         [
-          "vantagens",
-          "Gold Brick 09",
+          "blocos_dourados",
+          "Bloco Dourado 09",
           "EJ42Q6",
-          "Adiciona +1 Tijolo Dourado instantaneamente ao seu total."
+          "Código de PS3 que adiciona o Bloco Dourado 09 ao total do jogo."
         ],
         [
-          "vantagens",
-          "Gold Brick 10",
+          "blocos_dourados",
+          "Bloco Dourado 10",
           "GFJCV9",
-          "Adiciona +1 Tijolo Dourado instantaneamente ao seu total."
+          "Código de PS3 que adiciona o Bloco Dourado 10 ao total do jogo."
         ],
         [
-          "vantagens",
-          "Gold Brick 11",
+          "blocos_dourados",
+          "Bloco Dourado 11",
           "DZCY6G",
-          "Adiciona +1 Tijolo Dourado instantaneamente ao seu total."
-        ],
-        [
-          "vantagens",
-          "Gold Brick 12",
-          "BP723K",
-          "Adiciona +1 Tijolo Dourado instantaneamente ao seu total."
+          "Código de PS3 que adiciona o Bloco Dourado 11 ao total do jogo."
         ],
         [
           "vantagens",
@@ -3732,8 +3734,8 @@
       "year": 2011,
       "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/204120/library_600x900.jpg",
       "coverFallback": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/204120/header.jpg",
-      "howTo": "Pause o jogo a qualquer momento, selecione \"Extras\" e depois \"Enter Code\" (Inserir Código). Exceção: o código AAAAAA deve ser inserido na loja Gemialidades Weasley (Weasley's Joke Shop) no Beco Diagonal.",
-      "note": "Inclui todos os 17+ códigos de Extras e Vantagens confirmados para PS3, incluindo o feitiço secreto Immobulus.",
+      "howTo": "Códigos comuns: pause o jogo, abra Extras e selecione Enter Code. Para os cinco códigos de recuperação de Blocos Dourados desta categoria, o save precisa ter pelo menos 90% de conclusão: vá ao Beco Diagonal > Gemialidades Weasley, no térreo use o quadro do Jack-in-the-box. Insira um código para cada coletável faltando sem sair da loja entre eles. Depois, entre em qualquer fase no modo Free Play, colete alguns Studs e escolha Pausar > Return to Leaky Cauldron > Save and Exit para salvar a recuperação.",
+      "note": "Os cinco códigos da categoria Blocos Dourados são códigos oficiais de recuperação para coletáveis ausentes (Gold Bricks, Tokens ou Students in Peril). Neste aplicativo, eles estão identificados como recuperação de Blocos Dourados e só funcionam a partir de 90% de conclusão. O Detector de Blocos Dourados apenas indica localizações.",
       "items": [
         [
           "vantagens",
@@ -3815,9 +3817,9 @@
         ],
         [
           "vantagens",
-          "Gold Brick Detector",
+          "Detector de Blocos Dourados",
           "84QNQN",
-          "Mostra indicadores na tela para localizar Tijolos Dourados."
+          "Ativa indicadores para ajudar a localizar Blocos Dourados escondidos. Este código apenas mostra a localização; não adiciona um Bloco Dourado ao contador."
         ],
         [
           "vantagens",
@@ -3914,6 +3916,36 @@
           "Score x4 (variante GameFAQs / Project Cheat Codes)",
           "UWCQHB",
           "Variante publicada por GameFAQs e Project Cheat Codes. SuperCheats lista J3WHNK para Score x4; ambas são mantidas para comparação."
+        ],
+        [
+          "blocos_dourados",
+          "Bloco Dourado ausente (recuperação) 1",
+          "FA37ZT",
+          "Código oficial de recuperação para um Bloco Dourado que ficou impossível ou faltando no save. Só funciona quando o arquivo de jogo já alcançou pelo menos 90% de conclusão. No Beco Diagonal, entre na loja Gemialidades Weasley (Weasley's Wizard Wheezes) e use o quadro de códigos do Jack-in-the-box no térreo. Para recuperar vários coletáveis, insira um código por item, em sequência, sem sair da loja."
+        ],
+        [
+          "blocos_dourados",
+          "Bloco Dourado ausente (recuperação) 2",
+          "CAWZ8L",
+          "Código oficial de recuperação para um Bloco Dourado que ficou impossível ou faltando no save. Só funciona quando o arquivo de jogo já alcançou pelo menos 90% de conclusão. No Beco Diagonal, entre na loja Gemialidades Weasley (Weasley's Wizard Wheezes) e use o quadro de códigos do Jack-in-the-box no térreo. Para recuperar vários coletáveis, insira um código por item, em sequência, sem sair da loja."
+        ],
+        [
+          "blocos_dourados",
+          "Bloco Dourado ausente (recuperação) 3",
+          "QJMCTC",
+          "Código oficial de recuperação para um Bloco Dourado que ficou impossível ou faltando no save. Só funciona quando o arquivo de jogo já alcançou pelo menos 90% de conclusão. No Beco Diagonal, entre na loja Gemialidades Weasley (Weasley's Wizard Wheezes) e use o quadro de códigos do Jack-in-the-box no térreo. Para recuperar vários coletáveis, insira um código por item, em sequência, sem sair da loja."
+        ],
+        [
+          "blocos_dourados",
+          "Bloco Dourado ausente (recuperação) 4",
+          "N81LGE",
+          "Código oficial de recuperação para um Bloco Dourado que ficou impossível ou faltando no save. Só funciona quando o arquivo de jogo já alcançou pelo menos 90% de conclusão. No Beco Diagonal, entre na loja Gemialidades Weasley (Weasley's Wizard Wheezes) e use o quadro de códigos do Jack-in-the-box no térreo. Para recuperar vários coletáveis, insira um código por item, em sequência, sem sair da loja."
+        ],
+        [
+          "blocos_dourados",
+          "Bloco Dourado ausente (recuperação) 5",
+          "WLGDBB",
+          "Código oficial de recuperação para um Bloco Dourado que ficou impossível ou faltando no save. Só funciona quando o arquivo de jogo já alcançou pelo menos 90% de conclusão. No Beco Diagonal, entre na loja Gemialidades Weasley (Weasley's Wizard Wheezes) e use o quadro de códigos do Jack-in-the-box no térreo. Para recuperar vários coletáveis, insira um código por item, em sequência, sem sair da loja."
         ]
       ]
     },
