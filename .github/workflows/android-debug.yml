@@ -188,7 +188,7 @@ jobs:
       - name: Upload native debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: LEGO-PS3-native-compose-debug-apk-v1.2.9
+          name: LEGO-PS3-native-compose-debug-apk-v1.3.0
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
@@ -196,10 +196,10 @@ jobs:
       - name: Publish native APK in Versions
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.2.9-native
-          name: "Códigos LEGO PS3 — Android nativo 1.2.9"
+          tag_name: v1.3.0-native
+          name: "Códigos LEGO PS3 — Android nativo 1.3.0"
           body: |
-            Versão Android nativa 1.2.9 com Kotlin e Jetpack Compose.
+            Versão Android nativa 1.3.0 com Kotlin e Jetpack Compose.
             A fonte Web/PWA original foi restaurada em reference/original-web-source e permanece fora do APK.
             Não usa WebView nem carrega a interface como site.
             Inclui dados offline dos 19 jogos e as capas nativas carregadas
