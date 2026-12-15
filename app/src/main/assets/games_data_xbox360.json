@@ -75,6 +75,474 @@
   ],
   "games": [
     {
+      "id": "x360-lsw-2",
+      "title": "LEGO Star Wars II: The Original Trilogy",
+      "year": 2006,
+      "cover": "",
+      "coverFallback": "",
+      "howTo": "Na Cantina Mos Eisley, use o balcão Enter Code. Personagens desbloqueados podem precisar ser comprados em Free Play; extras liberam efeitos no jogo.",
+      "note": "Versão nativa Xbox 360. Esta lista usa os códigos Xbox 360 publicados no SuperCheats e os códigos de personagem compatíveis documentados para o título. Não confunda com a edição PS2 Classic apresentada na coleção PS3.",
+      "items": [
+        [
+          "personagens",
+          "Beach Trooper",
+          "UCK868",
+          "Senha Xbox 360 para Beach Trooper; desbloqueia para compra em Free Play."
+        ],
+        [
+          "personagens",
+          "Ben Kenobi (Fantasma)",
+          "BEN917",
+          "Senha Xbox 360 para Ben Kenobi (Fantasma); desbloqueia para compra em Free Play."
+        ],
+        [
+          "personagens",
+          "Bespin Guard",
+          "VHY832",
+          "Senha Xbox 360 para Bespin Guard; desbloqueia para compra em Free Play."
+        ],
+        [
+          "personagens",
+          "Bib Fortuna",
+          "WTY721",
+          "Senha Xbox 360 para Bib Fortuna; desbloqueia para compra em Free Play."
+        ],
+        [
+          "personagens",
+          "Boba Fett",
+          "HLP221",
+          "Senha Xbox 360 para Boba Fett; desbloqueia para compra em Free Play."
+        ],
+        [
+          "personagens",
+          "Death Star Trooper",
+          "BNC332",
+          "Senha Xbox 360 para Death Star Trooper; desbloqueia para compra em Free Play."
+        ],
+        [
+          "personagens",
+          "Ewok",
+          "TTT289",
+          "Senha Xbox 360 para Ewok; desbloqueia para compra em Free Play."
+        ],
+        [
+          "personagens",
+          "Gamorrean Guard",
+          "YZF999",
+          "Senha Xbox 360 para Gamorrean Guard; desbloqueia para compra em Free Play."
+        ],
+        [
+          "personagens",
+          "Gonk Droid",
+          "NFX582",
+          "Senha Xbox 360 para Gonk Droid; desbloqueia para compra em Free Play."
+        ],
+        [
+          "personagens",
+          "Grand Moff Tarkin",
+          "SMG219",
+          "Senha Xbox 360 para Grand Moff Tarkin; desbloqueia para compra em Free Play."
+        ],
+        [
+          "personagens",
+          "Greedo",
+          "NAH118",
+          "Senha Xbox 360 para Greedo; desbloqueia para compra em Free Play."
+        ],
+        [
+          "personagens",
+          "Han Solo (com capuz)",
+          "YWM840",
+          "Senha Xbox 360 para Han Solo (com capuz); desbloqueia para compra em Free Play."
+        ],
+        [
+          "personagens",
+          "IG-88",
+          "NXL973",
+          "Senha Xbox 360 para IG-88; desbloqueia para compra em Free Play."
+        ],
+        [
+          "personagens",
+          "Imperial Guard",
+          "MMM111",
+          "Senha Xbox 360 para Imperial Guard; desbloqueia para compra em Free Play."
+        ],
+        [
+          "personagens",
+          "Imperial Officer",
+          "BBV889",
+          "Senha Xbox 360 para Imperial Officer; desbloqueia para compra em Free Play."
+        ],
+        [
+          "personagens",
+          "Imperial Shuttle Pilot",
+          "VAP664",
+          "Senha Xbox 360 para Imperial Shuttle Pilot; desbloqueia para compra em Free Play."
+        ],
+        [
+          "personagens",
+          "Imperial Spy",
+          "CVT125",
+          "Senha Xbox 360 para Imperial Spy; desbloqueia para compra em Free Play."
+        ],
+        [
+          "personagens",
+          "Jawa",
+          "JAW499",
+          "Senha Xbox 360 para Jawa; desbloqueia para compra em Free Play."
+        ],
+        [
+          "personagens",
+          "Lobot",
+          "UUB319",
+          "Senha Xbox 360 para Lobot; desbloqueia para compra em Free Play."
+        ],
+        [
+          "personagens",
+          "Palace Guard",
+          "SGE549",
+          "Senha Xbox 360 para Palace Guard; desbloqueia para compra em Free Play."
+        ],
+        [
+          "personagens",
+          "Rebel Pilot",
+          "CYG336",
+          "Senha Xbox 360 para Rebel Pilot; desbloqueia para compra em Free Play."
+        ],
+        [
+          "personagens",
+          "Rebel Trooper (Hoth)",
+          "EKU849",
+          "Senha Xbox 360 para Rebel Trooper (Hoth); desbloqueia para compra em Free Play."
+        ],
+        [
+          "personagens",
+          "Skiff Guard",
+          "GBU888",
+          "Senha Xbox 360 para Skiff Guard; desbloqueia para compra em Free Play."
+        ],
+        [
+          "personagens",
+          "Sandtrooper",
+          "YDV451",
+          "Senha Xbox 360 para Sandtrooper; desbloqueia para compra em Free Play."
+        ],
+        [
+          "personagens",
+          "Snowtrooper",
+          "NYU989",
+          "Senha Xbox 360 para Snowtrooper; desbloqueia para compra em Free Play."
+        ],
+        [
+          "personagens",
+          "Stormtrooper",
+          "PTR345",
+          "Senha Xbox 360 para Stormtrooper; desbloqueia para compra em Free Play."
+        ],
+        [
+          "personagens",
+          "The Emperor",
+          "HHY382",
+          "Senha Xbox 360 para The Emperor; desbloqueia para compra em Free Play."
+        ],
+        [
+          "personagens",
+          "TIE Fighter",
+          "HDY739",
+          "Senha Xbox 360 para TIE Fighter; desbloqueia para compra em Free Play."
+        ],
+        [
+          "personagens",
+          "TIE Fighter Pilot",
+          "NNZ316",
+          "Senha Xbox 360 para TIE Fighter Pilot; desbloqueia para compra em Free Play."
+        ],
+        [
+          "personagens",
+          "TIE Interceptor",
+          "QYA828",
+          "Senha Xbox 360 para TIE Interceptor; desbloqueia para compra em Free Play."
+        ],
+        [
+          "personagens",
+          "Tusken Raider",
+          "PEJ821",
+          "Senha Xbox 360 para Tusken Raider; desbloqueia para compra em Free Play."
+        ],
+        [
+          "personagens",
+          "Ugnaught",
+          "UGN694",
+          "Senha Xbox 360 para Ugnaught; desbloqueia para compra em Free Play."
+        ],
+        [
+          "extras",
+          "Extra Toggle",
+          "MZY445",
+          "Código Xbox 360 para o extra Extra Toggle."
+        ],
+        [
+          "extras",
+          "Fertilizer",
+          "6HUJ32",
+          "Código Xbox 360 para o extra Fertilizer."
+        ],
+        [
+          "extras",
+          "Disguise 1",
+          "BRJ923",
+          "Código Xbox 360 para o extra Disguise 1."
+        ],
+        [
+          "extras",
+          "Disguise 2 (Nariz vermelho)",
+          "NBP398",
+          "Código Xbox 360 para o extra Disguise 2 (Nariz vermelho)."
+        ],
+        [
+          "extras",
+          "Disguise 3 (Barba branca)",
+          "TYH319",
+          "Código Xbox 360 para o extra Disguise 3 (Barba branca)."
+        ],
+        [
+          "extras",
+          "Daisy Chains",
+          "KAU532",
+          "Código Xbox 360 para o extra Daisy Chains."
+        ],
+        [
+          "extras",
+          "Chewbacca carregando C-3PO",
+          "5HD89A",
+          "Código Xbox 360 para o extra Chewbacca carregando C-3PO."
+        ],
+        [
+          "extras",
+          "Tow Death Star",
+          "JNK32L",
+          "Código Xbox 360 para o extra Tow Death Star."
+        ],
+        [
+          "extras",
+          "Chapéu e roupas de Papai Noel",
+          "CL4U5H",
+          "Código Xbox 360 para o extra Chapéu e roupas de Papai Noel."
+        ],
+        [
+          "extras",
+          "Super Blasters",
+          "HHD998",
+          "Código Xbox 360 para o extra Super Blasters."
+        ],
+        [
+          "extras",
+          "Fast Force",
+          "BYY421",
+          "Código Xbox 360 para o extra Fast Force."
+        ],
+        [
+          "extras",
+          "Super Lightsabers",
+          "GHL592",
+          "Código Xbox 360 para o extra Super Lightsabers."
+        ],
+        [
+          "extras",
+          "Tractor Beam",
+          "53NKL6",
+          "Código Xbox 360 para o extra Tractor Beam."
+        ],
+        [
+          "extras",
+          "Invincibility",
+          "HS9J31",
+          "Código Xbox 360 para o extra Invincibility."
+        ],
+        [
+          "extras",
+          "Self Destruct",
+          "DRX728",
+          "Código Xbox 360 para o extra Self Destruct."
+        ],
+        [
+          "extras",
+          "Fast Build",
+          "KJU294",
+          "Código Xbox 360 para o extra Fast Build."
+        ],
+        [
+          "extras",
+          "Regenerate Hearts",
+          "528HYY",
+          "Código Xbox 360 para o extra Regenerate Hearts."
+        ],
+        [
+          "extras",
+          "Minikit Detector (1)",
+          "1RGRWG",
+          "Código Xbox 360 para o extra Minikit Detector (1)."
+        ],
+        [
+          "extras",
+          "Minikit Detector (2)",
+          "FBM834",
+          "Código Xbox 360 para o extra Minikit Detector (2)."
+        ],
+        [
+          "extras",
+          "Super Zapper",
+          "DFY327",
+          "Código Xbox 360 para o extra Super Zapper."
+        ],
+        [
+          "extras",
+          "Bounty Hunter Rockets",
+          "BKJ385",
+          "Código Xbox 360 para o extra Bounty Hunter Rockets."
+        ],
+        [
+          "extras",
+          "Super Ewok Catapult",
+          "ERF174",
+          "Código Xbox 360 para o extra Super Ewok Catapult."
+        ],
+        [
+          "extras",
+          "Infinite Torpedoes",
+          "NUJ789",
+          "Código Xbox 360 para o extra Infinite Torpedoes."
+        ],
+        [
+          "extras",
+          "Score x2",
+          "HBB339",
+          "Código Xbox 360 para o extra Score x2."
+        ],
+        [
+          "extras",
+          "Score x4",
+          "DQY394",
+          "Código Xbox 360 para o extra Score x4."
+        ],
+        [
+          "extras",
+          "Score x6",
+          "NMP422",
+          "Código Xbox 360 para o extra Score x6."
+        ],
+        [
+          "extras",
+          "Score x8",
+          "XXY53U",
+          "Código Xbox 360 para o extra Score x8."
+        ],
+        [
+          "extras",
+          "Score x10 (1)",
+          "6Z2VX5",
+          "Código Xbox 360 para o extra Score x10 (1)."
+        ],
+        [
+          "extras",
+          "Score x10 (2)",
+          "VXZ191",
+          "Código Xbox 360 para o extra Score x10 (2)."
+        ]
+      ],
+      "releaseInfo": {
+        "originalDate": "2006-09-11",
+        "originalRegion": "Lançamento geral",
+        "regionalDates": [
+          {
+            "region": "Lançamento geral",
+            "date": "2006-09-11",
+            "edition": "Xbox 360",
+            "sourceName": "TT Games • catálogo oficial",
+            "sourceUrl": "https://www.ttgames.com/games"
+          }
+        ],
+        "sourceName": "TT Games • catálogo oficial",
+        "sourceUrl": "https://www.ttgames.com/games",
+        "note": "Data da edição Xbox 360. Quando a fonte especifica uma região, ela aparece junto da data; nos registros oficiais com data geral, a região não foi presumida. Outras regiões podem ter datas diferentes."
+      }
+    },
+    {
+      "id": "x360-bionicle-heroes",
+      "title": "BIONICLE Heroes",
+      "year": 2006,
+      "cover": "",
+      "coverFallback": "",
+      "howTo": "Antes de iniciar uma missão, vá à loja, pause a partida e insira uma das combinações do controle. São sequências de botões, não códigos alfanuméricos.",
+      "note": "As fontes Xbox 360 confirmam oito combinações: 500.000 Studs e sete invencibilidades limitadas a missões/áreas específicas.",
+      "items": [
+        [
+          "combinacoes",
+          "500.000 Studs",
+          "B, Y, A, X, X, A, Up, Down, Left",
+          "Concede 500.000 LEGO Studs."
+        ],
+        [
+          "combinacoes",
+          "Invencibilidade — Avak's Stronghold",
+          "Y, B, Y, Right, Up, Down, A, X, LT",
+          "Invencibilidade apenas nas missões Avak's Stronghold."
+        ],
+        [
+          "combinacoes",
+          "Invencibilidade — Hakann's Volcano",
+          "RT, LT, B, X, A, Up, Left, Right, Y",
+          "Invencibilidade apenas nas missões Hakann's Volcano."
+        ],
+        [
+          "combinacoes",
+          "Invencibilidade — Reidak's Desert",
+          "A, A, A, B, Down, Left, Y, X, Right",
+          "Invencibilidade apenas nas missões Reidak's Desert."
+        ],
+        [
+          "combinacoes",
+          "Invencibilidade — Thok's Mountain",
+          "X, X, Y, Up, A, B, RB, LT, X, Right",
+          "Invencibilidade apenas nas missões Thok's Mountain."
+        ],
+        [
+          "combinacoes",
+          "Invencibilidade — Vezok's Coastline",
+          "LB, RT, B, A, Y, Left, Down, B, X",
+          "Invencibilidade apenas nas missões Vezok's Coastline."
+        ],
+        [
+          "combinacoes",
+          "Invencibilidade — Vezon's Awakening",
+          "RB, A, X, Y, Right, Left, B, LB, Left, Right, Down",
+          "Invencibilidade em Vezon's Awakening."
+        ],
+        [
+          "combinacoes",
+          "Invencibilidade — Zaktan's Jungle",
+          "X, LB, RT, A, B, Down, Up, RB, Y",
+          "Invencibilidade nas missões Zaktan's Jungle."
+        ]
+      ],
+      "releaseInfo": {
+        "originalDate": "2006-11-15",
+        "originalRegion": "Estados Unidos",
+        "regionalDates": [
+          {
+            "region": "Estados Unidos",
+            "date": "2006-11-15",
+            "edition": "Xbox 360",
+            "sourceName": "GameFAQs • lançamento Xbox 360",
+            "sourceUrl": "https://gamefaqs.gamespot.com/xbox360/935869-bionicle-heroes/data"
+          }
+        ],
+        "sourceName": "GameFAQs • lançamento Xbox 360",
+        "sourceUrl": "https://gamefaqs.gamespot.com/xbox360/935869-bionicle-heroes/data",
+        "note": "Data da edição Xbox 360. Quando a fonte especifica uma região, ela aparece junto da data; nos registros oficiais com data geral, a região não foi presumida. Outras regiões podem ter datas diferentes."
+      }
+    },
+    {
       "id": "x360-lsw-tcs",
       "title": "LEGO Star Wars: The Complete Saga",
       "year": 2007,
@@ -847,12 +1315,20 @@
         ]
       ],
       "releaseInfo": {
-        "originalDate": "",
-        "originalRegion": "",
-        "regionalDates": [],
-        "sourceName": "",
-        "sourceUrl": "",
-        "note": "Datas e mercados regionais Xbox 360 ainda não cadastrados; não reutilizar datas PS3."
+        "originalDate": "2007-11-06",
+        "originalRegion": "Estados Unidos",
+        "regionalDates": [
+          {
+            "region": "Estados Unidos",
+            "date": "2007-11-06",
+            "edition": "Xbox 360",
+            "sourceName": "MobyGames • lançamento Xbox 360",
+            "sourceUrl": "https://www.mobygames.com/game/31058/lego-star-wars-the-complete-saga/releases/"
+          }
+        ],
+        "sourceName": "MobyGames • lançamento Xbox 360",
+        "sourceUrl": "https://www.mobygames.com/game/31058/lego-star-wars-the-complete-saga/releases/",
+        "note": "Data da edição Xbox 360. Quando a fonte especifica uma região, ela aparece junto da data; nos registros oficiais com data geral, a região não foi presumida. Outras regiões podem ter datas diferentes."
       }
     },
     {
@@ -1220,12 +1696,20 @@
         ]
       ],
       "releaseInfo": {
-        "originalDate": "",
-        "originalRegion": "",
-        "regionalDates": [],
-        "sourceName": "",
-        "sourceUrl": "",
-        "note": "Datas e mercados regionais Xbox 360 ainda não cadastrados; não reutilizar datas PS3."
+        "originalDate": "2008-06-03",
+        "originalRegion": "Lançamento geral",
+        "regionalDates": [
+          {
+            "region": "Lançamento geral",
+            "date": "2008-06-03",
+            "edition": "Xbox 360",
+            "sourceName": "TT Games • página oficial",
+            "sourceUrl": "https://www.ttgames.com/games/lego-indiana-jones-the-original-adventures"
+          }
+        ],
+        "sourceName": "TT Games • página oficial",
+        "sourceUrl": "https://www.ttgames.com/games/lego-indiana-jones-the-original-adventures",
+        "note": "Data da edição Xbox 360. Quando a fonte especifica uma região, ela aparece junto da data; nos registros oficiais com data geral, a região não foi presumida. Outras regiões podem ter datas diferentes."
       }
     },
     {
@@ -1743,12 +2227,20 @@
         ]
       ],
       "releaseInfo": {
-        "originalDate": "",
-        "originalRegion": "",
-        "regionalDates": [],
-        "sourceName": "",
-        "sourceUrl": "",
-        "note": "Datas e mercados regionais Xbox 360 ainda não cadastrados; não reutilizar datas PS3."
+        "originalDate": "2008-09-23",
+        "originalRegion": "Estados Unidos",
+        "regionalDates": [
+          {
+            "region": "Estados Unidos",
+            "date": "2008-09-23",
+            "edition": "Xbox 360",
+            "sourceName": "MobyGames • lançamento Xbox 360",
+            "sourceUrl": "https://www.mobygames.com/game/36449/lego-batman-the-videogame/releases/"
+          }
+        ],
+        "sourceName": "MobyGames • lançamento Xbox 360",
+        "sourceUrl": "https://www.mobygames.com/game/36449/lego-batman-the-videogame/releases/",
+        "note": "Data da edição Xbox 360. Quando a fonte especifica uma região, ela aparece junto da data; nos registros oficiais com data geral, a região não foi presumida. Outras regiões podem ter datas diferentes."
       }
     },
     {
@@ -1798,12 +2290,20 @@
         ]
       ],
       "releaseInfo": {
-        "originalDate": "",
-        "originalRegion": "",
-        "regionalDates": [],
-        "sourceName": "",
-        "sourceUrl": "",
-        "note": "Datas e mercados regionais Xbox 360 ainda não cadastrados; não reutilizar datas PS3."
+        "originalDate": "2009-11-03",
+        "originalRegion": "Lançamento geral",
+        "regionalDates": [
+          {
+            "region": "Lançamento geral",
+            "date": "2009-11-03",
+            "edition": "Xbox 360",
+            "sourceName": "TT Games • página oficial",
+            "sourceUrl": "https://www.ttgames.com/games/lego-rock-band"
+          }
+        ],
+        "sourceName": "TT Games • página oficial",
+        "sourceUrl": "https://www.ttgames.com/games/lego-rock-band",
+        "note": "Data da edição Xbox 360. Quando a fonte especifica uma região, ela aparece junto da data; nos registros oficiais com data geral, a região não foi presumida. Outras regiões podem ter datas diferentes."
       }
     },
     {
@@ -2093,12 +2593,20 @@
         ]
       ],
       "releaseInfo": {
-        "originalDate": "",
-        "originalRegion": "",
-        "regionalDates": [],
-        "sourceName": "",
-        "sourceUrl": "",
-        "note": "Datas e mercados regionais Xbox 360 ainda não cadastrados; não reutilizar datas PS3."
+        "originalDate": "2009-11-17",
+        "originalRegion": "Lançamento geral",
+        "regionalDates": [
+          {
+            "region": "Lançamento geral",
+            "date": "2009-11-17",
+            "edition": "Xbox 360",
+            "sourceName": "TT Games • página oficial",
+            "sourceUrl": "https://www.ttgames.com/games/lego-indiana-jones-2-the-adventure-continues"
+          }
+        ],
+        "sourceName": "TT Games • página oficial",
+        "sourceUrl": "https://www.ttgames.com/games/lego-indiana-jones-2-the-adventure-continues",
+        "note": "Data da edição Xbox 360. Quando a fonte especifica uma região, ela aparece junto da data; nos registros oficiais com data geral, a região não foi presumida. Outras regiões podem ter datas diferentes."
       }
     },
     {
@@ -2424,12 +2932,20 @@
         ]
       ],
       "releaseInfo": {
-        "originalDate": "",
-        "originalRegion": "",
-        "regionalDates": [],
-        "sourceName": "",
-        "sourceUrl": "",
-        "note": "Datas e mercados regionais Xbox 360 ainda não cadastrados; não reutilizar datas PS3."
+        "originalDate": "2010-06-29",
+        "originalRegion": "Lançamento geral",
+        "regionalDates": [
+          {
+            "region": "Lançamento geral",
+            "date": "2010-06-29",
+            "edition": "Xbox 360",
+            "sourceName": "TT Games • página oficial",
+            "sourceUrl": "https://www.ttgames.com/games/lego-harry-potter-years-1-4"
+          }
+        ],
+        "sourceName": "TT Games • página oficial",
+        "sourceUrl": "https://www.ttgames.com/games/lego-harry-potter-years-1-4",
+        "note": "Data da edição Xbox 360. Quando a fonte especifica uma região, ela aparece junto da data; nos registros oficiais com data geral, a região não foi presumida. Outras regiões podem ter datas diferentes."
       }
     },
     {
@@ -3517,12 +4033,20 @@
         ]
       ],
       "releaseInfo": {
-        "originalDate": "",
-        "originalRegion": "",
-        "regionalDates": [],
-        "sourceName": "",
-        "sourceUrl": "",
-        "note": "Datas e mercados regionais Xbox 360 ainda não cadastrados; não reutilizar datas PS3."
+        "originalDate": "2011-03-22",
+        "originalRegion": "Lançamento geral",
+        "regionalDates": [
+          {
+            "region": "Lançamento geral",
+            "date": "2011-03-22",
+            "edition": "Xbox 360",
+            "sourceName": "TT Games • página oficial",
+            "sourceUrl": "https://www.ttgames.com/games/lego-star-wars-3-the-clone-wars"
+          }
+        ],
+        "sourceName": "TT Games • página oficial",
+        "sourceUrl": "https://www.ttgames.com/games/lego-star-wars-3-the-clone-wars",
+        "note": "Data da edição Xbox 360. Quando a fonte especifica uma região, ela aparece junto da data; nos registros oficiais com data geral, a região não foi presumida. Outras regiões podem ter datas diferentes."
       }
     },
     {
@@ -3656,12 +4180,20 @@
         ]
       ],
       "releaseInfo": {
-        "originalDate": "",
-        "originalRegion": "",
-        "regionalDates": [],
-        "sourceName": "",
-        "sourceUrl": "",
-        "note": "Datas e mercados regionais Xbox 360 ainda não cadastrados; não reutilizar datas PS3."
+        "originalDate": "2011-05-10",
+        "originalRegion": "Lançamento geral",
+        "regionalDates": [
+          {
+            "region": "Lançamento geral",
+            "date": "2011-05-10",
+            "edition": "Xbox 360",
+            "sourceName": "TT Games • página oficial",
+            "sourceUrl": "https://www.ttgames.com/games/lego-pirates-of-the-caribbean"
+          }
+        ],
+        "sourceName": "TT Games • página oficial",
+        "sourceUrl": "https://www.ttgames.com/games/lego-pirates-of-the-caribbean",
+        "note": "Data da edição Xbox 360. Quando a fonte especifica uma região, ela aparece junto da data; nos registros oficiais com data geral, a região não foi presumida. Outras regiões podem ter datas diferentes."
       }
     },
     {
@@ -3825,12 +4357,20 @@
         ]
       ],
       "releaseInfo": {
-        "originalDate": "",
-        "originalRegion": "",
-        "regionalDates": [],
-        "sourceName": "",
-        "sourceUrl": "",
-        "note": "Datas e mercados regionais Xbox 360 ainda não cadastrados; não reutilizar datas PS3."
+        "originalDate": "2011-11-11",
+        "originalRegion": "Lançamento geral",
+        "regionalDates": [
+          {
+            "region": "Lançamento geral",
+            "date": "2011-11-11",
+            "edition": "Xbox 360",
+            "sourceName": "TT Games • catálogo oficial",
+            "sourceUrl": "https://www.ttgames.com/games"
+          }
+        ],
+        "sourceName": "TT Games • catálogo oficial",
+        "sourceUrl": "https://www.ttgames.com/games",
+        "note": "Data da edição Xbox 360. Quando a fonte especifica uma região, ela aparece junto da data; nos registros oficiais com data geral, a região não foi presumida. Outras regiões podem ter datas diferentes."
       }
     },
     {
@@ -3976,12 +4516,20 @@
         ]
       ],
       "releaseInfo": {
-        "originalDate": "",
-        "originalRegion": "",
-        "regionalDates": [],
-        "sourceName": "",
-        "sourceUrl": "",
-        "note": "Datas e mercados regionais Xbox 360 ainda não cadastrados; não reutilizar datas PS3."
+        "originalDate": "2012-06-19",
+        "originalRegion": "Estados Unidos",
+        "regionalDates": [
+          {
+            "region": "Estados Unidos",
+            "date": "2012-06-19",
+            "edition": "Xbox 360",
+            "sourceName": "MobyGames • lançamento Xbox 360",
+            "sourceUrl": "https://www.mobygames.com/game/56926/lego-batman-2-dc-super-heroes/releases/"
+          }
+        ],
+        "sourceName": "MobyGames • lançamento Xbox 360",
+        "sourceUrl": "https://www.mobygames.com/game/56926/lego-batman-2-dc-super-heroes/releases/",
+        "note": "Data da edição Xbox 360. Quando a fonte especifica uma região, ela aparece junto da data; nos registros oficiais com data geral, a região não foi presumida. Outras regiões podem ter datas diferentes."
       }
     },
     {
@@ -4205,12 +4753,20 @@
         ]
       ],
       "releaseInfo": {
-        "originalDate": "",
-        "originalRegion": "",
-        "regionalDates": [],
-        "sourceName": "",
-        "sourceUrl": "",
-        "note": "Datas e mercados regionais Xbox 360 ainda não cadastrados; não reutilizar datas PS3."
+        "originalDate": "2012-10-30",
+        "originalRegion": "Lançamento geral",
+        "regionalDates": [
+          {
+            "region": "Lançamento geral",
+            "date": "2012-10-30",
+            "edition": "Xbox 360",
+            "sourceName": "TT Games • página oficial",
+            "sourceUrl": "https://www.ttgames.com/games/lego-lord-of-the-rings"
+          }
+        ],
+        "sourceName": "TT Games • página oficial",
+        "sourceUrl": "https://www.ttgames.com/games/lego-lord-of-the-rings",
+        "note": "Data da edição Xbox 360. Quando a fonte especifica uma região, ela aparece junto da data; nos registros oficiais com data geral, a região não foi presumida. Outras regiões podem ter datas diferentes."
       }
     },
     {
@@ -4338,12 +4894,20 @@
         ]
       ],
       "releaseInfo": {
-        "originalDate": "",
-        "originalRegion": "",
-        "regionalDates": [],
-        "sourceName": "",
-        "sourceUrl": "",
-        "note": "Datas e mercados regionais Xbox 360 ainda não cadastrados; não reutilizar datas PS3."
+        "originalDate": "2013-10-22",
+        "originalRegion": "Lançamento geral",
+        "regionalDates": [
+          {
+            "region": "Lançamento geral",
+            "date": "2013-10-22",
+            "edition": "Xbox 360",
+            "sourceName": "TT Games • página oficial",
+            "sourceUrl": "https://www.ttgames.com/games/lego-marvel-super-heroes"
+          }
+        ],
+        "sourceName": "TT Games • página oficial",
+        "sourceUrl": "https://www.ttgames.com/games/lego-marvel-super-heroes",
+        "note": "Data da edição Xbox 360. Quando a fonte especifica uma região, ela aparece junto da data; nos registros oficiais com data geral, a região não foi presumida. Outras regiões podem ter datas diferentes."
       }
     },
     {
@@ -4519,12 +5083,20 @@
         ]
       ],
       "releaseInfo": {
-        "originalDate": "",
-        "originalRegion": "",
-        "regionalDates": [],
-        "sourceName": "",
-        "sourceUrl": "",
-        "note": "Datas e mercados regionais Xbox 360 ainda não cadastrados; não reutilizar datas PS3."
+        "originalDate": "2014-02-07",
+        "originalRegion": "Estados Unidos",
+        "regionalDates": [
+          {
+            "region": "Estados Unidos",
+            "date": "2014-02-07",
+            "edition": "Xbox 360",
+            "sourceName": "GameFAQs • lançamento Xbox 360",
+            "sourceUrl": "https://gamefaqs.gamespot.com/xbox360/722935-the-lego-movie-videogame/data"
+          }
+        ],
+        "sourceName": "GameFAQs • lançamento Xbox 360",
+        "sourceUrl": "https://gamefaqs.gamespot.com/xbox360/722935-the-lego-movie-videogame/data",
+        "note": "Data da edição Xbox 360. Quando a fonte especifica uma região, ela aparece junto da data; nos registros oficiais com data geral, a região não foi presumida. Outras regiões podem ter datas diferentes."
       }
     },
     {
@@ -4700,12 +5272,20 @@
         ]
       ],
       "releaseInfo": {
-        "originalDate": "",
-        "originalRegion": "",
-        "regionalDates": [],
-        "sourceName": "",
-        "sourceUrl": "",
-        "note": "Datas e mercados regionais Xbox 360 ainda não cadastrados; não reutilizar datas PS3."
+        "originalDate": "2014-04-08",
+        "originalRegion": "Lançamento geral",
+        "regionalDates": [
+          {
+            "region": "Lançamento geral",
+            "date": "2014-04-08",
+            "edition": "Xbox 360",
+            "sourceName": "TT Games • página oficial",
+            "sourceUrl": "https://www.ttgames.com/games/lego-the-hobbit"
+          }
+        ],
+        "sourceName": "TT Games • página oficial",
+        "sourceUrl": "https://www.ttgames.com/games/lego-the-hobbit",
+        "note": "Data da edição Xbox 360. Quando a fonte especifica uma região, ela aparece junto da data; nos registros oficiais com data geral, a região não foi presumida. Outras regiões podem ter datas diferentes."
       }
     },
     {
@@ -4869,12 +5449,20 @@
         ]
       ],
       "releaseInfo": {
-        "originalDate": "",
-        "originalRegion": "",
-        "regionalDates": [],
-        "sourceName": "",
-        "sourceUrl": "",
-        "note": "Datas e mercados regionais Xbox 360 ainda não cadastrados; não reutilizar datas PS3."
+        "originalDate": "2014-11-11",
+        "originalRegion": "Estados Unidos",
+        "regionalDates": [
+          {
+            "region": "Estados Unidos",
+            "date": "2014-11-11",
+            "edition": "Xbox 360",
+            "sourceName": "MobyGames • lançamento Xbox 360",
+            "sourceUrl": "https://www.mobygames.com/game/77843/lego-batman-3-beyond-gotham/releases/"
+          }
+        ],
+        "sourceName": "MobyGames • lançamento Xbox 360",
+        "sourceUrl": "https://www.mobygames.com/game/77843/lego-batman-3-beyond-gotham/releases/",
+        "note": "Data da edição Xbox 360. Quando a fonte especifica uma região, ela aparece junto da data; nos registros oficiais com data geral, a região não foi presumida. Outras regiões podem ter datas diferentes."
       }
     },
     {
@@ -5098,12 +5686,20 @@
         ]
       ],
       "releaseInfo": {
-        "originalDate": "",
-        "originalRegion": "",
-        "regionalDates": [],
-        "sourceName": "",
-        "sourceUrl": "",
-        "note": "Datas e mercados regionais Xbox 360 ainda não cadastrados; não reutilizar datas PS3."
+        "originalDate": "2015-06-12",
+        "originalRegion": "Lançamento geral",
+        "regionalDates": [
+          {
+            "region": "Lançamento geral",
+            "date": "2015-06-12",
+            "edition": "Xbox 360",
+            "sourceName": "MobyGames • lançamento Xbox 360",
+            "sourceUrl": "https://www.mobygames.com/game/73422/lego-jurassic-world/releases/"
+          }
+        ],
+        "sourceName": "MobyGames • lançamento Xbox 360",
+        "sourceUrl": "https://www.mobygames.com/game/73422/lego-jurassic-world/releases/",
+        "note": "Data da edição Xbox 360. Quando a fonte especifica uma região, ela aparece junto da data; nos registros oficiais com data geral, a região não foi presumida. Outras regiões podem ter datas diferentes."
       }
     },
     {
@@ -5153,12 +5749,20 @@
         ]
       ],
       "releaseInfo": {
-        "originalDate": "",
-        "originalRegion": "",
-        "regionalDates": [],
-        "sourceName": "",
-        "sourceUrl": "",
-        "note": "Datas e mercados regionais Xbox 360 ainda não cadastrados; não reutilizar datas PS3."
+        "originalDate": "2015-09-27",
+        "originalRegion": "Lançamento geral",
+        "regionalDates": [
+          {
+            "region": "Lançamento geral",
+            "date": "2015-09-27",
+            "edition": "Xbox 360",
+            "sourceName": "LEGO • anúncio oficial",
+            "sourceUrl": "https://www.lego.com/en-gb/aboutus/news/2019/november/lego-dimensions"
+          }
+        ],
+        "sourceName": "LEGO • anúncio oficial",
+        "sourceUrl": "https://www.lego.com/en-gb/aboutus/news/2019/november/lego-dimensions",
+        "note": "Data da edição Xbox 360. Quando a fonte especifica uma região, ela aparece junto da data; nos registros oficiais com data geral, a região não foi presumida. Outras regiões podem ter datas diferentes."
       }
     },
     {
@@ -5316,12 +5920,20 @@
         ]
       ],
       "releaseInfo": {
-        "originalDate": "",
-        "originalRegion": "",
-        "regionalDates": [],
-        "sourceName": "",
-        "sourceUrl": "",
-        "note": "Datas e mercados regionais Xbox 360 ainda não cadastrados; não reutilizar datas PS3."
+        "originalDate": "2016-01-26",
+        "originalRegion": "Lançamento geral",
+        "regionalDates": [
+          {
+            "region": "Lançamento geral",
+            "date": "2016-01-26",
+            "edition": "Xbox 360",
+            "sourceName": "MobyGames • lançamento Xbox 360",
+            "sourceUrl": "https://www.mobygames.com/game/78851/lego-marvel-avengers/releases/"
+          }
+        ],
+        "sourceName": "MobyGames • lançamento Xbox 360",
+        "sourceUrl": "https://www.mobygames.com/game/78851/lego-marvel-avengers/releases/",
+        "note": "Data da edição Xbox 360. Quando a fonte especifica uma região, ela aparece junto da data; nos registros oficiais com data geral, a região não foi presumida. Outras regiões podem ter datas diferentes."
       }
     },
     {
@@ -5527,462 +6139,20 @@
         ]
       ],
       "releaseInfo": {
-        "originalDate": "",
-        "originalRegion": "",
-        "regionalDates": [],
-        "sourceName": "",
-        "sourceUrl": "",
-        "note": "Datas e mercados regionais Xbox 360 ainda não cadastrados; não reutilizar datas PS3."
-      }
-    },
-    {
-      "id": "x360-bionicle-heroes",
-      "title": "BIONICLE Heroes",
-      "year": 2007,
-      "cover": "",
-      "coverFallback": "",
-      "howTo": "Antes de iniciar uma missão, vá à loja, pause a partida e insira uma das combinações do controle. São sequências de botões, não códigos alfanuméricos.",
-      "note": "As fontes Xbox 360 confirmam oito combinações: 500.000 Studs e sete invencibilidades limitadas a missões/áreas específicas.",
-      "items": [
-        [
-          "combinacoes",
-          "500.000 Studs",
-          "B, Y, A, X, X, A, Up, Down, Left",
-          "Concede 500.000 LEGO Studs."
-        ],
-        [
-          "combinacoes",
-          "Invencibilidade — Avak's Stronghold",
-          "Y, B, Y, Right, Up, Down, A, X, LT",
-          "Invencibilidade apenas nas missões Avak's Stronghold."
-        ],
-        [
-          "combinacoes",
-          "Invencibilidade — Hakann's Volcano",
-          "RT, LT, B, X, A, Up, Left, Right, Y",
-          "Invencibilidade apenas nas missões Hakann's Volcano."
-        ],
-        [
-          "combinacoes",
-          "Invencibilidade — Reidak's Desert",
-          "A, A, A, B, Down, Left, Y, X, Right",
-          "Invencibilidade apenas nas missões Reidak's Desert."
-        ],
-        [
-          "combinacoes",
-          "Invencibilidade — Thok's Mountain",
-          "X, X, Y, Up, A, B, RB, LT, X, Right",
-          "Invencibilidade apenas nas missões Thok's Mountain."
-        ],
-        [
-          "combinacoes",
-          "Invencibilidade — Vezok's Coastline",
-          "LB, RT, B, A, Y, Left, Down, B, X",
-          "Invencibilidade apenas nas missões Vezok's Coastline."
-        ],
-        [
-          "combinacoes",
-          "Invencibilidade — Vezon's Awakening",
-          "RB, A, X, Y, Right, Left, B, LB, Left, Right, Down",
-          "Invencibilidade em Vezon's Awakening."
-        ],
-        [
-          "combinacoes",
-          "Invencibilidade — Zaktan's Jungle",
-          "X, LB, RT, A, B, Down, Up, RB, Y",
-          "Invencibilidade nas missões Zaktan's Jungle."
-        ]
-      ],
-      "releaseInfo": {
-        "originalDate": "2007-01-30",
-        "originalRegion": "Xbox 360",
-        "regionalDates": [],
-        "sourceName": "GameRevolution / SuperCheats • Xbox 360",
-        "sourceUrl": "https://www.gamerevolution.com/guides/39873-bionicle-heroes-xbox360-cheats"
-      }
-    },
-    {
-      "id": "x360-lsw-2",
-      "title": "LEGO Star Wars II: The Original Trilogy",
-      "year": 2006,
-      "cover": "",
-      "coverFallback": "",
-      "howTo": "Na Cantina Mos Eisley, use o balcão Enter Code. Personagens desbloqueados podem precisar ser comprados em Free Play; extras liberam efeitos no jogo.",
-      "note": "Versão nativa Xbox 360. Esta lista usa os códigos Xbox 360 publicados no SuperCheats e os códigos de personagem compatíveis documentados para o título. Não confunda com a edição PS2 Classic apresentada na coleção PS3.",
-      "items": [
-        [
-          "personagens",
-          "Beach Trooper",
-          "UCK868",
-          "Senha Xbox 360 para Beach Trooper; desbloqueia para compra em Free Play."
-        ],
-        [
-          "personagens",
-          "Ben Kenobi (Fantasma)",
-          "BEN917",
-          "Senha Xbox 360 para Ben Kenobi (Fantasma); desbloqueia para compra em Free Play."
-        ],
-        [
-          "personagens",
-          "Bespin Guard",
-          "VHY832",
-          "Senha Xbox 360 para Bespin Guard; desbloqueia para compra em Free Play."
-        ],
-        [
-          "personagens",
-          "Bib Fortuna",
-          "WTY721",
-          "Senha Xbox 360 para Bib Fortuna; desbloqueia para compra em Free Play."
-        ],
-        [
-          "personagens",
-          "Boba Fett",
-          "HLP221",
-          "Senha Xbox 360 para Boba Fett; desbloqueia para compra em Free Play."
-        ],
-        [
-          "personagens",
-          "Death Star Trooper",
-          "BNC332",
-          "Senha Xbox 360 para Death Star Trooper; desbloqueia para compra em Free Play."
-        ],
-        [
-          "personagens",
-          "Ewok",
-          "TTT289",
-          "Senha Xbox 360 para Ewok; desbloqueia para compra em Free Play."
-        ],
-        [
-          "personagens",
-          "Gamorrean Guard",
-          "YZF999",
-          "Senha Xbox 360 para Gamorrean Guard; desbloqueia para compra em Free Play."
-        ],
-        [
-          "personagens",
-          "Gonk Droid",
-          "NFX582",
-          "Senha Xbox 360 para Gonk Droid; desbloqueia para compra em Free Play."
-        ],
-        [
-          "personagens",
-          "Grand Moff Tarkin",
-          "SMG219",
-          "Senha Xbox 360 para Grand Moff Tarkin; desbloqueia para compra em Free Play."
-        ],
-        [
-          "personagens",
-          "Greedo",
-          "NAH118",
-          "Senha Xbox 360 para Greedo; desbloqueia para compra em Free Play."
-        ],
-        [
-          "personagens",
-          "Han Solo (com capuz)",
-          "YWM840",
-          "Senha Xbox 360 para Han Solo (com capuz); desbloqueia para compra em Free Play."
-        ],
-        [
-          "personagens",
-          "IG-88",
-          "NXL973",
-          "Senha Xbox 360 para IG-88; desbloqueia para compra em Free Play."
-        ],
-        [
-          "personagens",
-          "Imperial Guard",
-          "MMM111",
-          "Senha Xbox 360 para Imperial Guard; desbloqueia para compra em Free Play."
-        ],
-        [
-          "personagens",
-          "Imperial Officer",
-          "BBV889",
-          "Senha Xbox 360 para Imperial Officer; desbloqueia para compra em Free Play."
-        ],
-        [
-          "personagens",
-          "Imperial Shuttle Pilot",
-          "VAP664",
-          "Senha Xbox 360 para Imperial Shuttle Pilot; desbloqueia para compra em Free Play."
-        ],
-        [
-          "personagens",
-          "Imperial Spy",
-          "CVT125",
-          "Senha Xbox 360 para Imperial Spy; desbloqueia para compra em Free Play."
-        ],
-        [
-          "personagens",
-          "Jawa",
-          "JAW499",
-          "Senha Xbox 360 para Jawa; desbloqueia para compra em Free Play."
-        ],
-        [
-          "personagens",
-          "Lobot",
-          "UUB319",
-          "Senha Xbox 360 para Lobot; desbloqueia para compra em Free Play."
-        ],
-        [
-          "personagens",
-          "Palace Guard",
-          "SGE549",
-          "Senha Xbox 360 para Palace Guard; desbloqueia para compra em Free Play."
-        ],
-        [
-          "personagens",
-          "Rebel Pilot",
-          "CYG336",
-          "Senha Xbox 360 para Rebel Pilot; desbloqueia para compra em Free Play."
-        ],
-        [
-          "personagens",
-          "Rebel Trooper (Hoth)",
-          "EKU849",
-          "Senha Xbox 360 para Rebel Trooper (Hoth); desbloqueia para compra em Free Play."
-        ],
-        [
-          "personagens",
-          "Skiff Guard",
-          "GBU888",
-          "Senha Xbox 360 para Skiff Guard; desbloqueia para compra em Free Play."
-        ],
-        [
-          "personagens",
-          "Sandtrooper",
-          "YDV451",
-          "Senha Xbox 360 para Sandtrooper; desbloqueia para compra em Free Play."
-        ],
-        [
-          "personagens",
-          "Snowtrooper",
-          "NYU989",
-          "Senha Xbox 360 para Snowtrooper; desbloqueia para compra em Free Play."
-        ],
-        [
-          "personagens",
-          "Stormtrooper",
-          "PTR345",
-          "Senha Xbox 360 para Stormtrooper; desbloqueia para compra em Free Play."
-        ],
-        [
-          "personagens",
-          "The Emperor",
-          "HHY382",
-          "Senha Xbox 360 para The Emperor; desbloqueia para compra em Free Play."
-        ],
-        [
-          "personagens",
-          "TIE Fighter",
-          "HDY739",
-          "Senha Xbox 360 para TIE Fighter; desbloqueia para compra em Free Play."
-        ],
-        [
-          "personagens",
-          "TIE Fighter Pilot",
-          "NNZ316",
-          "Senha Xbox 360 para TIE Fighter Pilot; desbloqueia para compra em Free Play."
-        ],
-        [
-          "personagens",
-          "TIE Interceptor",
-          "QYA828",
-          "Senha Xbox 360 para TIE Interceptor; desbloqueia para compra em Free Play."
-        ],
-        [
-          "personagens",
-          "Tusken Raider",
-          "PEJ821",
-          "Senha Xbox 360 para Tusken Raider; desbloqueia para compra em Free Play."
-        ],
-        [
-          "personagens",
-          "Ugnaught",
-          "UGN694",
-          "Senha Xbox 360 para Ugnaught; desbloqueia para compra em Free Play."
-        ],
-        [
-          "extras",
-          "Extra Toggle",
-          "MZY445",
-          "Código Xbox 360 para o extra Extra Toggle."
-        ],
-        [
-          "extras",
-          "Fertilizer",
-          "6HUJ32",
-          "Código Xbox 360 para o extra Fertilizer."
-        ],
-        [
-          "extras",
-          "Disguise 1",
-          "BRJ923",
-          "Código Xbox 360 para o extra Disguise 1."
-        ],
-        [
-          "extras",
-          "Disguise 2 (Nariz vermelho)",
-          "NBP398",
-          "Código Xbox 360 para o extra Disguise 2 (Nariz vermelho)."
-        ],
-        [
-          "extras",
-          "Disguise 3 (Barba branca)",
-          "TYH319",
-          "Código Xbox 360 para o extra Disguise 3 (Barba branca)."
-        ],
-        [
-          "extras",
-          "Daisy Chains",
-          "KAU532",
-          "Código Xbox 360 para o extra Daisy Chains."
-        ],
-        [
-          "extras",
-          "Chewbacca carregando C-3PO",
-          "5HD89A",
-          "Código Xbox 360 para o extra Chewbacca carregando C-3PO."
-        ],
-        [
-          "extras",
-          "Tow Death Star",
-          "JNK32L",
-          "Código Xbox 360 para o extra Tow Death Star."
-        ],
-        [
-          "extras",
-          "Chapéu e roupas de Papai Noel",
-          "CL4U5H",
-          "Código Xbox 360 para o extra Chapéu e roupas de Papai Noel."
-        ],
-        [
-          "extras",
-          "Super Blasters",
-          "HHD998",
-          "Código Xbox 360 para o extra Super Blasters."
-        ],
-        [
-          "extras",
-          "Fast Force",
-          "BYY421",
-          "Código Xbox 360 para o extra Fast Force."
-        ],
-        [
-          "extras",
-          "Super Lightsabers",
-          "GHL592",
-          "Código Xbox 360 para o extra Super Lightsabers."
-        ],
-        [
-          "extras",
-          "Tractor Beam",
-          "53NKL6",
-          "Código Xbox 360 para o extra Tractor Beam."
-        ],
-        [
-          "extras",
-          "Invincibility",
-          "HS9J31",
-          "Código Xbox 360 para o extra Invincibility."
-        ],
-        [
-          "extras",
-          "Self Destruct",
-          "DRX728",
-          "Código Xbox 360 para o extra Self Destruct."
-        ],
-        [
-          "extras",
-          "Fast Build",
-          "KJU294",
-          "Código Xbox 360 para o extra Fast Build."
-        ],
-        [
-          "extras",
-          "Regenerate Hearts",
-          "528HYY",
-          "Código Xbox 360 para o extra Regenerate Hearts."
-        ],
-        [
-          "extras",
-          "Minikit Detector (1)",
-          "1RGRWG",
-          "Código Xbox 360 para o extra Minikit Detector (1)."
-        ],
-        [
-          "extras",
-          "Minikit Detector (2)",
-          "FBM834",
-          "Código Xbox 360 para o extra Minikit Detector (2)."
-        ],
-        [
-          "extras",
-          "Super Zapper",
-          "DFY327",
-          "Código Xbox 360 para o extra Super Zapper."
-        ],
-        [
-          "extras",
-          "Bounty Hunter Rockets",
-          "BKJ385",
-          "Código Xbox 360 para o extra Bounty Hunter Rockets."
-        ],
-        [
-          "extras",
-          "Super Ewok Catapult",
-          "ERF174",
-          "Código Xbox 360 para o extra Super Ewok Catapult."
-        ],
-        [
-          "extras",
-          "Infinite Torpedoes",
-          "NUJ789",
-          "Código Xbox 360 para o extra Infinite Torpedoes."
-        ],
-        [
-          "extras",
-          "Score x2",
-          "HBB339",
-          "Código Xbox 360 para o extra Score x2."
-        ],
-        [
-          "extras",
-          "Score x4",
-          "DQY394",
-          "Código Xbox 360 para o extra Score x4."
-        ],
-        [
-          "extras",
-          "Score x6",
-          "NMP422",
-          "Código Xbox 360 para o extra Score x6."
-        ],
-        [
-          "extras",
-          "Score x8",
-          "XXY53U",
-          "Código Xbox 360 para o extra Score x8."
-        ],
-        [
-          "extras",
-          "Score x10 (1)",
-          "6Z2VX5",
-          "Código Xbox 360 para o extra Score x10 (1)."
-        ],
-        [
-          "extras",
-          "Score x10 (2)",
-          "VXZ191",
-          "Código Xbox 360 para o extra Score x10 (2)."
-        ]
-      ],
-      "releaseInfo": {
-        "originalDate": "2006-09-12",
-        "originalRegion": "Xbox 360",
-        "regionalDates": [],
-        "sourceName": "SuperCheats Xbox 360",
-        "sourceUrl": "https://www.supercheats.com/xbox360/lego-star-wars-ii-the-original-trilogy.htm"
+        "originalDate": "2016-06-28",
+        "originalRegion": "Lançamento geral",
+        "regionalDates": [
+          {
+            "region": "Lançamento geral",
+            "date": "2016-06-28",
+            "edition": "Xbox 360",
+            "sourceName": "TT Games • catálogo oficial",
+            "sourceUrl": "https://www.ttgames.com/games"
+          }
+        ],
+        "sourceName": "TT Games • catálogo oficial",
+        "sourceUrl": "https://www.ttgames.com/games",
+        "note": "Data da edição Xbox 360. Quando a fonte especifica uma região, ela aparece junto da data; nos registros oficiais com data geral, a região não foi presumida. Outras regiões podem ter datas diferentes."
       }
     }
   ]
