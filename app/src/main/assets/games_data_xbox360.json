@@ -5783,43 +5783,205 @@
       "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co8ghf.jpg",
       "coverFallback": "",
       "howTo": "Pause o jogo, abra Extras e escolha Input Code.",
-      "note": "Somente seis códigos manuais Xbox 360 foram confirmados pelas páginas Cheat Code Central/GameRevolution/GameFAQs; não misture códigos de outros sistemas.",
+      "note": "Mesma lista de 33 códigos alfanuméricos documentados para PS3, Xbox 360 e Xbox One: 4 códigos exclusivos de Peças Vermelhas e 29 códigos listados pela comunidade para Studs. POWH42 aparece na lista comunitária de Studs e também é associado à Peça Vermelha Boosted Busting em guias de cheats; é contado apenas uma vez. Os códigos de Studs são de uso único segundo testes comunitários e concedem 10.000 Studs (20.000 com Dwarf's Bounty x2 ativo). Há 31 Peças Vermelhas no jogo, mas a maioria é obtida por exploração, não por código. Não há códigos alfanuméricos conhecidos para desbloquear personagens ou veículos.",
       "items": [
-        [
-          "extras",
-          "Faulty Flux Drive",
-          "HY83NB",
-          "Faulty Flux Drive"
-        ],
-        [
-          "vantagens",
-          "20,000 Extra Studs",
-          "JG17LG",
-          "20,000 Extra Studs"
-        ],
-        [
-          "vantagens",
-          "Boosted Busting",
-          "POWH42",
-          "Boosted Busting"
-        ],
         [
           "vantagens",
           "Dwarf's Bounty (Studs x2)",
           "RY7P8Z",
-          "Dwarf's Bounty (Studs x2)"
-        ],
-        [
-          "vantagens",
-          "Rare Artifact Detector",
-          "JYJAFX",
-          "Rare Artifact Detector"
+          "Peça Vermelha de O Senhor dos Anéis: duplica os Studs recolhidos. Há relatos de jogadores de que este código pode não funcionar em algumas versões; o resultado pode variar."
         ],
         [
           "vantagens",
           "The Way of the Brick (Fast Build)",
           "5MZ73E",
-          "The Way of the Brick (Fast Build)"
+          "Peça Vermelha de Ninjago: acelera as construções e os blocos de construção rápida."
+        ],
+        [
+          "vantagens",
+          "Rare Artifact Detector (Minikit Detector)",
+          "JYJAFX",
+          "Peça Vermelha de The LEGO Movie: ajuda a localizar Minikits escondidos nas fases."
+        ],
+        [
+          "extras",
+          "Faulty Flux Drive",
+          "HY83NB",
+          "Peça Vermelha de Back to the Future: adiciona efeitos especiais de energia aos veículos."
+        ],
+        [
+          "vantagens",
+          "10.000 Studs #01",
+          "GH1K2F",
+          "Código de Studs de uso único segundo testes da comunidade: concede 10.000 Studs; com Dwarf's Bounty (x2) ativo, o total passa a 20.000."
+        ],
+        [
+          "vantagens",
+          "10.000 Studs #02",
+          "BV4LVR",
+          "Código de Studs de uso único segundo testes da comunidade: concede 10.000 Studs; com Dwarf's Bounty (x2) ativo, o total passa a 20.000."
+        ],
+        [
+          "vantagens",
+          "10.000 Studs #03",
+          "S9HTLW",
+          "Código de Studs de uso único segundo testes da comunidade: concede 10.000 Studs; com Dwarf's Bounty (x2) ativo, o total passa a 20.000."
+        ],
+        [
+          "vantagens",
+          "10.000 Studs #04",
+          "BRHI51",
+          "Código de Studs de uso único segundo testes da comunidade: concede 10.000 Studs; com Dwarf's Bounty (x2) ativo, o total passa a 20.000."
+        ],
+        [
+          "vantagens",
+          "10.000 Studs #05",
+          "DC0946",
+          "Código de Studs de uso único segundo testes da comunidade: concede 10.000 Studs; com Dwarf's Bounty (x2) ativo, o total passa a 20.000."
+        ],
+        [
+          "vantagens",
+          "10.000 Studs #06",
+          "JSPK47",
+          "Código de Studs de uso único segundo testes da comunidade: concede 10.000 Studs; com Dwarf's Bounty (x2) ativo, o total passa a 20.000."
+        ],
+        [
+          "vantagens",
+          "10.000 Studs #07",
+          "DDEL45",
+          "Código de Studs de uso único segundo testes da comunidade: concede 10.000 Studs; com Dwarf's Bounty (x2) ativo, o total passa a 20.000."
+        ],
+        [
+          "vantagens",
+          "10.000 Studs #08",
+          "GWQP48",
+          "Código de Studs de uso único segundo testes da comunidade: concede 10.000 Studs; com Dwarf's Bounty (x2) ativo, o total passa a 20.000."
+        ],
+        [
+          "vantagens",
+          "Boosted Busting / Studs #09",
+          "POWH42",
+          "Divergência entre fontes: portais de cheats associam o código à Peça Vermelha Boosted Busting; a lista comunitária extraída dos ficheiros também o inclui entre os códigos de Studs de uso único. O código usa a letra O, não o algarismo zero."
+        ],
+        [
+          "vantagens",
+          "10.000 Studs #10",
+          "KFDE58",
+          "Código de Studs de uso único segundo testes da comunidade: concede 10.000 Studs; com Dwarf's Bounty (x2) ativo, o total passa a 20.000."
+        ],
+        [
+          "vantagens",
+          "10.000 Studs #11",
+          "NMHI85",
+          "Código de Studs de uso único segundo testes da comunidade: concede 10.000 Studs; com Dwarf's Bounty (x2) ativo, o total passa a 20.000."
+        ],
+        [
+          "vantagens",
+          "10.000 Studs #12",
+          "AS1H57",
+          "Código de Studs de uso único segundo testes da comunidade: concede 10.000 Studs; com Dwarf's Bounty (x2) ativo, o total passa a 20.000."
+        ],
+        [
+          "vantagens",
+          "10.000 Studs #13",
+          "ASHW56",
+          "Código de Studs de uso único segundo testes da comunidade: concede 10.000 Studs; com Dwarf's Bounty (x2) ativo, o total passa a 20.000."
+        ],
+        [
+          "vantagens",
+          "10.000 Studs #14",
+          "AS9O44",
+          "Código de Studs de uso único segundo testes da comunidade: concede 10.000 Studs; com Dwarf's Bounty (x2) ativo, o total passa a 20.000."
+        ],
+        [
+          "vantagens",
+          "10.000 Studs #15",
+          "NMB453",
+          "Código de Studs de uso único segundo testes da comunidade: concede 10.000 Studs; com Dwarf's Bounty (x2) ativo, o total passa a 20.000."
+        ],
+        [
+          "vantagens",
+          "10.000 Studs #16",
+          "KLW244",
+          "Código de Studs de uso único segundo testes da comunidade: concede 10.000 Studs; com Dwarf's Bounty (x2) ativo, o total passa a 20.000."
+        ],
+        [
+          "vantagens",
+          "10.000 Studs #17",
+          "FS2T86",
+          "Código de Studs de uso único segundo testes da comunidade: concede 10.000 Studs; com Dwarf's Bounty (x2) ativo, o total passa a 20.000."
+        ],
+        [
+          "vantagens",
+          "10.000 Studs #18",
+          "MNVB64",
+          "Código de Studs de uso único segundo testes da comunidade: concede 10.000 Studs; com Dwarf's Bounty (x2) ativo, o total passa a 20.000."
+        ],
+        [
+          "vantagens",
+          "10.000 Studs #19",
+          "BVDE66",
+          "Código de Studs de uso único segundo testes da comunidade: concede 10.000 Studs; com Dwarf's Bounty (x2) ativo, o total passa a 20.000."
+        ],
+        [
+          "vantagens",
+          "10.000 Studs #20",
+          "ALO148",
+          "Código de Studs de uso único segundo testes da comunidade: concede 10.000 Studs; com Dwarf's Bounty (x2) ativo, o total passa a 20.000."
+        ],
+        [
+          "vantagens",
+          "10.000 Studs #21",
+          "UET267",
+          "Código de Studs de uso único segundo testes da comunidade: concede 10.000 Studs; com Dwarf's Bounty (x2) ativo, o total passa a 20.000."
+        ],
+        [
+          "vantagens",
+          "10.000 Studs #22",
+          "LLWU54",
+          "Código de Studs de uso único segundo testes da comunidade: concede 10.000 Studs; com Dwarf's Bounty (x2) ativo, o total passa a 20.000."
+        ],
+        [
+          "vantagens",
+          "10.000 Studs #23",
+          "XHEI55",
+          "Código de Studs de uso único segundo testes da comunidade: concede 10.000 Studs; com Dwarf's Bounty (x2) ativo, o total passa a 20.000."
+        ],
+        [
+          "vantagens",
+          "10.000 Studs #24",
+          "UTRE80",
+          "Código de Studs de uso único segundo testes da comunidade: concede 10.000 Studs; com Dwarf's Bounty (x2) ativo, o total passa a 20.000."
+        ],
+        [
+          "vantagens",
+          "10.000 Studs #25 (20.000 com x2)",
+          "JG17LG",
+          "Código de Studs de uso único segundo testes da comunidade: concede 10.000 Studs; com Dwarf's Bounty (x2) ativo, o total passa a 20.000."
+        ],
+        [
+          "vantagens",
+          "10.000 Studs #26",
+          "EI5HPQ",
+          "Código de Studs de uso único segundo testes da comunidade: concede 10.000 Studs; com Dwarf's Bounty (x2) ativo, o total passa a 20.000."
+        ],
+        [
+          "vantagens",
+          "10.000 Studs #27",
+          "JM9POL",
+          "Código de Studs de uso único segundo testes da comunidade: concede 10.000 Studs; com Dwarf's Bounty (x2) ativo, o total passa a 20.000."
+        ],
+        [
+          "vantagens",
+          "10.000 Studs #28",
+          "CP82B4",
+          "Código de Studs de uso único segundo testes da comunidade: concede 10.000 Studs; com Dwarf's Bounty (x2) ativo, o total passa a 20.000."
+        ],
+        [
+          "vantagens",
+          "10.000 Studs #29",
+          "JK1146",
+          "Código de Studs de uso único segundo testes da comunidade: concede 10.000 Studs; com Dwarf's Bounty (x2) ativo, o total passa a 20.000."
         ]
       ],
       "releaseInfo": {
