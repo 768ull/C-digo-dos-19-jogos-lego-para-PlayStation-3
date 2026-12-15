@@ -1,0 +1,533 @@
+name: Native Android APK — 1.5.3 Validation
+
+on:
+  push:
+    branches:
+      - build-apk-1.5.3
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: native-android-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build native Jetpack Compose APK
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Set up JDK 27
+        uses: actions/setup-java@v6.3.0
+        with:
+          distribution: temurin
+          java-version: "27"
+          check-latest: true
+
+      - name: Set up Gradle 9.9.4
+        uses: gradle/actions/setup-gradle@v6.5.0
+        with:
+          gradle-version: "9.9.4"
+
+      - name: Set up Android SDK 37.2
+        uses: android-actions/setup-android@v4.0.4
+        with:
+          packages: 'platform-tools platforms;android-37.2 build-tools;37.0.0'
+          accept-android-sdk-licenses: true
+
+      - name: Verify Android SDK 37.2
+        run: |
+          test -d "$ANDROID_HOME/platforms/android-37.2"
+          test -d "$ANDROID_HOME/build-tools/37.0.0"
+
+      - name: Add and preserve offline LEGO and PS3 artwork
+        shell: bash
+        run: |
+          set -euo pipefail
+          DEST="app/src/main/res/drawable-nodpi"
+          mkdir -p "$DEST"
+
+          curl -fL --retry 3 --retry-all-errors --connect-timeout 20 \
+            "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/LEGO_logo.svg/500px-LEGO_logo.svg.png" \
+            -o "$DEST/lego_logo.png"
+          curl -fL --retry 3 --retry-all-errors --connect-timeout 20 \
+            "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/PlayStation_3_Logo.svg/1280px-PlayStation_3_Logo.svg.png" \
+            -o "$DEST/playstation_3_logo.png"
+          curl -fL --retry 3 --retry-all-errors --connect-timeout 20 \
+            "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Sony-PlayStation-PS3-SuperSlim-Console-FL.jpg/1280px-Sony-PlayStation-PS3-SuperSlim-Console-FL.jpg" \
+            -o "$DEST/ps3_superslim_console.jpg"
+
+          # The red Power Brick community-wiki image is recolored to the app's navy background.
+          # Only the connected near-white backdrop is replaced; the red LEGO brick is preserved.
+          if ! curl -fL --retry 3 --retry-all-errors --connect-timeout 20 \
+            "https://vignette.wikia.nocookie.net/legogames/images/1/15/Red_brick.jpeg/revision/latest?cb=20200606034628" \
+            -o "$DEST/red_power_brick_source.webp"; then
+            curl -fL --retry 3 --retry-all-errors --connect-timeout 20 \
+              "https://static.wikia.nocookie.net/legogames/images/1/15/Red_brick.jpeg/revision/latest?cb=20200606034628" \
+              -o "$DEST/red_power_brick_source.webp"
+          fi
+
+          python3 -m pip install --quiet Pillow
+
+          # Download every game cover into the APK assets. The app never fetches cover
+          # images at runtime: all 41 catalogue entries point to one of 22 local WebP files.
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import time
+          from io import BytesIO
+          from pathlib import Path
+          from urllib.request import Request, urlopen
+          from PIL import Image, ImageOps
+
+          root = Path("app/src/main/assets")
+          covers_dir = root / "covers"
+          covers_dir.mkdir(parents=True, exist_ok=True)
+          databases = ("games_data.json", "games_data_xbox360.json")
+          downloaded_urls = set()
+          assigned = 0
+
+          for database in databases:
+              path = root / database
+              data = json.loads(path.read_text(encoding="utf-8"))
+              for game in data["games"]:
+                  primary = (game.get("cover") or "").strip()
+                  fallback = (game.get("coverFallback") or "").strip()
+                  if not primary:
+                      raise SystemExit(f'Missing cover source for {game.get("title", game.get("id"))}')
+                  asset_key = hashlib.sha256(primary.encode("utf-8")).hexdigest()[:20]
+                  asset_rel = f"covers/{asset_key}.webp"
+                  asset_path = root / asset_rel
+                  game["coverAsset"] = asset_rel
+
+                  if not asset_path.is_file():
+                      errors = []
+                      candidates = [primary] + ([fallback] if fallback and fallback != primary else [])
+                      for source_url in candidates:
+                          for attempt in range(1, 4):
+                              try:
+                                  request = Request(
+                                      source_url,
+                                      headers={
+                                          "User-Agent": "Mozilla/5.0 (compatible; LEGO-Games-Cover-Packager/1.0)",
+                                          "Accept": "image/avif,image/webp,image/apng,image/*,*/*;q=0.8",
+                                      },
+                                  )
+                                  with urlopen(request, timeout=45) as response:
+                                      raw = response.read()
+                                  if len(raw) < 1024:
+                                      raise ValueError(f"Image response too small: {len(raw)} bytes")
+                                  with Image.open(BytesIO(raw)) as source:
+                                      source.load()
+                                      image = ImageOps.exif_transpose(source).convert("RGB")
+                                  if image.width < 120 or image.height < 160:
+                                      raise ValueError(f"Unexpected cover dimensions: {image.size}")
+                                  image.thumbnail((900, 1350), Image.Resampling.LANCZOS)
+                                  asset_path.parent.mkdir(parents=True, exist_ok=True)
+                                  image.save(asset_path, format="WEBP", quality=91, method=6)
+                                  with Image.open(asset_path) as check:
+                                      check.verify()
+                                  with Image.open(asset_path) as check:
+                                      if check.format != "WEBP" or check.width < 120 or check.height < 160:
+                                          raise ValueError(f"Invalid generated WebP: {check.format} {check.size}")
+                                  downloaded_urls.add(primary)
+                                  print(f'Bundled {game["id"]}: {image.size} -> {asset_rel}')
+                                  break
+                              except Exception as error:
+                                  errors.append(f"{source_url} (try {attempt}): {error}")
+                                  time.sleep(attempt)
+                          else:
+                              continue
+                          break
+                      else:
+                          raise SystemExit("Could not bundle cover for " + game["title"] + ": " + " | ".join(errors))
+                  assigned += 1
+              path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+          unique_assets = {
+              game["coverAsset"]
+              for database in databases
+              for game in json.loads((root / database).read_text(encoding="utf-8"))["games"]
+          }
+          if assigned != 41 or len(unique_assets) != 22:
+              raise SystemExit(f"Expected 41 game cover entries and 22 unique images; got {assigned} and {len(unique_assets)}")
+          for relative in unique_assets:
+              image_path = root / relative
+              if not image_path.is_file() or image_path.stat().st_size < 1024:
+                  raise SystemExit(f"Missing or empty bundled cover: {image_path}")
+              with Image.open(image_path) as image:
+                  image.verify()
+          print(f"Verified and bundled {assigned} game entries using {len(unique_assets)} local cover files.")
+          PY
+
+          # Prepare PS3 Fat artwork during the APK build. The phone only paints the finished image.
+          python3 - <<'PY'
+          from collections import deque
+          from pathlib import Path
+          from PIL import Image
+
+          base = Path("app/src/main/res/drawable-nodpi")
+          source_path = base / "ps3_fat.webp"
+          target_path = base / "ps3_fat_prepared.webp"
+          image = Image.open(source_path).convert("RGBA")
+          image.thumbnail((900, 900), Image.Resampling.LANCZOS)
+          width, height = image.size
+          pixels = image.load()
+          corners = [
+              pixels[0, 0], pixels[width - 1, 0],
+              pixels[0, height - 1], pixels[width - 1, height - 1]
+          ]
+          already_transparent = all(pixel[3] == 0 for pixel in corners)
+          average = tuple(round(sum(pixel[channel] for pixel in corners) / 4) for channel in range(3))
+          light_backdrop = min(average) >= 150
+          visited = bytearray(width * height)
+          queue = deque()
+
+          def is_backdrop(pixel):
+              if pixel[3] <= 8:
+                  return True
+              rgb = pixel[:3]
+              if light_backdrop:
+                  return min(rgb) >= 150 and max(rgb) - min(rgb) <= 100
+              return max(abs(rgb[i] - average[i]) for i in range(3)) <= 22
+
+          if not already_transparent:
+              for x in range(width):
+                  for y in (0, height - 1):
+                      index = y * width + x
+                      if not visited[index] and is_backdrop(pixels[x, y]):
+                          visited[index] = 1
+                          queue.append(index)
+              for y in range(height):
+                  for x in (0, width - 1):
+                      index = y * width + x
+                      if not visited[index] and is_backdrop(pixels[x, y]):
+                          visited[index] = 1
+                          queue.append(index)
+
+              while queue:
+                  index = queue.popleft()
+                  x, y = index % width, index // width
+                  for nx, ny in ((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)):
+                      if 0 <= nx < width and 0 <= ny < height:
+                          neighbor = ny * width + nx
+                          if not visited[neighbor] and is_backdrop(pixels[nx, ny]):
+                              visited[neighbor] = 1
+                              queue.append(neighbor)
+
+              for index, remove in enumerate(visited):
+                  if remove:
+                      pixels[index % width, index // width] = (0, 0, 0, 0)
+
+          alpha_bounds = image.getchannel("A").getbbox()
+          if alpha_bounds is None:
+              raise SystemExit("PS3 Fat artwork has no visible pixels after background processing.")
+          cropped = image.crop(alpha_bounds)
+          crop_width, crop_height = cropped.size
+          padding_y = max(int(crop_height * 0.035), 8)
+          output_height = crop_height + padding_y * 2
+          output_width = max(round(output_height * 2.3), crop_width)
+          padding_x = (output_width - crop_width) // 2
+          prepared = Image.new("RGBA", (output_width, output_height), (0, 0, 0, 0))
+          prepared.alpha_composite(cropped, (padding_x, padding_y))
+          if prepared.width > 1100:
+              prepared = prepared.resize(
+                  (1100, round(prepared.height * 1100 / prepared.width)),
+                  Image.Resampling.LANCZOS
+              )
+          prepared.save(target_path, format="WEBP", quality=93, method=6)
+          with Image.open(target_path) as check:
+              check.verify()
+          with Image.open(target_path) as check:
+              if check.format != "WEBP" or check.width < 500:
+                  raise SystemExit(f"Invalid prepared PS3 artwork: {check.format} {check.size}")
+              output_size = check.size
+          print(f"Prepared console artwork at build time: {output_size}; runtime pixel processing removed.")
+          PY
+
+          python3 - <<'PY'
+          from collections import deque
+          from PIL import Image
+
+          source = "app/src/main/res/drawable-nodpi/red_power_brick_source.webp"
+          target = "app/src/main/res/drawable-nodpi/red_power_brick.webp"
+          app_navy = (15, 23, 42)  # #0F172A, same navy used by the app cards
+
+          image = Image.open(source).convert("RGB")
+          width, height = image.size
+          pixels = image.load()
+          visited = bytearray(width * height)
+          queue = deque()
+
+          def is_backdrop(pixel):
+              red, green, blue = pixel
+              return min(red, green, blue) >= 165 and max(pixel) - min(pixel) <= 100
+
+          # Seed the flood fill from all four image borders.
+          for x in range(width):
+              for y in (0, height - 1):
+                  index = y * width + x
+                  if not visited[index] and is_backdrop(pixels[x, y]):
+                      visited[index] = 1
+                      queue.append((x, y))
+          for y in range(height):
+              for x in (0, width - 1):
+                  index = y * width + x
+                  if not visited[index] and is_backdrop(pixels[x, y]):
+                      visited[index] = 1
+                      queue.append((x, y))
+
+          # Follow only connected near-white pixels, preserving highlights inside the brick.
+          while queue:
+              x, y = queue.popleft()
+              for nx, ny in ((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)):
+                  if 0 <= nx < width and 0 <= ny < height:
+                      index = ny * width + nx
+                      if not visited[index] and is_backdrop(pixels[nx, ny]):
+                          visited[index] = 1
+                          queue.append((nx, ny))
+
+          replaced = 0
+          for y in range(height):
+              for x in range(width):
+                  if visited[y * width + x]:
+                      pixels[x, y] = app_navy
+                      replaced += 1
+
+          image.save(target, format="WEBP", quality=96, method=6)
+          check = Image.open(target).convert("RGB")
+          corners = [check.getpixel((0, 0)), check.getpixel((width - 1, 0)),
+                     check.getpixel((0, height - 1)), check.getpixel((width - 1, height - 1))]
+          if not all(max(abs(channel - expected) for channel, expected in zip(corner, app_navy)) <= 3
+                     for corner in corners):
+              raise SystemExit(f"Background verification failed: {corners}")
+          print(f"Replaced {replaced} connected background pixels with app navy #0F172A; preserved brick artwork.")
+          PY
+          rm -f "$DEST/red_power_brick_source.webp"
+          curl -fL --retry 3 --retry-all-errors --connect-timeout 20 \
+            "https://upload.wikimedia.org/wikipedia/commons/d/d9/PlayStation_3_wordmark.png" \
+            -o "$DEST/playstation_3_wordmark.png"
+
+          # Restore the combined PS3 + Xbox 360 + LEGO icon uploaded by the user.
+          # The original WebP is reconstructed from text chunks, preserving it in source control.
+          mkdir -p app/src/main/assets tools/new_launcher_icon
+          cat tools/new_launcher_icon/part-*.b64 | tr -d '\r\n ' | base64 --decode > app/src/main/assets/ps3_xbox_launcher_source.webp
+          echo "1b37b5cd064217da3a5139329705713796cd4251b399354b385291f83119f851  app/src/main/assets/ps3_xbox_launcher_source.webp" | sha256sum -c -
+
+          python3 - <<'PY'
+          from pathlib import Path
+          from PIL import Image, ImageChops, ImageDraw
+
+          source_path = Path("app/src/main/assets/ps3_xbox_launcher_source.webp")
+          with Image.open(source_path) as check:
+              check.verify()
+          with Image.open(source_path) as image:
+              if image.format != "WEBP" or image.size != (256, 256):
+                  raise SystemExit(f"Invalid combined PS3/Xbox icon: {image.format} {image.size}")
+              source = image.convert("RGBA")
+
+          root = Path("app/src/main/res")
+          legacy_sizes = {
+              "mipmap-mdpi": 48,
+              "mipmap-hdpi": 72,
+              "mipmap-xhdpi": 96,
+              "mipmap-xxhdpi": 144,
+              "mipmap-xxxhdpi": 192,
+          }
+          adaptive_sizes = {
+              "mipmap-mdpi": 108,
+              "mipmap-hdpi": 162,
+              "mipmap-xhdpi": 216,
+              "mipmap-xxhdpi": 324,
+              "mipmap-xxxhdpi": 432,
+          }
+
+          for folder, icon_size in legacy_sizes.items():
+              directory = root / folder
+              directory.mkdir(parents=True, exist_ok=True)
+
+              square = source.resize((icon_size, icon_size), Image.Resampling.LANCZOS)
+              square.save(directory / "ic_launcher.png", format="PNG", optimize=True)
+
+              round_icon = square.copy()
+              circle_mask = Image.new("L", (icon_size, icon_size), 0)
+              ImageDraw.Draw(circle_mask).ellipse((0, 0, icon_size - 1, icon_size - 1), fill=255)
+              round_icon.putalpha(ImageChops.multiply(round_icon.getchannel("A"), circle_mask))
+              round_icon.save(directory / "ic_launcher_round.png", format="PNG", optimize=True)
+
+              adaptive_size = adaptive_sizes[folder]
+              background = Image.new("RGBA", (adaptive_size, adaptive_size), (0, 0, 0, 0))
+              background.save(directory / "ic_launcher_background.png", format="PNG", optimize=True)
+
+              # Keep the full artwork, including both console marks, inside Android's adaptive safe zone.
+              foreground = Image.new("RGBA", (adaptive_size, adaptive_size), (0, 0, 0, 0))
+              safe_side = round(adaptive_size * (2 / 3))
+              safe_art = source.resize((safe_side, safe_side), Image.Resampling.LANCZOS)
+              offset = ((adaptive_size - safe_side) // 2, (adaptive_size - safe_side) // 2)
+              foreground.alpha_composite(safe_art, offset)
+              foreground.save(directory / "ic_launcher_foreground.png", format="PNG", optimize=True)
+
+              for filename, expected_size in (
+                  ("ic_launcher.png", icon_size),
+                  ("ic_launcher_round.png", icon_size),
+                  ("ic_launcher_background.png", adaptive_size),
+                  ("ic_launcher_foreground.png", adaptive_size),
+              ):
+                  path = directory / filename
+                  if not path.is_file() or path.stat().st_size == 0:
+                      raise SystemExit(f"Missing launcher image: {path}")
+                  with Image.open(path) as check:
+                      if check.size != (expected_size, expected_size):
+                          raise SystemExit(f"Wrong dimensions in {path}: {check.size}")
+
+          adaptive_xml = """<?xml version="1.0" encoding="utf-8"?>
+          <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+              <background android:drawable="@android:color/transparent" />
+              <foreground android:drawable="@mipmap/ic_launcher_foreground" />
+          </adaptive-icon>
+          """
+          adaptive_dir = root / "mipmap-anydpi-v26"
+          adaptive_dir.mkdir(parents=True, exist_ok=True)
+          (adaptive_dir / "ic_launcher.xml").write_text(adaptive_xml, encoding="utf-8")
+          (adaptive_dir / "ic_launcher_round.xml").write_text(adaptive_xml, encoding="utf-8")
+
+          with Image.open(source_path) as check:
+              check.verify()
+          print("Verified combined PS3 + Xbox 360 + LEGO icon in square, round and adaptive formats at all five densities.")
+          PY
+          file app/src/main/assets/ps3_xbox_launcher_source.webp | grep -qi 'Web/P'
+
+          # Remove any obsolete partial source file left by the earlier icon experiment.
+          rm -f "app/src/main/assets/ps3_app_icon_source.jpg"
+
+          file "$DEST/lego_logo.png" "$DEST/playstation_3_logo.png" "$DEST/playstation_3_wordmark.png" "$DEST/ps3_superslim_console.jpg" "$DEST/ps3_fat_prepared.webp" "$DEST/xbox_360_console.webp" "$DEST/red_power_brick.webp" app/src/main/res/drawable-nodpi/code_input_guide.webp
+          test -s "$DEST/lego_logo.png"
+          test -s "$DEST/playstation_3_logo.png"
+          test -s "$DEST/playstation_3_wordmark.png"
+          test -s "$DEST/ps3_superslim_console.jpg"
+          test -s "$DEST/ps3_fat_prepared.webp"
+          test -s "$DEST/xbox_360_console.webp"
+          test -s "$DEST/red_power_brick.webp"
+          test -s app/src/main/res/drawable-nodpi/code_input_guide.webp
+          file "$DEST/red_power_brick.webp" | grep -qi 'Web/P'
+          file app/src/main/res/drawable-nodpi/code_input_guide.webp | grep -qi 'Web/P'
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$DEST/lego_logo.png" "$DEST/playstation_3_logo.png" "$DEST/playstation_3_wordmark.png" "$DEST/ps3_superslim_console.jpg" "$DEST/ps3_fat_prepared.webp" "$DEST/red_power_brick.webp" app/src/main/res/drawable-nodpi/code_input_guide.webp app/src/main/assets/ps3_app_icon_source.webp app/src/main/assets/ps3_xbox_launcher_source.webp app/src/main/assets/covers app/src/main/assets/games_data.json app/src/main/assets/games_data_xbox360.json app/src/main/res/mipmap-* tools/new_launcher_icon/part-*.b64
+          if ! git diff --cached --quiet; then
+            git commit -m "Add offline LEGO and PlayStation 3 image resources [skip ci]"
+            git fetch origin "${GITHUB_REF_NAME}"
+            git rebase "origin/${GITHUB_REF_NAME}"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
+
+      - name: Build native debug APK
+        run: gradle --no-daemon :app:assembleDebug
+
+      - name: Verify native APK contents
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK="app/build/outputs/apk/debug/app-debug.apk"
+          RELEASE_APK="app/build/outputs/apk/debug/LEGO-Games-Cheat-Codes-v1.5.3.apk"
+          unzip -l "$APK" | grep -q "classes.dex"
+          unzip -l "$APK" | grep -q "assets/games_data.json"
+          unzip -l "$APK" | grep -q "assets/games_data_xbox360.json"
+          unzip -Z1 "$APK" | grep -q "mipmap-xxxhdpi-v4/ic_launcher.png"
+          unzip -Z1 "$APK" | grep -q "mipmap-xxxhdpi-v4/ic_launcher_round.png"
+          unzip -Z1 "$APK" | grep -q "mipmap-xxxhdpi-v4/ic_launcher_foreground.png"
+          unzip -Z1 "$APK" | grep -q "assets/ps3_xbox_launcher_source.webp"
+          python3 - <<'PY'
+          import json
+          import zipfile
+          from io import BytesIO
+          from pathlib import Path
+          from PIL import Image
+
+          apk = Path("app/build/outputs/apk/debug/app-debug.apk")
+          db_paths = ("app/src/main/assets/games_data.json", "app/src/main/assets/games_data_xbox360.json")
+          games = []
+          for path in db_paths:
+              games.extend(json.loads(Path(path).read_text(encoding="utf-8"))["games"])
+          asset_paths = {game.get("coverAsset", "") for game in games}
+          if len(games) != 41 or "" in asset_paths or len(asset_paths) != 22:
+              raise SystemExit(f"Expected 41 game entries and 22 local covers, got {len(games)} and {len(asset_paths)}")
+          with zipfile.ZipFile(apk) as package:
+              names = set(package.namelist())
+              for relative in asset_paths:
+                  member = "assets/" + relative
+                  if member not in names:
+                      raise SystemExit("Cover missing from APK: " + member)
+                  with Image.open(BytesIO(package.read(member))) as image:
+                      image.verify()
+                  with Image.open(BytesIO(package.read(member))) as image:
+                      if image.format != "WEBP" or image.width < 120 or image.height < 160:
+                          raise SystemExit(f"Invalid APK cover {member}: {image.format} {image.size}")
+          print(f"Verified all {len(games)} games use {len(asset_paths)} valid, embedded cover images.")
+          PY
+          grep -q '<string name="app_name">LEGO Games: Cheat Codes</string>' app/src/main/res/values/strings.xml
+          python3 - <<'PY'
+          import json
+          with open("app/src/main/assets/games_data_xbox360.json", encoding="utf-8") as f:
+              games = json.load(f)["games"]
+          if len(games) != 21:
+              raise SystemExit(f"Expected 21 Xbox 360 games, found {len(games)}")
+          missing = [g["title"] for g in games if not g.get("releaseInfo", {}).get("originalDate") or not g.get("releaseInfo", {}).get("sourceUrl")]
+          if missing:
+              raise SystemExit("Missing Xbox 360 release dates or sources: " + ", ".join(missing))
+          print("Verified 21 Xbox 360 release dates with source links.")
+          PY
+           unzip -Z1 "$APK" | grep -q "ps3_fat_prepared"
+           unzip -Z1 "$APK" | grep -q "xbox_360_console"
+
+          APK_ENTRIES="$(unzip -Z1 "$APK")"
+          CODE_IMAGE_PATH="$(printf '%s\n' "$APK_ENTRIES" | grep -E '(^|/)code_input_guide\.webp$' | head -n 1)"
+          BRICK_IMAGE_PATH="$(printf '%s\n' "$APK_ENTRIES" | grep -E '(^|/)red_power_brick\.webp$' | head -n 1)"
+          test -n "$CODE_IMAGE_PATH"
+          test -n "$BRICK_IMAGE_PATH"
+
+          unzip -p "$APK" "$CODE_IMAGE_PATH" | file - | grep -qi 'Web/P'
+          unzip -p "$APK" "$BRICK_IMAGE_PATH" | file - | grep -qi 'Web/P'
+
+          if printf '%s\n' "$APK_ENTRIES" | grep -q "assets/www/index.html"; then
+            echo "Unexpected WebView/PWA web bundle found in native APK"
+            exit 1
+          fi
+          cp "$APK" "$RELEASE_APK"
+          test -s "$RELEASE_APK"
+          echo "Verified: native DEX, offline data, 21 Xbox 360 release dates, new app label, valid WebP images, and no WebView/PWA bundle."
+
+      - name: Upload native debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: LEGO-Games-Cheat-Codes-native-debug-apk-v1.5.3
+          path: app/build/outputs/apk/debug/LEGO-Games-Cheat-Codes-v1.5.3.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Publish native APK in Versions
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.5.3-native
+          name: "LEGO Games: Cheat Codes — Android nativo 1.5.3"
+          body: |
+            LEGO Games: Cheat Codes — Android nativo 1.5.3 — duas bibliotecas de códigos independentes:
+            - Corrigido o buscador do menu lateral: ele só recebe foco e abre o teclado após um novo toque no campo, depois que o menu terminou de abrir.
+            - PS3: 20 fichas. Inclui LEGO Star Wars II: The Original Trilogy como PS2 Classic/emulação, claramente identificado como não nativo de PS3.
+            - Xbox 360: 21 jogos nativos, incluindo BIONICLE Heroes e LEGO Star Wars II: The Original Trilogy.
+            - Banco Xbox independente: 905 senhas alfanuméricas e 8 combinações de botões do BIONICLE. LEGO Indiana Jones 1 (59 códigos) e LEGO The Lord of the Rings (35 códigos) têm listas próprias confirmadas para Xbox 360.
+            - O menu Datas de lançamento também está disponível na interface Xbox 360, com uma data documentada para cada um dos 21 jogos e link da fonte.
+            - O PS3 continua como interface inicial; Xbox 360 é a segunda opção do seletor.
+            - LEGO Dimensions: os mesmos 33 códigos nas interfaces PS3 e Xbox 360 (4 códigos exclusivos de Peças Vermelhas + 29 códigos comunitários de Studs), com a divergência do POWH42 documentada.
+            - Corrigido o painel Resumo dos jogos: tema verde também no Xbox 360; o painel permanece azul no PS3.
+            - O ícone combinado PS3 + Xbox 360 + LEGO e os recursos originais foram preservados.
+            Os efeitos em conquistas e salvamento automático podem variar por jogo; consulte o aviso dentro de cada interface.
+          files: app/build/outputs/apk/debug/LEGO-Games-Cheat-Codes-v1.5.3.apk
+          draft: false
+          overwrite_files: true
+          prerelease: false
