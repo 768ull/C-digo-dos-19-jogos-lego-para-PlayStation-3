@@ -852,7 +852,7 @@
         "regionalDates": [],
         "sourceName": "",
         "sourceUrl": "",
-        "note": "Datas regionais Xbox 360 não cadastradas nesta versão."
+        "note": "Datas e mercados regionais Xbox 360 ainda não cadastrados; não reutilizar datas PS3."
       }
     },
     {
@@ -861,14 +861,362 @@
       "year": 2008,
       "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/32330/library_600x900.jpg",
       "coverFallback": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/32330/header.jpg",
-      "howTo": "Não há lista Xbox 360 específica confirmada nas fontes consultadas. A ficha permanece, mas não importei as senhas PS3.",
-      "note": "Lista de códigos para Xbox 360 não confirmada. Não use esta ficha como prova de que os códigos da PS3 funcionam nesta edição.",
+      "howTo": "Barnett College: entre na sala de Matemática e digite os códigos na lousa (blackboard). Não use o método de menu de pausa de outros títulos.",
+      "note": "Lista de 58 códigos Xbox 360 para personagens, publicada em página específica de Xbox 360. Os códigos são inseridos na lousa da sala de Matemática do Barnett College; personagens liberados precisam ser comprados com Studs.",
       "items": [
         [
-          "informacoes",
-          "Lista Xbox 360 não confirmada",
-          "INFO",
-          "Não localizei uma lista específica de códigos Xbox 360 nas fontes verificadas; por segurança não foram copiados códigos do PS3."
+          "personagens",
+          "Barranca",
+          "04EM94",
+          "Código Xbox 360 para Barranca; insira na lousa da sala de Matemática do Barnett College. Personagens liberados precisam ser comprados com Studs."
+        ],
+        [
+          "personagens",
+          "Belloq (Desert)",
+          "CHN3YU",
+          "Código Xbox 360 para Belloq (Desert); insira na lousa da sala de Matemática do Barnett College. Personagens liberados precisam ser comprados com Studs."
+        ],
+        [
+          "personagens",
+          "Belloq (Jungle)",
+          "TDR197",
+          "Código Xbox 360 para Belloq (Jungle); insira na lousa da sala de Matemática do Barnett College. Personagens liberados precisam ser comprados com Studs."
+        ],
+        [
+          "personagens",
+          "Belloq (Priest)",
+          "VEO29L",
+          "Código Xbox 360 para Belloq (Priest); insira na lousa da sala de Matemática do Barnett College. Personagens liberados precisam ser comprados com Studs."
+        ],
+        [
+          "personagens",
+          "Boxer",
+          "8246RB",
+          "Código Xbox 360 para Boxer; insira na lousa da sala de Matemática do Barnett College. Personagens liberados precisam ser comprados com Studs."
+        ],
+        [
+          "personagens",
+          "British Officer",
+          "VJ5TI9",
+          "Código Xbox 360 para British Officer; insira na lousa da sala de Matemática do Barnett College. Personagens liberados precisam ser comprados com Studs."
+        ],
+        [
+          "personagens",
+          "British Troop",
+          "DJ5I2W",
+          "Código Xbox 360 para British Troop; insira na lousa da sala de Matemática do Barnett College. Personagens liberados precisam ser comprados com Studs."
+        ],
+        [
+          "personagens",
+          "British Troop Commander",
+          "B73EUA",
+          "Código Xbox 360 para British Troop Commander; insira na lousa da sala de Matemática do Barnett College. Personagens liberados precisam ser comprados com Studs."
+        ],
+        [
+          "personagens",
+          "Captain Katanga",
+          "VJ3TT3",
+          "Código Xbox 360 para Captain Katanga; insira na lousa da sala de Matemática do Barnett College. Personagens liberados precisam ser comprados com Studs."
+        ],
+        [
+          "personagens",
+          "Chatterlal",
+          "ENW936",
+          "Código Xbox 360 para Chatterlal; insira na lousa da sala de Matemática do Barnett College. Personagens liberados precisam ser comprados com Studs."
+        ],
+        [
+          "personagens",
+          "Chucin",
+          "3NK48T",
+          "Código Xbox 360 para Chucin; insira na lousa da sala de Matemática do Barnett College. Personagens liberados precisam ser comprados com Studs."
+        ],
+        [
+          "personagens",
+          "Colonel Dietrich",
+          "2K9RKS",
+          "Código Xbox 360 para Colonel Dietrich; insira na lousa da sala de Matemática do Barnett College. Personagens liberados precisam ser comprados com Studs."
+        ],
+        [
+          "personagens",
+          "Colonel Vogel",
+          "8EAL4H",
+          "Código Xbox 360 para Colonel Vogel; insira na lousa da sala de Matemática do Barnett College. Personagens liberados precisam ser comprados com Studs."
+        ],
+        [
+          "personagens",
+          "Dancing Girl",
+          "C7EJ21",
+          "Código Xbox 360 para Dancing Girl; insira na lousa da sala de Matemática do Barnett College. Personagens liberados precisam ser comprados com Studs."
+        ],
+        [
+          "personagens",
+          "Desert Digger",
+          "12N68W",
+          "Código Xbox 360 para Desert Digger; insira na lousa da sala de Matemática do Barnett College. Personagens liberados precisam ser comprados com Studs."
+        ],
+        [
+          "personagens",
+          "Desert Enemy Officer",
+          "2MK45O",
+          "Código Xbox 360 para Desert Enemy Officer; insira na lousa da sala de Matemática do Barnett College. Personagens liberados precisam ser comprados com Studs."
+        ],
+        [
+          "personagens",
+          "Desert Masked Bandit",
+          "N48SF0",
+          "Código Xbox 360 para Desert Masked Bandit; insira na lousa da sala de Matemática do Barnett College. Personagens liberados precisam ser comprados com Studs."
+        ],
+        [
+          "personagens",
+          "Desert Monkey Man",
+          "3RF6YJ",
+          "Código Xbox 360 para Desert Monkey Man; insira na lousa da sala de Matemática do Barnett College. Personagens liberados precisam ser comprados com Studs."
+        ],
+        [
+          "personagens",
+          "Desert Soldier",
+          "4NSU7Q",
+          "Código Xbox 360 para Desert Soldier; insira na lousa da sala de Matemática do Barnett College. Personagens liberados precisam ser comprados com Studs."
+        ],
+        [
+          "personagens",
+          "Desert Swordsman",
+          "1MK4RT",
+          "Código Xbox 360 para Desert Swordsman; insira na lousa da sala de Matemática do Barnett College. Personagens liberados precisam ser comprados com Studs."
+        ],
+        [
+          "personagens",
+          "Donovan",
+          "3NFTU8",
+          "Código Xbox 360 para Donovan; insira na lousa da sala de Matemática do Barnett College. Personagens liberados precisam ser comprados com Studs."
+        ],
+        [
+          "personagens",
+          "Dr. Schneider (Desert)",
+          "JSNRT9",
+          "Código Xbox 360 para Dr. Schneider (Desert); insira na lousa da sala de Matemática do Barnett College. Personagens liberados precisam ser comprados com Studs."
+        ],
+        [
+          "personagens",
+          "Dr. Schneider (Officer)",
+          "VMJ5US",
+          "Código Xbox 360 para Dr. Schneider (Officer); insira na lousa da sala de Matemática do Barnett College. Personagens liberados precisam ser comprados com Studs."
+        ],
+        [
+          "personagens",
+          "Enemy Bazookaman",
+          "S93Y5R",
+          "Código Xbox 360 para Enemy Bazookaman; insira na lousa da sala de Matemática do Barnett College. Personagens liberados precisam ser comprados com Studs."
+        ],
+        [
+          "personagens",
+          "Enemy Bazookaman (Variant)",
+          "MK83R7",
+          "Código Xbox 360 para Enemy Bazookaman (Variant); insira na lousa da sala de Matemática do Barnett College. Personagens liberados precisam ser comprados com Studs."
+        ],
+        [
+          "personagens",
+          "Enemy Butler",
+          "VJ48W3",
+          "Código Xbox 360 para Enemy Butler; insira na lousa da sala de Matemática do Barnett College. Personagens liberados precisam ser comprados com Studs."
+        ],
+        [
+          "personagens",
+          "Enemy Communications Officer",
+          "1MF94R",
+          "Código Xbox 360 para Enemy Communications Officer; insira na lousa da sala de Matemática do Barnett College. Personagens liberados precisam ser comprados com Studs."
+        ],
+        [
+          "personagens",
+          "Enemy Guard",
+          "VJ7R51",
+          "Código Xbox 360 para Enemy Guard; insira na lousa da sala de Matemática do Barnett College. Personagens liberados precisam ser comprados com Studs."
+        ],
+        [
+          "personagens",
+          "Enemy Guard (Nepal)",
+          "YR47WM",
+          "Código Xbox 360 para Enemy Guard (Nepal); insira na lousa da sala de Matemática do Barnett College. Personagens liberados precisam ser comprados com Studs."
+        ],
+        [
+          "personagens",
+          "Enemy Officer",
+          "572E61",
+          "Código Xbox 360 para Enemy Officer; insira na lousa da sala de Matemática do Barnett College. Personagens liberados precisam ser comprados com Studs."
+        ],
+        [
+          "personagens",
+          "Enemy Pilot",
+          "B84ELP",
+          "Código Xbox 360 para Enemy Pilot; insira na lousa da sala de Matemática do Barnett College. Personagens liberados precisam ser comprados com Studs."
+        ],
+        [
+          "personagens",
+          "Fedora",
+          "V75YSP",
+          "Código Xbox 360 para Fedora; insira na lousa da sala de Matemática do Barnett College. Personagens liberados precisam ser comprados com Studs."
+        ],
+        [
+          "personagens",
+          "First Mate",
+          "0GIN24",
+          "Código Xbox 360 para First Mate; insira na lousa da sala de Matemática do Barnett College. Personagens liberados precisam ser comprados com Studs."
+        ],
+        [
+          "personagens",
+          "Grail Knight",
+          "NE6THI",
+          "Código Xbox 360 para Grail Knight; insira na lousa da sala de Matemática do Barnett College. Personagens liberados precisam ser comprados com Studs."
+        ],
+        [
+          "personagens",
+          "Hovitos Tribesman",
+          "H0V1SS",
+          "Código Xbox 360 para Hovitos Tribesman; insira na lousa da sala de Matemática do Barnett College. Personagens liberados precisam ser comprados com Studs."
+        ],
+        [
+          "personagens",
+          "Indiana Jones (Officer)",
+          "VJ85OS",
+          "Código Xbox 360 para Indiana Jones (Officer); insira na lousa da sala de Matemática do Barnett College. Personagens liberados precisam ser comprados com Studs."
+        ],
+        [
+          "personagens",
+          "Indiana Jones (Disguised)",
+          "4J8S4M",
+          "Código Xbox 360 para Indiana Jones (Disguised); insira na lousa da sala de Matemática do Barnett College. Personagens liberados precisam ser comprados com Studs."
+        ],
+        [
+          "personagens",
+          "Jungle Guide",
+          "24PF34",
+          "Código Xbox 360 para Jungle Guide; insira na lousa da sala de Matemática do Barnett College. Personagens liberados precisam ser comprados com Studs."
+        ],
+        [
+          "personagens",
+          "Kaokan",
+          "WMO46L",
+          "Código Xbox 360 para Kaokan; insira na lousa da sala de Matemática do Barnett College. Personagens liberados precisam ser comprados com Studs."
+        ],
+        [
+          "personagens",
+          "Kazim (Desert)",
+          "3M29TJ",
+          "Código Xbox 360 para Kazim (Desert); insira na lousa da sala de Matemática do Barnett College. Personagens liberados precisam ser comprados com Studs."
+        ],
+        [
+          "personagens",
+          "Kazim (Venice)",
+          "NRH23J",
+          "Código Xbox 360 para Kazim (Venice); insira na lousa da sala de Matemática do Barnett College. Personagens liberados precisam ser comprados com Studs."
+        ],
+        [
+          "personagens",
+          "Laoche",
+          "2NK479",
+          "Código Xbox 360 para Laoche; insira na lousa da sala de Matemática do Barnett College. Personagens liberados precisam ser comprados com Studs."
+        ],
+        [
+          "personagens",
+          "Maharaja",
+          "NFK5N2",
+          "Código Xbox 360 para Maharaja; insira na lousa da sala de Matemática do Barnett College. Personagens liberados precisam ser comprados com Studs."
+        ],
+        [
+          "personagens",
+          "Major Toht",
+          "13NS01",
+          "Código Xbox 360 para Major Toht; insira na lousa da sala de Matemática do Barnett College. Personagens liberados precisam ser comprados com Studs."
+        ],
+        [
+          "personagens",
+          "Mola Ram",
+          "FJUR31",
+          "Código Xbox 360 para Mola Ram; insira na lousa da sala de Matemática do Barnett College. Personagens liberados precisam ser comprados com Studs."
+        ],
+        [
+          "personagens",
+          "Pankot Assassin",
+          "2NKT72",
+          "Código Xbox 360 para Pankot Assassin; insira na lousa da sala de Matemática do Barnett College. Personagens liberados precisam ser comprados com Studs."
+        ],
+        [
+          "personagens",
+          "Pankot Guard",
+          "VN28RH",
+          "Código Xbox 360 para Pankot Guard; insira na lousa da sala de Matemática do Barnett College. Personagens liberados precisam ser comprados com Studs."
+        ],
+        [
+          "personagens",
+          "Punjabi Dignitary",
+          "KD48TN",
+          "Código Xbox 360 para Punjabi Dignitary; insira na lousa da sala de Matemática do Barnett College. Personagens liberados precisam ser comprados com Studs."
+        ],
+        [
+          "personagens",
+          "Punjabi Village Elder",
+          "4682E1",
+          "Código Xbox 360 para Punjabi Village Elder; insira na lousa da sala de Matemática do Barnett College. Personagens liberados precisam ser comprados com Studs."
+        ],
+        [
+          "personagens",
+          "Sherpa Brawler",
+          "VJ37WJ",
+          "Código Xbox 360 para Sherpa Brawler; insira na lousa da sala de Matemática do Barnett College. Personagens liberados precisam ser comprados com Studs."
+        ],
+        [
+          "personagens",
+          "Sherpa Gunner",
+          "ND762W",
+          "Código Xbox 360 para Sherpa Gunner; insira na lousa da sala de Matemática do Barnett College. Personagens liberados precisam ser comprados com Studs."
+        ],
+        [
+          "personagens",
+          "Slave Child",
+          "0E3ENW",
+          "Código Xbox 360 para Slave Child; insira na lousa da sala de Matemática do Barnett College. Personagens liberados precisam ser comprados com Studs."
+        ],
+        [
+          "personagens",
+          "Thuggee",
+          "VM683E",
+          "Código Xbox 360 para Thuggee; insira na lousa da sala de Matemática do Barnett College. Personagens liberados precisam ser comprados com Studs."
+        ],
+        [
+          "personagens",
+          "Thuggee Chatterlal",
+          "CNH4RY",
+          "Código Xbox 360 para Thuggee Chatterlal; insira na lousa da sala de Matemática do Barnett College. Personagens liberados precisam ser comprados com Studs."
+        ],
+        [
+          "personagens",
+          "Thuggee Priest",
+          "T2R3F9",
+          "Código Xbox 360 para Thuggee Priest; insira na lousa da sala de Matemática do Barnett College. Personagens liberados precisam ser comprados com Studs."
+        ],
+        [
+          "personagens",
+          "Thuggee Slavedriver",
+          "VBS7GW",
+          "Código Xbox 360 para Thuggee Slavedriver; insira na lousa da sala de Matemática do Barnett College. Personagens liberados precisam ser comprados com Studs."
+        ],
+        [
+          "personagens",
+          "Willie (DJ)",
+          "VK93R7",
+          "Código Xbox 360 para Willie (DJ); insira na lousa da sala de Matemática do Barnett College. Personagens liberados precisam ser comprados com Studs."
+        ],
+        [
+          "personagens",
+          "Willie (Pajamas)",
+          "MEN4IP",
+          "Código Xbox 360 para Willie (Pajamas); insira na lousa da sala de Matemática do Barnett College. Personagens liberados precisam ser comprados com Studs."
+        ],
+        [
+          "personagens",
+          "Wuhan",
+          "3NSLT8",
+          "Código Xbox 360 para Wuhan; insira na lousa da sala de Matemática do Barnett College. Personagens liberados precisam ser comprados com Studs."
         ]
       ],
       "releaseInfo": {
@@ -877,7 +1225,7 @@
         "regionalDates": [],
         "sourceName": "",
         "sourceUrl": "",
-        "note": "Datas regionais Xbox 360 não cadastradas nesta versão."
+        "note": "Datas e mercados regionais Xbox 360 ainda não cadastrados; não reutilizar datas PS3."
       }
     },
     {
@@ -1400,7 +1748,7 @@
         "regionalDates": [],
         "sourceName": "",
         "sourceUrl": "",
-        "note": "Datas regionais Xbox 360 não cadastradas nesta versão."
+        "note": "Datas e mercados regionais Xbox 360 ainda não cadastrados; não reutilizar datas PS3."
       }
     },
     {
@@ -1455,7 +1803,7 @@
         "regionalDates": [],
         "sourceName": "",
         "sourceUrl": "",
-        "note": "Datas regionais Xbox 360 não cadastradas nesta versão."
+        "note": "Datas e mercados regionais Xbox 360 ainda não cadastrados; não reutilizar datas PS3."
       }
     },
     {
@@ -1750,7 +2098,7 @@
         "regionalDates": [],
         "sourceName": "",
         "sourceUrl": "",
-        "note": "Datas regionais Xbox 360 não cadastradas nesta versão."
+        "note": "Datas e mercados regionais Xbox 360 ainda não cadastrados; não reutilizar datas PS3."
       }
     },
     {
@@ -2081,7 +2429,7 @@
         "regionalDates": [],
         "sourceName": "",
         "sourceUrl": "",
-        "note": "Datas regionais Xbox 360 não cadastradas nesta versão."
+        "note": "Datas e mercados regionais Xbox 360 ainda não cadastrados; não reutilizar datas PS3."
       }
     },
     {
@@ -3174,7 +3522,7 @@
         "regionalDates": [],
         "sourceName": "",
         "sourceUrl": "",
-        "note": "Datas regionais Xbox 360 não cadastradas nesta versão."
+        "note": "Datas e mercados regionais Xbox 360 ainda não cadastrados; não reutilizar datas PS3."
       }
     },
     {
@@ -3313,7 +3661,7 @@
         "regionalDates": [],
         "sourceName": "",
         "sourceUrl": "",
-        "note": "Datas regionais Xbox 360 não cadastradas nesta versão."
+        "note": "Datas e mercados regionais Xbox 360 ainda não cadastrados; não reutilizar datas PS3."
       }
     },
     {
@@ -3482,7 +3830,7 @@
         "regionalDates": [],
         "sourceName": "",
         "sourceUrl": "",
-        "note": "Datas regionais Xbox 360 não cadastradas nesta versão."
+        "note": "Datas e mercados regionais Xbox 360 ainda não cadastrados; não reutilizar datas PS3."
       }
     },
     {
@@ -3633,7 +3981,7 @@
         "regionalDates": [],
         "sourceName": "",
         "sourceUrl": "",
-        "note": "Datas regionais Xbox 360 não cadastradas nesta versão."
+        "note": "Datas e mercados regionais Xbox 360 ainda não cadastrados; não reutilizar datas PS3."
       }
     },
     {
@@ -3642,14 +3990,218 @@
       "year": 2012,
       "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/214510/library_600x900.jpg",
       "coverFallback": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/214510/header.jpg",
-      "howTo": "Não há lista de códigos exclusiva de Xbox 360 confirmada nas fontes consultadas. A página GameFAQs Xbox 360 exibe apenas os registros de PS3/3DS, sem uma tabela Xbox.",
-      "note": "Não foram encontrados códigos digitáveis Xbox 360 confirmados nesta pesquisa. Nenhuma senha PS3 foi reutilizada. A ficha permanece para identificar o título e registrar a lacuna documental.",
+      "howTo": "Pause o jogo, abra o menu Extras e insira o código correspondente. A lista abaixo contém senhas específicas confirmadas para a edição Xbox 360.",
+      "note": "Lista de 35 códigos Xbox 360 documentada em AbsoluteCheats, GameRevolution e guia GameFAQs Xbox 360. Entre no menu de pausa > Extras para digitar as senhas.",
       "items": [
         [
-          "informacoes",
-          "Lista Xbox 360 não confirmada",
-          "INFO",
-          "A página Xbox 360 do GameFAQs não apresenta uma tabela de códigos Xbox; as tabelas visíveis são identificadas como PS3 e 3DS."
+          "extras",
+          "8-Bit Music",
+          "GD35HC",
+          "Código Xbox 360 para 8-Bit Music. Digite em Extras no menu de pausa."
+        ],
+        [
+          "vantagens",
+          "Action Assist",
+          "T1JM4R",
+          "Código Xbox 360 para Action Assist. Digite em Extras no menu de pausa."
+        ],
+        [
+          "vantagens",
+          "Attract Studs",
+          "C7FJ7B",
+          "Código Xbox 360 para Attract Studs. Digite em Extras no menu de pausa."
+        ],
+        [
+          "vantagens",
+          "Berserker",
+          "UE5Z7H",
+          "Código Xbox 360 para Berserker. Digite em Extras no menu de pausa."
+        ],
+        [
+          "personagens",
+          "Bilbo Baggins",
+          "J4337V",
+          "Código Xbox 360 para Bilbo Baggins. Digite em Extras no menu de pausa."
+        ],
+        [
+          "personagens",
+          "Boromir (Captain)",
+          "HTYADU",
+          "Código Xbox 360 para Boromir (Captain). Digite em Extras no menu de pausa."
+        ],
+        [
+          "extras",
+          "Boss Disguises",
+          "F3H14H",
+          "Código Xbox 360 para Boss Disguises. Digite em Extras no menu de pausa."
+        ],
+        [
+          "vantagens",
+          "Character Studs",
+          "PR3V4K",
+          "Código Xbox 360 para Character Studs. Digite em Extras no menu de pausa."
+        ],
+        [
+          "personagens",
+          "Denethor",
+          "RJV4KB",
+          "Código Xbox 360 para Denethor. Digite em Extras no menu de pausa."
+        ],
+        [
+          "extras",
+          "Disguises",
+          "MX26RJ",
+          "Código Xbox 360 para Disguises. Digite em Extras no menu de pausa."
+        ],
+        [
+          "personagens",
+          "Easterling",
+          "R7XKDH",
+          "Código Xbox 360 para Easterling. Digite em Extras no menu de pausa."
+        ],
+        [
+          "personagens",
+          "Elrond (2nd Age)",
+          "A9FB4Q",
+          "Código Xbox 360 para Elrond (2nd Age). Digite em Extras no menu de pausa."
+        ],
+        [
+          "personagens",
+          "Eomer",
+          "U47AOG",
+          "Código Xbox 360 para Eomer. Digite em Extras no menu de pausa."
+        ],
+        [
+          "vantagens",
+          "Fall Rescue",
+          "WS68P2",
+          "Código Xbox 360 para Fall Rescue. Digite em Extras no menu de pausa."
+        ],
+        [
+          "vantagens",
+          "Fast Build",
+          "A2LU58",
+          "Código Xbox 360 para Fast Build. Digite em Extras no menu de pausa."
+        ],
+        [
+          "personagens",
+          "Galadriel",
+          "7B4VWH",
+          "Código Xbox 360 para Galadriel. Digite em Extras no menu de pausa."
+        ],
+        [
+          "personagens",
+          "Gamling",
+          "AVJII1",
+          "Código Xbox 360 para Gamling. Digite em Extras no menu de pausa."
+        ],
+        [
+          "personagens",
+          "Gondor Ranger",
+          "LG5GI7",
+          "Código Xbox 360 para Gondor Ranger. Digite em Extras no menu de pausa."
+        ],
+        [
+          "personagens",
+          "Grima Wormtongue",
+          "BU95CB",
+          "Código Xbox 360 para Grima Wormtongue. Digite em Extras no menu de pausa."
+        ],
+        [
+          "personagens",
+          "Hama",
+          "73HJP6",
+          "Código Xbox 360 para Hama. Digite em Extras no menu de pausa."
+        ],
+        [
+          "personagens",
+          "King of the Dead",
+          "IH7E58",
+          "Código Xbox 360 para King of the Dead. Digite em Extras no menu de pausa."
+        ],
+        [
+          "personagens",
+          "Lothlorien Elf",
+          "C2A58D",
+          "Código Xbox 360 para Lothlorien Elf. Digite em Extras no menu de pausa."
+        ],
+        [
+          "personagens",
+          "Lurtz (Newborn)",
+          "QL28WB",
+          "Código Xbox 360 para Lurtz (Newborn). Digite em Extras no menu de pausa."
+        ],
+        [
+          "personagens",
+          "Madril",
+          "C19F3A",
+          "Código Xbox 360 para Madril. Digite em Extras no menu de pausa."
+        ],
+        [
+          "vantagens",
+          "Minikit Chest Finder",
+          "A24TVJ",
+          "Código Xbox 360 para Minikit Chest Finder. Digite em Extras no menu de pausa."
+        ],
+        [
+          "vantagens",
+          "Mithril Brick Finder",
+          "B72D7E",
+          "Código Xbox 360 para Mithril Brick Finder. Digite em Extras no menu de pausa."
+        ],
+        [
+          "vantagens",
+          "Mithril Hearts",
+          "2MCRDN",
+          "Código Xbox 360 para Mithril Hearts. Digite em Extras no menu de pausa."
+        ],
+        [
+          "personagens",
+          "Mouth of Sauron",
+          "F4M7FC",
+          "Código Xbox 360 para Mouth of Sauron. Digite em Extras no menu de pausa."
+        ],
+        [
+          "extras",
+          "Poo Studs",
+          "D49TXY",
+          "Código Xbox 360 para Poo Studs. Digite em Extras no menu de pausa."
+        ],
+        [
+          "vantagens",
+          "Quest Finder",
+          "EY4K32",
+          "Código Xbox 360 para Quest Finder. Digite em Extras no menu de pausa."
+        ],
+        [
+          "personagens",
+          "Radagast the Brown",
+          "5LV6EB",
+          "Código Xbox 360 para Radagast the Brown. Digite em Extras no menu de pausa."
+        ],
+        [
+          "vantagens",
+          "Regenerate Hearts",
+          "H5L6N6",
+          "Código Xbox 360 para Regenerate Hearts. Digite em Extras no menu de pausa."
+        ],
+        [
+          "personagens",
+          "Ringwraith (Twilight)",
+          "LYQU1F",
+          "Código Xbox 360 para Ringwraith (Twilight). Digite em Extras no menu de pausa."
+        ],
+        [
+          "personagens",
+          "Shagrat",
+          "PJB6MV",
+          "Código Xbox 360 para Shagrat. Digite em Extras no menu de pausa."
+        ],
+        [
+          "vantagens",
+          "Studs x2",
+          "1F5YH2",
+          "Código Xbox 360 para Studs x2. Digite em Extras no menu de pausa."
         ]
       ],
       "releaseInfo": {
@@ -3658,7 +4210,7 @@
         "regionalDates": [],
         "sourceName": "",
         "sourceUrl": "",
-        "note": "Datas regionais Xbox 360 não cadastradas nesta versão."
+        "note": "Datas e mercados regionais Xbox 360 ainda não cadastrados; não reutilizar datas PS3."
       }
     },
     {
@@ -3791,7 +4343,7 @@
         "regionalDates": [],
         "sourceName": "",
         "sourceUrl": "",
-        "note": "Datas regionais Xbox 360 não cadastradas nesta versão."
+        "note": "Datas e mercados regionais Xbox 360 ainda não cadastrados; não reutilizar datas PS3."
       }
     },
     {
@@ -3972,7 +4524,7 @@
         "regionalDates": [],
         "sourceName": "",
         "sourceUrl": "",
-        "note": "Datas regionais Xbox 360 não cadastradas nesta versão."
+        "note": "Datas e mercados regionais Xbox 360 ainda não cadastrados; não reutilizar datas PS3."
       }
     },
     {
@@ -4153,7 +4705,7 @@
         "regionalDates": [],
         "sourceName": "",
         "sourceUrl": "",
-        "note": "Datas regionais Xbox 360 não cadastradas nesta versão."
+        "note": "Datas e mercados regionais Xbox 360 ainda não cadastrados; não reutilizar datas PS3."
       }
     },
     {
@@ -4322,7 +4874,7 @@
         "regionalDates": [],
         "sourceName": "",
         "sourceUrl": "",
-        "note": "Datas regionais Xbox 360 não cadastradas nesta versão."
+        "note": "Datas e mercados regionais Xbox 360 ainda não cadastrados; não reutilizar datas PS3."
       }
     },
     {
@@ -4551,7 +5103,7 @@
         "regionalDates": [],
         "sourceName": "",
         "sourceUrl": "",
-        "note": "Datas regionais Xbox 360 não cadastradas nesta versão."
+        "note": "Datas e mercados regionais Xbox 360 ainda não cadastrados; não reutilizar datas PS3."
       }
     },
     {
@@ -4606,7 +5158,7 @@
         "regionalDates": [],
         "sourceName": "",
         "sourceUrl": "",
-        "note": "Datas regionais Xbox 360 não cadastradas nesta versão."
+        "note": "Datas e mercados regionais Xbox 360 ainda não cadastrados; não reutilizar datas PS3."
       }
     },
     {
@@ -4769,7 +5321,7 @@
         "regionalDates": [],
         "sourceName": "",
         "sourceUrl": "",
-        "note": "Datas regionais Xbox 360 não cadastradas nesta versão."
+        "note": "Datas e mercados regionais Xbox 360 ainda não cadastrados; não reutilizar datas PS3."
       }
     },
     {
@@ -4980,7 +5532,7 @@
         "regionalDates": [],
         "sourceName": "",
         "sourceUrl": "",
-        "note": "Datas regionais Xbox 360 não cadastradas nesta versão."
+        "note": "Datas e mercados regionais Xbox 360 ainda não cadastrados; não reutilizar datas PS3."
       }
     },
     {
