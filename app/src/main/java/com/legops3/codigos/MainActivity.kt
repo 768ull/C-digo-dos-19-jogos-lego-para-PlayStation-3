@@ -329,6 +329,69 @@ private val GAME_GUIDE_ENTRIES = listOf(
     )
 )
 
+private val PS3_GUIDE_ENTRIES = GAME_GUIDE_ENTRIES + GameGuideEntry(
+    "lsw-2-ps2-classic", "LEGO Star Wars II: The Original Trilogy (PS2 Classic)",
+    "Cantina Mos Eisley: aproxime-se do balcão e escolha Enter Code. Esta é a edição original PS2 executada pelo sistema PS2 Classics no PS3; não é um lançamento nativo de PS3.",
+    "6 caracteres",
+    "Personagens desbloqueados precisam ser comprados em Free Play. Não confunda com LEGO Star Wars: The Complete Saga, que é outro jogo e tem edição nativa de PS3.",
+    "https://www.dicasedetonados.com/ps2/lego-star-wars-ii-the-original-trilogy/dicas-codigos-manhas/",
+    "Red Power Bricks", "Fases",
+    "Os Power Bricks ficam escondidos nas fases da campanha e liberam extras. Este registro descreve a edição PS2 original.",
+    "https://www.dicasedetonados.com/ps2/lego-star-wars-ii-the-original-trilogy/dicas-codigos-manhas/"
+)
+
+private val XBOX_GUIDE_ENTRIES = GAME_GUIDE_ENTRIES.map { entry ->
+    val xbox = when (entry.id) {
+        "lsw-tcs" -> Triple("Na Cantina Mos Eisley, vá ao balcão e selecione Enter Code.", "6 caracteres", "A fonte multiplataforma confirma a mesma lista para Xbox 360, PS3, PC e Wii.")
+        "lego-indy-1" -> Triple("A entrada de códigos desta edição Xbox 360 não pôde ser confirmada nas fontes consultadas.", "Não confirmado", "Não foi localizada uma lista Xbox 360 específica. Não reutilize automaticamente os códigos PS3.")
+        "lego-batman-1" -> Triple("Heróis: computador da Batcaverna > Enter Code. Vilões: computador hackeado no Arkham Asylum.", "6 caracteres", "A lista de códigos consultada é compartilhada entre PC e Xbox 360. A contagem atual ainda precisa reconciliar duas entradas.")
+        "lego-rock-band" -> Triple("Não há campo tradicional de códigos alfanuméricos. Os desbloqueios vêm do World Tour e dos desafios.", "Sem códigos", "Os itens são progressão, não senhas digitáveis.")
+        "lego-indy-2" -> Triple("Pause > Extras > Enter Code.", "6 caracteres", "A fonte multiplataforma lista a mesma coleção para PC, PS3 e Xbox 360.")
+        "lego-hp-1-4" -> Triple("Beco Diagonal > Wiseacre's Wizarding Supplies > andar superior > fale com o vendedor.", "6 caracteres", "Use a lista Xbox desta interface; ela inclui Gold Bricks, vantagens e feitiços.")
+        "lsw-3" -> Triple("Pause > Extras > Enter Secret Code.", "6 caracteres", "A lista de códigos de console doméstico inclui Xbox 360, PS3 e Wii.")
+        "lego-potc" -> Triple("Menu principal > Options > Codes. Algumas versões também apresentam a opção no menu de pausa.", "6 caracteres", "A fonte confirma os mesmos 20 códigos de personagens para Xbox 360, PS3, PC, Wii, PSP e DS/3DS.")
+        "lego-hp-5-7" -> Triple("Pause > Extras > Enter Code. A sequência especial Immobulus é inserida na loja Weasleys' Joke Shop conforme o guia Xbox.", "6 caracteres", "Há variantes Xbox diferentes das senhas da lista PS3/PC. Use esta biblioteca.")
+        "lego-batman-2" -> Triple("Pause > Extras > Enter Code.", "6 caracteres", "Lista específica da edição Xbox 360.")
+        "lego-lotr" -> Triple("A pesquisa não encontrou uma lista digitável específica de Xbox 360 para este título.", "Não confirmado", "As listas localizadas estavam identificadas como PS3 e 3DS; nenhum código PS3 foi copiado.")
+        "lego-marvel-sh" -> Triple("Pause > Extras > Enter Code. Alternativamente, use o terminal da sala do Deadpool no Helicarrier.", "6 caracteres", "Lista exclusiva consultada para Xbox 360, com personagens, veículos e extras.")
+        "lego-movie" -> Triple("Códigos de 6 caracteres: Pause > Extras > Enter Code. Códigos promocionais de 8 caracteres: caixa grande à esquerda da delegacia em Bricksburg.", "6 ou 8 caracteres", "Os códigos de conjuntos promocionais usam o ponto de entrada do hub, não o campo normal.")
+        "lego-hobbit" -> Triple("Pause > Extras > Enter Code.", "6 caracteres", "Lista obtida na página específica de Xbox 360.")
+        "lego-batman-3" -> Triple("Pause > Extras > Enter Code. Depois do nível 4, também há uma máquina na Trophy Room da Watchtower.", "6 caracteres", "A fonte confirma 25 códigos para Xbox 360, PS3 e PC.")
+        "lego-jw" -> Triple("Pause > Extras > Enter Code.", "6 caracteres", "Use a lista específica de Xbox 360. Red Bricks e Amber Bricks são coleções diferentes.")
+        "lego-dimensions" -> Triple("Pause > Extras > Input Code.", "6 caracteres", "Somente as seis sequências manuais Xbox 360 confirmadas estão incluídas.")
+        "lego-avengers" -> Triple("Pressione Start e entre em Cheat Menu / Enter Code.", "6 caracteres", "Lista específica de Xbox 360.")
+        "lego-sw-tfa" -> Triple("Pressione Start e escolha Enter Code.", "6 caracteres", "No Xbox 360, FN-2187 sem capacete usa BA3MV3; não use a variante PS3.")
+        else -> Triple(entry.codeLocation, entry.codeLength, entry.codeNote)
+    }
+    entry.copy(
+        id = "x360-${entry.id}",
+        codeLocation = xbox.first,
+        codeLength = xbox.second,
+        codeNote = xbox.third
+    )
+} + listOf(
+    GameGuideEntry(
+        "x360-bionicle-heroes", "BIONICLE Heroes",
+        "Antes de iniciar uma missão, vá à loja, pause a partida e insira a combinação de botões. A primeira concede 500.000 Studs; as outras dão invencibilidade apenas em regiões específicas.",
+        "8 combinações de botões",
+        "Não são senhas alfanuméricas. A invencibilidade é limitada à missão/região descrita em cada entrada.",
+        "https://www.gamerevolution.com/guides/39873-bionicle-heroes-xbox360-cheats",
+        "Não usa o sistema tradicional de Red Power Bricks", "Não se aplica",
+        "As entradas confirmadas são combinações de botões do controle, não tijolos vermelhos digitáveis.",
+        "https://www.gamerevolution.com/guides/39873-bionicle-heroes-xbox360-cheats"
+    ),
+    GameGuideEntry(
+        "x360-lsw-2", "LEGO Star Wars II: The Original Trilogy",
+        "Na Cantina Mos Eisley, aproxime-se do balcão e selecione Enter Code. Personagens liberados podem precisar ser comprados em Free Play.",
+        "6 caracteres",
+        "Esta é a edição nativa de Xbox 360, separada da versão PS2 Classic listada na biblioteca PS3.",
+        "https://www.supercheats.com/xbox360/lego-star-wars-ii-the-original-trilogy.htm",
+        "Red Power Bricks", "Fases",
+        "Os Power Bricks ficam escondidos nas fases da campanha e liberam extras.",
+        "https://www.supercheats.com/xbox360/lego-star-wars-ii-the-original-trilogy.htm"
+    )
+)
+
 private fun GameGuideEntryById(id: String): GameGuideEntry? =
     GAME_GUIDE_ENTRIES.firstOrNull { it.id == id }
 
