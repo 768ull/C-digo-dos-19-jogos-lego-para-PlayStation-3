@@ -12,6 +12,7 @@ on:
   # Also allow the native APK pipeline to run from a same-repository pull request.
   pull_request:
     branches: [ "main" ]
+    # Build the same native APK from the proposed source changes.
   workflow_dispatch:
 
 permissions:
