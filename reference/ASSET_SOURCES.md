@@ -10,3 +10,10 @@ Os arquivos abaixo são recursos locais do aplicativo; eles ficam dentro do APK 
 - `red_power_brick.webp` — imagem de referência do coletável Red Power Brick publicada pela [LEGO Games Wiki / Fandom](https://legogames.fandom.com/wiki/Power_Brick). A imagem é usada com atribuição à página comunitária. Esta atribuição não afirma que a imagem foi criada pela TT Games nem substitui a titularidade dos direitos da arte e das marcas LEGO.
 
 A interface nativa substitui o fundo branco conectado às bordas da foto do console pela cor azul `#020617` do aplicativo.
+
+## Capas das edições Xbox 360
+
+- `BIONICLE Heroes` — arte frontal da embalagem Xbox 360, apresentada sem a faixa/logotipo de identificação do console. Fonte: [TVGC • BIONICLE Heroes Xbox 360](https://www.thevideogamecompany.com/products/bionicle-heroes-microsoft-xbox-360).
+- `LEGO Star Wars II: The Original Trilogy` — arte frontal da embalagem Xbox 360, apresentada sem a faixa/logotipo de identificação do console. Fonte: [TVGC • LEGO Star Wars II Xbox 360](https://www.thevideogamecompany.com/products/lego-star-wars-ii-original-trilogy-microsoft-xbox-360).
+
+Essas duas capas são carregadas pelos endereços da loja e precisam de conexão à internet para aparecer; cada jogo tem um endereço alternativo de imagem para recuperação.

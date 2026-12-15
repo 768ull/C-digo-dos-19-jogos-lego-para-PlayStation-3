@@ -57,20 +57,76 @@
       "headerBg": "from-purple-500/15 to-transparent"
     },
     {
-      "id": "combinacoes",
-      "label": "Combinações de botões",
-      "emoji": "🎮",
-      "badgeClass": "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
-      "borderClass": "border-emerald-500/30",
-      "headerBg": "from-emerald-500/15 to-transparent"
-    },
-    {
       "id": "informacoes",
       "label": "Informações da versão",
       "emoji": "ℹ️",
       "badgeClass": "bg-slate-500/15 text-slate-300 border-slate-500/30",
       "borderClass": "border-slate-500/30",
       "headerBg": "from-slate-500/15 to-transparent"
+    },
+    {
+      "id": "bionicle_studs",
+      "label": "500.000 Studs",
+      "emoji": "💰",
+      "badgeClass": "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
+      "borderClass": "border-emerald-500/30",
+      "headerBg": "from-emerald-500/15 to-transparent"
+    },
+    {
+      "id": "bionicle_inv_avak",
+      "label": "Avak's Stronghold • Invencibilidade",
+      "emoji": "🛡️",
+      "badgeClass": "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
+      "borderClass": "border-emerald-500/30",
+      "headerBg": "from-emerald-500/15 to-transparent"
+    },
+    {
+      "id": "bionicle_inv_hakann",
+      "label": "Hakann's Volcano • Invencibilidade",
+      "emoji": "🛡️",
+      "badgeClass": "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
+      "borderClass": "border-emerald-500/30",
+      "headerBg": "from-emerald-500/15 to-transparent"
+    },
+    {
+      "id": "bionicle_inv_reidak",
+      "label": "Reidak's Desert • Invencibilidade",
+      "emoji": "🛡️",
+      "badgeClass": "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
+      "borderClass": "border-emerald-500/30",
+      "headerBg": "from-emerald-500/15 to-transparent"
+    },
+    {
+      "id": "bionicle_inv_thok",
+      "label": "Thok's Mountain • Invencibilidade",
+      "emoji": "🛡️",
+      "badgeClass": "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
+      "borderClass": "border-emerald-500/30",
+      "headerBg": "from-emerald-500/15 to-transparent"
+    },
+    {
+      "id": "bionicle_inv_vezok",
+      "label": "Vezok's Coastline • Invencibilidade",
+      "emoji": "🛡️",
+      "badgeClass": "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
+      "borderClass": "border-emerald-500/30",
+      "headerBg": "from-emerald-500/15 to-transparent"
+    },
+    {
+      "id": "bionicle_inv_vezon",
+      "label": "Vezon's Awakening • Invencibilidade",
+      "emoji": "🛡️",
+      "badgeClass": "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
+      "borderClass": "border-emerald-500/30",
+      "headerBg": "from-emerald-500/15 to-transparent"
+    },
+    {
+      "id": "bionicle_inv_zaktan",
+      "label": "Zaktan's Jungle • Invencibilidade",
+      "emoji": "🛡️",
+      "badgeClass": "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
+      "borderClass": "border-emerald-500/30",
+      "headerBg": "from-emerald-500/15 to-transparent"
     }
   ],
   "games": [
@@ -78,8 +134,8 @@
       "id": "x360-lsw-2",
       "title": "LEGO Star Wars II: The Original Trilogy",
       "year": 2006,
-      "cover": "",
-      "coverFallback": "",
+      "cover": "https://www.thevideogamecompany.com/cdn/shop/products/lego-star-wars-ii-original-trilogy-microsoft-xbox-360-023272329761-cover-art.jpg?crop=center&height=1200&v=1661461973&width=1200",
+      "coverFallback": "https://www.thevideogamecompany.com/cdn/shop/products/lego-star-wars-ii-original-trilogy-microsoft-xbox-360-023272329761-cover-art.jpg",
       "howTo": "Na Cantina Mos Eisley, use o balcão Enter Code. Personagens desbloqueados podem precisar ser comprados em Free Play; extras liberam efeitos no jogo.",
       "note": "Versão nativa Xbox 360. Esta lista usa os códigos Xbox 360 publicados no SuperCheats e os códigos de personagem compatíveis documentados para o título. Não confunda com a edição PS2 Classic apresentada na coleção PS3.",
       "items": [
@@ -471,55 +527,55 @@
       "id": "x360-bionicle-heroes",
       "title": "BIONICLE Heroes",
       "year": 2006,
-      "cover": "",
-      "coverFallback": "",
+      "cover": "https://www.thevideogamecompany.com/cdn/shop/products/bionicle-heroes-microsoft-xbox-360-788687200486-cover-art.jpg?crop=center&height=1200&v=1661460200&width=1200",
+      "coverFallback": "https://www.thevideogamecompany.com/cdn/shop/products/bionicle-heroes-microsoft-xbox-360-788687200486-cover-art.jpg",
       "howTo": "Antes de iniciar uma missão, vá à loja, pause a partida e insira uma das combinações do controle. São sequências de botões, não códigos alfanuméricos.",
-      "note": "As fontes Xbox 360 confirmam oito combinações: 500.000 Studs e sete invencibilidades limitadas a missões/áreas específicas.",
+      "note": "Oito códigos de botões confirmados para Xbox 360: um de 500.000 Studs e sete de invencibilidade limitados às missões/áreas indicadas. Cada sequência tem sua própria categoria e pode ser salva ou copiada individualmente.",
       "items": [
         [
-          "combinacoes",
+          "bionicle_studs",
           "500.000 Studs",
           "B, Y, A, X, X, A, Up, Down, Left",
           "Concede 500.000 LEGO Studs."
         ],
         [
-          "combinacoes",
+          "bionicle_inv_avak",
           "Invencibilidade — Avak's Stronghold",
           "Y, B, Y, Right, Up, Down, A, X, LT",
           "Invencibilidade apenas nas missões Avak's Stronghold."
         ],
         [
-          "combinacoes",
+          "bionicle_inv_hakann",
           "Invencibilidade — Hakann's Volcano",
           "RT, LT, B, X, A, Up, Left, Right, Y",
           "Invencibilidade apenas nas missões Hakann's Volcano."
         ],
         [
-          "combinacoes",
+          "bionicle_inv_reidak",
           "Invencibilidade — Reidak's Desert",
           "A, A, A, B, Down, Left, Y, X, Right",
           "Invencibilidade apenas nas missões Reidak's Desert."
         ],
         [
-          "combinacoes",
+          "bionicle_inv_thok",
           "Invencibilidade — Thok's Mountain",
           "X, X, Y, Up, A, B, RB, LT, X, Right",
           "Invencibilidade apenas nas missões Thok's Mountain."
         ],
         [
-          "combinacoes",
+          "bionicle_inv_vezok",
           "Invencibilidade — Vezok's Coastline",
           "LB, RT, B, A, Y, Left, Down, B, X",
           "Invencibilidade apenas nas missões Vezok's Coastline."
         ],
         [
-          "combinacoes",
+          "bionicle_inv_vezon",
           "Invencibilidade — Vezon's Awakening",
           "RB, A, X, Y, Right, Left, B, LB, Left, Right, Down",
           "Invencibilidade em Vezon's Awakening."
         ],
         [
-          "combinacoes",
+          "bionicle_inv_zaktan",
           "Invencibilidade — Zaktan's Jungle",
           "X, LB, RT, A, B, Down, Up, RB, Y",
           "Invencibilidade nas missões Zaktan's Jungle."

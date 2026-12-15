@@ -88,9 +88,11 @@ data class CodeItem(
 ) {
     // Prepared once when the offline database is parsed.
     val isInformationOnly: Boolean = category == "informacoes"
-    val isButtonSequence: Boolean = category == "combinacoes"
+    val isButtonSequence: Boolean = category == "combinacoes" || category.startsWith("bionicle_")
     val isDigitavel: Boolean = !isInformationOnly &&
         (DIGITABLE_CODE_REGEX.matches(code.trim()) || isButtonSequence)
+    // Alphanumeric codes and button sequences both expose Save/Copy actions.
+    val hasCodeActions: Boolean = !isInformationOnly && code.isNotBlank()
     val normalizedSearchText: String = "$name $code $description".lowercase()
 }
 
@@ -2042,7 +2044,7 @@ fun LegoCodesApp(
                                                 )
                                             }
 
-                                            if (item.isDigitavel) {
+                                            if (item.hasCodeActions) {
                                                 Row(
                                                     horizontalArrangement = Arrangement.spacedBy(4.dp),
                                                     verticalAlignment = Alignment.CenterVertically
@@ -2082,7 +2084,7 @@ fun LegoCodesApp(
                                                     ) {
                                                         Icon(Icons.Default.ContentCopy, contentDescription = null, modifier = Modifier.size(14.dp))
                                                         Spacer(Modifier.width(4.dp))
-                                                        Text(if (item.isButtonSequence) "Copiar combinação" else "Copiar", fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                                                        Text("Copiar", fontSize = 11.sp, fontWeight = FontWeight.Bold)
                                                     }
                                                 }
                                             }
@@ -2597,7 +2599,7 @@ private fun SavedCodesDialog(
                 ) {
                     games.forEach { game ->
                         val savedItems = game.items.filter { item ->
-                            item.isDigitavel && savedCodeKeys.contains("${game.id}::${item.code}::${item.name}")
+                            item.hasCodeActions && savedCodeKeys.contains("${game.id}::${item.code}::${item.name}")
                         }
                         val isExpanded = expandedGames[game.id] ?: savedItems.isNotEmpty()
 
@@ -2618,7 +2620,7 @@ private fun SavedCodesDialog(
                                     Column(modifier = Modifier.weight(1f)) {
                                         Text(game.title, color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.Bold)
                                         Text(
-                                            if (savedItems.isEmpty()) "Nenhuma senha/combinação salva"
+                                            if (savedItems.isEmpty()) "Nenhum código salvo"
                                             else "${savedItems.size} item(ns) salvo(s)",
                                             color = Color(0xFF94A3B8), fontSize = 10.sp
                                         )
@@ -2635,7 +2637,7 @@ private fun SavedCodesDialog(
                         if (isExpanded && savedItems.isEmpty()) {
                             item(key = "save-empty-${game.id}") {
                                 Text(
-                                    "Nenhuma senha ou combinação deste jogo foi salva ainda.",
+                                    "Nenhum código deste jogo foi salvo ainda.",
                                     color = Color(0xFF64748B), fontSize = 11.sp,
                                     modifier = Modifier.padding(start = 12.dp, top = 2.dp, bottom = 7.dp)
                                 )
