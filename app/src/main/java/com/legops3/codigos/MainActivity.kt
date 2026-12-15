@@ -601,7 +601,7 @@ class MainActivity : ComponentActivity() {
                 mutableStateOf(platformPrefs.getString("interfacePlatformV3", "ps3") == "xbox360")
             }
             var offlineData by remember {
-                mutableStateOf<Pair<List<CategoryInfo>, List<LegoGame>>?>(null)
+                mutableStateOf<Pair<Pair<List<CategoryInfo>, List<LegoGame>>, Pair<List<CategoryInfo>, List<LegoGame>>>?>(null)
             }
             var loadError by remember { mutableStateOf<String?>(null) }
 
@@ -614,9 +614,12 @@ class MainActivity : ComponentActivity() {
 
             LaunchedEffect(Unit) {
                 runCatching {
-                    withContext(Dispatchers.IO) { loadOfflineData(activityContext) }
+                    withContext(Dispatchers.IO) {
+                        loadOfflineData(activityContext, "games_data.json") to
+                            loadOfflineData(activityContext, "games_data_xbox360.json")
+                    }
                 }.onSuccess { offlineData = it }
-                    .onFailure { loadError = it.localizedMessage ?: "Falha ao carregar o banco offline." }
+                    .onFailure { loadError = it.localizedMessage ?: "Falha ao carregar os bancos offline." }
             }
 
             MaterialTheme(
@@ -630,14 +633,17 @@ class MainActivity : ComponentActivity() {
                     onSurface = Color(0xFFF1F5F9)
                 )
             ) {
-                val data = offlineData
-                if (data != null) {
-                    LegoCodesApp(
-                        categories = data.first,
-                        games = data.second,
-                        isXbox360Ui = isXbox360Interface,
-                        onPlatformChange = { isXbox360Interface = it }
-                    )
+                val allCatalogs = offlineData
+                val activeCatalog = if (isXbox360Interface) allCatalogs?.second else allCatalogs?.first
+                if (activeCatalog != null) {
+                    key(isXbox360Interface) {
+                        LegoCodesApp(
+                            categories = activeCatalog.first,
+                            games = activeCatalog.second,
+                            isXbox360Ui = isXbox360Interface,
+                            onPlatformChange = { isXbox360Interface = it }
+                        )
+                    }
                 } else {
                     Box(
                         modifier = Modifier.fillMaxSize().background(
@@ -669,8 +675,8 @@ class MainActivity : ComponentActivity() {
         controller.hide(WindowInsetsCompat.Type.systemBars())
     }
 
-    private fun loadOfflineData(context: Context): Pair<List<CategoryInfo>, List<LegoGame>> {
-        val raw = context.assets.open("games_data.json").bufferedReader().use { it.readText() }
+    private fun loadOfflineData(context: Context, assetName: String = "games_data.json"): Pair<List<CategoryInfo>, List<LegoGame>> {
+        val raw = context.assets.open(assetName).bufferedReader().use { it.readText() }
         val root = JSONObject(raw)
 
         val catsJson = root.getJSONArray("categories")
