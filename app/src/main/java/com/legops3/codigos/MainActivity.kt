@@ -602,7 +602,7 @@ class MainActivity : ComponentActivity() {
                 activityContext.getSharedPreferences("lego_ps3_native_prefs", Context.MODE_PRIVATE)
             }
             var isXbox360Interface by remember {
-                mutableStateOf(platformPrefs.getString("interfacePlatformV2", "ps3") == "xbox360")
+                mutableStateOf(platformPrefs.getString("interfacePlatformV3", "ps3") == "xbox360")
             }
             var offlineData by remember {
                 mutableStateOf<Pair<List<CategoryInfo>, List<LegoGame>>?>(null)
@@ -612,7 +612,7 @@ class MainActivity : ComponentActivity() {
             LaunchedEffect(isXbox360Interface) {
                 val platformValue = if (isXbox360Interface) "xbox360" else "ps3"
                 withContext(Dispatchers.IO) {
-                    platformPrefs.edit().putString("interfacePlatformV2", platformValue).apply()
+                    platformPrefs.edit().putString("interfacePlatformV3", platformValue).apply()
                 }
             }
 
@@ -2173,11 +2173,10 @@ private fun PlatformSwipeSelector(
 ) {
     val density = LocalDensity.current
     val dragThreshold = with(density) { 38.dp.toPx() }
-    var dragging by remember { mutableStateOf(false) }
     var dragDistance by remember { mutableFloatStateOf(0f) }
 
-    // PS3 fica primeiro (à esquerda); arraste a barra para a direita
-    // para abrir a interface verde do Xbox, ou para a esquerda para voltar ao PS3.
+    // Ordem fixa: PS3 à esquerda (primeiro), Xbox 360 à direita (segundo).
+    // Arrastar para a direita abre o Xbox 360; para a esquerda volta ao PS3.
     val trackWidth = 280.dp
     val thumbWidth = trackWidth / 2
     val thumbOffset by animateDpAsState(
@@ -2202,22 +2201,15 @@ private fun PlatformSwipeSelector(
                 )
                 .pointerInput(isXbox360) {
                     detectDragGestures(
-                        onDragStart = {
-                            dragging = true
-                            dragDistance = 0f
-                        },
+                        onDragStart = { dragDistance = 0f },
                         onDragEnd = {
-                            dragging = false
                             when {
                                 dragDistance > dragThreshold -> onPlatformChange(true)
                                 dragDistance < -dragThreshold -> onPlatformChange(false)
                             }
                             dragDistance = 0f
                         },
-                        onDragCancel = {
-                            dragging = false
-                            dragDistance = 0f
-                        },
+                        onDragCancel = { dragDistance = 0f },
                         onDrag = { change, amount ->
                             change.consume()
                             dragDistance += amount.x
@@ -2235,22 +2227,9 @@ private fun PlatformSwipeSelector(
                     .clip(RoundedCornerShape(999.dp))
                     .background(if (isXbox360) Color(0xFF107C10) else Color(0xFF39465A))
             )
+
             Row(modifier = Modifier.fillMaxSize()) {
-                Box(
-                    modifier = Modifier
-                        .weight(1f)
-                        .fillMaxHeight()
-                        .clickable { onPlatformChange(true) },
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text(
-                        "XBOX 360",
-                        color = if (isXbox360) Color.White else Color(0xFF94A3B8),
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.ExtraBold,
-                        letterSpacing = 0.5.sp
-                    )
-                }
+                // PRIMEIRO BOTÃO: PS3 -> interface azul/original.
                 Box(
                     modifier = Modifier
                         .weight(1f)
@@ -2261,6 +2240,23 @@ private fun PlatformSwipeSelector(
                     Text(
                         "PS3",
                         color = if (!isXbox360) Color.White else Color(0xFF94A3B8),
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.ExtraBold,
+                        letterSpacing = 0.5.sp
+                    )
+                }
+
+                // SEGUNDO BOTÃO: Xbox 360 -> interface verde.
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight()
+                        .clickable { onPlatformChange(true) },
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        "XBOX 360",
+                        color = if (isXbox360) Color.White else Color(0xFF94A3B8),
                         fontSize = 11.sp,
                         fontWeight = FontWeight.ExtraBold,
                         letterSpacing = 0.5.sp
