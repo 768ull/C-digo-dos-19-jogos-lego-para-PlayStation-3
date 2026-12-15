@@ -172,7 +172,7 @@ private val GAME_GUIDE_ENTRIES = listOf(
     ),
     GameGuideEntry(
         "lego-rock-band", "LEGO Rock Band",
-        "Este jogo não possui uma caixa de códigos alfanuméricos de batota no PS3. Os desbloqueios são obtidos jogando o modo World Tour.",
+        "Este jogo não possui uma caixa de códigos alfanuméricos de batota; os desbloqueios são obtidos jogando o modo World Tour.",
         "Sem código digitável",
         "Convidados especiais, veículos e conteúdos são liberados ao ganhar estrelas, completar shows e progredir na Turnê Mundial.",
         "https://gamefaqs.gamespot.com/ps3/958602-lego-rock-band/cheats",
@@ -212,7 +212,7 @@ private val GAME_GUIDE_ENTRIES = listOf(
     ),
     GameGuideEntry(
         "lego-potc", "LEGO Pirates of the Caribbean: The Video Game",
-        "No PS3, o GameFAQs lista a opção Cheat Mode/Unlock no menu inicial. Outros guias descrevem a mesma entrada como Options > Codes; se o menu da sua edição for diferente, procure Unlock/Codes no menu principal.",
+        "No menu principal, procure Cheat Mode/Unlock ou Options > Codes, conforme a edição.",
         "6 caracteres",
         "Códigos de personagens não liberam Red Hats; os chapéus são coletáveis separados no porto.",
         "https://gamefaqs.gamespot.com/ps3/612245-lego-pirates-of-the-caribbean-the-video-game/cheats",
@@ -232,9 +232,9 @@ private val GAME_GUIDE_ENTRIES = listOf(
     ),
     GameGuideEntry(
         "lego-batman-2", "LEGO Batman 2: DC Super Heroes",
-        "Pause o jogo, escolha Extras e depois Enter Code. No PS3, a entrada é pelo menu; o computador da Batcaverna pertence a versões portáteis.",
+        "Pause o jogo, escolha Extras e depois Enter Code. O computador da Batcaverna pertence a versões portáteis.",
         "6 caracteres",
-        "Não siga instruções de DS/PS Vita que mandam usar o Batcomputador: a rota de PS3 é Pause > Extras.",
+        "Não siga instruções de DS/PS Vita que mandam usar o Batcomputador: nesta edição, a rota é Pause > Extras.",
         "https://www.supercheats.com/playstation3/legobatman2dcsuperheroes.htm",
         "Red Power Bricks", "Mundo aberto de Gotham City",
         "O jogo tem 20 extras chamados Red Bricks: 15 podem ser liberados por códigos em Extras; 5 são coletáveis no mundo aberto de Gotham City. Eles ficam na Batcaverna, Amusement Mile, Metro Central, Arkham Asylum e Wayne Tower e podem exigir personagens específicos.",
@@ -304,7 +304,7 @@ private val GAME_GUIDE_ENTRIES = listOf(
         "lego-dimensions", "LEGO Dimensions",
         "Pause o jogo, selecione Extras e depois Input Code.",
         "6 caracteres",
-        "A rota de PS3 é Pause > Extras > Input Code.",
+        "A rota de entrada é Pause > Extras > Input Code.",
         "https://www.supercheats.com/playstation3/lego-dimensions/6051/codes/",
         "Power Bricks", "Adventure Worlds",
         "Há um Red Brick em cada Adventure World (mundo aberto temático). Normalmente é preciso localizar um pequeno robô protegido por escudo e vencê-lo numa corrida/perseguição; depois compre o Extra no computador/Extras. O guia lista cada mundo e a atividade.",
@@ -789,7 +789,7 @@ private fun CodesInventorySummary(
             Triple(
                 gameCodes.size,
                 gameCodes.map { it.code.trim().uppercase() }.distinct().size,
-                game.items.count { !it.isDigitavel }
+                game.items.count { !it.isDigitavel && !it.isInformationOnly }
             )
         }
     }
@@ -1835,7 +1835,10 @@ fun LegoCodesApp(
                                             game.items.count { it.isDigitavel }
                                         }
                                         Text(
-                                            if (gameCodeCount == 0) "Sem códigos" else if (isXbox360Ui) "${gameCodeCount} senhas/combinações" else "${gameCodeCount} códigos",
+                                            if (game.items.all { it.isInformationOnly }) "Lista Xbox não confirmada"
+                                            else if (gameCodeCount == 0) "Sem códigos digitáveis"
+                                            else if (isXbox360Ui) "${gameCodeCount} senhas/combinações"
+                                            else "${gameCodeCount} códigos",
                                             color = platformAccentBright,
                                             fontSize = 10.sp,
                                             fontWeight = FontWeight.Bold,
@@ -2436,6 +2439,7 @@ private fun ReleaseDatesDialog(
                             item(key = "release-original-${game.id}") {
                                 Text(
                                     if (game.id == "lsw-2-ps2-classic") "Lançamento original da versão PS2: ${formatReleaseDate(game.releaseDate)} • ${game.releaseRegion}"
+                                 else if (game.id == "lsw-2-ps2-classic") "Lançamento original da versão PS2: ${formatReleaseDate(game.releaseDate)} • ${game.releaseRegion}"
                                  else "Primeiro lançamento registrado para PS3: ${formatReleaseDate(game.releaseDate)} • ${game.releaseRegion}",
                                     color = Color(0xFFFCD34D),
                                     fontSize = 10.sp,
