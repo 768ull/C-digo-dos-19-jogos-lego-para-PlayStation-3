@@ -9,9 +9,6 @@ on:
       - "build.gradle.kts"
       - "gradle.properties"
       - ".github/workflows/android-debug.yml"
-  # Also allow the native APK pipeline to run from a same-repository pull request.
-  pull_request:
-    branches: [ "main" ]
   workflow_dispatch:
 
 permissions:
