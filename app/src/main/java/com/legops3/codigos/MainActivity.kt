@@ -776,6 +776,9 @@ private fun CodesInventorySummary(
     isXbox360Ui: Boolean
 ) {
     val platformLabel = if (isXbox360Ui) "Xbox 360" else "PlayStation 3"
+    val summarySurfaceColor = if (isXbox360Ui) Color(0xFF0B1D10) else Color(0xFF0F172A)
+    val summaryBorderColor = if (isXbox360Ui) Color(0xFF28633A) else Color(0x66FBBF24)
+    val summaryDividerColor = if (isXbox360Ui) Color(0xFF28633A) else Color(0xFF334155)
     val allItems = remember(games) { games.flatMap { it.items } }
     val codeEntries = remember(allItems) { allItems.filter { it.isDigitavel } }
     val specialEntries = remember(allItems) { allItems.filter { !it.isDigitavel && !it.isInformationOnly } }
@@ -804,9 +807,9 @@ private fun CodesInventorySummary(
     }
 
     Surface(
-        color = Color(0xFF0F172A),
+        color = summarySurfaceColor,
         shape = RoundedCornerShape(16.dp),
-        border = BorderStroke(1.dp, Color(0x66FBBF24)),
+        border = BorderStroke(1.dp, summaryBorderColor),
         modifier = Modifier.fillMaxWidth()
     ) {
         Column(
@@ -848,7 +851,7 @@ private fun CodesInventorySummary(
                 fontSize = 11.sp
             )
 
-            HorizontalDivider(color = Color(0xFF334155))
+            HorizontalDivider(color = summaryDividerColor)
             Text("TOTAL POR CATEGORIA", color = accentColor, fontSize = 11.sp, fontWeight = FontWeight.ExtraBold)
             categories.forEach { category ->
                 Row(
@@ -870,7 +873,7 @@ private fun CodesInventorySummary(
                 }
             }
 
-            HorizontalDivider(color = Color(0xFF334155))
+            HorizontalDivider(color = summaryDividerColor)
             Text("TOTAL POR JOGO", color = accentColor, fontSize = 11.sp, fontWeight = FontWeight.ExtraBold)
             games.forEachIndexed { index, game ->
                 val stats = gameStats[index]
@@ -925,7 +928,7 @@ private fun CodesInventorySummary(
                 }
             }
 
-            HorizontalDivider(color = Color(0xFF334155))
+            HorizontalDivider(color = summaryDividerColor)
             Text(
                 "As contagens incluem códigos principais e variantes encontrados em fontes diferentes. Variantes do mesmo efeito são listadas separadamente; uma sequência que libera mais de um item conta como uma sequência única.",
                 color = Color(0xFF94A3B8),
