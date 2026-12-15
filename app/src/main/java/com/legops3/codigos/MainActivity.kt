@@ -1,5 +1,7 @@
 package com.legops3.codigos
 
+// Native APK build trigger for version 1.5.3.
+
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
