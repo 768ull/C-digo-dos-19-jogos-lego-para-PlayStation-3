@@ -826,7 +826,7 @@ private fun CodesInventorySummary(
                         fontSize = 25.sp,
                         fontWeight = FontWeight.ExtraBold
                     )
-                    Text(if (isXbox360Ui) "senhas e combinações" else "entradas com código", color = Color(0xFF94A3B8), fontSize = 10.sp)
+                    Text(if (isXbox360Ui) "códigos" else "entradas com código", color = Color(0xFF94A3B8), fontSize = 10.sp)
                 }
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
@@ -1438,7 +1438,7 @@ fun LegoCodesApp(
                             border = BorderStroke(1.dp, platformBorder)
                         ) {
                             Text(
-                                text = if (isXbox360Ui) "$totalCodes senhas/combinações" else "$totalCodes códigos",
+                                text = if (isXbox360Ui) "$totalCodes códigos" else "$totalCodes códigos",
                                 color = Color(0xFFCBD5E1),
                                 fontSize = 11.sp,
                                 fontWeight = FontWeight.Bold,
@@ -1839,7 +1839,7 @@ fun LegoCodesApp(
                                         Text(
                                             if (game.items.all { it.isInformationOnly }) "Lista Xbox não confirmada"
                                             else if (gameCodeCount == 0) "Sem códigos digitáveis"
-                                            else if (isXbox360Ui) "${gameCodeCount} senhas/combinações"
+                                            else if (isXbox360Ui) "${gameCodeCount} códigos"
                                             else "${gameCodeCount} códigos",
                                             color = platformAccentBright,
                                             fontSize = 10.sp,
