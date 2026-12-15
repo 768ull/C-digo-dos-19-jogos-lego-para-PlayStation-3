@@ -1,6 +1,6 @@
-# Códigos LEGO PS3 — Android nativo
+# LEGO Games: Cheat Codes
 
-Aplicativo Android nativo feito com Kotlin e Jetpack Compose para consultar códigos dos 19 jogos LEGO de PlayStation 3.
+Aplicativo Android nativo feito com Kotlin e Jetpack Compose. Reúne duas bibliotecas independentes: 20 fichas para PlayStation 3 (incluindo uma edição PS2 Classics identificada como tal) e 21 jogos para Xbox 360.
 
 ## Recursos
 
@@ -9,7 +9,7 @@ Aplicativo Android nativo feito com Kotlin e Jetpack Compose para consultar cód
 - Categorias de personagens, veículos terrestres, veículos voadores, barcos, Blocos Dourados, vantagens e extras.
 - Marcação de códigos usados, progresso salvo localmente, botão para copiar e Save Code para guardar códigos favoritos separados por jogo, com categoria e descrição.
 - Guia nativo com instruções para inserir códigos e consultar coletáveis especiais.
-- Menu de datas de lançamento: primeira data registrada para PS3 em cada jogo, 81 datas regionais documentadas em 8 países/regiões, incluindo o Brasil em 7 jogos, filtro por país/região, fontes individuais para registros novos e distinção entre lançamentos digitais e físicos.
+- Menu de datas de lançamento disponível nas duas interfaces: no PS3, datas por países/regiões; no Xbox 360, uma data documentada para cada um dos 21 jogos, com indicação da plataforma e link da fonte.
 - Novo ícone combinado PS3 + Xbox 360 + LEGO fornecido pelo usuário, nos formatos quadrado, redondo e adaptativo para todas as densidades Android. A interface PS3 continua selecionada por padrão.
 - Interface Android nativa: não usa WebView nem carrega a interface como site.
 
@@ -18,9 +18,9 @@ Aplicativo Android nativo feito com Kotlin e Jetpack Compose para consultar cód
 - **Years 1–4:** 11 códigos de PS3 confirmados que adicionam Blocos Dourados individuais. O código do detector fica em Vantagens, pois apenas ajuda a localizar blocos.
 - **Years 5–7:** cinco códigos oficiais de recuperação de Blocos Dourados ausentes. Eles só funcionam com o save em pelo menos 90% de conclusão; as instruções completas aparecem no próprio aplicativo.
 
-## Versão atual
+## Identidade e versão atual
 
-**1.4.5** — primeira interface Xbox 360 com paleta verde e imagem do console enviada, seletor deslizável Xbox 360/PS3 no cabeçalho e dois pontos indicadores temporários durante o arrasto. Xbox 360 é a interface inicial; a interface PS3 original permanece selecionável. Nesta etapa somente a identidade visual muda: a base de códigos continua sendo a já cadastrada para PS3. Todos os 19 jogos e recursos permanecem.
+**LEGO Games: Cheat Codes — 1.5.0**. O nome aparece no inicializador Android e na interface do aplicativo. A interface PlayStation 3 continua sendo a opção inicial; Xbox 360 é a segunda opção. Cada plataforma mantém sua própria base de códigos e seu próprio menu de datas de lançamento.
 
 ## Compilação
 
