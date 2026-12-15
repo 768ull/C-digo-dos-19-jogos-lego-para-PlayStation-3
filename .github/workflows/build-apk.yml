@@ -3,6 +3,8 @@ name: Native Android APK — 1.5.3
 on:
   push:
     branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
   workflow_dispatch:
 
 permissions:
@@ -510,6 +512,7 @@ jobs:
           retention-days: 30
 
       - name: Publish native APK in Versions
+        if: github.event_name == 'push'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.5.3-native
