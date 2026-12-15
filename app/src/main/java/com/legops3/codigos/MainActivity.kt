@@ -47,6 +47,8 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontFamily
@@ -957,6 +959,8 @@ fun LegoCodesApp(
     val uriHandler = LocalUriHandler.current
     val prefs = remember { context.getSharedPreferences("lego_ps3_native_prefs", Context.MODE_PRIVATE) }
     val scope = rememberCoroutineScope()
+    val focusManager = LocalFocusManager.current
+    val keyboardController = LocalSoftwareKeyboardController.current
 
     val platformBackground = if (isXbox360Ui) Color(0xFF031009) else Color(0xFF020617)
     val platformSurface = if (isXbox360Ui) Color(0xFF0B1D10) else Color(0xFF0F172A)
@@ -1059,6 +1063,15 @@ fun LegoCodesApp(
     val usedPct = if (totalCodes > 0) (usedCount * 100) / totalCodes else 0
 
     val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
+
+    // Opening the navigation drawer must never transfer focus to a search field or show the IME.
+    // Search fields remain editable only after the user taps them explicitly.
+    LaunchedEffect(drawerState.targetValue) {
+        if (drawerState.targetValue == DrawerValue.Open) {
+            focusManager.clearFocus(force = true)
+            keyboardController?.hide()
+        }
+    }
     val listState = rememberLazyListState(
         initialFirstVisibleItemIndex = prefs.getInt("mainListIndex", 0).coerceAtLeast(0),
         initialFirstVisibleItemScrollOffset = prefs.getInt("mainListOffset", 0).coerceAtLeast(0)
@@ -1413,7 +1426,11 @@ fun LegoCodesApp(
                             modifier = Modifier.weight(1f)
                         ) {
                             IconButton(
-                                onClick = { scope.launch { drawerState.open() } },
+                                onClick = {
+                                    focusManager.clearFocus(force = true)
+                                    keyboardController?.hide()
+                                    scope.launch { drawerState.open() }
+                                },
                                 modifier = Modifier
                                     .clip(RoundedCornerShape(10.dp))
                                     .background(platformCard)
