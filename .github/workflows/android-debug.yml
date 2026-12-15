@@ -347,6 +347,7 @@ jobs:
         run: |
           set -euo pipefail
           APK="app/build/outputs/apk/debug/app-debug.apk"
+          RELEASE_APK="app/build/outputs/apk/debug/LEGO-Games-Cheat-Codes-v1.5.0.apk"
           unzip -l "$APK" | grep -q "classes.dex"
           unzip -l "$APK" | grep -q "assets/games_data.json"
           unzip -l "$APK" | grep -q "assets/games_data_xbox360.json"
@@ -354,6 +355,18 @@ jobs:
           unzip -Z1 "$APK" | grep -q "mipmap-xxxhdpi-v4/ic_launcher_round.png"
           unzip -Z1 "$APK" | grep -q "mipmap-xxxhdpi-v4/ic_launcher_foreground.png"
           unzip -Z1 "$APK" | grep -q "assets/ps3_xbox_launcher_source.webp"
+          grep -q '<string name="app_name">LEGO Games: Cheat Codes</string>' app/src/main/res/values/strings.xml
+          python3 - <<'PY'
+          import json
+          with open("app/src/main/assets/games_data_xbox360.json", encoding="utf-8") as f:
+              games = json.load(f)["games"]
+          if len(games) != 21:
+              raise SystemExit(f"Expected 21 Xbox 360 games, found {len(games)}")
+          missing = [g["title"] for g in games if not g.get("releaseInfo", {}).get("originalDate") or not g.get("releaseInfo", {}).get("sourceUrl")]
+          if missing:
+              raise SystemExit("Missing Xbox 360 release dates or sources: " + ", ".join(missing))
+          print("Verified 21 Xbox 360 release dates with source links.")
+          PY
            unzip -Z1 "$APK" | grep -q "ps3_fat_prepared"
            unzip -Z1 "$APK" | grep -q "xbox_360_console"
 
@@ -370,30 +383,32 @@ jobs:
             echo "Unexpected WebView/PWA web bundle found in native APK"
             exit 1
           fi
-          echo "Verified: native DEX, offline data, valid WebP guide images and no WebView/PWA bundle."
+          cp "$APK" "$RELEASE_APK"
+          test -s "$RELEASE_APK"
+          echo "Verified: native DEX, offline data, 21 Xbox 360 release dates, new app label, valid WebP images, and no WebView/PWA bundle."
 
       - name: Upload native debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: LEGO-PS3-native-compose-debug-apk-v1.4.9
-          path: app/build/outputs/apk/debug/app-debug.apk
+          name: LEGO-Games-Cheat-Codes-native-debug-apk-v1.5.0
+          path: app/build/outputs/apk/debug/LEGO-Games-Cheat-Codes-v1.5.0.apk
           if-no-files-found: error
           retention-days: 30
 
       - name: Publish native APK in Versions
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.4.9-native
-          name: "Códigos LEGO PS3 — Android nativo 1.4.9"
+          tag_name: v1.5.0-native
+          name: "LEGO Games: Cheat Codes — Android nativo 1.5.0"
           body: |
-            Versão Android nativa 1.4.9 — duas bibliotecas de códigos independentes:
+            LEGO Games: Cheat Codes — Android nativo 1.5.0 — duas bibliotecas de códigos independentes:
             - PS3: 20 fichas. Inclui LEGO Star Wars II: The Original Trilogy como PS2 Classic/emulação, claramente identificado como não nativo de PS3.
             - Xbox 360: 21 jogos nativos, incluindo BIONICLE Heroes e LEGO Star Wars II: The Original Trilogy.
             - Banco Xbox independente: 905 senhas alfanuméricas e 8 combinações de botões do BIONICLE. LEGO Indiana Jones 1 (59 códigos) e LEGO The Lord of the Rings (35 códigos) têm listas próprias confirmadas para Xbox 360.
-            - Guia, Save Code, aviso e cores seguem a plataforma selecionada; datas de lançamento Xbox ficam ocultas enquanto não forem pesquisadas.
+            - O menu Datas de lançamento também está disponível na interface Xbox 360, com uma data documentada para cada um dos 21 jogos e link da fonte.
             - O PS3 continua como interface inicial; Xbox 360 é a segunda opção do seletor.
             - O ícone combinado PS3 + Xbox 360 + LEGO e os recursos originais foram preservados.
             Os efeitos em conquistas e salvamento automático podem variar por jogo; consulte o aviso dentro de cada interface.
-          files: app/build/outputs/apk/debug/app-debug.apk
+          files: app/build/outputs/apk/debug/LEGO-Games-Cheat-Codes-v1.5.0.apk
           draft: false
           prerelease: false
