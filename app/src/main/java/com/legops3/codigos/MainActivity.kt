@@ -45,6 +45,7 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
@@ -69,10 +70,10 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.FlowPreview
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
@@ -1070,9 +1071,9 @@ fun LegoCodesApp(
 
     val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
 
-    // Opening the drawer must never count as a tap on its search area.
-    // The search stays locked until the drawer has fully settled open and the opening gesture is over.
+    // A drawer-opening gesture must finish before its search can receive a new tap.
     var menuFilterReady by remember { mutableStateOf(false) }
+    var drawerPointerPressed by remember { mutableStateOf(false) }
     LaunchedEffect(drawerState.currentValue, drawerState.targetValue) {
         menuFilterReady = false
         menuFilterActive = false
@@ -1083,8 +1084,10 @@ fun LegoCodesApp(
             drawerState.currentValue == DrawerValue.Open &&
             drawerState.targetValue == DrawerValue.Open
         ) {
-            // Ignore the pointer-up from the hamburger tap or edge-swipe that opened the drawer.
-            delay(350)
+            // Wait for the hamburger tap or edge-swipe finger to lift; a timer alone
+            // can expire while that same finger is still touching the screen.
+            snapshotFlow { drawerPointerPressed }.first { pressed -> !pressed }
+            withFrameNanos { }
             if (
                 drawerState.currentValue == DrawerValue.Open &&
                 drawerState.targetValue == DrawerValue.Open
@@ -1125,6 +1128,19 @@ fun LegoCodesApp(
     }
 
     ModalNavigationDrawer(
+        modifier = Modifier
+            .fillMaxSize()
+            .pointerInput(Unit) {
+                awaitPointerEventScope {
+                    while (true) {
+                        val event = awaitPointerEvent(PointerEventPass.Initial)
+                        val pressed = event.changes.any { it.pressed }
+                        if (drawerPointerPressed != pressed) {
+                            drawerPointerPressed = pressed
+                        }
+                    }
+                }
+            },
         drawerState = drawerState,
         drawerContent = {
             ModalDrawerSheet(
