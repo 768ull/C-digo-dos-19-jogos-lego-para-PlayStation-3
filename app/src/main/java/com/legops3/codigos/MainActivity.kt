@@ -1095,7 +1095,7 @@ fun LegoCodesApp(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(
-                                text = if (isXbox360Ui) "🎮 LEGO • XBOX 360" else "🎮 20 JOGOS LEGO (PS3)",
+                                text = "🎮 LEGO Games: Cheat Codes",
                                 color = platformAccent,
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.ExtraBold
@@ -1166,7 +1166,7 @@ fun LegoCodesApp(
                             Column(modifier = Modifier.weight(1f)) {
                                 Text("Recursos", color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.ExtraBold)
                                 Text(
-                                    if (isXbox360Ui) "Save Code • Guia • Aviso de conquistas"
+                                    if (isXbox360Ui) "Save Code • Datas de lançamento • Guia • Aviso de conquistas"
                                     else "Save Code • Datas de lançamento • Guia • Aviso de troféus",
                                     color = Color(0xFF94A3B8), fontSize = 10.sp
                                 )
@@ -1205,7 +1205,6 @@ fun LegoCodesApp(
                                 }
                             }
 
-                            if (!isXbox360Ui) {
                                 Surface(
                                     onClick = {
                                         scope.launch {
@@ -1231,8 +1230,6 @@ fun LegoCodesApp(
                                         }
                                     }
                                 }
-                            }
-
                             Surface(
                                 onClick = {
                                     scope.launch {
@@ -1419,7 +1416,7 @@ fun LegoCodesApp(
                             }
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
-                                    text = if (isXbox360Ui) "Códigos LEGO — Xbox 360" else "Códigos LEGO — PS3",
+                                    text = "LEGO Games: Cheat Codes",
                                     color = Color.White,
                                     fontSize = 16.sp,
                                     fontWeight = FontWeight.ExtraBold,
@@ -2134,6 +2131,7 @@ fun LegoCodesApp(
     if (showReleaseDates) {
         ReleaseDatesDialog(
             games = games,
+            isXbox360Ui = isXbox360Ui,
             initialExpandedGameId = releaseDialogGameId,
             totalRegions = totalReleaseRegions,
             totalRegionalRecords = totalReleaseEntries,
@@ -2294,12 +2292,21 @@ private fun PlatformSwipeSelector(
 @Composable
 private fun ReleaseDatesDialog(
     games: List<LegoGame>,
+    isXbox360Ui: Boolean,
     initialExpandedGameId: String?,
     totalRegions: Int,
     totalRegionalRecords: Int,
     onOpenSource: (String) -> Unit,
     onDismiss: () -> Unit
 ) {
+    val dialogBackground = if (isXbox360Ui) Color(0xFF031009) else dialogBackground
+    val panelBackground = if (isXbox360Ui) Color(0xFF0B1D10) else panelBackground
+    val cardBackground = if (isXbox360Ui) Color(0xFF102719) else cardBackground
+    val deepBackground = if (isXbox360Ui) Color(0xFF06130B) else deepBackground
+    val borderColor = if (isXbox360Ui) Color(0xFF28633A) else borderColor
+    val accentColor = if (isXbox360Ui) Color(0xFF8BF0A5) else accentColor
+    val dateColor = if (isXbox360Ui) Color(0xFF86EFAC) else dateColor
+    val selectedBorder = if (isXbox360Ui) Color(0x808BF0A5) else selectedBorder
     val orderedGames = remember(games) { games.sortedBy { it.releaseDate } }
     val expandedGames = remember(initialExpandedGameId) {
         mutableStateMapOf<String, Boolean>().apply {
@@ -2323,9 +2330,9 @@ private fun ReleaseDatesDialog(
 
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(dismissOnBackPress = false, dismissOnClickOutside = false)) {
         Surface(
-            color = Color(0xFF0F172A),
+            color = dialogBackground,
             shape = RoundedCornerShape(20.dp),
-            border = BorderStroke(1.dp, Color(0xFF334155)),
+            border = BorderStroke(1.dp, borderColor),
             modifier = Modifier.fillMaxWidth().heightIn(max = 720.dp)
         ) {
             Column(
@@ -2337,9 +2344,10 @@ private fun ReleaseDatesDialog(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
-                        Text("📅 DATAS DE LANÇAMENTO", color = Color(0xFFFCD34D), fontSize = 16.sp, fontWeight = FontWeight.ExtraBold)
+                        Text(if (isXbox360Ui) "📅 DATAS DE LANÇAMENTO • XBOX 360" else "📅 DATAS DE LANÇAMENTO", color = accentColor, fontSize = 16.sp, fontWeight = FontWeight.ExtraBold)
                         Text(
-                            "${orderedGames.size} jogos • ${totalRegions} países/regiões • ${totalRegionalRecords} datas registradas",
+                            if (isXbox360Ui) "${orderedGames.size} jogos • ${totalRegionalRecords} datas registradas para Xbox 360"
+                            else "${orderedGames.size} jogos • ${totalRegions} países/regiões • ${totalRegionalRecords} datas registradas",
                             color = Color(0xFF94A3B8),
                             fontSize = 10.sp
                         )
@@ -2350,7 +2358,8 @@ private fun ReleaseDatesDialog(
                 }
 
                 Text(
-                    "Ordem cronológica da biblioteca PlayStation 3. A ficha LEGO Star Wars II mostra a data da edição original PS2 Classics, não de um lançamento nativo de PS3.",
+                    if (isXbox360Ui) "Datas referentes à edição Xbox 360 de cada jogo. Quando a fonte informa uma região específica, ela aparece na ficha; datas podem variar em outros países."
+                    else "Ordem cronológica da biblioteca PlayStation 3. A ficha LEGO Star Wars II mostra a data da edição original PS2 Classics, não de um lançamento nativo de PS3.",
                     color = Color(0xFFCBD5E1),
                     fontSize = 10.sp,
                     lineHeight = 14.sp
@@ -2364,17 +2373,17 @@ private fun ReleaseDatesDialog(
                     Text("Filtrar país/região:", color = Color(0xFFCBD5E1), fontSize = 10.sp)
                     Box {
                         TextButton(onClick = { regionMenuExpanded = true }) {
-                            Text(selectedRegion, color = Color(0xFFFCD34D), fontSize = 11.sp, fontWeight = FontWeight.Bold)
-                            Text(" ▾", color = Color(0xFFFCD34D), fontSize = 11.sp)
+                            Text(selectedRegion, color = accentColor, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                            Text(" ▾", color = accentColor, fontSize = 11.sp)
                         }
                         DropdownMenu(
                             expanded = regionMenuExpanded,
                             onDismissRequest = { regionMenuExpanded = false },
-                            modifier = Modifier.heightIn(max = 340.dp).background(Color(0xFF1E293B))
+                            modifier = Modifier.heightIn(max = 340.dp).background(panelBackground)
                         ) {
                             (listOf("Todos") + availableRegions).forEach { region ->
                                 DropdownMenuItem(
-                                    text = { Text(region, color = if (selectedRegion == region) Color(0xFFFCD34D) else Color.White, fontSize = 12.sp) },
+                                    text = { Text(region, color = if (selectedRegion == region) accentColor else Color.White, fontSize = 12.sp) },
                                     onClick = {
                                         selectedRegion = region
                                         regionMenuExpanded = false
@@ -2387,7 +2396,7 @@ private fun ReleaseDatesDialog(
                     Text("${visibleGames.size} jogos", color = Color(0xFF94A3B8), fontSize = 10.sp)
                 }
 
-                HorizontalDivider(color = Color(0xFF334155))
+                HorizontalDivider(color = borderColor)
 
                 LazyColumn(
                     modifier = Modifier.fillMaxWidth().weight(1f),
@@ -2402,9 +2411,9 @@ private fun ReleaseDatesDialog(
                         item(key = "release-game-${game.id}") {
                             Surface(
                                 onClick = { expandedGames[game.id] = !isExpanded },
-                                color = if (isExpanded) Color(0xFF1E293B) else Color(0xFF111C30),
+                                color = if (isExpanded) panelBackground else cardBackground,
                                 shape = RoundedCornerShape(12.dp),
-                                border = BorderStroke(1.dp, if (isExpanded) Color(0x80FBBF24) else Color(0xFF334155)),
+                                border = BorderStroke(1.dp, if (isExpanded) selectedBorder else borderColor),
                                 modifier = Modifier.fillMaxWidth()
                             ) {
                                 Row(
@@ -2414,7 +2423,7 @@ private fun ReleaseDatesDialog(
                                 ) {
                                     Text(
                                         "${(index + 1).toString().padStart(2, '0')}.",
-                                        color = Color(0xFFFCD34D),
+                                        color = accentColor,
                                         fontSize = 11.sp,
                                         fontWeight = FontWeight.ExtraBold
                                     )
@@ -2426,16 +2435,16 @@ private fun ReleaseDatesDialog(
                                             fontSize = 10.sp
                                         )
                                     }
-                                    Surface(color = Color(0xFF020617), shape = RoundedCornerShape(999.dp)) {
+                                    Surface(color = deepBackground, shape = RoundedCornerShape(999.dp)) {
                                         Text(
                                             game.regionalDates.size.toString(),
-                                            color = Color(0xFF93C5FD),
+                                            color = dateColor,
                                             fontSize = 10.sp,
                                             fontWeight = FontWeight.Bold,
                                             modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
                                         )
                                     }
-                                    Text(if (isExpanded) "−" else "+", color = Color(0xFFFCD34D), fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                                    Text(if (isExpanded) "−" else "+", color = accentColor, fontSize = 18.sp, fontWeight = FontWeight.Bold)
                                 }
                             }
                         }
@@ -2443,10 +2452,12 @@ private fun ReleaseDatesDialog(
                         if (isExpanded) {
                             item(key = "release-original-${game.id}") {
                                 Text(
-                                    if (game.id == "lsw-2-ps2-classic") "Lançamento original da versão PS2: ${formatReleaseDate(game.releaseDate)} • ${game.releaseRegion}"
-                                 else if (game.id == "lsw-2-ps2-classic") "Lançamento original da versão PS2: ${formatReleaseDate(game.releaseDate)} • ${game.releaseRegion}"
-                                 else "Primeiro lançamento registrado para PS3: ${formatReleaseDate(game.releaseDate)} • ${game.releaseRegion}",
-                                    color = Color(0xFFFCD34D),
+                                    when {
+                                        isXbox360Ui -> "Lançamento da edição Xbox 360: ${formatReleaseDate(game.releaseDate)} • ${game.releaseRegion}"
+                                        game.id == "lsw-2-ps2-classic" -> "Lançamento original da versão PS2: ${formatReleaseDate(game.releaseDate)} • ${game.releaseRegion}"
+                                        else -> "Primeiro lançamento registrado para PS3: ${formatReleaseDate(game.releaseDate)} • ${game.releaseRegion}"
+                                    },
+                                    color = accentColor,
                                     fontSize = 10.sp,
                                     fontWeight = FontWeight.Bold,
                                     modifier = Modifier.padding(start = 11.dp, top = 2.dp, bottom = 2.dp)
@@ -2458,9 +2469,9 @@ private fun ReleaseDatesDialog(
                                 key = { release -> "release-${game.id}-${release.region}-${release.date}-${release.edition}" }
                             ) { release ->
                                 Surface(
-                                    color = Color(0xFF020617),
+                                    color = deepBackground,
                                     shape = RoundedCornerShape(9.dp),
-                                    border = BorderStroke(1.dp, Color(0xFF334155)),
+                                    border = BorderStroke(1.dp, borderColor),
                                     modifier = Modifier.fillMaxWidth().padding(start = 8.dp)
                                 ) {
                                     Row(
@@ -2476,7 +2487,7 @@ private fun ReleaseDatesDialog(
                                         }
                                         Text(
                                             formatReleaseDate(release.date),
-                                            color = Color(0xFF93C5FD),
+                                            color = dateColor,
                                             fontSize = 11.sp,
                                             fontWeight = FontWeight.Bold
                                         )
@@ -2489,7 +2500,7 @@ private fun ReleaseDatesDialog(
                                     ) {
                                         Text(
                                             "Fonte desta data: ${release.sourceName.ifBlank { "Consulta regional" }} ↗",
-                                            color = Color(0xFF93C5FD),
+                                            color = dateColor,
                                             fontSize = 9.sp
                                         )
                                     }
@@ -2515,7 +2526,7 @@ private fun ReleaseDatesDialog(
                                 ) {
                                     Text(
                                         "Consultar fonte: ${game.releaseSourceName} ↗",
-                                        color = Color(0xFF93C5FD),
+                                        color = dateColor,
                                         fontSize = 10.sp
                                     )
                                 }
@@ -2525,7 +2536,8 @@ private fun ReleaseDatesDialog(
                 }
 
                 Text(
-                    "Os dados mostram os países/regiões com datas encontradas nas fontes consultadas; não representam necessariamente todos os países do mundo.",
+                    if (isXbox360Ui) "Cada ficha inclui a fonte consultada. As datas são da edição Xbox 360 e podem variar conforme o país ou a distribuição física/digital."
+                    else "Os dados mostram os países/regiões com datas encontradas nas fontes consultadas; não representam necessariamente todos os países do mundo.",
                     color = Color(0xFF64748B),
                     fontSize = 9.sp,
                     lineHeight = 13.sp
