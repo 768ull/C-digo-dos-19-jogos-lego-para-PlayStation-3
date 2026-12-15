@@ -1803,6 +1803,7 @@ fun LegoCodesApp(
                                     if (game.cover.isNotBlank()) {
                                         LegoCoverImage(
                                             game = game,
+                                            isXbox360Ui = isXbox360Ui,
                                             modifier = Modifier
                                                 .width(82.dp)
                                                 .height(116.dp),
@@ -2190,6 +2191,7 @@ fun LegoCodesApp(
                     }
                     LegoCoverImage(
                         game = game,
+                        isXbox360Ui = isXbox360Ui,
                         modifier = Modifier
                             .fillMaxWidth()
                             .heightIn(max = 520.dp),
@@ -2764,8 +2766,9 @@ private fun SavedCodesDialog(
 @Composable
 private fun LegoCoverImage(
     game: LegoGame,
+    isXbox360Ui: Boolean,
     modifier: Modifier = Modifier,
-    contentScale: ContentScale = ContentScale.Crop,
+    contentScale: ContentScale = ContentScale.Fit,
     onClick: (() -> Unit)? = null
 ) {
     var useFallback by remember(game.id) { mutableStateOf(false) }
@@ -2775,21 +2778,91 @@ private fun LegoCoverImage(
         game.cover
     }
 
-    AsyncImage(
-        model = imageUrl,
-        contentDescription = "Capa de ${game.title}",
-        modifier = if (onClick != null) {
-            modifier.clickable { onClick.invoke() }
-        } else {
-            modifier
-        },
-        contentScale = contentScale,
-        onError = {
-            if (!useFallback && game.coverFallback.isNotBlank()) {
-                useFallback = true
+    Box(
+        modifier = modifier
+            .clip(RoundedCornerShape(8.dp))
+            .background(Color(0xFF020617))
+            .then(
+                if (onClick != null) {
+                    Modifier.clickable { onClick.invoke() }
+                } else {
+                    Modifier
+                }
+            )
+    ) {
+        AsyncImage(
+            model = imageUrl,
+            contentDescription = "Capa completa de ${game.title}",
+            modifier = Modifier.fillMaxSize(),
+            contentScale = contentScale,
+            onError = {
+                if (!useFallback && game.coverFallback.isNotBlank()) {
+                    useFallback = true
+                }
+            }
+        )
+
+        Surface(
+            modifier = Modifier
+                .align(Alignment.BottomEnd)
+                .padding(3.dp),
+            color = Color.White.copy(alpha = 0.96f),
+            shape = RoundedCornerShape(4.dp),
+            border = BorderStroke(0.5.dp, Color(0xFFCBD5E1))
+        ) {
+            if (isXbox360Ui) {
+                Xbox360CoverPlatformLogo()
+            } else {
+                Image(
+                    painter = painterResource(id = R.drawable.playstation_3_wordmark),
+                    contentDescription = "Logotipo PlayStation 3",
+                    modifier = Modifier
+                        .width(48.dp)
+                        .height(14.dp)
+                        .padding(horizontal = 3.dp, vertical = 2.dp),
+                    contentScale = ContentScale.Fit
+                )
             }
         }
-    )
+    }
+}
+
+@Composable
+private fun Xbox360CoverPlatformLogo() {
+    Row(
+        modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(2.dp)
+    ) {
+        Box(
+            modifier = Modifier
+                .size(10.dp)
+                .background(Color(0xFFC5CBD0), RoundedCornerShape(50.dp))
+                .border(0.6.dp, Color(0xFF899198), RoundedCornerShape(50.dp)),
+            contentAlignment = Alignment.Center
+        ) {
+            Text(
+                text = "X",
+                color = Color(0xFF4A962A),
+                fontSize = 8.sp,
+                lineHeight = 8.sp,
+                fontWeight = FontWeight.Black
+            )
+        }
+        Text(
+            text = "XBOX",
+            color = Color(0xFF4A962A),
+            fontSize = 7.sp,
+            fontWeight = FontWeight.ExtraBold,
+            letterSpacing = (-0.25).sp
+        )
+        Text(
+            text = "360",
+            color = Color(0xFF72777D),
+            fontSize = 7.sp,
+            fontWeight = FontWeight.Bold
+        )
+    }
 }
 
 @Composable

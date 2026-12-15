@@ -11,13 +11,18 @@ Os arquivos abaixo são recursos locais do aplicativo; eles ficam dentro do APK 
 
 A interface nativa substitui o fundo branco conectado às bordas da foto do console pela cor azul `#020617` do aplicativo.
 
-## Capas das edições Xbox 360
+## Capas completas das edições Xbox 360
 
-- `BIONICLE Heroes` — arte frontal da embalagem Xbox 360, apresentada sem a faixa/logotipo de identificação do console. Fonte: [TVGC • BIONICLE Heroes Xbox 360](https://www.thevideogamecompany.com/products/bionicle-heroes-microsoft-xbox-360).
-- `LEGO Star Wars II: The Original Trilogy` — arte frontal da embalagem Xbox 360, apresentada sem a faixa/logotipo de identificação do console. Fonte: [TVGC • LEGO Star Wars II Xbox 360](https://www.thevideogamecompany.com/products/lego-star-wars-ii-original-trilogy-microsoft-xbox-360).
+- `BIONICLE Heroes` — capa frontal completa da edição Xbox 360 norte-americana (661 × 940), com faixa superior e logotipo do console preservados. Fonte: [LaunchBox Games Database • BIONICLE Heroes](https://gamesdb.launchbox-app.com/games/images/23556-bionicle-heroes). Alternativa de recuperação: [Power Up Gaming • capa frontal Xbox 360](https://www.powerupgaming.ca/products/x360-gm-binclhro).
+- `LEGO Star Wars II: The Original Trilogy` — capa frontal completa da edição Xbox 360 norte-americana (1530 × 2148), com faixa superior e logotipo do console preservados. Fonte: [LaunchBox Games Database • LEGO Star Wars II Xbox 360](https://gamesdb.launchbox-app.com/games/images/7218-lego-star-wars-ii-the-original-trilogy). Alternativa de recuperação: [Retrospillkongen • edição Xbox 360](https://retrospillkongen.no/products/lego-star-wars-ii-the-original-trilogy-xbox-360-spill).
 
-Essas duas capas são carregadas pelos endereços da loja e precisam de conexão à internet para aparecer; cada jogo tem um endereço alternativo de imagem para recuperação.
+As capas usam imagens de frente completas, sem o corte central aplicado pela fonte anterior. O carregamento mantém o formato original com ajuste `Fit`, e as duas imagens possuem endereços alternativos para recuperação.
 
 ## Capa da edição PlayStation 2
 
 - `LEGO Star Wars II: The Original Trilogy (PS2 Classic)` — capa frontal da embalagem original PlayStation 2 (edição Black Label norte-americana), com a faixa e a identificação do console PS2 visíveis. Fonte: [PSGames • LEGO Star Wars II PS2](https://psgames.ca/ps2-lego-star-wars-2-the-original-trilogy.html). A capa é carregada pelo endereço direto da imagem e precisa de conexão à internet para aparecer.
+
+
+## Identificação visual das plataformas nas capas
+
+Todas as 20 capas do catálogo PS3 exibem o wordmark PlayStation 3, e todas as 21 capas do catálogo Xbox exibem o identificador Xbox 360. Os identificadores são selos de interface separados da arte original; o logotipo impresso na embalagem continua preservado. A exibição usa ajuste `Fit` para não cortar as bordas da capa.
