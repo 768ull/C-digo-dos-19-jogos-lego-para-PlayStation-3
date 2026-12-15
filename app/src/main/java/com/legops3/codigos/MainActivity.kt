@@ -2706,54 +2706,81 @@ private fun LegoCoverImage(
 }
 
 @Composable
-private fun CodeSafetyWarningDialog(onDismiss: () -> Unit) {
-    val gameNotes = listOf(
-        "01 • LEGO Star Wars: The Complete Saga — efeito dos códigos nos troféus PS3 não confirmado por fonte específica confiável.",
-        "02 • LEGO Indiana Jones: The Original Adventures — efeito dos códigos nos troféus não confirmado.",
-        "03 • LEGO Batman: The Videogame — efeito dos códigos nos troféus não confirmado.",
-        "04 • LEGO Rock Band — não possui sistema tradicional de códigos digitáveis; desbloqueios vêm da progressão.",
-        "05 • LEGO Indiana Jones 2 — guia de troféus informa que códigos não desativam troféus.",
-        "06 • LEGO Harry Potter: Years 1–4 — códigos não desativam troféus. Algumas alterações só são gravadas após uma ação de progresso.",
-        "07 • LEGO Star Wars III: The Clone Wars — somente a invencibilidade pode bloquear o troféu “The Force is With You” na fase indicada.",
-        "08 • LEGO Pirates of the Caribbean — invencibilidade impede o troféu “The Best Pirate in the Business”.",
-        "09 • LEGO Harry Potter: Years 5–7 — códigos não anulam troféus nem 100%; marcadores/ícones de tijolos vermelhos podem ficar visualmente incorretos.",
-        "10 • LEGO Batman 2: DC Super Heroes — guia de troféus informa que códigos não desativam troféus.",
-        "11 • LEGO The Lord of the Rings — guia informa que códigos não desativam troféus. Há relatos de falhas de colecionáveis ligadas a salvar/sair durante fases, não comprovadamente aos códigos.",
-        "12 • LEGO Marvel Super Heroes — guia de troféus informa que códigos não desativam troféus.",
-        "13 • The LEGO Movie Videogame — guia de troféus informa que códigos não desativam troféus.",
-        "14 • LEGO The Hobbit — efeito dos códigos nos troféus PS3 não confirmado por fonte específica confiável.",
-        "15 • LEGO Batman 3: Beyond Gotham — códigos não desativam troféus, mas há relato de personagem liberado por código causar erro em estatísticas/colecionáveis e impedir o registro de um bloco dourado.",
-        "16 • LEGO Jurassic World — tijolos vermelhos por código não desativam troféus; o contador do tijolo ainda pode exigir coleta normal para completar o registro.",
-        "17 • LEGO Dimensions — guia de troféus informa que códigos de tijolos vermelhos não desativam troféus.",
-        "18 • LEGO Marvel's Avengers — guia de troféus informa que tijolos vermelhos não desativam troféus.",
-        "19 • LEGO Star Wars: The Force Awakens — guia de troféus informa que tijolos vermelhos não desativam troféus."
-    )
+private fun CodeSafetyWarningDialog(
+    isXbox360Ui: Boolean,
+    onDismiss: () -> Unit
+) {
+    val gameNotes = if (isXbox360Ui) {
+        listOf(
+            "01 • LEGO Star Wars: The Complete Saga — a lista de senhas é compartilhada entre Xbox 360, PS3, PC e Wii; efeito em conquistas Xbox não verificado individualmente.",
+            "02 • LEGO Indiana Jones: The Original Adventures — não foi encontrada lista Xbox 360 própria confirmada; não use códigos de outras plataformas sem teste.",
+            "03 • LEGO Batman: The Videogame — lista de códigos compartilhada PC/Xbox 360; efeito em conquistas não confirmado.",
+            "04 • LEGO Rock Band — não possui sistema convencional de códigos digitáveis; desbloqueios dependem do World Tour.",
+            "05 • LEGO Indiana Jones 2 — fonte multiplataforma lista a mesma coleção de códigos para Xbox 360, PS3 e PC.",
+            "06 • LEGO Harry Potter: Years 1–4 — há códigos Xbox para Gold Bricks, feitiços e vantagens; o detector de Gold Brick não concede um bloco.",
+            "07 • LEGO Star Wars III: The Clone Wars — lista de códigos compartilhada entre Xbox 360, PS3 e Wii; evite invencibilidade em desafios até confirmar o efeito.",
+            "08 • LEGO Pirates of the Caribbean — a fonte confirma 20 códigos de personagens para Xbox 360; não foi confirmado que o autosave seja desativado.",
+            "09 • LEGO Harry Potter: Years 5–7 — algumas senhas Xbox são diferentes das variantes PS3/PC; use a biblioteca Xbox.",
+            "10 • LEGO Batman 2: DC Super Heroes — códigos específicos de Xbox 360 estão cadastrados; efeito em conquistas não confirmado individualmente.",
+            "11 • LEGO The Lord of the Rings — não foi localizada lista Xbox 360 própria verificável; os códigos PS3 não foram copiados.",
+            "12 • LEGO Marvel Super Heroes — a biblioteca contém a lista Xbox 360 específica; não há verificação individual do efeito em conquistas.",
+            "13 • The LEGO Movie Videogame — códigos comuns têm 6 caracteres; os promocionais de conjuntos podem ter 8 e usam a caixa de Bricksburg.",
+            "14 • LEGO The Hobbit — códigos cadastrados a partir da página específica de Xbox 360; recomenda-se fazer cópia do save antes de testar.",
+            "15 • LEGO Batman 3: Beyond Gotham — 25 códigos confirmados para Xbox 360/PS3/PC; efeito em conquistas não foi confirmado em todos os casos.",
+            "16 • LEGO Jurassic World — use a lista de códigos Xbox; Red Bricks e Amber Bricks são coletáveis diferentes.",
+            "17 • LEGO Dimensions — somente seis sequências digitáveis Xbox 360 foram confirmadas nesta base.",
+            "18 • LEGO Marvel's Avengers — a lista Xbox 360 possui senhas próprias de personagens, veículos e Red Bricks.",
+            "19 • LEGO Star Wars: The Force Awakens — FN-2187 sem capacete usa BA3MV3 no Xbox 360; a variante PS3 não deve ser presumida equivalente.",
+            "20 • BIONICLE Heroes — usa combinações de botões, não códigos alfanuméricos. A invencibilidade é limitada a missões/áreas específicas.",
+            "21 • LEGO Star Wars II: The Original Trilogy — esta é a edição nativa Xbox 360, separada da versão PS2 Classic da biblioteca PS3."
+        )
+    } else {
+        listOf(
+            "01 • LEGO Star Wars: The Complete Saga — efeito dos códigos nos troféus PS3 não confirmado por fonte específica confiável.",
+            "02 • LEGO Indiana Jones: The Original Adventures — efeito dos códigos nos troféus não confirmado.",
+            "03 • LEGO Batman: The Videogame — efeito dos códigos nos troféus não confirmado.",
+            "04 • LEGO Rock Band — não possui sistema tradicional de códigos digitáveis; desbloqueios vêm da progressão.",
+            "05 • LEGO Indiana Jones 2 — guia de troféus informa que códigos não desativam troféus.",
+            "06 • LEGO Harry Potter: Years 1–4 — códigos não desativam troféus. Algumas alterações só são gravadas após uma ação de progresso.",
+            "07 • LEGO Star Wars III: The Clone Wars — somente a invencibilidade pode bloquear o troféu “The Force is With You” na fase indicada.",
+            "08 • LEGO Pirates of the Caribbean — invencibilidade impede o troféu “The Best Pirate in the Business”.",
+            "09 • LEGO Harry Potter: Years 5–7 — códigos não anulam troféus nem 100%; marcadores/ícones de tijolos vermelhos podem ficar visualmente incorretos.",
+            "10 • LEGO Batman 2: DC Super Heroes — guia de troféus informa que códigos não desativam troféus.",
+            "11 • LEGO The Lord of the Rings — guia informa que códigos não desativam troféus. Há relatos de falhas de colecionáveis ligadas a salvar/sair durante fases, não comprovadamente aos códigos.",
+            "12 • LEGO Marvel Super Heroes — guia de troféus informa que códigos não desativam troféus.",
+            "13 • The LEGO Movie Videogame — guia de troféus informa que códigos não desativam troféus.",
+            "14 • LEGO The Hobbit — efeito dos códigos nos troféus PS3 não confirmado por fonte específica confiável.",
+            "15 • LEGO Batman 3: Beyond Gotham — códigos não desativam troféus, mas há relato de personagem liberado por código causar erro em estatísticas/colecionáveis e impedir o registro de um bloco dourado.",
+            "16 • LEGO Jurassic World — tijolos vermelhos por código não desativam troféus; o contador do tijolo ainda pode exigir coleta normal para completar o registro.",
+            "17 • LEGO Dimensions — guia de troféus informa que códigos de tijolos vermelhos não desativam troféus.",
+            "18 • LEGO Marvel's Avengers — guia de troféus informa que tijolos vermelhos não desativam troféus.",
+            "19 • LEGO Star Wars: The Force Awakens — guia de troféus informa que tijolos vermelhos não desativam troféus.",
+            "20 • LEGO Star Wars II: The Original Trilogy — ficha referente à versão PS2 Classics/emulada. Não é um lançamento nativo de PS3; não presuma compatibilidade com troféus PS3."
+        )
+    }
     val screenHeight = LocalConfiguration.current.screenHeightDp.dp
     val dialogMaxHeight = (screenHeight * 0.84f).coerceAtMost(640.dp).coerceAtLeast(320.dp)
+    val panel = if (isXbox360Ui) Color(0xFF0B1D10) else Color(0xFF0F172A)
+    val border = if (isXbox360Ui) Color(0xFF28633A) else Color(0xFF334155)
+    val accent = if (isXbox360Ui) Color(0xFF8BF0A5) else Color(0xFFFCD34D)
+    val subPanel = if (isXbox360Ui) Color(0xFF102719) else Color(0xFF172554)
+    val highlight = if (isXbox360Ui) Color(0xFF12381F) else Color(0xFF172554)
 
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(dismissOnBackPress = false, dismissOnClickOutside = false)) {
         Surface(
-            color = Color(0xFF0F172A),
+            color = panel,
             shape = RoundedCornerShape(18.dp),
-            border = BorderStroke(1.dp, Color(0x66FBBF24)),
-            modifier = Modifier
-                .fillMaxWidth()
-                .heightIn(max = dialogMaxHeight)
+            border = BorderStroke(1.dp, accent),
+            modifier = Modifier.fillMaxWidth().heightIn(max = dialogMaxHeight)
         ) {
             Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(max = dialogMaxHeight)
-                    .padding(14.dp),
+                modifier = Modifier.fillMaxWidth().heightIn(max = dialogMaxHeight).padding(14.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                // Header and close button remain fixed.
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        "⚠️ AVISO IMPORTANTE",
-                        color = Color(0xFFFCD34D),
-                        fontSize = 15.sp,
-                        fontWeight = FontWeight.ExtraBold,
+                        if (isXbox360Ui) "⚠️ AVISO • CONQUISTAS XBOX" else "⚠️ AVISO • TROFÉUS PS3",
+                        color = accent, fontSize = 14.sp, fontWeight = FontWeight.ExtraBold,
                         modifier = Modifier.weight(1f)
                     )
                     IconButton(onClick = onDismiss) {
@@ -2762,57 +2789,47 @@ private fun CodeSafetyWarningDialog(onDismiss: () -> Unit) {
                 }
 
                 Text(
-                    "Alguns códigos podem impedir troféus específicos ou causar inconsistências em estatísticas e colecionáveis. Isso não acontece da mesma forma em todos os jogos.",
-                    color = Color(0xFFE2E8F0),
-                    fontSize = 11.sp,
-                    lineHeight = 15.sp
+                    if (isXbox360Ui)
+                        "Os códigos não têm o mesmo efeito em todos os jogos Xbox 360. Não há comprovação geral de que senhas desliguem conquistas ou o salvamento automático; possíveis efeitos específicos devem ser avaliados jogo a jogo."
+                    else
+                        "Os códigos não têm o mesmo efeito em todos os jogos PS3. Na maioria dos títulos pesquisados, eles não desativam troféus, mas códigos específicos podem impedir um troféu ou causar inconsistências em contadores e coletáveis.",
+                    color = Color(0xFFE2E8F0), fontSize = 11.sp, lineHeight = 15.sp
                 )
 
-                Surface(color = Color(0xFF172554), shape = RoundedCornerShape(10.dp)) {
-                    Column(
-                        modifier = Modifier.padding(9.dp),
-                        verticalArrangement = Arrangement.spacedBy(4.dp)
-                    ) {
+                Surface(color = highlight, shape = RoundedCornerShape(10.dp)) {
+                    Column(modifier = Modifier.padding(9.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Text("SALVAMENTO AUTOMÁTICO", color = accent, fontSize = 10.sp, fontWeight = FontWeight.Bold)
                         Text(
-                            "SALVAMENTO AUTOMÁTICO",
-                            color = Color(0xFF93C5FD),
-                            fontSize = 10.sp,
-                            fontWeight = FontWeight.Bold
-                        )
-                        Text(
-                            "Não há evidência de que inserir códigos desligue o salvamento automático dos 19 jogos. Algumas alterações só são gravadas após concluir uma fase, comprar algo ou realizar outra ação.",
-                            color = Color(0xFFDBEAFE),
-                            fontSize = 10.sp,
-                            lineHeight = 14.sp
+                            if (isXbox360Ui)
+                                "Não há evidência de que inserir códigos desligue o salvamento automático dos 21 jogos Xbox 360. Algumas alterações podem só ser gravadas após concluir uma fase, comprar algo ou realizar outra ação."
+                            else
+                                "Não há evidência de que inserir códigos desligue o salvamento automático dos 20 jogos da biblioteca PS3. Algumas alterações só são gravadas após concluir uma fase, comprar algo ou realizar outra ação.",
+                            color = Color(0xFFDBEAFE), fontSize = 10.sp, lineHeight = 14.sp
                         )
                     }
                 }
 
                 Text(
-                    "O QUE A PESQUISA ENCONTROU EM CADA JOGO",
-                    color = Color(0xFFFCD34D),
-                    fontSize = 10.sp,
-                    fontWeight = FontWeight.Bold
+                    if (isXbox360Ui) "O QUE A PESQUISA ENCONTROU NOS 21 JOGOS" else "O QUE A PESQUISA ENCONTROU NOS 20 JOGOS",
+                    color = accent, fontSize = 10.sp, fontWeight = FontWeight.Bold
                 )
 
-                // Only the 19-game details scroll. The footer button is always visible.
                 LazyColumn(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .weight(1f),
+                    modifier = Modifier.fillMaxWidth().weight(1f),
                     verticalArrangement = Arrangement.spacedBy(5.dp)
                 ) {
                     items(gameNotes) { note ->
                         Text(note, color = Color(0xFFCBD5E1), fontSize = 10.sp, lineHeight = 14.sp)
-                        HorizontalDivider(color = Color(0xFF263449))
+                        HorizontalDivider(color = border)
                     }
                 }
 
                 Text(
-                    "Recomendação: salve manualmente antes de testar códigos e faça uma cópia do save pelo menu do PS3 quando possível. Evite invencibilidade em desafios de troféu.",
-                    color = Color(0xFF94A3B8),
-                    fontSize = 9.sp,
-                    lineHeight = 13.sp
+                    if (isXbox360Ui)
+                        "Recomendação: faça backup do save no armazenamento do Xbox antes de testar combinações ou senhas. Em BIONICLE Heroes, algumas invencibilidades valem apenas em missões específicas."
+                    else
+                        "Recomendação: salve manualmente antes de testar códigos e faça uma cópia do save pelo menu do PS3 quando possível. Evite invencibilidade em desafios de troféu.",
+                    color = Color(0xFF94A3B8), fontSize = 9.sp, lineHeight = 13.sp
                 )
 
                 Button(
@@ -2820,8 +2837,8 @@ private fun CodeSafetyWarningDialog(onDismiss: () -> Unit) {
                     modifier = Modifier.fillMaxWidth(),
                     contentPadding = PaddingValues(vertical = 9.dp),
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = Color(0xFFFBBF24),
-                        contentColor = Color(0xFF111827)
+                        containerColor = accent,
+                        contentColor = if (isXbox360Ui) Color(0xFF031009) else Color(0xFF111827)
                     )
                 ) {
                     Text("Entendi", fontWeight = FontWeight.Bold)
