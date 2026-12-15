@@ -2203,7 +2203,11 @@ fun LegoCodesApp(
                             game = game,
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .heightIn(max = 520.dp),
+                                .height(
+                                    (LocalConfiguration.current.screenHeightDp * 0.62f)
+                                        .dp
+                                        .coerceIn(360.dp, 520.dp)
+                                ),
                             contentScale = ContentScale.Fit
                         )
                         Box(
