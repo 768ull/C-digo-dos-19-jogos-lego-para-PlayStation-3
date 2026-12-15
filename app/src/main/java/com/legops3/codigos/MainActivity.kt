@@ -436,50 +436,47 @@ private fun SafeGuideImage(
 private fun GameGuideDialog(
     selectedTab: Int,
     onTabChange: (Int) -> Unit,
+    isXbox360Ui: Boolean,
     onDismiss: () -> Unit
 ) {
     val uriHandler = LocalUriHandler.current
+    val dialogBackground = if (isXbox360Ui) Color(0xFF031009) else Color(0xFF020617)
+    val panel = if (isXbox360Ui) Color(0xFF0B1D10) else Color(0xFF0F172A)
+    val card = if (isXbox360Ui) Color(0xFF102719) else Color(0xFF111C30)
+    val border = if (isXbox360Ui) Color(0xFF28633A) else Color(0xFF334155)
+    val accent = if (isXbox360Ui) Color(0xFF8BF0A5) else Color(0xFFFCD34D)
+    val link = if (isXbox360Ui) Color(0xFF86EFAC) else Color(0xFF93C5FD)
+    val entries = if (isXbox360Ui) XBOX_GUIDE_ENTRIES else PS3_GUIDE_ENTRIES
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(dismissOnBackPress = false, dismissOnClickOutside = false)) {
         Surface(
-            modifier = Modifier
-                .fillMaxWidth()
-                .fillMaxHeight(0.90f),
-            color = Color(0xFF020617),
+            modifier = Modifier.fillMaxWidth().fillMaxHeight(0.90f),
+            color = dialogBackground,
             shape = RoundedCornerShape(20.dp),
-            border = BorderStroke(1.dp, Color(0x66FBBF24))
+            border = BorderStroke(1.dp, border)
         ) {
             Column(modifier = Modifier.fillMaxSize()) {
                 Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .background(Color(0xFF0F172A))
+                    modifier = Modifier.fillMaxWidth().background(panel)
                         .padding(start = 16.dp, end = 8.dp, top = 10.dp, bottom = 8.dp),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
-                        Text("GUIA DOS 19 JOGOS", color = Color(0xFFFCD34D), fontWeight = FontWeight.ExtraBold, fontSize = 13.sp)
-                        Text("Códigos e coletáveis", color = Color(0xFFCBD5E1), fontSize = 11.sp)
+                        Text(
+                            if (isXbox360Ui) "GUIA DOS 21 JOGOS • XBOX 360" else "GUIA DOS 20 JOGOS • PS3",
+                            color = accent, fontWeight = FontWeight.ExtraBold, fontSize = 13.sp
+                        )
+                        Text("Onde inserir códigos e encontrar coletáveis", color = Color(0xFFCBD5E1), fontSize = 10.sp)
                     }
                     IconButton(onClick = onDismiss) {
                         Icon(Icons.Default.Close, contentDescription = "Fechar guia", tint = Color.White)
                     }
                 }
-                TabRow(
-                    selectedTabIndex = selectedTab,
-                    containerColor = Color(0xFF0F172A),
-                    contentColor = Color(0xFFFCD34D)
-                ) {
-                    Tab(
-                        selected = selectedTab == 0,
-                        onClick = { onTabChange(0) },
-                        text = { Text("Inserir códigos", fontSize = 12.sp, fontWeight = FontWeight.Bold) }
-                    )
-                    Tab(
-                        selected = selectedTab == 1,
-                        onClick = { onTabChange(1) },
-                        text = { Text("Tijolos vermelhos", fontSize = 12.sp, fontWeight = FontWeight.Bold) }
-                    )
+                TabRow(selectedTabIndex = selectedTab, containerColor = panel, contentColor = accent) {
+                    Tab(selected = selectedTab == 0, onClick = { onTabChange(0) },
+                        text = { Text("Inserir códigos", fontSize = 12.sp, fontWeight = FontWeight.Bold) })
+                    Tab(selected = selectedTab == 1, onClick = { onTabChange(1) },
+                        text = { Text(if (isXbox360Ui) "Coletáveis" else "Tijolos vermelhos", fontSize = 12.sp, fontWeight = FontWeight.Bold) })
                 }
 
                 if (selectedTab == 0) {
@@ -488,67 +485,38 @@ private fun GameGuideDialog(
                         contentPadding = PaddingValues(12.dp),
                         verticalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
-                        item(key = "code-guide-intro") {
-                            Surface(
-                                color = Color(0xFF0F172A),
-                                shape = RoundedCornerShape(14.dp),
-                                border = BorderStroke(1.dp, Color(0xFF1E293B))
-                            ) {
-                                Column(
-                                    modifier = Modifier.padding(10.dp),
-                                    verticalArrangement = Arrangement.spacedBy(8.dp)
-                                ) {
+                        item(key = "code-guide-intro-${isXbox360Ui}") {
+                            Surface(color = panel, shape = RoundedCornerShape(14.dp), border = BorderStroke(1.dp, border)) {
+                                Column(modifier = Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                     SafeGuideImage(
                                         resourceId = R.drawable.code_input_guide,
-                                        contentDescription = "Imagem de instrução para inserir códigos com seis caracteres",
+                                        contentDescription = "Simulação do campo de inserção de códigos LEGO",
                                         modifier = Modifier.fillMaxWidth().height(174.dp),
                                         contentScale = ContentScale.Fit
                                     )
                                     Text(
-                                        "Na maioria dos jogos, o código tem 6 caracteres (letras e números). A exceção importante é The LEGO Movie Videogame: códigos normais têm 6 caracteres, mas códigos promocionais de conjuntos usam 8 caracteres e uma caixa física no hub de Bricksburg.",
-                                        color = Color(0xFFCBD5E1),
-                                        fontSize = 11.sp,
-                                        lineHeight = 16.sp
+                                        if (isXbox360Ui)
+                                            "A maioria das senhas Xbox 360 tem 6 caracteres. The LEGO Movie usa também códigos promocionais de 8 caracteres. BIONICLE Heroes usa combinações de botões do controle, não senhas alfanuméricas. LEGO Indiana Jones 1 e LEGO The Lord of the Rings estão marcados como não confirmados porque não localizei listas Xbox específicas."
+                                        else
+                                            "A maioria dos códigos tem 6 caracteres. The LEGO Movie usa também códigos promocionais de 8 caracteres. LEGO Star Wars II nesta lista é a edição original de PS2 executada por PS2 Classics no PS3; não é um lançamento nativo de PS3.",
+                                        color = Color(0xFFCBD5E1), fontSize = 11.sp, lineHeight = 16.sp
                                     )
-                                    Text(
-                                        "A imagem é uma simulação explicativa; a aparência do menu muda de jogo para jogo.",
-                                        color = Color(0xFF94A3B8),
-                                        fontSize = 10.sp
-                                    )
+                                    Text("A imagem é uma simulação explicativa; o local de entrada muda de jogo para jogo.", color = Color(0xFF94A3B8), fontSize = 10.sp)
                                 }
                             }
                         }
-                        items(GAME_GUIDE_ENTRIES, key = { "code-${it.id}" }) { entry ->
-                            Surface(
-                                color = Color(0xFF0F172A),
-                                shape = RoundedCornerShape(14.dp),
-                                border = BorderStroke(1.dp, Color(0xFF1E293B)),
-                                modifier = Modifier.fillMaxWidth()
-                            ) {
-                                Column(
-                                    modifier = Modifier.padding(12.dp),
-                                    verticalArrangement = Arrangement.spacedBy(6.dp)
-                                ) {
+                        items(entries, key = { "code-${it.id}" }) { entry ->
+                            Surface(color = panel, shape = RoundedCornerShape(14.dp), border = BorderStroke(1.dp, border), modifier = Modifier.fillMaxWidth()) {
+                                Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                                     Text(entry.title, color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.ExtraBold)
-                                    Text("ONDE DIGITAR", color = Color(0xFFFCD34D), fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                                    Text(if (isXbox360Ui) "ONDE INSERIR NO XBOX 360" else "ONDE INSERIR NO PS3", color = accent, fontSize = 10.sp, fontWeight = FontWeight.Bold)
                                     Text(entry.codeLocation, color = Color(0xFFCBD5E1), fontSize = 11.sp, lineHeight = 16.sp)
-                                    Surface(color = Color(0xFF1E293B), shape = RoundedCornerShape(8.dp)) {
-                                        Text(
-                                            "Tamanho: ${entry.codeLength}",
-                                            color = Color(0xFFFCD34D),
-                                            fontSize = 10.sp,
-                                            fontWeight = FontWeight.Bold,
-                                            modifier = Modifier.padding(horizontal = 9.dp, vertical = 5.dp)
-                                        )
+                                    Surface(color = card, shape = RoundedCornerShape(8.dp)) {
+                                        Text("Formato: ${entry.codeLength}", color = accent, fontSize = 10.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(horizontal = 9.dp, vertical = 5.dp))
                                     }
                                     Text(entry.codeNote, color = Color(0xFF94A3B8), fontSize = 10.sp, lineHeight = 15.sp)
-                                    Text(
-                                        "Abrir fonte de consulta ↗",
-                                        color = Color(0xFF93C5FD),
-                                        fontSize = 11.sp,
-                                        fontWeight = FontWeight.Bold,
-                                        modifier = Modifier.clickable { uriHandler.openUri(entry.codeSource) }
-                                    )
+                                    Text("Abrir fonte de consulta ↗", color = link, fontSize = 11.sp, fontWeight = FontWeight.Bold,
+                                        modifier = Modifier.clickable { runCatching { uriHandler.openUri(entry.codeSource) } })
                                 }
                             }
                         }
@@ -559,80 +527,45 @@ private fun GameGuideDialog(
                         contentPadding = PaddingValues(12.dp),
                         verticalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
-                        item(key = "red-brick-intro") {
-                            Surface(
-                                color = Color(0xFF0F172A),
-                                shape = RoundedCornerShape(14.dp),
-                                border = BorderStroke(1.dp, Color(0xFF1E293B))
-                            ) {
-                                Column(
-                                    modifier = Modifier.padding(10.dp),
-                                    verticalArrangement = Arrangement.spacedBy(8.dp)
-                                ) {
+                        item(key = "brick-guide-intro-${isXbox360Ui}") {
+                            Surface(color = panel, shape = RoundedCornerShape(14.dp), border = BorderStroke(1.dp, border)) {
+                                Column(modifier = Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                     SafeGuideImage(
                                         resourceId = R.drawable.red_power_brick,
-                                        contentDescription = "Red Power Brick de quatro pinos usado como coletável nos jogos LEGO",
-                                        modifier = Modifier
-                                            .fillMaxWidth()
-                                            .height(128.dp),
+                                        contentDescription = "Red Power Brick LEGO",
+                                        modifier = Modifier.fillMaxWidth().height(128.dp),
                                         contentScale = ContentScale.Fit
                                     )
                                     Text(
-                                        "O mesmo coletável aparece com nomes diferentes: Parcel em Indiana Jones 1, Red Hat em Pirates of the Caribbean e Deadpool Brick em Marvel Super Heroes. Em Indiana Jones 1 é preciso levar o pacote até a caixa de correio.",
-                                        color = Color(0xFFCBD5E1),
-                                        fontSize = 11.sp,
-                                        lineHeight = 16.sp
+                                        "Os nomes variam entre jogos: Parcel em Indiana Jones 1, Red Hat em Pirates of the Caribbean e Deadpool Brick em Marvel Super Heroes. As localizações são próprias de cada jogo; a plataforma selecionada muda as instruções de códigos, não o mapa básico dos coletáveis.",
+                                        color = Color(0xFFCBD5E1), fontSize = 11.sp, lineHeight = 16.sp
                                     )
-                                    Text(
-                                        "Imagem de referência: LEGO Games Wiki / Fandom. Arte e marcas pertencem aos seus titulares; ver a página original ↗",
-                                        color = Color(0xFF93C5FD),
-                                        fontSize = 10.sp,
-                                        modifier = Modifier.clickable { uriHandler.openUri("https://legogames.fandom.com/wiki/Power_Brick") }
-                                    )
+                                    Text("Referência de Power Bricks / Red Power Bricks ↗", color = link, fontSize = 10.sp,
+                                        modifier = Modifier.clickable { uriHandler.openUri("https://legogames.fandom.com/wiki/Power_Brick") })
                                 }
                             }
                         }
-                        items(GAME_GUIDE_ENTRIES, key = { "brick-${it.id}" }) { entry ->
-                            Surface(
-                                color = Color(0xFF0F172A),
-                                shape = RoundedCornerShape(14.dp),
-                                border = BorderStroke(1.dp, Color(0xFF1E293B)),
-                                modifier = Modifier.fillMaxWidth()
-                            ) {
-                                Column(
-                                    modifier = Modifier.padding(12.dp),
-                                    verticalArrangement = Arrangement.spacedBy(6.dp)
-                                ) {
+                        items(entries, key = { "brick-${it.id}" }) { entry ->
+                            Surface(color = panel, shape = RoundedCornerShape(14.dp), border = BorderStroke(1.dp, border), modifier = Modifier.fillMaxWidth()) {
+                                Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                                     Text(entry.title, color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.ExtraBold)
                                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                        Surface(color = Color(0xFF1E293B), shape = RoundedCornerShape(8.dp)) {
-                                            Text(
-                                                entry.brickType,
-                                                color = Color(0xFFFCD34D),
-                                                fontSize = 9.sp,
-                                                fontWeight = FontWeight.Bold,
-                                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
-                                            )
+                                        Surface(color = card, shape = RoundedCornerShape(8.dp)) {
+                                            Text(entry.brickType, color = accent, fontSize = 9.sp, fontWeight = FontWeight.Bold,
+                                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp))
                                         }
                                         Text(entry.brickName, color = Color(0xFF94A3B8), fontSize = 10.sp)
                                     }
                                     Text(entry.brickLocation, color = Color(0xFFCBD5E1), fontSize = 11.sp, lineHeight = 16.sp)
-                                    Text(
-                                        "Abrir guia de localizações ↗",
-                                        color = Color(0xFF93C5FD),
-                                        fontSize = 11.sp,
-                                        fontWeight = FontWeight.Bold,
-                                        modifier = Modifier.clickable { uriHandler.openUri(entry.brickSource) }
-                                    )
+                                    Text("Abrir guia de localizações ↗", color = link, fontSize = 11.sp, fontWeight = FontWeight.Bold,
+                                        modifier = Modifier.clickable { runCatching { uriHandler.openUri(entry.brickSource) } })
                                 }
                             }
                         }
-                        item(key = "brick-guide-note") {
+                        item(key = "brick-guide-note-${isXbox360Ui}") {
                             Text(
-                                "Nota: quando o guia indica “misto”, há coletáveis em fases e também em áreas exploráveis ou missões secundárias. Os guias externos abrem no navegador e apresentam mapas, imagens e a localização individual de cada coletável.",
-                                color = Color(0xFF94A3B8),
-                                fontSize = 10.sp,
-                                lineHeight = 15.sp,
+                                "O guia externo apresenta mapas, imagens e a localização individual dos coletáveis. Os jogos que não usam o sistema tradicional de Red Power Bricks estão identificados nas suas fichas.",
+                                color = Color(0xFF94A3B8), fontSize = 10.sp, lineHeight = 15.sp,
                                 modifier = Modifier.padding(bottom = 10.dp)
                             )
                         }
