@@ -751,7 +751,7 @@ class MainActivity : ComponentActivity() {
                 )
             }
         }
-        return categories to games.sortedBy { it.releaseDate }
+        return categories to games.sortedWith(compareBy<LegoGame> { it.year }.thenBy { it.releaseDate })
     }
 }
 
