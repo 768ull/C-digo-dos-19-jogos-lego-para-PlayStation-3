@@ -438,7 +438,7 @@ jobs:
         run: |
           set -euo pipefail
           APK="app/build/outputs/apk/debug/app-debug.apk"
-          RELEASE_APK="app/build/outputs/apk/debug/LEGO-Games-Cheat-Codes-v1.5.0.apk"
+          RELEASE_APK="app/build/outputs/apk/debug/LEGO-Games-Cheat-Codes-v1.5.1.apk"
           unzip -l "$APK" | grep -q "classes.dex"
           unzip -l "$APK" | grep -q "assets/games_data.json"
           unzip -l "$APK" | grep -q "assets/games_data_xbox360.json"
@@ -509,26 +509,27 @@ jobs:
       - name: Upload native debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: LEGO-Games-Cheat-Codes-native-debug-apk-v1.5.0
-          path: app/build/outputs/apk/debug/LEGO-Games-Cheat-Codes-v1.5.0.apk
+          name: LEGO-Games-Cheat-Codes-native-debug-apk-v1.5.1
+          path: app/build/outputs/apk/debug/LEGO-Games-Cheat-Codes-v1.5.1.apk
           if-no-files-found: error
           retention-days: 30
 
       - name: Publish native APK in Versions
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.5.0-native
-          name: "LEGO Games: Cheat Codes — Android nativo 1.5.0"
+          tag_name: v1.5.1-native
+          name: "LEGO Games: Cheat Codes — Android nativo 1.5.1"
           body: |
-            LEGO Games: Cheat Codes — Android nativo 1.5.0 — duas bibliotecas de códigos independentes:
+            LEGO Games: Cheat Codes — Android nativo 1.5.1 — duas bibliotecas de códigos independentes:
             - PS3: 20 fichas. Inclui LEGO Star Wars II: The Original Trilogy como PS2 Classic/emulação, claramente identificado como não nativo de PS3.
             - Xbox 360: 21 jogos nativos, incluindo BIONICLE Heroes e LEGO Star Wars II: The Original Trilogy.
             - Banco Xbox independente: 905 senhas alfanuméricas e 8 combinações de botões do BIONICLE. LEGO Indiana Jones 1 (59 códigos) e LEGO The Lord of the Rings (35 códigos) têm listas próprias confirmadas para Xbox 360.
             - O menu Datas de lançamento também está disponível na interface Xbox 360, com uma data documentada para cada um dos 21 jogos e link da fonte.
             - O PS3 continua como interface inicial; Xbox 360 é a segunda opção do seletor.
+            - LEGO Dimensions: os mesmos 33 códigos nas interfaces PS3 e Xbox 360 (4 códigos exclusivos de Peças Vermelhas + 29 códigos comunitários de Studs), com a divergência do POWH42 documentada.
             - O ícone combinado PS3 + Xbox 360 + LEGO e os recursos originais foram preservados.
             Os efeitos em conquistas e salvamento automático podem variar por jogo; consulte o aviso dentro de cada interface.
-          files: app/build/outputs/apk/debug/LEGO-Games-Cheat-Codes-v1.5.0.apk
+          files: app/build/outputs/apk/debug/LEGO-Games-Cheat-Codes-v1.5.1.apk
           draft: false
           overwrite_files: true
           prerelease: false
