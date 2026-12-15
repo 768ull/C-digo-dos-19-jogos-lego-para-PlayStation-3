@@ -2299,14 +2299,14 @@ private fun ReleaseDatesDialog(
     onOpenSource: (String) -> Unit,
     onDismiss: () -> Unit
 ) {
-    val dialogBackground = if (isXbox360Ui) Color(0xFF031009) else dialogBackground
-    val panelBackground = if (isXbox360Ui) Color(0xFF0B1D10) else panelBackground
-    val cardBackground = if (isXbox360Ui) Color(0xFF102719) else cardBackground
-    val deepBackground = if (isXbox360Ui) Color(0xFF06130B) else deepBackground
-    val borderColor = if (isXbox360Ui) Color(0xFF28633A) else borderColor
-    val accentColor = if (isXbox360Ui) Color(0xFF8BF0A5) else accentColor
-    val dateColor = if (isXbox360Ui) Color(0xFF86EFAC) else dateColor
-    val selectedBorder = if (isXbox360Ui) Color(0x808BF0A5) else selectedBorder
+    val dialogBackground = if (isXbox360Ui) Color(0xFF031009) else Color(0xFF0F172A)
+    val panelBackground = if (isXbox360Ui) Color(0xFF0B1D10) else Color(0xFF1E293B)
+    val cardBackground = if (isXbox360Ui) Color(0xFF102719) else Color(0xFF111C30)
+    val deepBackground = if (isXbox360Ui) Color(0xFF06130B) else Color(0xFF020617)
+    val borderColor = if (isXbox360Ui) Color(0xFF28633A) else Color(0xFF334155)
+    val accentColor = if (isXbox360Ui) Color(0xFF8BF0A5) else Color(0xFFFCD34D)
+    val dateColor = if (isXbox360Ui) Color(0xFF86EFAC) else Color(0xFF93C5FD)
+    val selectedBorder = if (isXbox360Ui) Color(0x808BF0A5) else Color(0x80FBBF24)
     val orderedGames = remember(games) { games.sortedBy { it.releaseDate } }
     val expandedGames = remember(initialExpandedGameId) {
         mutableStateMapOf<String, Boolean>().apply {
