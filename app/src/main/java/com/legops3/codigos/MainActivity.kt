@@ -2204,19 +2204,19 @@ fun LegoCodesApp(
                                 .heightIn(max = 520.dp),
                             contentScale = ContentScale.Fit
                         )
-                        Surface(
-                            color = Color.White,
-                            shape = RoundedCornerShape(10.dp),
-                            modifier = Modifier.padding(bottom = 4.dp)
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(bottom = 4.dp),
+                            contentAlignment = Alignment.Center
                         ) {
                             if (isXbox360Ui) {
-                                AsyncImage(
-                                    model = "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Xbox_360_wordmark.svg/960px-Xbox_360_wordmark.svg.png",
+                                Image(
+                                    painter = painterResource(id = R.drawable.xbox_360_wordmark),
                                     contentDescription = "Logotipo oficial Xbox 360 da Microsoft",
                                     modifier = Modifier
-                                        .width(178.dp)
-                                        .height(42.dp)
-                                        .padding(horizontal = 8.dp, vertical = 4.dp),
+                                        .width(204.dp)
+                                        .height(42.dp),
                                     contentScale = ContentScale.Fit
                                 )
                             } else {
@@ -2225,9 +2225,9 @@ fun LegoCodesApp(
                                     contentDescription = "Logotipo oficial PlayStation 3",
                                     modifier = Modifier
                                         .width(178.dp)
-                                        .height(42.dp)
-                                        .padding(horizontal = 8.dp, vertical = 4.dp),
-                                    contentScale = ContentScale.Fit
+                                        .height(42.dp),
+                                    contentScale = ContentScale.Fit,
+                                    colorFilter = ColorFilter.tint(Color(0xFFF1F5F9))
                                 )
                             }
                         }

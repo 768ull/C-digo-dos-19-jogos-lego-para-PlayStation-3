@@ -34,3 +34,9 @@ Todas as 20 capas do catálogo PS3 exibem o wordmark PlayStation 3, e todas as 2
 - Xbox 360 — wordmark oficial de Xbox 360 (2005), de autoria da Microsoft Corporation, disponibilizado pelo [Wikimedia Commons • Xbox 360 wordmark.svg](https://commons.wikimedia.org/wiki/File:Xbox_360_wordmark.svg). A visualização do APK usa a prévia PNG do mesmo arquivo vetorial original.
 
 Os selos improvisados foram removidos das miniaturas e das imagens de capa. Os logotipos oficiais são mostrados separadamente, em uma faixa azul com base clara, somente quando a capa é aberta em tamanho ampliado.
+
+
+## Logotipo Xbox 360 incorporado ao APK
+
+- `xbox_360_wordmark.xml` — vetorial Android local baseado no wordmark oficial Xbox 360 de 2005, atribuído à Microsoft Corporation. Fonte original e metadados: [Wikimedia Commons • Xbox 360 wordmark.svg](https://commons.wikimedia.org/wiki/File:Xbox_360_wordmark.svg). O wordmark usa verde e cinza oficiais do arquivo, fica sobre o fundo azul da tela ampliada e é incorporado ao APK; não depende de baixar uma imagem na hora de abrir a capa.
+- O antigo carregamento remoto do logo foi removido. A faixa branca que aparecia vazia quando a rede não retornava a imagem também foi eliminada. O logotipo PlayStation 3 continua como recurso local e agora fica diretamente sobre o fundo azul, em branco.
