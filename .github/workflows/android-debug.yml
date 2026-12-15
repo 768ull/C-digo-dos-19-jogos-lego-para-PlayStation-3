@@ -24,29 +24,30 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
 
-      - name: Set up JDK 17
-        uses: actions/setup-java@v4
+      - name: Set up JDK 27
+        uses: actions/setup-java@v6.3.0
         with:
           distribution: temurin
-          java-version: "17"
+          java-version: "27"
+          check-latest: true
 
-      - name: Set up Gradle 8.9
-        uses: gradle/actions/setup-gradle@v4
+      - name: Set up Gradle 9.9.4
+        uses: gradle/actions/setup-gradle@v6.5.0
         with:
-          gradle-version: "8.9"
+          gradle-version: "9.9.4"
 
-      - name: Set up Android SDK 35
-        uses: android-actions/setup-android@v4
+      - name: Set up Android SDK 37.2
+        uses: android-actions/setup-android@v4.0.4
         with:
-          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
+          packages: 'platform-tools platforms;android-37.2 build-tools;37.0.0'
           accept-android-sdk-licenses: true
 
-      - name: Verify Android SDK 35
+      - name: Verify Android SDK 37.2
         run: |
-          test -d "$ANDROID_HOME/platforms/android-35"
-          test -d "$ANDROID_HOME/build-tools/35.0.0"
+          test -d "$ANDROID_HOME/platforms/android-37.2"
+          test -d "$ANDROID_HOME/build-tools/37.0.0"
 
       - name: Add and preserve offline LEGO and PS3 artwork
         shell: bash
