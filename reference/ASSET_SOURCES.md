@@ -17,3 +17,7 @@ A interface nativa substitui o fundo branco conectado às bordas da foto do cons
 - `LEGO Star Wars II: The Original Trilogy` — arte frontal da embalagem Xbox 360, apresentada sem a faixa/logotipo de identificação do console. Fonte: [TVGC • LEGO Star Wars II Xbox 360](https://www.thevideogamecompany.com/products/lego-star-wars-ii-original-trilogy-microsoft-xbox-360).
 
 Essas duas capas são carregadas pelos endereços da loja e precisam de conexão à internet para aparecer; cada jogo tem um endereço alternativo de imagem para recuperação.
+
+## Capa da edição PlayStation 2
+
+- `LEGO Star Wars II: The Original Trilogy (PS2 Classic)` — capa frontal da embalagem original PlayStation 2 (edição Black Label norte-americana), com a faixa e a identificação do console PS2 visíveis. Fonte: [PSGames • LEGO Star Wars II PS2](https://psgames.ca/ps2-lego-star-wars-2-the-original-trilogy.html). A capa é carregada pelo endereço direto da imagem e precisa de conexão à internet para aparecer.
