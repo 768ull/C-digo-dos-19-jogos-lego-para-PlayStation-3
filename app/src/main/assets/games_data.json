@@ -55,6 +55,22 @@
       "badgeClass": "bg-purple-500/15 text-purple-300 border-purple-500/30",
       "borderClass": "border-purple-500/30",
       "headerBg": "from-purple-500/15 to-transparent"
+    },
+    {
+      "id": "combinacoes",
+      "label": "Combinações de botões",
+      "emoji": "🎮",
+      "badgeClass": "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
+      "borderClass": "border-emerald-500/30",
+      "headerBg": "from-emerald-500/15 to-transparent"
+    },
+    {
+      "id": "informacoes",
+      "label": "Informações da versão",
+      "emoji": "ℹ️",
+      "badgeClass": "bg-slate-500/15 text-slate-300 border-slate-500/30",
+      "borderClass": "border-slate-500/30",
+      "headerBg": "from-slate-500/15 to-transparent"
     }
   ],
   "games": [
@@ -6248,6 +6264,229 @@
         ],
         "sourceName": "GameFAQs • registro de lançamento PS3",
         "sourceUrl": "https://gamefaqs.gamespot.com/ps3/186212-lego-star-wars-the-force-awakens/data"
+      }
+    },
+    {
+      "id": "lsw-2-ps2-classic",
+      "title": "LEGO Star Wars II: The Original Trilogy (PS2 Classic)",
+      "year": 2006,
+      "cover": "",
+      "coverFallback": "",
+      "howTo": "Esta é a edição original de PlayStation 2. Na Cantina de Mos Eisley, aproxime-se do balcão e escolha Enter Code. Personagens desbloqueados ainda precisam ser comprados para o modo Free Play.",
+      "note": "IMPORTANTE: este jogo NÃO foi lançado nativamente para PlayStation 3. Esta ficha representa a versão original de PlayStation 2 executada no PS3 por emulação oficial PS2 Classics, quando compatível com o modelo/ambiente do console. Não confunda com LEGO Star Wars: The Complete Saga, que é outro jogo nativo de PS3.",
+      "items": [
+        [
+          "personagens",
+          "Beach Trooper",
+          "UCK868",
+          "Código da edição original PS2: Beach Trooper. Esta ficha é a versão PS2 Classic emulada, não um lançamento nativo de PS3."
+        ],
+        [
+          "personagens",
+          "Ben Kenobi (Fantasma)",
+          "BEN917",
+          "Código da edição original PS2: Ben Kenobi (Fantasma). Esta ficha é a versão PS2 Classic emulada, não um lançamento nativo de PS3."
+        ],
+        [
+          "personagens",
+          "Bespin Guard",
+          "VHY832",
+          "Código da edição original PS2: Bespin Guard. Esta ficha é a versão PS2 Classic emulada, não um lançamento nativo de PS3."
+        ],
+        [
+          "personagens",
+          "Bib Fortuna",
+          "WTY721",
+          "Código da edição original PS2: Bib Fortuna. Esta ficha é a versão PS2 Classic emulada, não um lançamento nativo de PS3."
+        ],
+        [
+          "personagens",
+          "Boba Fett",
+          "HLP221",
+          "Código da edição original PS2: Boba Fett. Esta ficha é a versão PS2 Classic emulada, não um lançamento nativo de PS3."
+        ],
+        [
+          "personagens",
+          "Death Star Trooper",
+          "BNC332",
+          "Código da edição original PS2: Death Star Trooper. Esta ficha é a versão PS2 Classic emulada, não um lançamento nativo de PS3."
+        ],
+        [
+          "personagens",
+          "Ewok",
+          "TTT289",
+          "Código da edição original PS2: Ewok. Esta ficha é a versão PS2 Classic emulada, não um lançamento nativo de PS3."
+        ],
+        [
+          "personagens",
+          "Gamorrean Guard",
+          "YZF999",
+          "Código da edição original PS2: Gamorrean Guard. Esta ficha é a versão PS2 Classic emulada, não um lançamento nativo de PS3."
+        ],
+        [
+          "personagens",
+          "Gonk Droid",
+          "NFX582",
+          "Código da edição original PS2: Gonk Droid. Esta ficha é a versão PS2 Classic emulada, não um lançamento nativo de PS3."
+        ],
+        [
+          "personagens",
+          "Grand Moff Tarkin",
+          "SMG219",
+          "Código da edição original PS2: Grand Moff Tarkin. Esta ficha é a versão PS2 Classic emulada, não um lançamento nativo de PS3."
+        ],
+        [
+          "personagens",
+          "Greedo",
+          "NAH118",
+          "Código da edição original PS2: Greedo. Esta ficha é a versão PS2 Classic emulada, não um lançamento nativo de PS3."
+        ],
+        [
+          "personagens",
+          "Han Solo (com capuz)",
+          "YWM840",
+          "Código da edição original PS2: Han Solo (com capuz). Esta ficha é a versão PS2 Classic emulada, não um lançamento nativo de PS3."
+        ],
+        [
+          "personagens",
+          "IG-88",
+          "NXL973",
+          "Código da edição original PS2: IG-88. Esta ficha é a versão PS2 Classic emulada, não um lançamento nativo de PS3."
+        ],
+        [
+          "personagens",
+          "Imperial Guard",
+          "MMM111",
+          "Código da edição original PS2: Imperial Guard. Esta ficha é a versão PS2 Classic emulada, não um lançamento nativo de PS3."
+        ],
+        [
+          "personagens",
+          "Imperial Officer",
+          "BBV889",
+          "Código da edição original PS2: Imperial Officer. Esta ficha é a versão PS2 Classic emulada, não um lançamento nativo de PS3."
+        ],
+        [
+          "personagens",
+          "Imperial Shuttle Pilot",
+          "VAP664",
+          "Código da edição original PS2: Imperial Shuttle Pilot. Esta ficha é a versão PS2 Classic emulada, não um lançamento nativo de PS3."
+        ],
+        [
+          "personagens",
+          "Imperial Spy",
+          "CVT125",
+          "Código da edição original PS2: Imperial Spy. Esta ficha é a versão PS2 Classic emulada, não um lançamento nativo de PS3."
+        ],
+        [
+          "personagens",
+          "Jawa",
+          "JAW499",
+          "Código da edição original PS2: Jawa. Esta ficha é a versão PS2 Classic emulada, não um lançamento nativo de PS3."
+        ],
+        [
+          "personagens",
+          "Lobot",
+          "UUB319",
+          "Código da edição original PS2: Lobot. Esta ficha é a versão PS2 Classic emulada, não um lançamento nativo de PS3."
+        ],
+        [
+          "personagens",
+          "Palace Guard",
+          "SGE549",
+          "Código da edição original PS2: Palace Guard. Esta ficha é a versão PS2 Classic emulada, não um lançamento nativo de PS3."
+        ],
+        [
+          "personagens",
+          "Rebel Pilot",
+          "CYG336",
+          "Código da edição original PS2: Rebel Pilot. Esta ficha é a versão PS2 Classic emulada, não um lançamento nativo de PS3."
+        ],
+        [
+          "personagens",
+          "Rebel Trooper (Hoth)",
+          "EKU849",
+          "Código da edição original PS2: Rebel Trooper (Hoth). Esta ficha é a versão PS2 Classic emulada, não um lançamento nativo de PS3."
+        ],
+        [
+          "personagens",
+          "Skiff Guard",
+          "GBU888",
+          "Código da edição original PS2: Skiff Guard. Esta ficha é a versão PS2 Classic emulada, não um lançamento nativo de PS3."
+        ],
+        [
+          "personagens",
+          "Sandtrooper",
+          "YDV451",
+          "Código da edição original PS2: Sandtrooper. Esta ficha é a versão PS2 Classic emulada, não um lançamento nativo de PS3."
+        ],
+        [
+          "personagens",
+          "Snowtrooper",
+          "NYU989",
+          "Código da edição original PS2: Snowtrooper. Esta ficha é a versão PS2 Classic emulada, não um lançamento nativo de PS3."
+        ],
+        [
+          "personagens",
+          "Stormtrooper",
+          "PTR345",
+          "Código da edição original PS2: Stormtrooper. Esta ficha é a versão PS2 Classic emulada, não um lançamento nativo de PS3."
+        ],
+        [
+          "personagens",
+          "The Emperor",
+          "HHY382",
+          "Código da edição original PS2: The Emperor. Esta ficha é a versão PS2 Classic emulada, não um lançamento nativo de PS3."
+        ],
+        [
+          "personagens",
+          "TIE Fighter",
+          "HDY739",
+          "Código da edição original PS2: TIE Fighter. Esta ficha é a versão PS2 Classic emulada, não um lançamento nativo de PS3."
+        ],
+        [
+          "personagens",
+          "TIE Fighter Pilot",
+          "NNZ316",
+          "Código da edição original PS2: TIE Fighter Pilot. Esta ficha é a versão PS2 Classic emulada, não um lançamento nativo de PS3."
+        ],
+        [
+          "personagens",
+          "TIE Interceptor",
+          "QYA828",
+          "Código da edição original PS2: TIE Interceptor. Esta ficha é a versão PS2 Classic emulada, não um lançamento nativo de PS3."
+        ],
+        [
+          "personagens",
+          "Tusken Raider",
+          "PEJ821",
+          "Código da edição original PS2: Tusken Raider. Esta ficha é a versão PS2 Classic emulada, não um lançamento nativo de PS3."
+        ],
+        [
+          "personagens",
+          "Ugnaught",
+          "UGN694",
+          "Código da edição original PS2: Ugnaught. Esta ficha é a versão PS2 Classic emulada, não um lançamento nativo de PS3."
+        ],
+        [
+          "extras",
+          "Chapéu e roupas de Papai Noel",
+          "CL4U5H",
+          "Extra estético da versão PS2."
+        ],
+        [
+          "extras",
+          "Barba branca",
+          "TYH319",
+          "Extra estético da versão PS2."
+        ]
+      ],
+      "releaseInfo": {
+        "originalDate": "2006-09-12",
+        "originalRegion": "Lançamento original da versão PS2",
+        "regionalDates": [],
+        "sourceName": "Dicas e Detonados • PS2",
+        "sourceUrl": "https://www.dicasedetonados.com/ps2/lego-star-wars-ii-the-original-trilogy/dicas-codigos-manhas/",
+        "note": "Data e senhas correspondem à edição PS2. O PS3 Developer Wiki classifica o jogo como PS2 Classic emulado, não como título nativo PS3."
       }
     }
   ]
