@@ -1143,16 +1143,14 @@ fun LegoCodesApp(
                         games.filter { q.isEmpty() || it.title.lowercase().contains(q) || it.year.toString().contains(q) }
                     }
 
-                    // The three utility shortcuts live inside one expandable Recursos section.
+                    // Recursos segue a identidade visual da plataforma ativa.
                     var resourcesExpanded by remember { mutableStateOf(false) }
                     Surface(
                         onClick = { resourcesExpanded = !resourcesExpanded },
                         color = platformCard,
                         shape = RoundedCornerShape(12.dp),
-                        border = BorderStroke(1.dp, Color(0x6670A5FA)),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 10.dp, vertical = 6.dp)
+                        border = BorderStroke(1.dp, platformBorder),
+                        modifier = Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 6.dp)
                     ) {
                         Row(
                             modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
@@ -1163,9 +1161,9 @@ fun LegoCodesApp(
                             Column(modifier = Modifier.weight(1f)) {
                                 Text("Recursos", color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.ExtraBold)
                                 Text(
-                                    "Save Code • Datas de lançamento • Guia",
-                                    color = Color(0xFF94A3B8),
-                                    fontSize = 10.sp
+                                    if (isXbox360Ui) "Save Code • Guia • Aviso de conquistas"
+                                    else "Save Code • Datas de lançamento • Guia • Aviso de troféus",
+                                    color = Color(0xFF94A3B8), fontSize = 10.sp
                                 )
                             }
                             Text(if (resourcesExpanded) "⌃" else "⌄", color = platformAccentBright, fontSize = 20.sp, fontWeight = FontWeight.Bold)
@@ -1174,9 +1172,7 @@ fun LegoCodesApp(
 
                     if (resourcesExpanded) {
                         Column(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(start = 22.dp, end = 10.dp, bottom = 6.dp),
+                            modifier = Modifier.fillMaxWidth().padding(start = 22.dp, end = 10.dp, bottom = 6.dp),
                             verticalArrangement = Arrangement.spacedBy(5.dp)
                         ) {
                             Surface(
@@ -1186,9 +1182,9 @@ fun LegoCodesApp(
                                         showSavedCodes = true
                                     }
                                 },
-                                color = Color(0xFF111C30),
+                                color = platformSurface,
                                 shape = RoundedCornerShape(9.dp),
-                                border = BorderStroke(1.dp, Color(0x6634D399)),
+                                border = BorderStroke(1.dp, platformAccent),
                                 modifier = Modifier.fillMaxWidth()
                             ) {
                                 Row(
@@ -1198,34 +1194,36 @@ fun LegoCodesApp(
                                 ) {
                                     Text("🔖", fontSize = 16.sp)
                                     Text("Save Code", color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
-                                    Badge(containerColor = Color(0xFF065F46)) {
-                                        Text(savedCodes.size.toString(), color = Color.White, fontWeight = FontWeight.Bold)
+                                    Badge(containerColor = platformAccent) {
+                                        Text(savedCodes.size.toString(), color = platformBackground, fontWeight = FontWeight.Bold)
                                     }
                                 }
                             }
 
-                            Surface(
-                                onClick = {
-                                    scope.launch {
-                                        drawerState.close()
-                                        releaseDialogGameId = null
-                                        showReleaseDates = true
-                                    }
-                                },
-                                color = Color(0xFF111C30),
-                                shape = RoundedCornerShape(9.dp),
-                                border = BorderStroke(1.dp, Color(0x6670A5FA)),
-                                modifier = Modifier.fillMaxWidth()
-                            ) {
-                                Row(
-                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 9.dp),
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.spacedBy(9.dp)
+                            if (!isXbox360Ui) {
+                                Surface(
+                                    onClick = {
+                                        scope.launch {
+                                            drawerState.close()
+                                            releaseDialogGameId = null
+                                            showReleaseDates = true
+                                        }
+                                    },
+                                    color = platformSurface,
+                                    shape = RoundedCornerShape(9.dp),
+                                    border = BorderStroke(1.dp, platformBorder),
+                                    modifier = Modifier.fillMaxWidth()
                                 ) {
-                                    Text("📅", fontSize = 16.sp)
-                                    Text("Datas de lançamento", color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
-                                    Badge(containerColor = Color(0xFF1D4ED8)) {
-                                        Text(totalReleaseEntries.toString(), color = Color.White, fontWeight = FontWeight.Bold)
+                                    Row(
+                                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 9.dp),
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(9.dp)
+                                    ) {
+                                        Text("📅", fontSize = 16.sp)
+                                        Text("Datas de lançamento", color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+                                        Badge(containerColor = platformAccent) {
+                                            Text(totalReleaseEntries.toString(), color = platformBackground, fontWeight = FontWeight.Bold)
+                                        }
                                     }
                                 }
                             }
@@ -1238,9 +1236,9 @@ fun LegoCodesApp(
                                         showGuide = true
                                     }
                                 },
-                                color = Color(0xFF111C30),
+                                color = platformSurface,
                                 shape = RoundedCornerShape(9.dp),
-                                border = BorderStroke(1.dp, Color(0x66FBBF24)),
+                                border = BorderStroke(1.dp, platformAccent),
                                 modifier = Modifier.fillMaxWidth()
                             ) {
                                 Row(
@@ -1260,9 +1258,9 @@ fun LegoCodesApp(
                                         showCodeSafetyWarning = true
                                     }
                                 },
-                                color = Color(0xFF111C30),
+                                color = platformSurface,
                                 shape = RoundedCornerShape(9.dp),
-                                border = BorderStroke(1.dp, Color(0x66F87171)),
+                                border = BorderStroke(1.dp, if (isXbox360Ui) Color(0xFF42D15D) else Color(0xFFF87171)),
                                 modifier = Modifier.fillMaxWidth()
                             ) {
                                 Row(
@@ -1271,7 +1269,10 @@ fun LegoCodesApp(
                                     horizontalArrangement = Arrangement.spacedBy(9.dp)
                                 ) {
                                     Text("⚠️", fontSize = 16.sp)
-                                    Text("Aviso sobre códigos e troféus", color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+                                    Text(
+                                        if (isXbox360Ui) "Aviso sobre códigos e conquistas" else "Aviso sobre códigos e troféus",
+                                        color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f)
+                                    )
                                 }
                             }
                         }
@@ -1435,7 +1436,7 @@ fun LegoCodesApp(
                             border = BorderStroke(1.dp, platformBorder)
                         ) {
                             Text(
-                                text = "$totalCodes códigos",
+                                text = if (isXbox360Ui) "$totalCodes senhas/combinações" else "$totalCodes códigos",
                                 color = Color(0xFFCBD5E1),
                                 fontSize = 11.sp,
                                 fontWeight = FontWeight.Bold,
@@ -1474,7 +1475,7 @@ fun LegoCodesApp(
                     val filtered = if (activeCategory == "all") {
                         matchedItems
                     } else {
-                        matchedItems.filter { it.isDigitavel && it.category == activeCategory }
+                        matchedItems.filter { it.category == activeCategory }
                     }
                     if (filtered.isEmpty() && isAllMode) null else game to filtered
                 }
@@ -1834,7 +1835,7 @@ fun LegoCodesApp(
                                             game.items.count { it.isDigitavel }
                                         }
                                         Text(
-                                            if (gameCodeCount == 0) "Sem códigos" else "${gameCodeCount} códigos",
+                                            if (gameCodeCount == 0) "Sem códigos" else if (isXbox360Ui) "${gameCodeCount} senhas/combinações" else "${gameCodeCount} códigos",
                                             color = platformAccentBright,
                                             fontSize = 10.sp,
                                             fontWeight = FontWeight.Bold,
