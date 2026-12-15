@@ -26,3 +26,11 @@ As capas usam imagens de frente completas, sem o corte central aplicado pela fon
 ## Identificação visual das plataformas nas capas
 
 Todas as 20 capas do catálogo PS3 exibem o wordmark PlayStation 3, e todas as 21 capas do catálogo Xbox exibem o identificador Xbox 360. Os identificadores são selos de interface separados da arte original; o logotipo impresso na embalagem continua preservado. A exibição usa ajuste `Fit` para não cortar as bordas da capa.
+
+
+## Logotipos oficiais apresentados somente na visualização ampliada
+
+- PlayStation 3 — wordmark de PlayStation 3 mantido no recurso local `playstation_3_wordmark.png`, originalmente publicado no Wikimedia Commons.
+- Xbox 360 — wordmark oficial de Xbox 360 (2005), de autoria da Microsoft Corporation, disponibilizado pelo [Wikimedia Commons • Xbox 360 wordmark.svg](https://commons.wikimedia.org/wiki/File:Xbox_360_wordmark.svg). A visualização do APK usa a prévia PNG do mesmo arquivo vetorial original.
+
+Os selos improvisados foram removidos das miniaturas e das imagens de capa. Os logotipos oficiais são mostrados separadamente, em uma faixa azul com base clara, somente quando a capa é aberta em tamanho ampliado.
