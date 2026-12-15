@@ -16,7 +16,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
+import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -1076,9 +1076,6 @@ fun LegoCodesApp(
     }
 
     ModalNavigationDrawer(
-        // O menu abre pelo ícone hambúrguer; gestos laterais ficam desativados
-        // para não competir com o arrastar do seletor PS3 / Xbox 360.
-        gesturesEnabled = false,
         drawerState = drawerState,
         drawerContent = {
             ModalDrawerSheet(
@@ -2297,23 +2294,17 @@ private fun PlatformSwipeSelector(
     modifier: Modifier = Modifier
 ) {
     val density = LocalDensity.current
-    var dragThumbOffsetPx by remember { mutableFloatStateOf(0f) }
-    var isDragging by remember { mutableStateOf(false) }
+    val dragThreshold = with(density) { 38.dp.toPx() }
+    var dragDistance by remember { mutableFloatStateOf(0f) }
 
-    // Ordem fixa: PS3 à esquerda (primeiro), Xbox 360 à direita (segundo).
-    // Toque rápido seleciona diretamente; manter pressionado permite arrastar
-    // o indicador acompanhando o dedo antes de confirmar ao soltar.
+    // Comportamento anterior: toque nos botões ou deslize horizontal para trocar.
+    // O menu hambúrguer mantém seus gestos laterais normais de abrir e fechar.
     val trackWidth = 280.dp
     val thumbWidth = trackWidth / 2
     val thumbOffset by animateDpAsState(
         targetValue = if (isXbox360) thumbWidth else 0.dp,
         label = "platform-selector-thumb"
     )
-    val displayedThumbOffset = if (isDragging) {
-        with(density) { dragThumbOffsetPx.toDp() }
-    } else {
-        thumbOffset
-    }
 
     Column(
         modifier = modifier,
@@ -2331,24 +2322,19 @@ private fun PlatformSwipeSelector(
                     RoundedCornerShape(999.dp)
                 )
                 .pointerInput(isXbox360) {
-                    detectDragGesturesAfterLongPress(
-                        onDragStart = { offset ->
-                            isDragging = true
-                            // Centraliza o indicador sob o dedo no início do gesto.
-                            dragThumbOffsetPx = (offset.x - size.width * 0.25f)
-                                .coerceIn(0f, size.width * 0.5f)
-                        },
+                    detectDragGestures(
+                        onDragStart = { dragDistance = 0f },
                         onDragEnd = {
-                            onPlatformChange(dragThumbOffsetPx >= size.width * 0.25f)
-                            isDragging = false
+                            when {
+                                dragDistance > dragThreshold -> onPlatformChange(true)
+                                dragDistance < -dragThreshold -> onPlatformChange(false)
+                            }
+                            dragDistance = 0f
                         },
-                        onDragCancel = {
-                            isDragging = false
-                        },
+                        onDragCancel = { dragDistance = 0f },
                         onDrag = { change, amount ->
                             change.consume()
-                            dragThumbOffsetPx = (dragThumbOffsetPx + amount.x)
-                                .coerceIn(0f, size.width * 0.5f)
+                            dragDistance += amount.x
                         }
                     )
                 }
@@ -2356,7 +2342,7 @@ private fun PlatformSwipeSelector(
             Box(
                 modifier = Modifier
                     .align(Alignment.CenterStart)
-                    .offset(x = displayedThumbOffset)
+                    .offset(x = thumbOffset)
                     .width(thumbWidth)
                     .fillMaxHeight()
                     .padding(3.dp)
@@ -2402,7 +2388,6 @@ private fun PlatformSwipeSelector(
         }
     }
 }
-
 
 @Composable
 private fun ReleaseDatesDialog(
