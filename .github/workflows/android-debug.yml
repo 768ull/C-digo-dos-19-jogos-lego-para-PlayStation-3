@@ -1,5 +1,4 @@
 name: Native Android APK
-# Rebuild the APK after the navigation-drawer focus/keyboard fix.
 
 on:
   push:
