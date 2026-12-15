@@ -32,6 +32,7 @@ import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.snapshotFlow
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.fadeIn
@@ -39,6 +40,9 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusProperties
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.asImageBitmap
@@ -985,6 +989,9 @@ fun LegoCodesApp(
     var menuFilter by remember {
         mutableStateOf(prefs.getString("menuFilter_${if (isXbox360Ui) "xbox360" else "ps3"}", "") ?: "")
     }
+    // The drawer filter stays non-focusable until the user deliberately taps it.
+    var menuFilterActive by remember { mutableStateOf(false) }
+    val menuFilterFocusRequester = remember { FocusRequester() }
     var selectedCoverGame by remember { mutableStateOf<LegoGame?>(null) }
     var showGuide by remember { mutableStateOf(false) }
     var showSavedCodes by remember { mutableStateOf(false) }
@@ -1064,12 +1071,22 @@ fun LegoCodesApp(
 
     val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
 
-    // Opening the navigation drawer must never transfer focus to a search field or show the IME.
-    // Search fields remain editable only after the user taps them explicitly.
+    // Keep the drawer search disabled while the drawer opens; it becomes editable only after a tap.
     LaunchedEffect(drawerState.targetValue) {
-        if (drawerState.targetValue == DrawerValue.Open) {
-            focusManager.clearFocus(force = true)
-            keyboardController?.hide()
+        menuFilterActive = false
+        focusManager.clearFocus(force = true)
+        keyboardController?.hide()
+    }
+
+    LaunchedEffect(menuFilterActive, drawerState.currentValue, drawerState.targetValue) {
+        if (
+            menuFilterActive &&
+            drawerState.currentValue == DrawerValue.Open &&
+            drawerState.targetValue == DrawerValue.Open
+        ) {
+            withFrameNanos { }
+            menuFilterFocusRequester.requestFocus()
+            keyboardController?.show()
         }
     }
     val listState = rememberLazyListState(
@@ -1147,11 +1164,20 @@ fun LegoCodesApp(
                     OutlinedTextField(
                         value = menuFilter,
                         onValueChange = { menuFilter = it },
+                        readOnly = !menuFilterActive,
                         placeholder = { Text("Filtrar jogo no menu...", fontSize = 13.sp, color = Color(0xFF64748B)) },
                         singleLine = true,
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(10.dp),
+                            .padding(10.dp)
+                            .focusProperties { canFocus = menuFilterActive }
+                            .then(
+                                if (menuFilterActive) {
+                                    Modifier.focusRequester(menuFilterFocusRequester)
+                                } else {
+                                    Modifier.clickable { menuFilterActive = true }
+                                }
+                            ),
                         shape = RoundedCornerShape(10.dp),
                         colors = OutlinedTextFieldDefaults.colors(
                             focusedBorderColor = platformAccent,
