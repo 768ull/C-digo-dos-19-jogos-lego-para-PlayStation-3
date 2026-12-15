@@ -1899,7 +1899,7 @@ fun LegoCodesApp(
                                     }
                                 }
                                 Surface(
-                                    color = Color(0xB3020617),
+                                    color = if (isXbox360Ui) Color(0xFF061A0E) else Color(0xB3020617),
                                     shape = RoundedCornerShape(12.dp),
                                     border = BorderStroke(1.dp, platformCard)
                                 ) {
@@ -1969,7 +1969,7 @@ fun LegoCodesApp(
                                 val isUsed = usedCodes[key] == true
 
                                 Surface(
-                                    color = if (isUsed) Color(0x33022C22) else platformSurface,
+                                    color = if (isUsed) Color(0x33022C22) else if (isXbox360Ui) Color(0xFF0A2415) else platformSurface,
                                     shape = RoundedCornerShape(14.dp),
                                     border = BorderStroke(1.dp, if (isUsed) Color(0x6610B981) else platformCard),
                                     modifier = Modifier.fillMaxWidth()
