@@ -1070,11 +1070,28 @@ fun LegoCodesApp(
 
     val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
 
-    // Keep the drawer search disabled while the drawer opens; it becomes editable only after a tap.
-    LaunchedEffect(drawerState.targetValue) {
+    // Opening the drawer must never count as a tap on its search area.
+    // The search stays locked until the drawer has fully settled open and the opening gesture is over.
+    var menuFilterReady by remember { mutableStateOf(false) }
+    LaunchedEffect(drawerState.currentValue, drawerState.targetValue) {
+        menuFilterReady = false
         menuFilterActive = false
         focusManager.clearFocus(force = true)
         keyboardController?.hide()
+
+        if (
+            drawerState.currentValue == DrawerValue.Open &&
+            drawerState.targetValue == DrawerValue.Open
+        ) {
+            // Ignore the pointer-up from the hamburger tap or edge-swipe that opened the drawer.
+            delay(350)
+            if (
+                drawerState.currentValue == DrawerValue.Open &&
+                drawerState.targetValue == DrawerValue.Open
+            ) {
+                menuFilterReady = true
+            }
+        }
     }
 
     LaunchedEffect(menuFilterActive, drawerState.currentValue, drawerState.targetValue) {
@@ -1182,7 +1199,19 @@ fun LegoCodesApp(
                     } else {
                         // This is a non-editable visual search bar: no TextField exists while the drawer opens.
                         Surface(
-                            onClick = { menuFilterActive = true },
+                            onClick = {
+                                // Accept a search tap only after the drawer is fully open.
+                                if (
+                                    menuFilterReady &&
+                                    drawerState.currentValue == DrawerValue.Open &&
+                                    drawerState.targetValue == DrawerValue.Open
+                                ) {
+                                    menuFilterActive = true
+                                }
+                            },
+                            enabled = menuFilterReady &&
+                                drawerState.currentValue == DrawerValue.Open &&
+                                drawerState.targetValue == DrawerValue.Open,
                             color = platformBackground,
                             shape = RoundedCornerShape(10.dp),
                             border = BorderStroke(1.dp, platformBorder),
