@@ -1543,28 +1543,31 @@ fun LegoCodesApp(
                                     Image(
                                         painter = painterResource(id = R.drawable.lego_logo),
                                         contentDescription = "Logo LEGO",
-                                        modifier = Modifier.size(54.dp),
+                                        modifier = Modifier.size(52.dp),
                                         contentScale = ContentScale.Fit
                                     )
-                                    Spacer(Modifier.width(12.dp))
-                                    Column(verticalArrangement = Arrangement.spacedBy(1.dp)) {
+                                    Spacer(Modifier.width(10.dp))
+                                    Row(
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                                    ) {
                                         Text(
                                             "XBOX",
                                             color = platformAccentBright,
-                                            fontSize = 12.sp,
-                                            fontWeight = FontWeight.Bold,
-                                            letterSpacing = 3.sp
+                                            fontSize = 27.sp,
+                                            fontWeight = FontWeight.Black,
+                                            letterSpacing = 2.sp
                                         )
                                         Text(
                                             "360",
                                             color = Color.White,
-                                            fontSize = 27.sp,
+                                            fontSize = 34.sp,
                                             fontWeight = FontWeight.Black,
-                                            letterSpacing = 1.sp
+                                            letterSpacing = 0.5.sp
                                         )
                                     }
                                 }
-                            } else {
+                            } else {else {
                                 Row(
                                     modifier = Modifier.fillMaxWidth(),
                                     horizontalArrangement = Arrangement.Center,
