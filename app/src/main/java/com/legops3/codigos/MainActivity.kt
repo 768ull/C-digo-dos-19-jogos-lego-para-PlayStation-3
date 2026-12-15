@@ -1396,7 +1396,7 @@ fun LegoCodesApp(
             containerColor = platformBackground,
             topBar = {
                 Surface(
-                    color = Color(0xF20F172A),
+                    color = platformSurface.copy(alpha = 0.95f),
                     border = BorderStroke(1.dp, platformCard)
                 ) {
                     Row(
