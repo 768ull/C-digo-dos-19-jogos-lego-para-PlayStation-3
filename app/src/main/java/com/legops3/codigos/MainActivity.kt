@@ -1314,7 +1314,7 @@ fun LegoCodesApp(
                                         prefs.edit().putString("selectedGameId", "all").putString("searchScope", "all").apply()
                                         scope.launch { drawerState.close() }
                                     },
-                                    color = if (isAll) Color(0x33FBBF24) else Color(0x801E293B),
+                                    color = if (isAll) { if (isXbox360Ui) Color(0x3342D15D) else Color(0x33FBBF24) } else { if (isXbox360Ui) Color(0x80102719) else Color(0x801E293B) },
                                     shape = RoundedCornerShape(12.dp),
                                     border = BorderStroke(1.dp, if (isAll) platformAccent else platformBorder),
                                     modifier = Modifier.fillMaxWidth().padding(bottom = 4.dp)
@@ -1348,9 +1348,9 @@ fun LegoCodesApp(
                                     prefs.edit().putString("selectedGameId", game.id).putString("searchScope", "game").apply()
                                     scope.launch { drawerState.close() }
                                 },
-                                color = if (isSelected) Color(0x26FBBF24) else Color.Transparent,
+                                color = if (isSelected && isXbox360Ui) Color(0x2642D15D) else if (isSelected) Color(0x26FBBF24) else Color.Transparent,
                                 shape = RoundedCornerShape(12.dp),
-                                border = BorderStroke(1.dp, if (isSelected) Color(0x80FBBF24) else Color.Transparent),
+                                border = BorderStroke(1.dp, if (isSelected && isXbox360Ui) platformAccent else if (isSelected) Color(0x80FBBF24) else Color.Transparent),
                                 modifier = Modifier.fillMaxWidth()
                             ) {
                                 Row(
@@ -1367,7 +1367,7 @@ fun LegoCodesApp(
                                         )
                                         Text(
                                             text = game.title,
-                                            color = if (isSelected) Color.White else Color(0xFFCBD5E1),
+                                            color = Color(0xFF42D15D),
                                             fontSize = 14.sp,
                                             fontWeight = FontWeight.SemiBold
                                         )
