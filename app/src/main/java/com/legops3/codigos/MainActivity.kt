@@ -41,7 +41,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
@@ -1161,31 +1160,55 @@ fun LegoCodesApp(
 
                     HorizontalDivider(color = platformCard)
 
-                    OutlinedTextField(
-                        value = menuFilter,
-                        onValueChange = { menuFilter = it },
-                        readOnly = !menuFilterActive,
-                        placeholder = { Text("Filtrar jogo no menu...", fontSize = 13.sp, color = Color(0xFF64748B)) },
-                        singleLine = true,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(10.dp)
-                            .focusProperties { canFocus = menuFilterActive }
-                            .then(
-                                if (menuFilterActive) {
-                                    Modifier.focusRequester(menuFilterFocusRequester)
-                                } else {
-                                    Modifier.clickable { menuFilterActive = true }
-                                }
-                            ),
-                        shape = RoundedCornerShape(10.dp),
-                        colors = OutlinedTextFieldDefaults.colors(
-                            focusedBorderColor = platformAccent,
-                            unfocusedBorderColor = platformBorder,
-                            focusedContainerColor = platformBackground,
-                            unfocusedContainerColor = platformBackground
+                    if (menuFilterActive) {
+                        // Only create a real text field after the user taps the search area.
+                        OutlinedTextField(
+                            value = menuFilter,
+                            onValueChange = { menuFilter = it },
+                            placeholder = { Text("Filtrar jogo no menu...", fontSize = 13.sp, color = Color(0xFF64748B)) },
+                            singleLine = true,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(10.dp)
+                                .focusRequester(menuFilterFocusRequester),
+                            shape = RoundedCornerShape(10.dp),
+                            colors = OutlinedTextFieldDefaults.colors(
+                                focusedBorderColor = platformAccent,
+                                unfocusedBorderColor = platformBorder,
+                                focusedContainerColor = platformBackground,
+                                unfocusedContainerColor = platformBackground
+                            )
                         )
-                    )
+                    } else {
+                        // This is a non-editable visual search bar: no TextField exists while the drawer opens.
+                        Surface(
+                            onClick = { menuFilterActive = true },
+                            color = platformBackground,
+                            shape = RoundedCornerShape(10.dp),
+                            border = BorderStroke(1.dp, platformBorder),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(10.dp)
+                        ) {
+                            Row(
+                                modifier = Modifier.padding(horizontal = 14.dp, vertical = 16.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(10.dp)
+                            ) {
+                                Icon(
+                                    Icons.Default.Search,
+                                    contentDescription = null,
+                                    tint = Color(0xFF64748B)
+                                )
+                                Text(
+                                    text = menuFilter.ifBlank { "Filtrar jogo no menu..." },
+                                    color = if (menuFilter.isBlank()) Color(0xFF64748B) else Color.White,
+                                    fontSize = 13.sp,
+                                    maxLines = 1
+                                )
+                            }
+                        }
+                    }
 
                     HorizontalDivider(color = platformCard)
 
