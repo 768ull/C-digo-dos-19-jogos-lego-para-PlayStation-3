@@ -40,3 +40,8 @@ Os selos improvisados foram removidos das miniaturas e das imagens de capa. Os l
 
 - `xbox_360_wordmark.xml` — vetorial Android local baseado no wordmark oficial Xbox 360 de 2005, atribuído à Microsoft Corporation. Fonte original e metadados: [Wikimedia Commons • Xbox 360 wordmark.svg](https://commons.wikimedia.org/wiki/File:Xbox_360_wordmark.svg). O wordmark usa verde e cinza oficiais do arquivo, fica sobre o fundo azul da tela ampliada e é incorporado ao APK; não depende de baixar uma imagem na hora de abrir a capa.
 - O antigo carregamento remoto do logo foi removido. A faixa branca que aparecia vazia quando a rede não retornava a imagem também foi eliminada. O logotipo PlayStation 3 continua como recurso local e agora fica diretamente sobre o fundo azul, em branco.
+
+
+## Capas dos jogos empacotadas no APK
+
+As 20 capas do catálogo PlayStation e as 21 capas da biblioteca Xbox 360 são baixadas durante a preparação do projeto, convertidas para WebP e incluídas em `app/src/main/assets/covers/`. As duas bibliotecas compartilham os arquivos idênticos, portanto os 41 registros usam 22 imagens locais únicas. O aplicativo lê somente esses recursos locais em tempo de execução; abrir o catálogo, navegar entre jogos e ampliar capas não exige internet, Wi‑Fi nem acesso a um servidor de imagens. Os campos `cover` e `coverFallback` permanecem nos JSONs apenas como referência de origem para reconstruir os arquivos locais.

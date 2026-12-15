@@ -110,6 +110,7 @@ data class LegoGame(
     val year: Int,
     val cover: String,
     val coverFallback: String,
+    val coverAsset: String,
     val howTo: String,
     val note: String,
     val releaseDate: String,
@@ -740,6 +741,7 @@ class MainActivity : ComponentActivity() {
                         year = g.getInt("year"),
                         cover = g.optString("cover", ""),
                         coverFallback = g.optString("coverFallback", ""),
+                        coverAsset = g.optString("coverAsset", ""),
                         howTo = g.getString("howTo"),
                         note = g.optString("note", ""),
                         releaseDate = releaseInfo.optString("originalDate", ""),
@@ -2805,28 +2807,47 @@ private fun LegoCoverImage(
     contentScale: ContentScale = ContentScale.Fit,
     onClick: (() -> Unit)? = null
 ) {
-    var useFallback by remember(game.id) { mutableStateOf(false) }
-    val imageUrl = if (useFallback && game.coverFallback.isNotBlank()) {
-        game.coverFallback
-    } else {
-        game.cover
+    val context = LocalContext.current
+    val coverBitmap by produceState<androidx.compose.ui.graphics.ImageBitmap?>(
+        initialValue = null,
+        key1 = game.coverAsset
+    ) {
+        value = withContext(Dispatchers.IO) {
+            runCatching {
+                context.assets.open(game.coverAsset).use { input ->
+                    BitmapFactory.decodeStream(input)?.asImageBitmap()
+                }
+            }.getOrNull()
+        }
     }
 
-    AsyncImage(
-        model = imageUrl,
-        contentDescription = "Capa completa de ${game.title}",
-        modifier = if (onClick != null) {
-            modifier.clickable { onClick.invoke() }
-        } else {
-            modifier
-        },
-        contentScale = contentScale,
-        onError = {
-            if (!useFallback && game.coverFallback.isNotBlank()) {
-                useFallback = true
-            }
+    val coverModifier = if (onClick != null) {
+        modifier.clickable { onClick.invoke() }
+    } else {
+        modifier
+    }
+
+    if (coverBitmap != null) {
+        Image(
+            bitmap = coverBitmap!!,
+            contentDescription = "Capa completa de ${game.title}",
+            modifier = coverModifier,
+            contentScale = contentScale
+        )
+    } else {
+        Box(
+            modifier = coverModifier
+                .background(Color(0xFF020617))
+                .clip(RoundedCornerShape(8.dp)),
+            contentAlignment = Alignment.Center
+        ) {
+            CircularProgressIndicator(
+                modifier = Modifier.size(22.dp),
+                color = Color(0xFF64748B),
+                strokeWidth = 2.dp
+            )
         }
-    )
+    }
 }
 
 @Composable

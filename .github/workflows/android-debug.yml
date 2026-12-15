@@ -77,6 +77,97 @@ jobs:
 
           python3 -m pip install --quiet Pillow
 
+          # Download every game cover into the APK assets. The app never fetches cover
+          # images at runtime: all 41 catalogue entries point to one of 22 local WebP files.
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import time
+          from io import BytesIO
+          from pathlib import Path
+          from urllib.request import Request, urlopen
+          from PIL import Image, ImageOps
+
+          root = Path("app/src/main/assets")
+          covers_dir = root / "covers"
+          covers_dir.mkdir(parents=True, exist_ok=True)
+          databases = ("games_data.json", "games_data_xbox360.json")
+          downloaded_urls = set()
+          assigned = 0
+
+          for database in databases:
+              path = root / database
+              data = json.loads(path.read_text(encoding="utf-8"))
+              for game in data["games"]:
+                  primary = (game.get("cover") or "").strip()
+                  fallback = (game.get("coverFallback") or "").strip()
+                  if not primary:
+                      raise SystemExit(f'Missing cover source for {game.get("title", game.get("id"))}')
+                  asset_key = hashlib.sha256(primary.encode("utf-8")).hexdigest()[:20]
+                  asset_rel = f"covers/{asset_key}.webp"
+                  asset_path = root / asset_rel
+                  game["coverAsset"] = asset_rel
+
+                  if not asset_path.is_file():
+                      errors = []
+                      candidates = [primary] + ([fallback] if fallback and fallback != primary else [])
+                      for source_url in candidates:
+                          for attempt in range(1, 4):
+                              try:
+                                  request = Request(
+                                      source_url,
+                                      headers={
+                                          "User-Agent": "Mozilla/5.0 (compatible; LEGO-Games-Cover-Packager/1.0)",
+                                          "Accept": "image/avif,image/webp,image/apng,image/*,*/*;q=0.8",
+                                      },
+                                  )
+                                  with urlopen(request, timeout=45) as response:
+                                      raw = response.read()
+                                  if len(raw) < 1024:
+                                      raise ValueError(f"Image response too small: {len(raw)} bytes")
+                                  with Image.open(BytesIO(raw)) as source:
+                                      source.load()
+                                      image = ImageOps.exif_transpose(source).convert("RGB")
+                                  if image.width < 120 or image.height < 160:
+                                      raise ValueError(f"Unexpected cover dimensions: {image.size}")
+                                  image.thumbnail((900, 1350), Image.Resampling.LANCZOS)
+                                  asset_path.parent.mkdir(parents=True, exist_ok=True)
+                                  image.save(asset_path, format="WEBP", quality=91, method=6)
+                                  with Image.open(asset_path) as check:
+                                      check.verify()
+                                  with Image.open(asset_path) as check:
+                                      if check.format != "WEBP" or check.width < 120 or check.height < 160:
+                                          raise ValueError(f"Invalid generated WebP: {check.format} {check.size}")
+                                  downloaded_urls.add(primary)
+                                  print(f'Bundled {game["id"]}: {image.size} -> {asset_rel}')
+                                  break
+                              except Exception as error:
+                                  errors.append(f"{source_url} (try {attempt}): {error}")
+                                  time.sleep(attempt)
+                          else:
+                              continue
+                          break
+                      else:
+                          raise SystemExit("Could not bundle cover for " + game["title"] + ": " + " | ".join(errors))
+                  assigned += 1
+              path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+
+          unique_assets = {
+              game["coverAsset"]
+              for database in databases
+              for game in json.loads((root / database).read_text(encoding="utf-8"))["games"]
+          }
+          if assigned != 41 or len(unique_assets) != 22:
+              raise SystemExit(f"Expected 41 game cover entries and 22 unique images; got {assigned} and {len(unique_assets)}")
+          for relative in unique_assets:
+              image_path = root / relative
+              if not image_path.is_file() or image_path.stat().st_size < 1024:
+                  raise SystemExit(f"Missing or empty bundled cover: {image_path}")
+              with Image.open(image_path) as image:
+                  image.verify()
+          print(f"Verified and bundled {assigned} game entries using {len(unique_assets)} local cover files.")
+          PY
+
           # Prepare PS3 Fat artwork during the APK build. The phone only paints the finished image.
           python3 - <<'PY'
           from collections import deque
@@ -331,7 +422,7 @@ jobs:
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "$DEST/lego_logo.png" "$DEST/playstation_3_logo.png" "$DEST/playstation_3_wordmark.png" "$DEST/ps3_superslim_console.jpg" "$DEST/ps3_fat_prepared.webp" "$DEST/red_power_brick.webp" app/src/main/res/drawable-nodpi/code_input_guide.webp app/src/main/assets/ps3_app_icon_source.webp app/src/main/assets/ps3_xbox_launcher_source.webp app/src/main/res/mipmap-* tools/new_launcher_icon/part-*.b64
+          git add "$DEST/lego_logo.png" "$DEST/playstation_3_logo.png" "$DEST/playstation_3_wordmark.png" "$DEST/ps3_superslim_console.jpg" "$DEST/ps3_fat_prepared.webp" "$DEST/red_power_brick.webp" app/src/main/res/drawable-nodpi/code_input_guide.webp app/src/main/assets/ps3_app_icon_source.webp app/src/main/assets/ps3_xbox_launcher_source.webp app/src/main/assets/covers app/src/main/assets/games_data.json app/src/main/assets/games_data_xbox360.json app/src/main/res/mipmap-* tools/new_launcher_icon/part-*.b64
           if ! git diff --cached --quiet; then
             git commit -m "Add offline LEGO and PlayStation 3 image resources [skip ci]"
             git fetch origin "${GITHUB_REF_NAME}"
@@ -355,6 +446,34 @@ jobs:
           unzip -Z1 "$APK" | grep -q "mipmap-xxxhdpi-v4/ic_launcher_round.png"
           unzip -Z1 "$APK" | grep -q "mipmap-xxxhdpi-v4/ic_launcher_foreground.png"
           unzip -Z1 "$APK" | grep -q "assets/ps3_xbox_launcher_source.webp"
+          python3 - <<'PY'
+          import json
+          import zipfile
+          from io import BytesIO
+          from pathlib import Path
+          from PIL import Image
+
+          apk = Path("app/build/outputs/apk/debug/app-debug.apk")
+          db_paths = ("app/src/main/assets/games_data.json", "app/src/main/assets/games_data_xbox360.json")
+          games = []
+          for path in db_paths:
+              games.extend(json.loads(Path(path).read_text(encoding="utf-8"))["games"])
+          asset_paths = {game.get("coverAsset", "") for game in games}
+          if len(games) != 41 or "" in asset_paths or len(asset_paths) != 22:
+              raise SystemExit(f"Expected 41 game entries and 22 local covers, got {len(games)} and {len(asset_paths)}")
+          with zipfile.ZipFile(apk) as package:
+              names = set(package.namelist())
+              for relative in asset_paths:
+                  member = "assets/" + relative
+                  if member not in names:
+                      raise SystemExit("Cover missing from APK: " + member)
+                  with Image.open(BytesIO(package.read(member))) as image:
+                      image.verify()
+                  with Image.open(BytesIO(package.read(member))) as image:
+                      if image.format != "WEBP" or image.width < 120 or image.height < 160:
+                          raise SystemExit(f"Invalid APK cover {member}: {image.format} {image.size}")
+          print(f"Verified all {len(games)} games use {len(asset_paths)} valid, embedded cover images.")
+          PY
           grep -q '<string name="app_name">LEGO Games: Cheat Codes</string>' app/src/main/res/values/strings.xml
           python3 - <<'PY'
           import json
