@@ -1857,7 +1857,9 @@ fun LegoCodesApp(
                                         ) {
                                             Column(modifier = Modifier.weight(1f)) {
                                                 Text(
-                                                    "📅 Lançamento original no PS3",
+                                                    if (game.id == "lsw-2-ps2-classic") "📅 Lançamento original da versão PS2"
+                                             else if (isXbox360Ui) "📅 Lançamento original no Xbox 360"
+                                             else "📅 Lançamento original no PS3",
                                                     color = platformAccentBright,
                                                     fontSize = 10.sp,
                                                     fontWeight = FontWeight.Bold
@@ -2024,7 +2026,9 @@ fun LegoCodesApp(
                                                 border = BorderStroke(1.dp, platformBorder)
                                             ) {
                                                 Text(
-                                                    text = if (item.isDigitavel) item.code else "Desbloqueio especial • sem código",
+                                                    text = if (item.isInformationOnly) "Informação da plataforma • sem senha"
+                                                 else if (item.isDigitavel) item.code
+                                                 else "Desbloqueio especial • sem código",
                                                     color = if (item.isDigitavel) platformAccentBright else Color(0xFF94A3B8),
                                                     fontFamily = if (item.isDigitavel) FontFamily.Monospace else FontFamily.Default,
                                                     fontWeight = FontWeight.Bold,
@@ -2073,7 +2077,7 @@ fun LegoCodesApp(
                                                     ) {
                                                         Icon(Icons.Default.ContentCopy, contentDescription = null, modifier = Modifier.size(14.dp))
                                                         Spacer(Modifier.width(4.dp))
-                                                        Text("Copiar", fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                                                        Text(if (item.isButtonSequence) "Copiar combinação" else "Copiar", fontSize = 11.sp, fontWeight = FontWeight.Bold)
                                                     }
                                                 }
                                             }
@@ -2089,6 +2093,7 @@ fun LegoCodesApp(
 
     if (showCodeSafetyWarning) {
         CodeSafetyWarningDialog(
+            isXbox360Ui = isXbox360Ui,
             onDismiss = { showCodeSafetyWarning = false }
         )
     }
@@ -2097,6 +2102,7 @@ fun LegoCodesApp(
         GameGuideDialog(
             selectedTab = guideTab,
             onTabChange = { guideTab = it },
+            isXbox360Ui = isXbox360Ui,
             onDismiss = { showGuide = false }
         )
     }
@@ -2106,6 +2112,7 @@ fun LegoCodesApp(
             games = games,
             categories = categories,
             savedCodeKeys = savedCodes.keys.toSet(),
+            isXbox360Ui = isXbox360Ui,
             onCopy = { code ->
                 val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
                 cm.setPrimaryClip(ClipData.newPlainText("LEGO Code", code))
@@ -2335,7 +2342,7 @@ private fun ReleaseDatesDialog(
                 }
 
                 Text(
-                    "Ordem cronológica pela primeira data regional registrada para PS3. Abra cada jogo para ver quando chegou a outros mercados.",
+                    "Ordem cronológica da biblioteca PlayStation 3. A ficha LEGO Star Wars II mostra a data da edição original PS2 Classics, não de um lançamento nativo de PS3.",
                     color = Color(0xFFCBD5E1),
                     fontSize = 10.sp,
                     lineHeight = 14.sp
@@ -2428,7 +2435,8 @@ private fun ReleaseDatesDialog(
                         if (isExpanded) {
                             item(key = "release-original-${game.id}") {
                                 Text(
-                                    "Primeiro lançamento registrado para PS3: ${formatReleaseDate(game.releaseDate)} • ${game.releaseRegion}",
+                                    if (game.id == "lsw-2-ps2-classic") "Lançamento original da versão PS2: ${formatReleaseDate(game.releaseDate)} • ${game.releaseRegion}"
+                                 else "Primeiro lançamento registrado para PS3: ${formatReleaseDate(game.releaseDate)} • ${game.releaseRegion}",
                                     color = Color(0xFFFCD34D),
                                     fontSize = 10.sp,
                                     fontWeight = FontWeight.Bold,
