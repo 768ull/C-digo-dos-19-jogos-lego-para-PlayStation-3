@@ -1567,7 +1567,7 @@ fun LegoCodesApp(
                                         )
                                     }
                                 }
-                            } else {else {
+                            } else {
                                 Row(
                                     modifier = Modifier.fillMaxWidth(),
                                     horizontalArrangement = Arrangement.Center,
