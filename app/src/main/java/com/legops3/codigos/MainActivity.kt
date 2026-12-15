@@ -1,6 +1,6 @@
 package com.legops3.codigos
 
-// Start the dedicated native Android APK 1.5.3 workflow.
+// Hamburger drawer filter activates only after a separate, deliberate tap.
 
 import android.content.ClipData
 import android.content.ClipboardManager
