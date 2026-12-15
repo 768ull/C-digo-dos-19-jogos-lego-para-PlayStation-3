@@ -349,6 +349,7 @@ jobs:
           APK="app/build/outputs/apk/debug/app-debug.apk"
           unzip -l "$APK" | grep -q "classes.dex"
           unzip -l "$APK" | grep -q "assets/games_data.json"
+          unzip -l "$APK" | grep -q "assets/games_data_xbox360.json"
           unzip -Z1 "$APK" | grep -q "mipmap-xxxhdpi-v4/ic_launcher.png"
           unzip -Z1 "$APK" | grep -q "mipmap-xxxhdpi-v4/ic_launcher_round.png"
           unzip -Z1 "$APK" | grep -q "mipmap-xxxhdpi-v4/ic_launcher_foreground.png"
@@ -374,7 +375,7 @@ jobs:
       - name: Upload native debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: LEGO-PS3-native-compose-debug-apk-v1.4.7
+          name: LEGO-PS3-native-compose-debug-apk-v1.4.8
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
@@ -382,17 +383,17 @@ jobs:
       - name: Publish native APK in Versions
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.4.7-native
-          name: "Códigos LEGO PS3 — Android nativo 1.4.7"
+          tag_name: v1.4.8-native
+          name: "Códigos LEGO PS3 — Android nativo 1.4.8"
           body: |
-            Versão Android nativa 1.4.7 — correção do seletor PS3 / Xbox 360:
-            - Ordem fixa dos botões: PS3 primeiro, à esquerda; Xbox 360 segundo, à direita.
-            - Tocar em PS3 abre a interface original azul do PlayStation 3.
-            - Tocar em Xbox 360 abre a interface verde do Xbox 360.
-            - PS3 volta a ser a seleção padrão após esta atualização; as próximas escolhas ficam salvas.
-            - Arrastar para a direita seleciona Xbox 360; arrastar para a esquerda seleciona PS3.
-            O ícone combinado PS3 + Xbox 360 + LEGO, os 19 jogos, códigos PS3, registros offline, pesquisa, Save Code e guias foram preservados.
-            Os dados continuam sendo códigos cadastrados para PS3; não são apresentados como códigos Xbox verificados.
+            Versão Android nativa 1.4.8 — duas bibliotecas de códigos independentes:
+            - PS3: 20 fichas. Inclui LEGO Star Wars II: The Original Trilogy como PS2 Classic/emulação, claramente identificado como não nativo de PS3.
+            - Xbox 360: 21 jogos nativos, incluindo BIONICLE Heroes e LEGO Star Wars II: The Original Trilogy.
+            - Banco Xbox independente: 811 senhas alfanuméricas, 8 combinações de botões do BIONICLE e 2 fichas com códigos não confirmados. Nenhuma lista PS3 foi copiada automaticamente para preencher essas lacunas.
+            - Guia, Save Code, aviso e cores seguem a plataforma selecionada; datas de lançamento Xbox ficam ocultas enquanto não forem pesquisadas.
+            - O PS3 continua como interface inicial; Xbox 360 é a segunda opção do seletor.
+            - O ícone combinado PS3 + Xbox 360 + LEGO e os recursos originais foram preservados.
+            Os efeitos em conquistas e salvamento automático podem variar por jogo; consulte o aviso dentro de cada interface.
           files: app/build/outputs/apk/debug/app-debug.apk
           draft: false
           prerelease: false
