@@ -346,7 +346,7 @@ private val PS3_GUIDE_ENTRIES = GAME_GUIDE_ENTRIES + GameGuideEntry(
 private val XBOX_GUIDE_ENTRIES = GAME_GUIDE_ENTRIES.map { entry ->
     val xbox = when (entry.id) {
         "lsw-tcs" -> Triple("Na Cantina Mos Eisley, vá ao balcão e selecione Enter Code.", "6 caracteres", "A fonte multiplataforma confirma a mesma lista para Xbox 360, PS3, PC e Wii.")
-        "lego-indy-1" -> Triple("A entrada de códigos desta edição Xbox 360 não pôde ser confirmada nas fontes consultadas.", "Não confirmado", "Não foi localizada uma lista Xbox 360 específica. Não reutilize automaticamente os códigos PS3.")
+        "lego-indy-1" -> Triple("Barnett College > sala de Matemática > digite os códigos na lousa (blackboard).", "6 caracteres", "Lista Xbox 360 específica de 59 códigos de personagens; personagens liberados precisam ser comprados com Studs.")
         "lego-batman-1" -> Triple("Heróis: computador da Batcaverna > Enter Code. Vilões: computador hackeado no Arkham Asylum.", "6 caracteres", "A lista de códigos consultada é compartilhada entre PC e Xbox 360. A contagem atual ainda precisa reconciliar duas entradas.")
         "lego-rock-band" -> Triple("Não há campo tradicional de códigos alfanuméricos. Os desbloqueios vêm do World Tour e dos desafios.", "Sem códigos", "Os itens são progressão, não senhas digitáveis.")
         "lego-indy-2" -> Triple("Pause > Extras > Enter Code.", "6 caracteres", "A fonte multiplataforma lista a mesma coleção para PC, PS3 e Xbox 360.")
@@ -355,7 +355,7 @@ private val XBOX_GUIDE_ENTRIES = GAME_GUIDE_ENTRIES.map { entry ->
         "lego-potc" -> Triple("Menu principal > Options > Codes. Algumas versões também apresentam a opção no menu de pausa.", "6 caracteres", "A fonte confirma os mesmos 20 códigos de personagens para Xbox 360, PS3, PC, Wii, PSP e DS/3DS.")
         "lego-hp-5-7" -> Triple("Pause > Extras > Enter Code. A sequência especial Immobulus é inserida na loja Weasleys' Joke Shop conforme o guia Xbox.", "6 caracteres", "Há variantes Xbox diferentes das senhas da lista PS3/PC. Use esta biblioteca.")
         "lego-batman-2" -> Triple("Pause > Extras > Enter Code.", "6 caracteres", "Lista específica da edição Xbox 360.")
-        "lego-lotr" -> Triple("A pesquisa não encontrou uma lista digitável específica de Xbox 360 para este título.", "Não confirmado", "As listas localizadas estavam identificadas como PS3 e 3DS; nenhum código PS3 foi copiado.")
+        "lego-lotr" -> Triple("Pause o jogo, abra o menu Extras e insira o código correspondente.", "6 caracteres", "Lista Xbox 360 específica com 35 códigos de personagens, extras e vantagens.")
         "lego-marvel-sh" -> Triple("Pause > Extras > Enter Code. Alternativamente, use o terminal da sala do Deadpool no Helicarrier.", "6 caracteres", "Lista exclusiva consultada para Xbox 360, com personagens, veículos e extras.")
         "lego-movie" -> Triple("Códigos de 6 caracteres: Pause > Extras > Enter Code. Códigos promocionais de 8 caracteres: caixa grande à esquerda da delegacia em Bricksburg.", "6 ou 8 caracteres", "Os códigos de conjuntos promocionais usam o ponto de entrada do hub, não o campo normal.")
         "lego-hobbit" -> Triple("Pause > Extras > Enter Code.", "6 caracteres", "Lista obtida na página específica de Xbox 360.")
@@ -370,7 +370,12 @@ private val XBOX_GUIDE_ENTRIES = GAME_GUIDE_ENTRIES.map { entry ->
         id = "x360-${entry.id}",
         codeLocation = xbox.first,
         codeLength = xbox.second,
-        codeNote = xbox.third
+        codeNote = xbox.third,
+        codeSource = when (entry.id) {
+            "lego-indy-1" -> "https://www.absolutcheats.com/xbox360/lego-indiana-jones-the-original-adventures-cheats"
+            "lego-lotr" -> "https://www.absolutcheats.com/xbox360/lego-the-lord-of-the-rings-cheats"
+            else -> entry.codeSource
+        }
     )
 } + listOf(
     GameGuideEntry(
@@ -499,7 +504,7 @@ private fun GameGuideDialog(
                                     )
                                     Text(
                                         if (isXbox360Ui)
-                                            "A maioria das senhas Xbox 360 tem 6 caracteres. The LEGO Movie usa também códigos promocionais de 8 caracteres. BIONICLE Heroes usa combinações de botões do controle, não senhas alfanuméricas. LEGO Indiana Jones 1 e LEGO The Lord of the Rings estão marcados como não confirmados porque não localizei listas Xbox específicas."
+                                            "A maioria das senhas Xbox 360 tem 6 caracteres. The LEGO Movie usa também códigos promocionais de 8 caracteres. BIONICLE Heroes usa combinações de botões do controle, não senhas alfanuméricas. LEGO Indiana Jones 1 tem 59 códigos de personagens e LEGO The Lord of the Rings tem 35 códigos Xbox 360 nesta biblioteca."
                                         else
                                             "A maioria dos códigos tem 6 caracteres. The LEGO Movie usa também códigos promocionais de 8 caracteres. LEGO Star Wars II nesta lista é a edição original de PS2 executada por PS2 Classics no PS3; não é um lançamento nativo de PS3.",
                                         color = Color(0xFFCBD5E1), fontSize = 11.sp, lineHeight = 16.sp
@@ -2725,7 +2730,7 @@ private fun CodeSafetyWarningDialog(
     val gameNotes = if (isXbox360Ui) {
         listOf(
             "01 • LEGO Star Wars: The Complete Saga — a lista de senhas é compartilhada entre Xbox 360, PS3, PC e Wii; efeito em conquistas Xbox não verificado individualmente.",
-            "02 • LEGO Indiana Jones: The Original Adventures — não foi encontrada lista Xbox 360 própria confirmada; não use códigos de outras plataformas sem teste.",
+            "02 • LEGO Indiana Jones: The Original Adventures — há 59 códigos Xbox 360 de personagens. Personagens liberados precisam ser comprados com Studs; faça backup do save antes de testar.",
             "03 • LEGO Batman: The Videogame — lista de códigos compartilhada PC/Xbox 360; efeito em conquistas não confirmado.",
             "04 • LEGO Rock Band — não possui sistema convencional de códigos digitáveis; desbloqueios dependem do World Tour.",
             "05 • LEGO Indiana Jones 2 — fonte multiplataforma lista a mesma coleção de códigos para Xbox 360, PS3 e PC.",
@@ -2734,7 +2739,7 @@ private fun CodeSafetyWarningDialog(
             "08 • LEGO Pirates of the Caribbean — a fonte confirma 20 códigos de personagens para Xbox 360; não foi confirmado que o autosave seja desativado.",
             "09 • LEGO Harry Potter: Years 5–7 — algumas senhas Xbox são diferentes das variantes PS3/PC; use a biblioteca Xbox.",
             "10 • LEGO Batman 2: DC Super Heroes — códigos específicos de Xbox 360 estão cadastrados; efeito em conquistas não confirmado individualmente.",
-            "11 • LEGO The Lord of the Rings — não foi localizada lista Xbox 360 própria verificável; os códigos PS3 não foram copiados.",
+            "11 • LEGO The Lord of the Rings — há 35 códigos Xbox 360 de personagens, extras e vantagens. Há relato de glitch com o Red Brick Invincibility na luta Gollum em Mount Doom; evite ativá-lo nesse confronto.",
             "12 • LEGO Marvel Super Heroes — a biblioteca contém a lista Xbox 360 específica; não há verificação individual do efeito em conquistas.",
             "13 • The LEGO Movie Videogame — códigos comuns têm 6 caracteres; os promocionais de conjuntos podem ter 8 e usam a caixa de Bricksburg.",
             "14 • LEGO The Hobbit — códigos cadastrados a partir da página específica de Xbox 360; recomenda-se fazer cópia do save antes de testar.",
