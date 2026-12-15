@@ -1076,6 +1076,9 @@ fun LegoCodesApp(
     }
 
     ModalNavigationDrawer(
+        // O menu abre pelo ícone hambúrguer; gestos laterais ficam desativados
+        // para não competir com o arrastar do seletor PS3 / Xbox 360.
+        gesturesEnabled = false,
         drawerState = drawerState,
         drawerContent = {
             ModalDrawerSheet(
