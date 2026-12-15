@@ -2022,70 +2022,84 @@ fun LegoCodesApp(
                                             lineHeight = 17.sp
                                         )
 
-                                        Row(
-                                            modifier = Modifier.fillMaxWidth(),
-                                            horizontalArrangement = Arrangement.SpaceBetween,
-                                            verticalAlignment = Alignment.CenterVertically
-                                        ) {
-                                            Surface(
-                                                color = platformBackground,
-                                                shape = RoundedCornerShape(8.dp),
-                                                border = BorderStroke(1.dp, platformBorder)
-                                            ) {
-                                                Text(
-                                                    text = if (item.isInformationOnly) "Informação da plataforma • sem senha"
-                                                 else if (item.isDigitavel) item.code
-                                                 else "Desbloqueio especial • sem código",
-                                                    color = if (item.isDigitavel) platformAccentBright else Color(0xFF94A3B8),
-                                                    fontFamily = if (item.isDigitavel) FontFamily.Monospace else FontFamily.Default,
-                                                    fontWeight = FontWeight.Bold,
-                                                    fontSize = if (item.isDigitavel) 15.sp else 10.sp,
-                                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
-                                                )
+                                        val saveCodeAction = {
+                                            val wasSaved = savedCodes[key] == true
+                                            toggleSaved(key)
+                                            val message = if (wasSaved) {
+                                                "Código removido do Save Code."
+                                            } else {
+                                                "Código salvo em ${game.title}."
                                             }
-
-                                            if (item.hasCodeActions) {
-                                                Row(
-                                                    horizontalArrangement = Arrangement.spacedBy(4.dp),
-                                                    verticalAlignment = Alignment.CenterVertically
+                                            Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
+                                        }
+                                        val copyCodeAction = {
+                                            val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+                                            cm.setPrimaryClip(ClipData.newPlainText("LEGO Code", item.code))
+                                            Toast.makeText(context, "Código ${item.code} copiado!", Toast.LENGTH_SHORT).show()
+                                        }
+                                        if (item.isButtonSequence) {
+                                            Column(
+                                                modifier = Modifier.fillMaxWidth(),
+                                                verticalArrangement = Arrangement.spacedBy(8.dp)
+                                            ) {
+                                                Surface(
+                                                    modifier = Modifier.fillMaxWidth(),
+                                                    color = platformBackground,
+                                                    shape = RoundedCornerShape(8.dp),
+                                                    border = BorderStroke(1.dp, platformBorder)
                                                 ) {
-                                                    TextButton(
-                                                        onClick = {
-                                                            val wasSaved = savedCodes[key] == true
-                                                            toggleSaved(key)
-                                                            val message = if (wasSaved) {
-                                                                "Código removido do Save Code."
-                                                            } else {
-                                                                "Código salvo em ${game.title}."
-                                                            }
-                                                            Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
-                                                        },
-                                                        contentPadding = PaddingValues(horizontal = 6.dp, vertical = 4.dp)
-                                                    ) {
-                                                        Text(
-                                                            if (savedCodes[key] == true) "✓ Salvo" else "🔖 Salvar",
-                                                            color = if (savedCodes[key] == true) Color(0xFF6EE7B7) else platformAccentBright,
-                                                            fontSize = 11.sp,
-                                                            fontWeight = FontWeight.Bold
-                                                        )
-                                                    }
-                                                    Button(
-                                                        onClick = {
-                                                            val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                                                            cm.setPrimaryClip(ClipData.newPlainText("LEGO Code", item.code))
-                                                            Toast.makeText(context, "Código ${item.code} copiado!", Toast.LENGTH_SHORT).show()
-                                                        },
-                                                        colors = ButtonDefaults.buttonColors(
-                                                            containerColor = platformCard,
-                                                            contentColor = Color(0xFFE2E8F0)
-                                                        ),
-                                                        shape = RoundedCornerShape(8.dp),
-                                                        contentPadding = PaddingValues(horizontal = 9.dp, vertical = 6.dp)
-                                                    ) {
-                                                        Icon(Icons.Default.ContentCopy, contentDescription = null, modifier = Modifier.size(14.dp))
-                                                        Spacer(Modifier.width(4.dp))
-                                                        Text("Copiar", fontSize = 11.sp, fontWeight = FontWeight.Bold)
-                                                    }
+                                                    Text(
+                                                        text = item.code,
+                                                        color = platformAccentBright,
+                                                        fontFamily = FontFamily.Monospace,
+                                                        fontWeight = FontWeight.Bold,
+                                                        fontSize = 13.sp,
+                                                        lineHeight = 18.sp,
+                                                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp)
+                                                    )
+                                                }
+                                                if (item.hasCodeActions) {
+                                                    CodeItemActions(
+                                                        isSaved = savedCodes[key] == true,
+                                                        accentColor = platformAccentBright,
+                                                        cardColor = platformCard,
+                                                        onSave = saveCodeAction,
+                                                        onCopy = copyCodeAction,
+                                                        modifier = Modifier.fillMaxWidth(),
+                                                        alignEnd = true
+                                                    )
+                                                }
+                                            }
+                                        } else {
+                                            Row(
+                                                modifier = Modifier.fillMaxWidth(),
+                                                horizontalArrangement = Arrangement.SpaceBetween,
+                                                verticalAlignment = Alignment.CenterVertically
+                                            ) {
+                                                Surface(
+                                                    color = platformBackground,
+                                                    shape = RoundedCornerShape(8.dp),
+                                                    border = BorderStroke(1.dp, platformBorder)
+                                                ) {
+                                                    Text(
+                                                        text = if (item.isInformationOnly) "Informação da plataforma • sem senha"
+                                                     else if (item.isDigitavel) item.code
+                                                     else "Desbloqueio especial • sem código",
+                                                        color = if (item.isDigitavel) platformAccentBright else Color(0xFF94A3B8),
+                                                        fontFamily = if (item.isDigitavel) FontFamily.Monospace else FontFamily.Default,
+                                                        fontWeight = FontWeight.Bold,
+                                                        fontSize = if (item.isDigitavel) 15.sp else 10.sp,
+                                                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
+                                                    )
+                                                }
+                                                if (item.hasCodeActions) {
+                                                    CodeItemActions(
+                                                        isSaved = savedCodes[key] == true,
+                                                        accentColor = platformAccentBright,
+                                                        cardColor = platformCard,
+                                                        onSave = saveCodeAction,
+                                                        onCopy = copyCodeAction
+                                                    )
                                                 }
                                             }
                                         }
