@@ -2523,38 +2523,44 @@ private fun SavedCodesDialog(
     games: List<LegoGame>,
     categories: List<CategoryInfo>,
     savedCodeKeys: Set<String>,
+    isXbox360Ui: Boolean,
     onCopy: (String) -> Unit,
     onRemove: (String) -> Unit,
     onDismiss: () -> Unit
 ) {
-    val expandedGames = remember { mutableStateMapOf<String, Boolean>() }
+    val expandedGames = remember(games) { mutableStateMapOf<String, Boolean>() }
     val totalSaved = savedCodeKeys.size
+    val panel = if (isXbox360Ui) Color(0xFF0B1D10) else Color(0xFF0F172A)
+    val card = if (isXbox360Ui) Color(0xFF102719) else Color(0xFF111C30)
+    val background = if (isXbox360Ui) Color(0xFF031009) else Color(0xFF020617)
+    val border = if (isXbox360Ui) Color(0xFF28633A) else Color(0xFF334155)
+    val accent = if (isXbox360Ui) Color(0xFF8BF0A5) else Color(0xFFFCD34D)
 
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(dismissOnBackPress = false, dismissOnClickOutside = false)) {
         Surface(
-            color = Color(0xFF0F172A),
+            color = panel,
             shape = RoundedCornerShape(20.dp),
-            border = BorderStroke(1.dp, Color(0xFF334155)),
+            border = BorderStroke(1.dp, border),
             modifier = Modifier.fillMaxWidth().heightIn(max = 680.dp)
         ) {
             Column(
                 modifier = Modifier.fillMaxWidth().padding(14.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
+                Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Column(modifier = Modifier.weight(1f)) {
-                        Text("🔖 SAVE CODE", color = Color(0xFFFCD34D), fontSize = 18.sp, fontWeight = FontWeight.ExtraBold)
-                        Text("$totalSaved códigos salvos • separados por jogo", color = Color(0xFF94A3B8), fontSize = 11.sp)
+                        Text(
+                            if (isXbox360Ui) "🔖 SAVE CODE • XBOX 360" else "🔖 SAVE CODE • PS3",
+                            color = accent, fontSize = 17.sp, fontWeight = FontWeight.ExtraBold
+                        )
+                        Text("$totalSaved itens salvos • separados por jogo e plataforma", color = Color(0xFF94A3B8), fontSize = 11.sp)
                     }
                     IconButton(onClick = onDismiss) {
                         Icon(Icons.Default.Close, contentDescription = "Fechar Save Code", tint = Color.White)
                     }
                 }
 
-                HorizontalDivider(color = Color(0xFF334155))
+                HorizontalDivider(color = border)
 
                 LazyColumn(
                     modifier = Modifier.fillMaxWidth().weight(1f),
@@ -2569,9 +2575,9 @@ private fun SavedCodesDialog(
                         item(key = "save-game-${game.id}") {
                             Surface(
                                 onClick = { expandedGames[game.id] = !isExpanded },
-                                color = if (isExpanded) Color(0xFF1E293B) else Color(0xFF111C30),
+                                color = if (isExpanded) card else background,
                                 shape = RoundedCornerShape(12.dp),
-                                border = BorderStroke(1.dp, if (isExpanded) Color(0x80FBBF24) else Color(0xFF334155)),
+                                border = BorderStroke(1.dp, if (isExpanded) accent else border),
                                 modifier = Modifier.fillMaxWidth()
                             ) {
                                 Row(
@@ -2583,21 +2589,16 @@ private fun SavedCodesDialog(
                                     Column(modifier = Modifier.weight(1f)) {
                                         Text(game.title, color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.Bold)
                                         Text(
-                                            if (savedItems.isEmpty()) "Nenhum código salvo" else "${savedItems.size} código(s) salvo(s)",
-                                            color = Color(0xFF94A3B8),
-                                            fontSize = 10.sp
+                                            if (savedItems.isEmpty()) "Nenhuma senha/combinação salva"
+                                            else "${savedItems.size} item(ns) salvo(s)",
+                                            color = Color(0xFF94A3B8), fontSize = 10.sp
                                         )
                                     }
-                                    Surface(color = Color(0xFF020617), shape = RoundedCornerShape(999.dp)) {
-                                        Text(
-                                            savedItems.size.toString(),
-                                            color = Color(0xFFFCD34D),
-                                            fontSize = 11.sp,
-                                            fontWeight = FontWeight.Bold,
-                                            modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp)
-                                        )
+                                    Surface(color = background, shape = RoundedCornerShape(999.dp)) {
+                                        Text(savedItems.size.toString(), color = accent, fontSize = 11.sp,
+                                            fontWeight = FontWeight.Bold, modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp))
                                     }
-                                    Text(if (isExpanded) "−" else "+", color = Color(0xFFFCD34D), fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                                    Text(if (isExpanded) "−" else "+", color = accent, fontSize = 20.sp, fontWeight = FontWeight.Bold)
                                 }
                             }
                         }
@@ -2605,50 +2606,38 @@ private fun SavedCodesDialog(
                         if (isExpanded && savedItems.isEmpty()) {
                             item(key = "save-empty-${game.id}") {
                                 Text(
-                                    "Nenhum código deste jogo foi salvo ainda.",
-                                    color = Color(0xFF64748B),
-                                    fontSize = 11.sp,
+                                    "Nenhuma senha ou combinação deste jogo foi salva ainda.",
+                                    color = Color(0xFF64748B), fontSize = 11.sp,
                                     modifier = Modifier.padding(start = 12.dp, top = 2.dp, bottom = 7.dp)
                                 )
                             }
                         } else if (isExpanded) {
-                            items(
-                                savedItems,
-                                key = { item -> "saved-${game.id}::${item.code}::${item.name}" }
-                            ) { item ->
+                            items(savedItems, key = { item -> "saved-${game.id}::${item.code}::${item.name}" }) { item ->
                                 val itemKey = "${game.id}::${item.code}::${item.name}"
                                 val category = categories.firstOrNull { it.id == item.category }
                                 Surface(
-                                    color = Color(0xFF020617),
+                                    color = background,
                                     shape = RoundedCornerShape(12.dp),
-                                    border = BorderStroke(1.dp, Color(0xFF334155)),
+                                    border = BorderStroke(1.dp, border),
                                     modifier = Modifier.fillMaxWidth().padding(start = 8.dp)
                                 ) {
-                                    Column(
-                                        modifier = Modifier.padding(11.dp),
-                                        verticalArrangement = Arrangement.spacedBy(6.dp)
-                                    ) {
+                                    Column(modifier = Modifier.padding(11.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                                         Text(item.name, color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Bold)
-                                        Row(
-                                            horizontalArrangement = Arrangement.spacedBy(7.dp),
-                                            verticalAlignment = Alignment.CenterVertically
-                                        ) {
-                                            Surface(color = Color(0xFF1E293B), shape = RoundedCornerShape(7.dp)) {
+                                        Row(horizontalArrangement = Arrangement.spacedBy(7.dp), verticalAlignment = Alignment.CenterVertically) {
+                                            Surface(color = card, shape = RoundedCornerShape(7.dp)) {
                                                 Text(
                                                     item.code,
-                                                    color = Color(0xFFFCD34D),
+                                                    color = accent,
                                                     fontFamily = FontFamily.Monospace,
-                                                    fontSize = 14.sp,
+                                                    fontSize = 13.sp,
                                                     fontWeight = FontWeight.ExtraBold,
                                                     modifier = Modifier.padding(horizontal = 9.dp, vertical = 5.dp)
                                                 )
                                             }
-                                            Surface(color = Color(0xFF1E293B), shape = RoundedCornerShape(999.dp)) {
+                                            Surface(color = card, shape = RoundedCornerShape(999.dp)) {
                                                 Text(
                                                     if (category == null) item.category else "${category.emoji} ${category.label}",
-                                                    color = Color(0xFFCBD5E1),
-                                                    fontSize = 10.sp,
-                                                    fontWeight = FontWeight.Bold,
+                                                    color = Color(0xFFCBD5E1), fontSize = 10.sp, fontWeight = FontWeight.Bold,
                                                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
                                                 )
                                             }
@@ -2662,7 +2651,7 @@ private fun SavedCodesDialog(
                                             TextButton(onClick = { onCopy(item.code) }) {
                                                 Icon(Icons.Default.ContentCopy, contentDescription = null, modifier = Modifier.size(14.dp))
                                                 Spacer(Modifier.width(4.dp))
-                                                Text("Copiar", fontSize = 11.sp)
+                                                Text(if (item.isButtonSequence) "Copiar combinação" else "Copiar", fontSize = 11.sp)
                                             }
                                             TextButton(onClick = { onRemove(itemKey) }) {
                                                 Text("Remover", color = Color(0xFFFCA5A5), fontSize = 11.sp)
@@ -2676,15 +2665,14 @@ private fun SavedCodesDialog(
                 }
 
                 Text(
-                    "Cada código fica dentro do jogo ao qual pertence. Salvar ou remover aqui não altera a marcação de código usado.",
-                    color = Color(0xFF64748B),
-                    fontSize = 10.sp,
-                    lineHeight = 14.sp
+                    "Os itens ficam organizados dentro do jogo e da plataforma correspondente. Salvar ou remover não altera a marcação de item usado.",
+                    color = Color(0xFF94A3B8), fontSize = 10.sp, lineHeight = 14.sp
                 )
             }
         }
     }
 }
+
 
 @Composable
 private fun LegoCoverImage(
