@@ -87,7 +87,10 @@ data class CodeItem(
     val description: String
 ) {
     // Prepared once when the offline database is parsed.
-    val isDigitavel: Boolean = DIGITABLE_CODE_REGEX.matches(code.trim())
+    val isInformationOnly: Boolean = category == "informacoes"
+    val isButtonSequence: Boolean = category == "combinacoes"
+    val isDigitavel: Boolean = !isInformationOnly &&
+        (DIGITABLE_CODE_REGEX.matches(code.trim()) || isButtonSequence)
     val normalizedSearchText: String = "$name $code $description".lowercase()
 }
 
@@ -760,11 +763,13 @@ private fun Ps3ConsoleArtwork(modifier: Modifier = Modifier) {
 private fun CodesInventorySummary(
     categories: List<CategoryInfo>,
     games: List<LegoGame>,
-    accentColor: Color
+    accentColor: Color,
+    isXbox360Ui: Boolean
 ) {
+    val platformLabel = if (isXbox360Ui) "Xbox 360" else "PlayStation 3"
     val allItems = remember(games) { games.flatMap { it.items } }
     val codeEntries = remember(allItems) { allItems.filter { it.isDigitavel } }
-    val specialEntries = remember(allItems) { allItems.filterNot { it.isDigitavel } }
+    val specialEntries = remember(allItems) { allItems.filter { !it.isDigitavel && !it.isInformationOnly } }
     val uniqueSequencesAcrossGames = remember(games) {
         games.sumOf { game ->
             game.items.asSequence()
@@ -774,7 +779,7 @@ private fun CodesInventorySummary(
                 .count()
         }
     }
-    val categoryTotals = remember(codeEntries) { codeEntries.groupingBy { it.category }.eachCount() }
+    val categoryTotals = remember(allItems) { allItems.groupingBy { it.category }.eachCount() }
     val totalRepeatedUnlockEntries = remember(codeEntries, uniqueSequencesAcrossGames) {
         codeEntries.size - uniqueSequencesAcrossGames
     }
@@ -800,7 +805,7 @@ private fun CodesInventorySummary(
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             Text(
-                "RESUMO DOS 19 JOGOS",
+                "RESUMO DOS ${games.size} JOGOS • ${platformLabel.uppercase()}",
                 color = accentColor,
                 fontSize = 12.sp,
                 fontWeight = FontWeight.ExtraBold
@@ -816,7 +821,7 @@ private fun CodesInventorySummary(
                         fontSize = 25.sp,
                         fontWeight = FontWeight.ExtraBold
                     )
-                    Text("entradas com código", color = Color(0xFF94A3B8), fontSize = 10.sp)
+                    Text(if (isXbox360Ui) "senhas e combinações" else "entradas com código", color = Color(0xFF94A3B8), fontSize = 10.sp)
                 }
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
@@ -919,7 +924,7 @@ private fun CodesInventorySummary(
                 lineHeight = 14.sp
             )
             Text(
-                "$totalRepeatedUnlockEntries entradas compartilham sequência com outro item no mesmo jogo. Os códigos alternativos ainda precisam de teste no console PS3.",
+                "$totalRepeatedUnlockEntries entradas compartilham sequência com outro item no mesmo jogo. Os códigos alternativos ainda precisam de teste no console $platformLabel.",
                 color = Color(0xFF94A3B8),
                 fontSize = 10.sp,
                 lineHeight = 14.sp
@@ -950,19 +955,19 @@ fun LegoCodesApp(
     val platformLink = if (isXbox360Ui) Color(0xFF86EFAC) else Color(0xFF93C5FD)
 
     var selectedGameId by remember {
-        mutableStateOf(prefs.getString("selectedGameId", games.firstOrNull()?.id ?: "all") ?: "all")
+        mutableStateOf(prefs.getString("selectedGameId_${if (isXbox360Ui) "xbox360" else "ps3"}", games.firstOrNull()?.id ?: "all") ?: "all")
     }
     var searchScope by remember {
-        mutableStateOf(prefs.getString("searchScope", "game") ?: "game")
+        mutableStateOf(prefs.getString("searchScope_${if (isXbox360Ui) "xbox360" else "ps3"}", "game") ?: "game")
     }
     var activeCategory by remember {
-        mutableStateOf(prefs.getString("activeCategory", "all") ?: "all")
+        mutableStateOf(prefs.getString("activeCategory_${if (isXbox360Ui) "xbox360" else "ps3"}", "all") ?: "all")
     }
     var searchQuery by remember {
-        mutableStateOf(prefs.getString("searchQuery", "") ?: "")
+        mutableStateOf(prefs.getString("searchQuery_${if (isXbox360Ui) "xbox360" else "ps3"}", "") ?: "")
     }
     var menuFilter by remember {
-        mutableStateOf(prefs.getString("menuFilter", "") ?: "")
+        mutableStateOf(prefs.getString("menuFilter_${if (isXbox360Ui) "xbox360" else "ps3"}", "") ?: "")
     }
     var selectedCoverGame by remember { mutableStateOf<LegoGame?>(null) }
     var showGuide by remember { mutableStateOf(false) }
@@ -972,7 +977,8 @@ fun LegoCodesApp(
     var releaseDialogGameId by remember { mutableStateOf<String?>(null) }
     var guideTab by remember { mutableIntStateOf(0) }
 
-    LaunchedEffect(prefs) {
+    LaunchedEffect(prefs, isXbox360Ui) {
+        val platformStateSuffix = if (isXbox360Ui) "xbox360" else "ps3"
         snapshotFlow {
             listOf(selectedGameId, searchScope, activeCategory, searchQuery, menuFilter)
         }
@@ -980,11 +986,11 @@ fun LegoCodesApp(
             .debounce(350)
             .collect { values ->
                 prefs.edit()
-                    .putString("selectedGameId", values[0])
-                    .putString("searchScope", values[1])
-                    .putString("activeCategory", values[2])
-                    .putString("searchQuery", values[3])
-                    .putString("menuFilter", values[4])
+                    .putString("selectedGameId_$platformStateSuffix", values[0])
+                    .putString("searchScope_$platformStateSuffix", values[1])
+                    .putString("activeCategory_$platformStateSuffix", values[2])
+                    .putString("searchQuery_$platformStateSuffix", values[3])
+                    .putString("menuFilter_$platformStateSuffix", values[4])
                     .apply()
             }
     }
@@ -1084,7 +1090,7 @@ fun LegoCodesApp(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(
-                                text = if (isXbox360Ui) "🎮 LEGO • XBOX 360" else "🎮 19 JOGOS LEGO (PS3)",
+                                text = if (isXbox360Ui) "🎮 LEGO • XBOX 360" else "🎮 20 JOGOS LEGO (PS3)",
                                 color = platformAccent,
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.ExtraBold
@@ -1415,7 +1421,7 @@ fun LegoCodesApp(
                                     overflow = TextOverflow.Ellipsis
                                 )
                                 Text(
-                                    text = "19 jogos • 100% Offline • Nativo",
+                                    text = if (isXbox360Ui) "21 jogos • 100% Offline • Banco Xbox" else "20 jogos • 100% Offline • Banco PS3",
                                     color = Color(0xFF94A3B8),
                                     fontSize = 11.sp,
                                     maxLines = 1,
@@ -1459,7 +1465,6 @@ fun LegoCodesApp(
             // even while one category chip is selected.
             val categoryCounts = remember(queryMatchedGames) {
                 queryMatchedGames.flatMap { it.second }
-                    .filter { it.isDigitavel }
                     .groupingBy { it.category }
                     .eachCount()
             }
@@ -1612,14 +1617,14 @@ fun LegoCodesApp(
                             }
 
                             Text(
-                                text = if (isXbox360Ui) "INTERFACE LEGO • XBOX 360" else "19 JOGOS LEGO PARA PLAYSTATION 3",
+                                text = if (isXbox360Ui) "INTERFACE LEGO • XBOX 360" else if (isXbox360Ui) "21 JOGOS LEGO PARA XBOX 360" else "20 JOGOS LEGO PARA PLAYSTATION 3",
                                 color = platformAccentBright,
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.ExtraBold
                             )
                             if (isXbox360Ui) {
                                 Text(
-                                    "Interface visual Xbox 360 • nesta etapa, os códigos exibidos continuam sendo os dados cadastrados para PS3.",
+                                    "Banco de códigos e combinações exclusivo da plataforma Xbox 360. As entradas não confirmadas ficam identificadas como informação, não como senha.",
                                     color = Color(0xFFB7C9BC),
                                     fontSize = 9.sp,
                                     lineHeight = 13.sp,
@@ -1676,7 +1681,7 @@ fun LegoCodesApp(
                                 FilterChip(
                                     selected = isAllMode,
                                     onClick = { searchScope = "all" },
-                                    label = { Text("Todos os 19 jogos", fontWeight = FontWeight.Bold, fontSize = 12.sp) }
+                                    label = { Text("Todos os ${games.size} jogos", fontWeight = FontWeight.Bold, fontSize = 12.sp) }
                                 )
                             }
 
@@ -1728,7 +1733,7 @@ fun LegoCodesApp(
                                     fontWeight = FontWeight.ExtraBold
                                 )
                                 Text(
-                                    "Todos os 19 Jogos LEGO de PlayStation 3",
+                                    if (isXbox360Ui) "Todos os 21 Jogos LEGO para Xbox 360" else "Todos os 20 Jogos LEGO da biblioteca PS3 (inclui 1 PS2 Classic)",
                                     color = Color.White,
                                     fontSize = 18.sp,
                                     fontWeight = FontWeight.ExtraBold
@@ -1746,7 +1751,7 @@ fun LegoCodesApp(
 
                 if (isAllMode) {
                     item(key = "code-inventory-summary") {
-                        CodesInventorySummary(categories = categories, games = games, accentColor = platformAccent)
+                        CodesInventorySummary(categories = categories, games = games, accentColor = platformAccent, isXbox360Ui = isXbox360Ui)
                     }
                 }
 
@@ -1881,7 +1886,7 @@ fun LegoCodesApp(
                                     border = BorderStroke(1.dp, platformCard)
                                 ) {
                                     Column(modifier = Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                                        Text("🕹️ COMO INSERIR CÓDIGOS NO PS3", color = platformAccentBright, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                                        Text(if (isXbox360Ui) "🎮 COMO INSERIR CÓDIGOS NO XBOX 360" else "🕹️ COMO INSERIR CÓDIGOS NO PS3", color = platformAccentBright, fontSize = 11.sp, fontWeight = FontWeight.Bold)
                                         Text(game.howTo, color = Color(0xFFCBD5E1), fontSize = 12.sp, lineHeight = 18.sp)
                                         if (game.note.isNotEmpty()) {
                                             Text("💡 ${game.note}", color = Color(0xFF94A3B8), fontSize = 11.sp, lineHeight = 16.sp)
