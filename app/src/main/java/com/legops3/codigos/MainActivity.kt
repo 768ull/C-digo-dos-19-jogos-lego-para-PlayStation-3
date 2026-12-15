@@ -2203,6 +2203,48 @@ fun LegoCodesApp(
 
 
 @Composable
+private fun CodeItemActions(
+    isSaved: Boolean,
+    accentColor: Color,
+    cardColor: Color,
+    onSave: () -> Unit,
+    onCopy: () -> Unit,
+    modifier: Modifier = Modifier,
+    alignEnd: Boolean = false
+) {
+    Row(
+        modifier = modifier,
+        horizontalArrangement = if (alignEnd) Arrangement.End else Arrangement.spacedBy(4.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        TextButton(
+            onClick = onSave,
+            contentPadding = PaddingValues(horizontal = 6.dp, vertical = 4.dp)
+        ) {
+            Text(
+                if (isSaved) "✓ Salvo" else "🔖 Salvar",
+                color = if (isSaved) Color(0xFF6EE7B7) else accentColor,
+                fontSize = 11.sp,
+                fontWeight = FontWeight.Bold
+            )
+        }
+        Button(
+            onClick = onCopy,
+            colors = ButtonDefaults.buttonColors(
+                containerColor = cardColor,
+                contentColor = Color(0xFFE2E8F0)
+            ),
+            shape = RoundedCornerShape(8.dp),
+            contentPadding = PaddingValues(horizontal = 9.dp, vertical = 6.dp)
+        ) {
+            Icon(Icons.Default.ContentCopy, contentDescription = null, modifier = Modifier.size(14.dp))
+            Spacer(Modifier.width(4.dp))
+            Text("Copiar", fontSize = 11.sp, fontWeight = FontWeight.Bold)
+        }
+    }
+}
+
+@Composable
 private fun PlatformSwipeSelector(
     isXbox360: Boolean,
     onPlatformChange: (Boolean) -> Unit,
