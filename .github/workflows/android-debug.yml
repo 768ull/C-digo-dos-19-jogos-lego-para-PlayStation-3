@@ -3,6 +3,12 @@ name: Native Android APK
 on:
   push:
     branches: [ "main" ]
+    paths:
+      - "app/**"
+      - "settings.gradle.kts"
+      - "build.gradle.kts"
+      - "gradle.properties"
+      - ".github/workflows/android-debug.yml"
   workflow_dispatch:
 
 permissions:
