@@ -22,13 +22,13 @@ Aplicativo Android nativo feito com Kotlin e Jetpack Compose. Reúne duas biblio
 
 ## LEGO Star Wars II: The Original Trilogy
 
-- **PS2 Classic (interface PS3):** 38 senhas/cheats PS2 confirmadas para a Cantina: 32 personagens, 2 veículos (TIE Fighter e TIE Interceptor), 3 extras/disfarces e o multiplicador de Studs x8 (NKG023). Os 18 efeitos de Power Brick e desbloqueios de campanha continuam separados. Códigos de PSP, Xbox 360 e Nintendo DS não são misturados à ficha PS2.
+- **PS2 Classic (interface PS3):** 64 senhas digitáveis na Cantina: 32 personagens, 2 veículos (TIE Fighter e TIE Interceptor), 9 extras e 21 entradas de vantagens (18 efeitos + NKG023 e senhas alternativas). A ficha também inclui o conjunto de 27 senhas de Extras/Vantagens que o usuário relata ter utilizado na edição PS2. A lista pública localizada para esse conjunto está categorizada como Xbox 360, enquanto guias específicos de PS2 documentam os 18 efeitos como Power Bricks; essa ressalva de origem está registrada na ficha. Nenhum código hexadecimal de GameShark, CodeBreaker ou Action Replay foi inserido. Códigos de veículos atribuídos especificamente a PSP/Xbox continuam separados.
 - **Xbox 360:** 36 personagens, 5 veículos (incluindo TIE Bomber, TIE Fighter de Vader e Imperial Shuttle), 20 entradas de vantagens (incluindo senhas alternativas) e 9 extras visuais/funcionais. Inclui Admiral Ackbar (VFR800) e Princess Leia (Prisoner, BVX872). O conjunto de 27 efeitos de Extras/Vantagens é o publicado em listas Xbox 360.
 - O PS2 Classic continua identificado como edição emulada de PS2, não como jogo nativo de PS3.
 
 ## Identidade e versão atual
 
-**LEGO Games: Cheat Codes — 1.6.0**. O nome aparece no inicializador Android e na interface do aplicativo. A interface PlayStation 3 continua sendo a opção inicial; Xbox 360 é a segunda opção. Cada plataforma mantém sua própria base de códigos e seu próprio menu de datas de lançamento. LEGO Dimensions agora apresenta os mesmos 33 códigos únicos nas duas interfaces, com a divergência de POWH42 documentada.
+**LEGO Games: Cheat Codes — 1.6.1**. O nome aparece no inicializador Android e na interface do aplicativo. A interface PlayStation 3 continua sendo a opção inicial; Xbox 360 é a segunda opção. Cada plataforma mantém sua própria base de códigos e seu próprio menu de datas de lançamento. LEGO Dimensions agora apresenta os mesmos 33 códigos únicos nas duas interfaces, com a divergência de POWH42 documentada.
 
 ## Fontes usadas na revisão de LEGO Star Wars II
 
@@ -44,4 +44,4 @@ Aplicativo Android nativo feito com Kotlin e Jetpack Compose. Reúne duas biblio
 
 ## Compilação
 
-O workflow **Native Android APK** compila o aplicativo com Gradle e publica o APK na seção Releases do GitHub. A versão 1.6.0 unifica o sorteio e a identificação de códigos em um só recurso, com cobertura global das duas bibliotecas e ciclos sem repetição.
+O workflow **Native Android APK** compila o aplicativo com Gradle e publica o APK na seção Releases do GitHub. A versão 1.6.1 unifica o sorteio e a identificação de códigos em um só recurso, com cobertura global das duas bibliotecas e ciclos sem repetição.

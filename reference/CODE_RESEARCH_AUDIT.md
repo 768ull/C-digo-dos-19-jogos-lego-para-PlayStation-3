@@ -154,3 +154,15 @@ Isso corrige a afirmação de que não haveria qualquer lista disponível. Ainda
 3. Uma sequência que desbloqueia dois personagens ou recompensas conta como duas entradas de recompensa, mas uma sequência única dentro daquele jogo.
 4. Variantes de código publicadas por fontes diferentes ficam identificadas como variantes; não são silenciosamente sobrescritas.
 5. “Encontrado em fonte” não significa “testado fisicamente no console”. O teste final de compatibilidade deve ser feito no PS3.
+
+
+## LEGO Star Wars II — revisão de senhas de Extras/Vantagens (19/12/2026)
+
+A ficha PS2 Classic foi ampliada com as 27 senhas alfanuméricas de Extras/Vantagens abaixo, que o usuário relata ter usado na edição PS2. Nenhuma sequência hexadecimal de Action Replay, GameShark ou CodeBreaker foi incluída.
+
+- Vantagens: HHD998 (Super Blasters), BYY421 (Fast Force), GHL592 (Super Lightsabers), 53NKL6 (Tractor Beam), HS9J31 (Invincibility), HBB339 (Score x2), DRX728 (Self Destruct), KJU294 (Fast Build), DQY394 (Score x4), 528HYY (Regenerate Hearts), 1RGRWG/FBM834 (Minikit Detector), NMP422 (Score x6), DFY327 (Super Zapper), BKJ385 (Bounty Hunter Rockets), XXY53U (Score x8), ERF174 (Super Ewok Catapult), NUJ789 (Infinite Torpedoes) e 6Z2VX5/VXZ191 (Score x10).
+- Extras: MZY445 (Extra Toggle), 6HUJ32 (Fertilizer), BRJ923 (Disguise 1), NBP398 (Disguise 2), TYH319 (Disguise 3), KAU532 (Daisy Chains), 5HD89A (Chewbacca carrying C-3PO), JNK32L (Tow Death Star) e CL4U5H (Santa hat/red clothes).
+
+**Ressalva de plataforma:** a lista completa de 27 códigos foi encontrada no SuperCheats sob a categoria Xbox 360. As páginas de PS2 consultadas (SuperCheats PS2 e GameFAQs PS2) confirmam senhas de Cantina para personagens e os três disfarces/roupas, enquanto o FAQ PS2 do GameFAQs descreve as vantagens como Power Bricks a recolher e comprar. A ficha PS2 mantém os 27 códigos devido ao relato de uso no console do usuário, mas registra explicitamente essa diferença de atribuição das fontes; é uma inclusão reportada pelo usuário, não uma validação independente extraída de uma imagem de disco PS2.
+
+Fontes: https://www.supercheats.com/xbox360/lego-star-wars-ii-the-original-trilogy/10117/unlock-extras/ ; https://www.supercheats.com/playstation2/legostarwarsiitheoriginaltrilogy.htm ; https://gamefaqs.gamespot.com/ps2/931976-lego-star-wars-ii-the-original-trilogy/faqs/45626 ; https://www.strategywiki.org/wiki/LEGO_Star_Wars_II:_The_Original_Trilogy/Extras

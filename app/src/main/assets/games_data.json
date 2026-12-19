@@ -6291,8 +6291,8 @@
       "year": 2006,
       "cover": "https://psgames.ca/images/products/ps2-lego-star-wars-2-the-original-trilogy.jpg",
       "coverFallback": "",
-      "howTo": "Esta é a edição original de PlayStation 2. Na Cantina de Mos Eisley, aproxime-se do balcão e escolha Enter Code. Personagens e veículos liberados por senha ainda podem precisar ser comprados. Os itens descritos como desbloqueios sem código não são digitados no balcão: exigem progresso, Minikits, Power Bricks vermelhos ou compra com Studs.",
-      "note": "Esta ficha representa a edição original de PlayStation 2 executada no PS3 por emulação oficial PS2 Classics, não um lançamento nativo de PS3. Inclui apenas códigos de Cantina sustentados por fontes específicas de PS2. Há 2 senhas confirmadas para veículos (TIE Fighter e TIE Interceptor); outros veículos da campanha ou senhas listadas como PSP/Xbox não são atribuídos à edição PS2. Os efeitos obtidos por Power Bricks, progressão, Minikits ou Studs continuam separados e fora do sorteio. Códigos gerais sem plataforma indicada e códigos de Nintendo DS também não são contados como senhas PS2 confirmadas.",
+      "howTo": "Esta ficha representa a edição original de PlayStation 2 executada no PS3 por emulação oficial PS2 Classics. Na Cantina de Mos Eisley, aproxime-se do balcão e escolha Enter Code para inserir as senhas alfanuméricas. Personagens e veículos liberados por senha ainda podem precisar ser comprados. Vantagens e Extras com senha cadastrada também podem ser digitados no balcão. Registros com '—' continuam sendo desbloqueios por progresso, Power Bricks, Minikits ou compra com Studs.",
+      "note": "Esta ficha representa a edição original de PlayStation 2 executada no PS3 por emulação oficial PS2 Classics, não um lançamento nativo de PS3. A base inclui as senhas de personagens e veículos específicas de PS2, as senhas de extras já documentadas em PS2 e o conjunto de 27 senhas de Extras/Vantagens que o usuário relata ter utilizado no PS2: 18 efeitos de vantagens e 9 extras. A lista pública encontrada para esse conjunto de 27 está categorizada como Xbox 360; guias específicos de PS2 também descrevem os 18 efeitos como Power Bricks. Por isso, a ficha preserva a origem e a ressalva de plataforma em vez de apresentar a lista Xbox como comprovação independente do PS2. Nenhum código hexadecimal de Action Replay, GameShark ou CodeBreaker foi incluído. Senhas PSP/Xbox para veículos não são misturadas à ficha PS2. Tusken Raider = PEJ821; Greedo = NAH118.",
       "items": [
         [
           "personagens",
@@ -6490,13 +6490,13 @@
           "extras",
           "Chapéu e roupas de Papai Noel",
           "CL4U5H",
-          "Extra estético da versão PS2."
+          "Senha de Cantina: CL4U5H. Libera o chapéu e as roupas vermelhas de Papai Noel para o Character Customizer."
         ],
         [
           "extras",
           "Barba branca",
           "TYH319",
-          "Extra estético da versão PS2."
+          "Senha de Cantina: TYH319. Libera a barba branca (Disguise 3)."
         ],
         [
           "personagens",
@@ -6512,9 +6512,9 @@
         ],
         [
           "extras",
-          "Nariz vermelho (todos os personagens)",
+          "Disguise 2 (nariz vermelho)",
           "NBP398",
-          "Código PS2 para ativar nariz vermelho em todos os personagens; é um efeito visual, não um personagem."
+          "Senha de Cantina: NBP398. Libera narizes vermelhos para os personagens (Disguise 2)."
         ],
         [
           "voadores",
@@ -6567,110 +6567,110 @@
         [
           "vantagens",
           "Super Blasters",
-          "—",
-          "Power Brick 1 • Encontre o Tijolo de Poder vermelho do capítulo e compre na Cantina por 30.000 Studs. Aumenta o dano das armas blaster. Não é uma senha inserível."
+          "HHD998",
+          "Senha de Cantina: HHD998. Super Blasters aumenta o dano das armas blaster. Compatibilidade PS2 reportada pelo usuário; consulte a nota de plataforma da ficha."
         ],
         [
           "vantagens",
           "Fast Force",
-          "—",
-          "Power Brick 2 • Encontre o Tijolo de Poder vermelho do capítulo e compre na Cantina por 25.000 Studs. Acelera o uso da Força. Não é uma senha inserível."
+          "BYY421",
+          "Senha de Cantina: BYY421. Fast Force acelera a utilização da Força. Compatibilidade PS2 reportada pelo usuário; consulte a nota de plataforma da ficha."
         ],
         [
           "vantagens",
           "Super Lightsabers",
-          "—",
-          "Power Brick 3 • Encontre o Tijolo de Poder vermelho do capítulo e compre na Cantina por 26.000 Studs. Aumenta o dano dos sabres de luz. Não é uma senha inserível."
+          "GHL592",
+          "Senha de Cantina: GHL592. Super Lightsabers aumenta o dano dos sabres de luz. Compatibilidade PS2 reportada pelo usuário; consulte a nota de plataforma da ficha."
         ],
         [
           "vantagens",
           "Tractor Beam",
-          "—",
-          "Power Brick 4 • Encontre o Tijolo de Poder vermelho do capítulo e compre na Cantina por 40.000 Studs. Adiciona um raio trator às fases de veículos para prender inimigos. Não é uma senha inserível."
+          "53NKL6",
+          "Senha de Cantina: 53NKL6. Tractor Beam interfere nos veículos inimigos nas fases de voo. Compatibilidade PS2 reportada pelo usuário; consulte a nota de plataforma da ficha."
         ],
         [
           "vantagens",
           "Invincibility",
-          "—",
-          "Power Brick 5 • Encontre o Tijolo de Poder vermelho do capítulo e compre na Cantina por 900.000 Studs. Deixa o personagem imune à maioria dos danos. Não é uma senha inserível."
+          "HS9J31",
+          "Senha de Cantina: HS9J31. Invincibility protege o personagem contra danos. Compatibilidade PS2 reportada pelo usuário; consulte a nota de plataforma da ficha."
         ],
         [
           "vantagens",
           "Score x2",
-          "—",
-          "Power Brick 6 • Encontre o Tijolo de Poder vermelho do capítulo e compre na Cantina por 2.000.000 Studs. Duplica os Studs coletados. Não é uma senha inserível."
+          "HBB339",
+          "Senha de Cantina: HBB339. Score x2 multiplica por dois os Studs coletados. Compatibilidade PS2 reportada pelo usuário; consulte a nota de plataforma da ficha."
         ],
         [
           "vantagens",
           "Self Destruct",
-          "—",
-          "Power Brick 7 • Encontre o Tijolo de Poder vermelho do capítulo e compre na Cantina por 20.000 Studs. Permite que a maioria dos droides se autodestrua durante a fase. Não é uma senha inserível."
+          "DRX728",
+          "Senha de Cantina: DRX728. Self Destruct permite que droides se autodestruam. Compatibilidade PS2 reportada pelo usuário; consulte a nota de plataforma da ficha."
         ],
         [
           "vantagens",
           "Fast Build",
-          "—",
-          "Power Brick 8 • Encontre o Tijolo de Poder vermelho do capítulo e compre na Cantina por 40.000 Studs. Acelera a montagem de estruturas LEGO. Não é uma senha inserível."
+          "KJU294",
+          "Senha de Cantina: KJU294. Fast Build acelera a montagem de estruturas LEGO. Compatibilidade PS2 reportada pelo usuário; consulte a nota de plataforma da ficha."
         ],
         [
           "vantagens",
           "Score x4",
-          "—",
-          "Power Brick 9 • Encontre o Tijolo de Poder vermelho do capítulo e compre na Cantina por 6.000.000 Studs. Multiplica por quatro os Studs coletados. Não é uma senha inserível."
+          "DQY394",
+          "Senha de Cantina: DQY394. Score x4 multiplica por quatro os Studs coletados. Compatibilidade PS2 reportada pelo usuário; consulte a nota de plataforma da ficha."
         ],
         [
           "vantagens",
           "Regenerate Hearts",
-          "—",
-          "Power Brick 10 • Encontre o Tijolo de Poder vermelho do capítulo e compre na Cantina por 390.000 Studs. Recupera corações de vida automaticamente. Não é uma senha inserível."
+          "528HYY",
+          "Senha de Cantina: 528HYY. Regenerate Hearts recupera corações automaticamente. Compatibilidade PS2 reportada pelo usuário; consulte a nota de plataforma da ficha."
         ],
         [
           "vantagens",
           "Minikit Detector",
-          "—",
-          "Power Brick 11 • Encontre o Tijolo de Poder vermelho do capítulo e compre na Cantina por 500.000 Studs. Exibe indicadores que apontam para os Minikits. Não é uma senha inserível."
+          "1RGRWG",
+          "Senha de Cantina: 1RGRWG. Minikit Detector aponta a localização dos Minikits. Compatibilidade PS2 reportada pelo usuário; consulte a nota de plataforma da ficha."
         ],
         [
           "vantagens",
           "Score x6",
-          "—",
-          "Power Brick 12 • Encontre o Tijolo de Poder vermelho do capítulo e compre na Cantina por 12.000.000 Studs. Multiplica por seis os Studs coletados. Não é uma senha inserível."
+          "NMP422",
+          "Senha de Cantina: NMP422. Score x6 multiplica por seis os Studs coletados. Compatibilidade PS2 reportada pelo usuário; consulte a nota de plataforma da ficha."
         ],
         [
           "vantagens",
           "Super Zapper",
-          "—",
-          "Power Brick 13 • Encontre o Tijolo de Poder vermelho do capítulo e compre na Cantina por 15.000 Studs. Melhora o efeito das armas de choque dos personagens que as utilizam. Não é uma senha inserível."
+          "DFY327",
+          "Senha de Cantina: DFY327. Super Zapper melhora o efeito das armas de choque. Compatibilidade PS2 reportada pelo usuário; consulte a nota de plataforma da ficha."
         ],
         [
           "vantagens",
           "Bounty Hunter Rockets",
-          "—",
-          "Power Brick 14 • Encontre o Tijolo de Poder vermelho do capítulo e compre na Cantina por 75.000 Studs. Adiciona foguetes teleguiados aos caçadores de recompensa compatíveis. Não é uma senha inserível."
+          "BKJ385",
+          "Senha de Cantina: BKJ385. Bounty Hunter Rockets adiciona foguetes aos caçadores de recompensa compatíveis. Compatibilidade PS2 reportada pelo usuário; consulte a nota de plataforma da ficha."
         ],
         [
           "vantagens",
           "Score x8",
-          "—",
-          "Power Brick 15 • Encontre o Tijolo de Poder vermelho do capítulo e compre na Cantina por 20.000.000 Studs. Multiplica por oito os Studs coletados. Não é uma senha inserível."
+          "XXY53U",
+          "Senha de Cantina: XXY53U. Score x8 multiplica por oito os Studs coletados. Compatibilidade PS2 reportada pelo usuário; consulte a nota de plataforma da ficha."
         ],
         [
           "vantagens",
           "Super Ewok Catapult",
-          "—",
-          "Power Brick 16 • Encontre o Tijolo de Poder vermelho do capítulo e compre na Cantina por 50.000 Studs. Modifica os projéteis da catapulta dos Ewoks. Não é uma senha inserível."
+          "ERF174",
+          "Senha de Cantina: ERF174. Super Ewok Catapult altera os projéteis usados pelos Ewoks. Compatibilidade PS2 reportada pelo usuário; consulte a nota de plataforma da ficha."
         ],
         [
           "vantagens",
           "Infinite Torpedoes",
-          "—",
-          "Power Brick 17 • Encontre o Tijolo de Poder vermelho do capítulo e compre na Cantina por 90.000 Studs. Fornece torpedos ilimitados nas fases de veículos compatíveis. Não é uma senha inserível."
+          "NUJ789",
+          "Senha de Cantina: NUJ789. Infinite Torpedoes fornece torpedos ilimitados em veículos compatíveis. Compatibilidade PS2 reportada pelo usuário; consulte a nota de plataforma da ficha."
         ],
         [
           "vantagens",
           "Score x10",
-          "—",
-          "Power Brick 18 • Encontre o Tijolo de Poder vermelho do capítulo e compre na Cantina por 30.000.000 Studs. Multiplica por dez os Studs coletados. Não é uma senha inserível."
+          "6Z2VX5",
+          "Senha de Cantina: 6Z2VX5. Score x10 multiplica por dez os Studs coletados. Compatibilidade PS2 reportada pelo usuário; consulte a nota de plataforma da ficha."
         ],
         [
           "extras",
@@ -6681,53 +6681,65 @@
         [
           "extras",
           "Extra Toggle",
-          "—",
-          "Extra comprado na Cantina por 30.000 Studs. Ativa personagens/objetos extras alternáveis durante a partida. Não é uma senha de Cantina."
+          "MZY445",
+          "Senha de Cantina: MZY445. Ativa personagens/objetos adicionais alternáveis durante as fases. Compatibilidade PS2 reportada pelo usuário; consulte a nota de plataforma da ficha."
         ],
         [
           "extras",
           "Fertilizer",
-          "—",
-          "Extra comprado na Cantina por 10.000 Studs. Adiciona o efeito cômico Fertilizer ao montar criaturas. Não é uma senha de Cantina."
+          "6HUJ32",
+          "Senha de Cantina: 6HUJ32. Adiciona o efeito cômico Fertilizer ao montar criaturas. Compatibilidade PS2 reportada pelo usuário; consulte a nota de plataforma da ficha."
         ],
         [
           "extras",
-          "Disguise",
-          "—",
-          "Extra comprado na Cantina por 10.000 Studs. Aplica disfarce visual aos personagens. Não é uma senha de Cantina."
+          "Disguise 1",
+          "BRJ923",
+          "Senha de Cantina: BRJ923. Disguise 1 aplica o primeiro disfarce visual aos personagens. Compatibilidade PS2 reportada pelo usuário; consulte a nota de plataforma da ficha."
         ],
         [
           "extras",
           "Daisy Chains",
-          "—",
-          "Extra comprado na Cantina por 5.000 Studs. Altera visualmente a corda do gancho para uma corrente de flores. Não é uma senha de Cantina."
+          "KAU532",
+          "Senha de Cantina: KAU532. Altera visualmente a corda do gancho para uma corrente de flores. Compatibilidade PS2 reportada pelo usuário; consulte a nota de plataforma da ficha."
         ],
         [
           "extras",
           "Chewbacca carrying C-3PO",
-          "—",
-          "Extra comprado na Cantina por 10.000 Studs. Mostra C-3PO nas costas de Chewbacca. Não é uma senha de Cantina."
+          "5HD89A",
+          "Senha de Cantina: 5HD89A. Mostra C-3PO nas costas de Chewbacca. Compatibilidade PS2 reportada pelo usuário; consulte a nota de plataforma da ficha."
         ],
         [
           "extras",
           "Tow Death Star",
-          "—",
-          "Extra comprado na Cantina por 5.000 Studs. Substitui o objeto rebocado nas fases de voo por uma pequena Estrela da Morte. Não é uma senha de Cantina."
+          "JNK32L",
+          "Senha de Cantina: JNK32L. Substitui o objeto rebocado nas fases de voo por uma pequena Estrela da Morte. Compatibilidade PS2 reportada pelo usuário; consulte a nota de plataforma da ficha."
         ],
         [
           "vantagens",
           "Pontuação x8 (Stud Multiplier)",
           "NKG023",
           "Código de Cantina para desbloquear o multiplicador de Studs x8 na edição PS2. Confirmado em lista específica de PlayStation 2 (AbsolutCheats)."
+        ],
+        [
+          "vantagens",
+          "Minikit Detector (senha alternativa)",
+          "FBM834",
+          "Senha alternativa de Cantina para Minikit Detector, além de 1RGRWG."
+        ],
+        [
+          "vantagens",
+          "Score x10 (senha alternativa)",
+          "VXZ191",
+          "Senha alternativa de Cantina para Score x10, além de 6Z2VX5."
         ]
       ],
       "releaseInfo": {
         "originalDate": "2006-09-12",
         "originalRegion": "Lançamento original da versão PS2",
         "regionalDates": [],
-        "sourceName": "PSX Data Center (PS2) • SuperCheats (PS2) • Cheat Code Central (PS2) • Cheat Happens (PS2) • Dicas e Detonados (PS2)",
+        "sourceName": "PSX Data Center (PS2) • SuperCheats (PS2) • GameFAQs (PS2) • Cheat Code Central (PS2) • Dicas e Detonados (PS2) • SuperCheats (lista de 27 Extras/Vantagens Xbox 360)",
         "sourceUrl": "https://psxdatacenter.com/psx2/games2/SLES-54221.html",
-        "note": "Cruzamento com listas específicas de PS2. Além das 32 senhas de personagens (incluindo as formas fantasma), constam os códigos dos veículos TIE Fighter (HDY739) e TIE Interceptor (QYA828), extras NBP398/CL4U5H/TYH319 e o multiplicador x8 NKG023. PPL442, BAJ199 e YTD318 aparecem em listas de PSP/Xbox, não nas listas específicas de PS2. Os 27 códigos de extras e vantagens HS9J31, HHD998 etc. foram localizados como conjunto de Xbox 360, não transferidos para esta ficha. 4PR28U é código DS; 6613166/991319 estão em guia genérico sem identificação da plataforma. Tusken Raider = PEJ821; Greedo = NAH118."
+        "note": "A revisão mantém separadas as fontes por plataforma. A ficha PS2 inclui 32 senhas de personagens, 2 de veículos, 9 de Extras e 21 registros de Vantagens (18 efeitos com senha, mais NKG023 e senhas alternativas). O conjunto de 27 senhas HHD998, BYY421, GHL592, 53NKL6, HS9J31, HBB339, DRX728, KJU294, DQY394, 528HYY, 1RGRWG/FBM834, NMP422, DFY327, BKJ385, XXY53U, ERF174, NUJ789, 6Z2VX5/VXZ191, MZY445, 6HUJ32, BRJ923, KAU532, 5HD89A e JNK32L foi publicado por SuperCheats sob Xbox 360; foi incorporado à lista PS2 conforme o relato de uso no PS2. Guias PS2 consultados descrevem as vantagens também como Power Brick unlocks. Códigos de dispositivos externos (Action Replay/GameShark/CodeBreaker) não foram adicionados. 4PR28U continua classificado como DS; PPL442, BAJ199 e YTD318 continuam separados como PSP/Xbox."
       },
       "coverAsset": "covers/bd99b1f73fe08c8b5400.webp"
     }
