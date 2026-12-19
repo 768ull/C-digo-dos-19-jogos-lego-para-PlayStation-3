@@ -2003,6 +2003,54 @@ fun LegoCodesApp(
                     item(key = "code-inventory-summary") {
                         CodesInventorySummary(categories = categories, games = games, accentColor = platformAccent, isXbox360Ui = isXbox360Ui)
                     }
+                    item(key = "random-code-challenge") {
+                        Surface(
+                            onClick = {
+                                focusManager.clearFocus(force = true)
+                                keyboardController?.hide()
+                                if (activeRandomChallenge == null && randomChallengePool.isNotEmpty()) {
+                                    val usedIds = prefs.getStringSet(randomChallengeUsedKey, emptySet()).orEmpty()
+                                    if (randomChallengePool.any { it.id !in usedIds }) {
+                                        drawNextRandomChallenge()
+                                    }
+                                }
+                                showRandomCodeChallenge = true
+                            },
+                            color = platformCard,
+                            shape = RoundedCornerShape(14.dp),
+                            border = BorderStroke(1.dp, platformAccent),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Row(
+                                modifier = Modifier.padding(horizontal = 14.dp, vertical = 13.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(11.dp)
+                            ) {
+                                Text("🎯", fontSize = 23.sp)
+                                Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                                    Text(
+                                        "Desafio de códigos",
+                                        color = Color.White,
+                                        fontSize = 14.sp,
+                                        fontWeight = FontWeight.ExtraBold
+                                    )
+                                    Text(
+                                        "Descubra o nome do personagem ou item a partir da senha sorteada.",
+                                        color = Color(0xFFCBD5E1),
+                                        fontSize = 10.sp,
+                                        lineHeight = 14.sp
+                                    )
+                                }
+                                Badge(containerColor = platformAccent) {
+                                    Text(
+                                        randomChallengePool.size.toString(),
+                                        color = platformBackground,
+                                        fontWeight = FontWeight.Bold
+                                    )
+                                }
+                            }
+                        }
+                    }
                 }
 
                 if (totalVisibleRecords == 0) {
