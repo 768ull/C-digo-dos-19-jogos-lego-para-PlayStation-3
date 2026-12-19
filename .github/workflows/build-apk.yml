@@ -524,10 +524,11 @@ jobs:
               passwords = [item[2].strip().upper() for item in game["items"] if item[2] != "—" and len(item[2]) in range(4, 11) and item[2].isalnum()]
               if len(passwords) != len(set(passwords)):
                   raise SystemExit(f"Duplicate passwords in {game['title']}")
-          required_ps2_codes = {"4PR28U", "DRX728", "6613166", "991319", "PEJ821"}
-if not required_ps2_codes.issubset(set(passwords_for_ps2 := [item[2].strip().upper() for item in p2["items"] if item[2] != "—"])):
-    raise SystemExit("Missing one or more verified LEGO Star Wars II PS2 Cantina codes.")
-print("Verified LEGO Star Wars II: PS2 74 entries (including no-password progression unlocks) and newly checked Cantina passwords; Xbox 360 68 entries; categories and unique codes correct.")
+                    required_ps2_codes = {"4PR28U", "DRX728", "6613166", "991319", "PEJ821"}
+          ps2_passwords = [item[2].strip().upper() for item in p2["items"] if item[2] != "—"]
+          if not required_ps2_codes.issubset(set(ps2_passwords)):
+              raise SystemExit("Missing one or more verified LEGO Star Wars II PS2 Cantina codes.")
+          print("Verified LEGO Star Wars II: PS2 74 entries (including no-password progression unlocks) and newly checked Cantina passwords; Xbox 360 68 entries; categories and unique codes correct.")
           PY
           echo "Verified: native DEX, offline data, single unified Códigos Aleatórios feature, 20 PS3 and 21 Xbox games, vehicle passwords and BIONICLE button sequences, LEGO Star Wars II inventories, 21 Xbox 360 release dates, valid WebP images, and no WebView/PWA bundle."
 
