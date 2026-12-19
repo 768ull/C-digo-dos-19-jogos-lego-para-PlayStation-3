@@ -21,7 +21,7 @@ Aplicativo Android nativo feito com Kotlin e Jetpack Compose. Reúne duas biblio
 
 ## LEGO Star Wars II: The Original Trilogy
 
-- **PS2 Classic (interface PS3):** 41 senhas/cheats inseríveis na Cantina: 32 personagens, 2 veículos, 6 extras/cheats e 1 bônus de Studs. Os 18 efeitos obtidos por Power Bricks e os veículos/extras liberados por progresso continuam identificados à parte, sem serem apresentados como códigos.
+- **PS2 Classic (interface PS3):** 40 senhas/cheats inseríveis na Cantina: 32 personagens, 2 veículos, 5 extras/códigos gerais e 1 bônus de Studs. Os 18 efeitos obtidos por Power Bricks e os veículos/extras liberados por progresso continuam identificados à parte, sem serem apresentados como códigos.
 - **Xbox 360:** 34 personagens, 5 veículos, 20 códigos de vantagens (incluindo alternativas) e 9 extras visuais/funcionais. As senhas de personagens comuns coincidem com a lista PS2; três senhas adicionais de veículos Xbox estão em Veículos Voadores.
 - O PS2 Classic continua identificado como edição emulada de PS2, não como jogo nativo de PS3.
 
@@ -36,9 +36,10 @@ Aplicativo Android nativo feito com Kotlin e Jetpack Compose. Reúne duas biblio
 - GamesRadar — senha de 10 Studs, códigos gerais da Cantina e diferenças de plataforma: https://www.gamesradar.com/lego-star-wars-ii-the-original-trilogy/cheats/
 - Cheatbook — lista de personagens e extras por senha e separação de desbloqueios por progresso/Power Bricks: https://www.cheatbook.de/files/legostars2.htm
 - Critical Hits — referência enviada pelo usuário, com personagens, extras e veículos; a lista mistura códigos sem identificação precisa da plataforma: https://criticalhits.com.br/dicas/lego-star-wars-2-the-original-trilogy-todos-os-codigos-e-cheats/
+- LiveAbout — guia identificado como PS2, inclui Anakin fantasma, Yoda fantasma e Big Red Nose: https://www.liveabout.com/lego-star-wars-ii-trilogy-cheats-3406209
 - LEGO Games Fandom — página de códigos do LSW2 enviada pelo usuário: https://legogames.fandom.com/wiki/Enter_Code/LSW2
 
-**Critério de plataforma:** códigos identificados nas fontes como exclusivos de PSP, Xbox ou Xbox 360 (por exemplo, as senhas adicionais de 4-LOM, Admiral Ackbar e alguns veículos) não são misturados à ficha PS2 Classic. O Tusken Raider usa PEJ821; NAH118 é Greedo.
+**Critério de plataforma:** códigos identificados nas fontes como exclusivos de PSP, Xbox ou Xbox 360 (por exemplo, as senhas adicionais de 4-LOM, Admiral Ackbar e alguns veículos) não são misturados à ficha PS2 Classic. O Tusken Raider usa PEJ821; NAH118 é Greedo. DRX728 foi excluído da ficha PS2 porque aparece na seção marcada GameCube do GameFAQs.
 
 ## Compilação
 
