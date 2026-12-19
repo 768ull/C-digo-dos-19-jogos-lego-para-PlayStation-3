@@ -553,6 +553,7 @@ jobs:
             - LEGO Star Wars II no PS2 Classic: 32 personagens, 2 veículos por senha, 3 senhas de extras, 18 vantagens de Power Brick e demais veículos/extras identificados como desbloqueios sem senha.
             - LEGO Star Wars II no Xbox 360: 34 personagens, 5 veículos, 20 códigos de vantagens (com alternativas) e 9 extras separados por categoria; as senhas comuns de personagens coincidem com a lista PS2.
             - Códigos Aleatórios no menu Recursos: sorteia senhas e combinações reais da plataforma/jogo selecionado e ignora desbloqueios sem senha.
+            - Novo Desafio de Códigos, identificado na análise do APK 1.5.5: dica com nome ocultado, verificação de resposta, cópia da senha e ciclo sem repetição salvo separadamente para PS3 e Xbox 360.
             - O PS3 continua como interface inicial; Xbox 360 é a segunda opção do seletor.
             - LEGO Dimensions: os mesmos 33 códigos nas interfaces PS3 e Xbox 360 (4 códigos exclusivos de Peças Vermelhas + 29 códigos comunitários de Studs), com a divergência do POWH42 documentada.
             - Corrigido o painel Resumo dos jogos: tema verde também no Xbox 360; o painel permanece azul no PS3.
