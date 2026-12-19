@@ -375,12 +375,12 @@ private val GAME_GUIDE_ENTRIES = listOf(
 
 private val PS3_GUIDE_ENTRIES = GAME_GUIDE_ENTRIES + GameGuideEntry(
     "lsw-2-ps2-classic", "LEGO Star Wars II: The Original Trilogy (PS2 Classic)",
-    "Cantina Mos Eisley: aproxime-se do balcão e escolha Enter Code. Esta é a edição original PS2 executada pelo sistema PS2 Classics no PS3; não é um lançamento nativo de PS3.",
-    "6 caracteres",
-    "Personagens desbloqueados precisam ser comprados em Free Play. Não confunda com LEGO Star Wars: The Complete Saga, que é outro jogo e tem edição nativa de PS3.",
+    "Cantina Mos Eisley: aproxime-se do balcão, escolha Enter Code (?) e digite uma das 70 senhas de seis caracteres. A edição PS2 compartilha a mesma lista de Cantina da versão nativa Xbox 360. Esta ficha é a edição original PS2 executada por PS2 Classics no PS3.",
+    "70 senhas de seis caracteres",
+    "A lista inclui 36 personagens, 5 veículos e 27 Extras (19 de gameplay e 8 cosméticos); são 68 itens e 70 senhas por causa das duas alternativas de Minikit Detector e Score x10. Personagens e veículos liberados por senha ainda precisam ser comprados com Studs. Itens marcados com '—' não têm código.",
     "https://www.dicasedetonados.com/ps2/lego-star-wars-ii-the-original-trilogy/dicas-codigos-manhas/",
     "Red Power Bricks", "Fases",
-    "Os Power Bricks ficam escondidos nas fases da campanha e liberam extras. Este registro descreve a edição PS2 original.",
+    "Os Power Bricks também podem ser encontrados nas fases da campanha. Não confunda os coletáveis com as senhas alfanuméricas da Cantina.",
     "https://www.dicasedetonados.com/ps2/lego-star-wars-ii-the-original-trilogy/dicas-codigos-manhas/"
 )
 
@@ -431,12 +431,12 @@ private val XBOX_GUIDE_ENTRIES = GAME_GUIDE_ENTRIES.map { entry ->
     ),
     GameGuideEntry(
         "x360-lsw-2", "LEGO Star Wars II: The Original Trilogy",
-        "Na Cantina Mos Eisley, aproxime-se do balcão e selecione Enter Code. Personagens liberados podem precisar ser comprados em Free Play.",
-        "6 caracteres",
-        "Esta é a edição nativa de Xbox 360, separada da versão PS2 Classic listada na biblioteca PS3.",
+        "Cantina Mos Eisley: aproxime-se do balcão, escolha Enter Code (?) e digite uma das mesmas 70 senhas de seis caracteres da edição PS2. A sequência do Menu Debug é inserida no controle, fora da Cantina.",
+        "70 senhas da Cantina + 1 sequência de botões",
+        "A lista da Cantina é idêntica à PS2: 36 personagens, 5 veículos e 27 Extras (29 senhas para 27 itens). O segredo YBBAAAXXXXYYYYY abre o Menu Debug somente na primeira tiragem física do disco Xbox 360 sem atualização; não funciona por retrocompatibilidade. Personagens e veículos liberados por senha ainda precisam ser comprados com Studs.",
         "https://www.supercheats.com/xbox360/lego-star-wars-ii-the-original-trilogy.htm",
         "Red Power Bricks", "Fases",
-        "Os Power Bricks ficam escondidos nas fases da campanha e liberam extras.",
+        "Os Power Bricks também podem ser encontrados nas fases da campanha. Não confunda os coletáveis com as senhas alfanuméricas da Cantina.",
         "https://www.supercheats.com/xbox360/lego-star-wars-ii-the-original-trilogy.htm"
     )
 )
