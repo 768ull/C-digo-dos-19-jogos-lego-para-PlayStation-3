@@ -8,8 +8,7 @@ Aplicativo Android nativo feito com Kotlin e Jetpack Compose. Reúne duas biblio
 - Pesquisa, filtros por jogo e categoria, contagens e visualização das capas.
 - Categorias de personagens, veículos terrestres, veículos voadores, barcos, Blocos Dourados, vantagens e extras.
 - Marcação de códigos usados, progresso salvo localmente, botão para copiar e Save Code para guardar códigos favoritos separados por jogo, com categoria e descrição.
-- **Códigos Aleatórios** no menu Recursos: sorteia senhas reais do jogo selecionado ou da biblioteca da plataforma; itens desbloqueados por Power Brick, Studs ou progresso não entram no sorteio.
-- **Desafio de códigos** no menu Recursos: sorteia uma senha real ainda não usada no ciclo da plataforma, mostra uma dica que oculta parte do nome, permite copiar a senha e pede que você identifique o personagem/item. A validação ignora diferenças de maiúsculas e pontuação; o progresso é salvo separadamente para PS3 e Xbox 360, sem repetir códigos até concluir o ciclo. É possível reiniciar o ciclo manualmente.
+- **Códigos Aleatórios** é um único recurso, disponível no menu Recursos e em um cartão na tela inicial. O sorteio percorre sempre os 20 jogos da biblioteca PS3 ou os 21 jogos Xbox 360, sem ficar preso ao jogo/filtro selecionado. Inclui senhas reais de personagens, veículos terrestres, veículos voadores, barcos, vantagens, extras e combinações de botões; itens liberados apenas por fases, Power Bricks ou Studs não entram. Cada ciclo evita repetir a mesma entrada, com progresso salvo separadamente por plataforma. A janela mostra o código para copiar, uma dica e a opção de conferir/revelar o nome do item.
 - Guia nativo com instruções para inserir códigos e consultar coletáveis especiais.
 - Menu de datas de lançamento disponível nas duas interfaces: no PS3, datas por países/regiões; no Xbox 360, uma data documentada para cada um dos 21 jogos, com indicação da plataforma e link da fonte.
 - Novo ícone combinado PS3 + Xbox 360 + LEGO fornecido pelo usuário, nos formatos quadrado, redondo e adaptativo para todas as densidades Android. A interface PS3 continua selecionada por padrão.
@@ -28,7 +27,7 @@ Aplicativo Android nativo feito com Kotlin e Jetpack Compose. Reúne duas biblio
 
 ## Identidade e versão atual
 
-**LEGO Games: Cheat Codes — 1.5.4**. O nome aparece no inicializador Android e na interface do aplicativo. A interface PlayStation 3 continua sendo a opção inicial; Xbox 360 é a segunda opção. Cada plataforma mantém sua própria base de códigos e seu próprio menu de datas de lançamento. LEGO Dimensions agora apresenta os mesmos 33 códigos únicos nas duas interfaces, com a divergência de POWH42 documentada.
+**LEGO Games: Cheat Codes — 1.5.7**. O nome aparece no inicializador Android e na interface do aplicativo. A interface PlayStation 3 continua sendo a opção inicial; Xbox 360 é a segunda opção. Cada plataforma mantém sua própria base de códigos e seu próprio menu de datas de lançamento. LEGO Dimensions agora apresenta os mesmos 33 códigos únicos nas duas interfaces, com a divergência de POWH42 documentada.
 
 ## Fontes usadas na revisão de LEGO Star Wars II
 
@@ -37,4 +36,4 @@ Aplicativo Android nativo feito com Kotlin e Jetpack Compose. Reúne duas biblio
 
 ## Compilação
 
-O workflow **Native Android APK** compila o aplicativo com Gradle e publica o APK na seção Releases do GitHub. A versão nativa 1.5.6 incorpora o modo Desafio de Códigos identificado no APK 1.5.5, preservando os bancos de códigos revisados que já estavam no código-fonte.
+O workflow **Native Android APK** compila o aplicativo com Gradle e publica o APK na seção Releases do GitHub. A versão 1.5.7 unifica o sorteio e a identificação de códigos em um só recurso, com cobertura global das duas bibliotecas e ciclos sem repetição.

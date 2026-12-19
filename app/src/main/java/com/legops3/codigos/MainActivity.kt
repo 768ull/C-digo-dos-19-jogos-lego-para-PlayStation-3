@@ -105,6 +105,34 @@ data class CodeItem(
     val normalizedSearchText: String = "$name $code $description".lowercase()
 }
 
+
+private fun normalizeRandomCodeAnswer(value: String): String =
+    value.lowercase().filter(Char::isLetterOrDigit)
+
+private fun makeRandomCodeHint(item: CodeItem): String {
+    var hint = item.description.trim()
+    val candidates = buildList {
+        add(item.name)
+        add(item.name.substringBefore("(").trim())
+        add(item.name.substringAfter("(", "").substringBefore(")").trim())
+        addAll(item.name.split(Regex("[^\\p{L}\\p{N}]+")))
+    }.filter { it.length >= 4 }.distinct().sortedByDescending(String::length)
+
+    candidates.forEach { token ->
+        hint = Regex(Regex.escape(token), RegexOption.IGNORE_CASE).replace(hint, "____")
+    }
+
+    hint = hint.replace(Regex("\\s+"), " ").trim()
+    val sentenceEnd = listOf(hint.indexOf('.'), hint.indexOf('\n'))
+        .filter { it >= 0 }
+        .minOrNull()
+    if (sentenceEnd != null) hint = hint.substring(0, sentenceEnd).trim()
+
+    return hint.take(118).trim().ifBlank {
+        "Este código libera algo especial neste jogo."
+    }
+}
+
 data class RegionalRelease(
     val region: String,
     val date: String,
@@ -1002,20 +1030,8 @@ fun LegoCodesApp(
     var showCodeSafetyWarning by remember { mutableStateOf(false) }
     var showRandomCodes by remember { mutableStateOf(false) }
     var randomCodePick by remember { mutableStateOf<Pair<LegoGame, CodeItem>?>(null) }
-    var showRandomCodeChallenge by remember { mutableStateOf(false) }
-    val challengePlatformSuffix = if (isXbox360Ui) "xbox360" else "ps3"
-    val randomChallengeUsedKey = "randomChallengeUsedCodes_$challengePlatformSuffix"
-    val randomChallengeCurrentKey = "randomChallengeCurrentCode_$challengePlatformSuffix"
-    val randomChallengePool = remember(games) { buildRandomCodeChallengePool(games) }
-    var activeRandomChallengeId by remember(prefs, challengePlatformSuffix) {
-        mutableStateOf(
-            prefs.getString(randomChallengeCurrentKey, null)
-                ?.takeIf { savedId -> randomChallengePool.any { it.id == savedId } }
-        )
-    }
-    val activeRandomChallenge = remember(activeRandomChallengeId, randomChallengePool) {
-        randomChallengePool.firstOrNull { it.id == activeRandomChallengeId }
-    }
+    val randomCodePlatformSuffix = if (isXbox360Ui) "xbox360" else "ps3"
+    val randomCodeUsedKey = "randomCodesUsed_" + randomCodePlatformSuffix
     var releaseDialogGameId by remember { mutableStateOf<String?>(null) }
     var guideTab by remember { mutableIntStateOf(0) }
 
@@ -1077,42 +1093,33 @@ fun LegoCodesApp(
     val totalCodes = remember(games) {
         games.sumOf { game -> game.items.count { it.isDigitavel } }
     }
-    // Random draws use real passwords/button sequences from the active platform database.
-    // Selecting one game limits the pool; "Todos os Jogos" uses the full platform library.
-    val randomCodePoolGames = remember(selectedGameId, searchScope, games) {
-        if (selectedGameId != "all" && searchScope != "all") games.filter { it.id == selectedGameId }.ifEmpty { games } else games
-    }
-    val randomCodePool = remember(randomCodePoolGames) {
-        randomCodePoolGames.flatMap { game -> game.items.filter { it.isDigitavel }.map { item -> game to item } }
-    }
-    fun drawRandomCode() { randomCodePick = randomCodePool.randomOrNull() }
-
-    // The challenge pool covers the full active platform and de-duplicates identical passwords.
-    // Each platform has its own persistent cycle; a code is marked used when first drawn.
-    fun drawNextRandomChallenge() {
-        val usedIds = prefs.getStringSet(randomChallengeUsedKey, emptySet())
-            ?.toMutableSet() ?: mutableSetOf()
-        val next = randomChallengePool.filterNot { it.id in usedIds }.randomOrNull()
-        if (next == null) {
-            activeRandomChallengeId = null
-            prefs.edit().remove(randomChallengeCurrentKey).apply()
-        } else {
-            usedIds += next.id
-            prefs.edit()
-                .putStringSet(randomChallengeUsedKey, usedIds.toSet())
-                .putString(randomChallengeCurrentKey, next.id)
-                .apply()
-            activeRandomChallengeId = next.id
+    // Always include every game from the active platform, regardless of the screen filters.
+    // Only actual passwords and button sequences are eligible; progression-only unlocks are excluded.
+    val randomCodePool = remember(games) {
+        games.flatMap { game ->
+            game.items.filter { it.hasCodeActions }.map { item -> game to item }
         }
     }
-
-    fun restartRandomChallengeCycle() {
-        prefs.edit()
-            .remove(randomChallengeUsedKey)
-            .remove(randomChallengeCurrentKey)
-            .apply()
-        activeRandomChallengeId = null
-        drawNextRandomChallenge()
+    fun randomCodeEntryId(entry: Pair<LegoGame, CodeItem>): String {
+        val (game, item) = entry
+        return game.id + "::" + item.code.trim().uppercase() + "::" + item.name.trim().lowercase()
+    }
+    fun drawRandomCode() {
+        if (randomCodePool.isEmpty()) {
+            randomCodePick = null
+            return
+        }
+        val usedIds = prefs.getStringSet(randomCodeUsedKey, emptySet()).orEmpty()
+        val remaining = randomCodePool.filterNot { randomCodeEntryId(it) in usedIds }
+        val startsNewCycle = remaining.isEmpty()
+        val next = (if (startsNewCycle) randomCodePool else remaining).randomOrNull()
+        if (next == null) {
+            randomCodePick = null
+            return
+        }
+        val updatedUsed = (if (startsNewCycle) emptySet() else usedIds) + randomCodeEntryId(next)
+        prefs.edit().putStringSet(randomCodeUsedKey, updatedUsed).apply()
+        randomCodePick = next
     }
     val usedCount = remember(usedCodes.size, games) {
         var count = 0
@@ -1336,8 +1343,7 @@ fun LegoCodesApp(
                             Column(modifier = Modifier.weight(1f)) {
                                 Text("Recursos", color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.ExtraBold)
                                 Text(
-                                    if (isXbox360Ui) "Códigos Aleatórios • Desafio • Save Code • Datas • Guia • Aviso"
-                                    else "Códigos Aleatórios • Save Code • Datas • Guia • Aviso",
+                                    "Códigos Aleatórios • Save Code • Datas • Guia • Aviso",
                                     color = Color(0xFF94A3B8), fontSize = 10.sp
                                 )
                             }
@@ -1404,43 +1410,6 @@ fun LegoCodesApp(
                                     }
                                     Badge(containerColor = platformAccent) {
                                         Text(randomCodePool.size.toString(), color = platformBackground, fontWeight = FontWeight.Bold)
-                                    }
-                                }
-                            }
-
-                                Surface(
-                                onClick = {
-                                    if (activeRandomChallenge == null && randomChallengePool.isNotEmpty()) {
-                                        val usedIds = prefs.getStringSet(randomChallengeUsedKey, emptySet()).orEmpty()
-                                        if (randomChallengePool.any { it.id !in usedIds }) {
-                                            drawNextRandomChallenge()
-                                        }
-                                    }
-                                    scope.launch {
-                                        drawerState.close()
-                                        showRandomCodeChallenge = true
-                                    }
-                                },
-                                color = platformSurface,
-                                shape = RoundedCornerShape(9.dp),
-                                border = BorderStroke(1.dp, platformAccent),
-                                modifier = Modifier.fillMaxWidth()
-                            ) {
-                                Row(
-                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 9.dp),
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.spacedBy(9.dp)
-                                ) {
-                                    Text("🎯", fontSize = 16.sp)
-                                    Text(
-                                        "Desafio de códigos",
-                                        color = Color.White,
-                                        fontSize = 12.sp,
-                                        fontWeight = FontWeight.Bold,
-                                        modifier = Modifier.weight(1f)
-                                    )
-                                    Badge(containerColor = platformAccent) {
-                                        Text(randomChallengePool.size.toString(), color = platformBackground, fontWeight = FontWeight.Bold)
                                     }
                                 }
                             }
@@ -2003,51 +1972,48 @@ fun LegoCodesApp(
                     item(key = "code-inventory-summary") {
                         CodesInventorySummary(categories = categories, games = games, accentColor = platformAccent, isXbox360Ui = isXbox360Ui)
                     }
-                    item(key = "random-code-challenge") {
-                        Surface(
-                            onClick = {
-                                focusManager.clearFocus(force = true)
-                                keyboardController?.hide()
-                                if (activeRandomChallenge == null && randomChallengePool.isNotEmpty()) {
-                                    val usedIds = prefs.getStringSet(randomChallengeUsedKey, emptySet()).orEmpty()
-                                    if (randomChallengePool.any { it.id !in usedIds }) {
-                                        drawNextRandomChallenge()
-                                    }
-                                }
-                                showRandomCodeChallenge = true
-                            },
-                            color = platformCard,
-                            shape = RoundedCornerShape(14.dp),
-                            border = BorderStroke(1.dp, platformAccent),
-                            modifier = Modifier.fillMaxWidth()
+
+                }
+
+                item(key = "random-code") {
+                    Surface(
+                        onClick = {
+                            focusManager.clearFocus(force = true)
+                            keyboardController?.hide()
+                            drawRandomCode()
+                            showRandomCodes = true
+                        },
+                        color = platformCard,
+                        shape = RoundedCornerShape(14.dp),
+                        border = BorderStroke(1.dp, platformAccent),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(horizontal = 14.dp, vertical = 13.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(11.dp)
                         ) {
-                            Row(
-                                modifier = Modifier.padding(horizontal = 14.dp, vertical = 13.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(11.dp)
-                            ) {
-                                Text("🎯", fontSize = 23.sp)
-                                Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                                    Text(
-                                        "Desafio de códigos",
-                                        color = Color.White,
-                                        fontSize = 14.sp,
-                                        fontWeight = FontWeight.ExtraBold
-                                    )
-                                    Text(
-                                        "Descubra o nome do personagem ou item a partir da senha sorteada.",
-                                        color = Color(0xFFCBD5E1),
-                                        fontSize = 10.sp,
-                                        lineHeight = 14.sp
-                                    )
-                                }
-                                Badge(containerColor = platformAccent) {
-                                    Text(
-                                        randomChallengePool.size.toString(),
-                                        color = platformBackground,
-                                        fontWeight = FontWeight.Bold
-                                    )
-                                }
+                            Text("🎲", fontSize = 23.sp)
+                            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                                Text(
+                                    "Códigos Aleatórios",
+                                    color = Color.White,
+                                    fontSize = 14.sp,
+                                    fontWeight = FontWeight.ExtraBold
+                                )
+                                Text(
+                                    "Sorteie códigos de todos os " + games.size + " jogos desta plataforma, incluindo veículos e combinações.",
+                                    color = Color(0xFFCBD5E1),
+                                    fontSize = 10.sp,
+                                    lineHeight = 14.sp
+                                )
+                            }
+                            Badge(containerColor = platformAccent) {
+                                Text(
+                                    randomCodePool.size.toString(),
+                                    color = platformBackground,
+                                    fontWeight = FontWeight.Bold
+                                )
                             }
                         }
                     }
@@ -2420,22 +2386,6 @@ fun LegoCodesApp(
         )
     }
 
-    if (showRandomCodeChallenge) {
-        RandomCodeChallengeDialog(
-            challenge = activeRandomChallenge,
-            accentColor = platformAccentBright,
-            cardColor = platformCard,
-            onDismiss = { showRandomCodeChallenge = false },
-            onNextChallenge = { drawNextRandomChallenge() },
-            onRestartCycle = { restartRandomChallengeCycle() },
-            onCopy = { code ->
-                val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                cm.setPrimaryClip(ClipData.newPlainText("Código do jogo", code))
-                Toast.makeText(context, "Código copiado!", Toast.LENGTH_SHORT).show()
-            }
-        )
-    }
-
     if (showCodeSafetyWarning) {
         CodeSafetyWarningDialog(
             isXbox360Ui = isXbox360Ui,
@@ -2621,40 +2571,191 @@ private fun RandomCodeDialog(
     val panel = if (isXbox360Ui) Color(0xFF0B1D10) else Color(0xFF0F172A)
     val accent = if (isXbox360Ui) Color(0xFF8BF0A5) else Color(0xFFFCD34D)
     val border = if (isXbox360Ui) Color(0xFF28633A) else Color(0xFF334155)
+    var enteredAnswer by remember(pick) { mutableStateOf("") }
+    var answerWasChecked by remember(pick) { mutableStateOf(false) }
+    var answerWasRevealed by remember(pick) { mutableStateOf(false) }
+    val answerIsCorrect = pick?.let {
+        enteredAnswer.isNotBlank() &&
+            normalizeRandomCodeAnswer(enteredAnswer) == normalizeRandomCodeAnswer(it.second.name)
+    } ?: false
+
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(dismissOnClickOutside = false)) {
-        Surface(color = panel, shape = RoundedCornerShape(18.dp), border = BorderStroke(1.dp, accent), modifier = Modifier.fillMaxWidth()) {
-            Column(modifier = Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Surface(
+            color = panel,
+            shape = RoundedCornerShape(18.dp),
+            border = BorderStroke(1.dp, accent),
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(max = 700.dp)
+                    .verticalScroll(rememberScrollState())
+                    .padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("🎲 CÓDIGO ALEATÓRIO", color = accent, fontSize = 14.sp, fontWeight = FontWeight.ExtraBold, modifier = Modifier.weight(1f))
+                    Text(
+                        "🎲 CÓDIGOS ALEATÓRIOS",
+                        color = accent,
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.ExtraBold,
+                        modifier = Modifier.weight(1f)
+                    )
                     IconButton(onClick = onDismiss) {
-                        Icon(Icons.Default.Close, contentDescription = "Fechar sorteio", tint = Color.White)
+                        Icon(Icons.Default.Close, contentDescription = "Fechar códigos aleatórios", tint = Color.White)
                     }
                 }
-                Text(if (isXbox360Ui) "Biblioteca Xbox 360" else "Biblioteca PlayStation 3 / PS2 Classics", color = Color(0xFF94A3B8), fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                Text(
+                    if (isXbox360Ui) "Biblioteca completa do Xbox 360 — 21 jogos"
+                    else "Biblioteca completa do PlayStation 3 — 20 jogos (inclui o PS2 Classic identificado)",
+                    color = Color(0xFF94A3B8),
+                    fontSize = 10.sp,
+                    fontWeight = FontWeight.Bold
+                )
+
                 if (pick == null) {
-                    Text("Não há senhas disponíveis para sortear no escopo selecionado.", color = Color(0xFFE2E8F0), fontSize = 12.sp)
+                    Text(
+                        "Não há senhas ou combinações reais disponíveis nesta biblioteca.",
+                        color = Color(0xFFE2E8F0),
+                        fontSize = 12.sp
+                    )
                 } else {
                     val (game, item) = pick
                     val category = categories.firstOrNull { it.id == item.category }
                     Text(game.title, color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Bold)
-                    Text("${category?.emoji ?: "🔹"} ${category?.label ?: item.category}", color = accent, fontSize = 11.sp, fontWeight = FontWeight.Bold)
-                    Text(item.name, color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
-                    Surface(color = Color(0xFF020617), shape = RoundedCornerShape(12.dp), border = BorderStroke(1.dp, border), modifier = Modifier.fillMaxWidth()) {
-                        Text(item.code, color = accent, fontFamily = FontFamily.Monospace, fontSize = 27.sp, fontWeight = FontWeight.Black, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp, horizontal = 8.dp))
+                    Text(
+                        (category?.emoji ?: "🔹") + " " + (category?.label ?: item.category),
+                        color = accent,
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+
+                    Surface(
+                        color = Color(0xFF020617),
+                        shape = RoundedCornerShape(12.dp),
+                        border = BorderStroke(1.dp, border),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text(
+                            item.code,
+                            color = accent,
+                            fontFamily = FontFamily.Monospace,
+                            fontSize = if (item.isButtonSequence) 15.sp else 27.sp,
+                            fontWeight = FontWeight.Black,
+                            textAlign = TextAlign.Center,
+                            modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp, horizontal = 8.dp)
+                        )
                     }
-                    Text(item.description, color = Color(0xFFCBD5E1), fontSize = 11.sp, lineHeight = 16.sp)
-                    Text("Só senhas reais e combinações de botões entram no sorteio. Desbloqueios por Power Brick, Studs ou progresso não são sorteados como códigos.", color = Color(0xFF94A3B8), fontSize = 9.sp, lineHeight = 13.sp)
-                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        OutlinedButton(onClick = onDrawAnother, modifier = Modifier.weight(1f), colors = ButtonDefaults.outlinedButtonColors(contentColor = accent), border = BorderStroke(1.dp, accent), contentPadding = PaddingValues(horizontal = 8.dp, vertical = 8.dp)) {
-                            Text("Sortear outro", fontSize = 11.sp, fontWeight = FontWeight.Bold)
+
+                    Text(
+                        "Dica: " + makeRandomCodeHint(item),
+                        color = Color(0xFFCBD5E1),
+                        fontSize = 11.sp,
+                        lineHeight = 16.sp
+                    )
+                    OutlinedTextField(
+                        value = enteredAnswer,
+                        onValueChange = {
+                            enteredAnswer = it
+                            answerWasChecked = false
+                        },
+                        modifier = Modifier.fillMaxWidth(),
+                        label = { Text("O que este código desbloqueia?") },
+                        singleLine = true,
+                        colors = OutlinedTextFieldDefaults.colors(
+                            focusedTextColor = Color.White,
+                            unfocusedTextColor = Color.White,
+                            cursorColor = accent,
+                            focusedBorderColor = accent,
+                            unfocusedBorderColor = Color(0xFF64748B),
+                            focusedLabelColor = accent,
+                            unfocusedLabelColor = Color(0xFFCBD5E1)
+                        )
+                    )
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Button(
+                            onClick = { answerWasChecked = true },
+                            enabled = enteredAnswer.isNotBlank(),
+                            modifier = Modifier.weight(1f),
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = accent,
+                                contentColor = if (isXbox360Ui) Color(0xFF031009) else Color(0xFF111827)
+                            ),
+                            contentPadding = PaddingValues(horizontal = 8.dp, vertical = 8.dp)
+                        ) {
+                            Text("Verificar", fontSize = 11.sp, fontWeight = FontWeight.Bold)
                         }
-                        Button(onClick = { onCopy(item.code) }, modifier = Modifier.weight(1f), colors = ButtonDefaults.buttonColors(containerColor = accent, contentColor = if (isXbox360Ui) Color(0xFF031009) else Color(0xFF111827)), contentPadding = PaddingValues(horizontal = 8.dp, vertical = 8.dp)) {
+                        OutlinedButton(
+                            onClick = { answerWasRevealed = !answerWasRevealed },
+                            modifier = Modifier.weight(1f),
+                            colors = ButtonDefaults.outlinedButtonColors(contentColor = accent),
+                            border = BorderStroke(1.dp, accent),
+                            contentPadding = PaddingValues(horizontal = 8.dp, vertical = 8.dp)
+                        ) {
+                            Text(
+                                if (answerWasRevealed) "Ocultar resposta" else "Mostrar resposta",
+                                fontSize = 11.sp,
+                                fontWeight = FontWeight.Bold
+                            )
+                        }
+                    }
+                    if (answerWasChecked) {
+                        Text(
+                            if (answerIsCorrect) "Você acertou: " + item.name
+                            else "A resposta correta é: " + item.name,
+                            color = if (answerIsCorrect) Color(0xFF4ADE80) else Color(0xFFF87171),
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+                    if (answerWasRevealed) {
+                        Text(
+                            item.name + "\n" + item.description,
+                            color = Color(0xFFE2E8F0),
+                            fontSize = 11.sp,
+                            lineHeight = 16.sp
+                        )
+                    }
+
+                    Text(
+                        "O sorteio percorre todos os jogos e categorias da plataforma. Códigos reais de veículos, vantagens, extras e combinações entram; desbloqueios apenas por fases, Power Bricks ou Studs ficam de fora.",
+                        color = Color(0xFF94A3B8),
+                        fontSize = 9.sp,
+                        lineHeight = 13.sp
+                    )
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        OutlinedButton(
+                            onClick = onDrawAnother,
+                            modifier = Modifier.weight(1f),
+                            colors = ButtonDefaults.outlinedButtonColors(contentColor = accent),
+                            border = BorderStroke(1.dp, accent),
+                            contentPadding = PaddingValues(horizontal = 8.dp, vertical = 8.dp)
+                        ) {
+                            Text("Próximo código", fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                        }
+                        Button(
+                            onClick = { onCopy(item.code) },
+                            modifier = Modifier.weight(1f),
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = accent,
+                                contentColor = if (isXbox360Ui) Color(0xFF031009) else Color(0xFF111827)
+                            ),
+                            contentPadding = PaddingValues(horizontal = 8.dp, vertical = 8.dp)
+                        ) {
                             Icon(Icons.Default.ContentCopy, contentDescription = null, modifier = Modifier.size(14.dp))
                             Spacer(Modifier.width(4.dp))
                             Text("Copiar código", fontSize = 11.sp, fontWeight = FontWeight.Bold)
                         }
                     }
                 }
+
                 TextButton(onClick = onDismiss, modifier = Modifier.align(Alignment.End)) {
                     Text("Fechar", color = Color(0xFF94A3B8), fontWeight = FontWeight.Bold)
                 }

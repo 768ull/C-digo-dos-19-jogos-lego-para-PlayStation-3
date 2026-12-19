@@ -1,4 +1,4 @@
-name: Native Android APK — 1.5.6
+name: Native Android APK — 1.5.7
 
 on:
   push:
@@ -433,7 +433,7 @@ jobs:
         run: |
           set -euo pipefail
           APK="app/build/outputs/apk/debug/app-debug.apk"
-          RELEASE_APK="app/build/outputs/apk/debug/LEGO-Games-Cheat-Codes-v1.5.6.apk"
+          RELEASE_APK="app/build/outputs/apk/debug/LEGO-Games-Cheat-Codes-v1.5.7.apk"
           unzip -l "$APK" | grep -q "classes.dex"
           unzip -l "$APK" | grep -q "assets/games_data.json"
           unzip -l "$APK" | grep -q "assets/games_data_xbox360.json"
@@ -500,13 +500,11 @@ jobs:
           cp "$APK" "$RELEASE_APK"
           test -s "$RELEASE_APK"
           grep -q "RandomCodeDialog" app/src/main/java/com/legops3/codigos/MainActivity.kt
-          grep -q "RandomCodeChallengeDialog" app/src/main/java/com/legops3/codigos/MainActivity.kt
-          grep -q "buildRandomCodeChallengePool" app/src/main/java/com/legops3/codigos/MainActivity.kt
-          grep -q "randomChallengeUsedCodes_" app/src/main/java/com/legops3/codigos/MainActivity.kt
-          grep -q "Digite o nome deste código" app/src/main/java/com/legops3/codigos/RandomCodeChallenge.kt
-          grep -q "Verificar nome" app/src/main/java/com/legops3/codigos/RandomCodeChallenge.kt
-          grep -q "Próximo desafio" app/src/main/java/com/legops3/codigos/RandomCodeChallenge.kt
-          grep -q "Reiniciar ciclo" app/src/main/java/com/legops3/codigos/RandomCodeChallenge.kt
+          grep -q "CÓDIGOS ALEATÓRIOS" app/src/main/java/com/legops3/codigos/MainActivity.kt
+          grep -q "randomCodesUsed_" app/src/main/java/com/legops3/codigos/MainActivity.kt
+          grep -q "makeRandomCodeHint" app/src/main/java/com/legops3/codigos/MainActivity.kt
+          grep -q 'item(key = "random-code")' app/src/main/java/com/legops3/codigos/MainActivity.kt
+          test ! -e app/src/main/java/com/legops3/codigos/RandomCodeChallenge.kt
           python3 - <<'PY'
           import json
           from pathlib import Path
@@ -528,23 +526,23 @@ jobs:
                   raise SystemExit(f"Duplicate passwords in {game['title']}")
           print("Verified LEGO Star Wars II: PS2 70 entries (including no-password progression unlocks); Xbox 360 68 entries; categories and unique codes correct.")
           PY
-          echo "Verified: native DEX, offline data, random draw and unique-code challenge mode with persistent cycles, LEGO Star Wars II PS2/Xbox inventories and categories, 21 Xbox 360 release dates, valid WebP images, and no WebView/PWA bundle."
+          echo "Verified: native DEX, offline data, single unified Códigos Aleatórios feature, 20 PS3 and 21 Xbox games, vehicle passwords and BIONICLE button sequences, LEGO Star Wars II inventories, 21 Xbox 360 release dates, valid WebP images, and no WebView/PWA bundle."
 
       - name: Upload native debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: LEGO-Games-Cheat-Codes-native-debug-apk-v1.5.6
-          path: app/build/outputs/apk/debug/LEGO-Games-Cheat-Codes-v1.5.6.apk
+          name: LEGO-Games-Cheat-Codes-native-debug-apk-v1.5.7
+          path: app/build/outputs/apk/debug/LEGO-Games-Cheat-Codes-v1.5.7.apk
           if-no-files-found: error
           retention-days: 30
 
       - name: Publish native APK in Versions
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.5.6-native
-          name: "LEGO Games: Cheat Codes — Android nativo 1.5.6"
+          tag_name: v1.5.7-native
+          name: "LEGO Games: Cheat Codes — Android nativo 1.5.7"
           body: |
-            LEGO Games: Cheat Codes — Android nativo 1.5.6 — duas bibliotecas de códigos independentes:
+            LEGO Games: Cheat Codes — Android nativo 1.5.7 — duas bibliotecas de códigos independentes:
             - Corrigido o buscador do menu lateral: ele só recebe foco e abre o teclado após um novo toque no campo, depois que o menu terminou de abrir.
             - PS3: 20 fichas. Inclui LEGO Star Wars II: The Original Trilogy como PS2 Classic/emulação, claramente identificado como não nativo de PS3.
             - Xbox 360: 21 jogos nativos, incluindo BIONICLE Heroes e LEGO Star Wars II: The Original Trilogy.
@@ -552,14 +550,15 @@ jobs:
             - O menu Datas de lançamento também está disponível na interface Xbox 360, com uma data documentada para cada um dos 21 jogos e link da fonte.
             - LEGO Star Wars II no PS2 Classic: 32 personagens, 2 veículos por senha, 3 senhas de extras, 18 vantagens de Power Brick e demais veículos/extras identificados como desbloqueios sem senha.
             - LEGO Star Wars II no Xbox 360: 34 personagens, 5 veículos, 20 códigos de vantagens (com alternativas) e 9 extras separados por categoria; as senhas comuns de personagens coincidem com a lista PS2.
-            - Códigos Aleatórios no menu Recursos: sorteia senhas e combinações reais da plataforma/jogo selecionado e ignora desbloqueios sem senha.
-            - Novo Desafio de Códigos, identificado na análise do APK 1.5.5: dica com nome ocultado, verificação de resposta, cópia da senha e ciclo sem repetição salvo separadamente para PS3 e Xbox 360.
+            - Um único recurso Códigos Aleatórios aparece no menu Recursos e em um cartão da tela inicial, como no APK 1.5.5.
+            - O sorteio percorre os 20 jogos da biblioteca PS3 ou os 21 jogos Xbox 360, independentemente do jogo/filtro selecionado; inclui senhas reais de veículos e demais categorias, além das combinações de botões do BIONICLE. Desbloqueios por fases/Power Bricks/Studs sem senha são excluídos.
+            - A mesma janela reúne sorteio, dica, verificação/revelação do item, cópia do código e ciclo sem repetição salvo separadamente para PS3 e Xbox 360.
             - O PS3 continua como interface inicial; Xbox 360 é a segunda opção do seletor.
             - LEGO Dimensions: os mesmos 33 códigos nas interfaces PS3 e Xbox 360 (4 códigos exclusivos de Peças Vermelhas + 29 códigos comunitários de Studs), com a divergência do POWH42 documentada.
             - Corrigido o painel Resumo dos jogos: tema verde também no Xbox 360; o painel permanece azul no PS3.
             - O ícone combinado PS3 + Xbox 360 + LEGO e os recursos originais foram preservados.
             Os efeitos em conquistas e salvamento automático podem variar por jogo; consulte o aviso dentro de cada interface.
-          files: app/build/outputs/apk/debug/LEGO-Games-Cheat-Codes-v1.5.6.apk
+          files: app/build/outputs/apk/debug/LEGO-Games-Cheat-Codes-v1.5.7.apk
           draft: false
           overwrite_files: true
           prerelease: false
