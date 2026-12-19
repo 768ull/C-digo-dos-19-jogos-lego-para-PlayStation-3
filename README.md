@@ -21,19 +21,25 @@ Aplicativo Android nativo feito com Kotlin e Jetpack Compose. Reúne duas biblio
 
 ## LEGO Star Wars II: The Original Trilogy
 
-- **PS2 Classic (interface PS3):** 32 personagens, 2 veículos com senha, 3 códigos de extras estéticos, 18 vantagens obtidas por Power Bricks e desbloqueios de veículos/extras por progresso/Studs. Itens sem senha são marcados como desbloqueios e não são copiáveis nem sorteados.
+- **PS2 Classic (interface PS3):** 41 senhas/cheats inseríveis na Cantina: 32 personagens, 2 veículos, 6 extras/cheats e 1 bônus de Studs. Os 18 efeitos obtidos por Power Bricks e os veículos/extras liberados por progresso continuam identificados à parte, sem serem apresentados como códigos.
 - **Xbox 360:** 34 personagens, 5 veículos, 20 códigos de vantagens (incluindo alternativas) e 9 extras visuais/funcionais. As senhas de personagens comuns coincidem com a lista PS2; três senhas adicionais de veículos Xbox estão em Veículos Voadores.
 - O PS2 Classic continua identificado como edição emulada de PS2, não como jogo nativo de PS3.
 
 ## Identidade e versão atual
 
-**LEGO Games: Cheat Codes — 1.5.7**. O nome aparece no inicializador Android e na interface do aplicativo. A interface PlayStation 3 continua sendo a opção inicial; Xbox 360 é a segunda opção. Cada plataforma mantém sua própria base de códigos e seu próprio menu de datas de lançamento. LEGO Dimensions agora apresenta os mesmos 33 códigos únicos nas duas interfaces, com a divergência de POWH42 documentada.
+**LEGO Games: Cheat Codes — 1.5.8**. O nome aparece no inicializador Android e na interface do aplicativo. A interface PlayStation 3 continua sendo a opção inicial; Xbox 360 é a segunda opção. Cada plataforma mantém sua própria base de códigos e seu próprio menu de datas de lançamento. LEGO Dimensions agora apresenta os mesmos 33 códigos únicos nas duas interfaces, com a divergência de POWH42 documentada.
 
 ## Fontes usadas na revisão de LEGO Star Wars II
 
-- GameFAQs — senhas PS2 e Xbox 360, extras, Power Bricks, veículos e desbloqueios: https://gamefaqs.gamespot.com/xbox360/932914-lego-star-wars-ii-the-original-trilogy/cheats e https://gamefaqs.gamespot.com/ps2/931976-lego-star-wars-ii-the-original-trilogy/faqs/45626
-- Cheat Code Central — senhas e extras PS2: https://www.cheatcc.com/articles/lego-star-wars-2-the-original-trilogy-cheats-codes-cheat-codes-walkthrough-guide-faq-unlockables-for-playstation-2-ps2-psx2/
+- GameFAQs — lista PS2 (senhas de personagens/veículos e extras), além das categorias separadas de PSP e Xbox: https://gamefaqs.gamespot.com/ps2/931976-lego-star-wars-ii-the-original-trilogy/cheats
+- Cheat Happens — lista de senhas para PlayStation 2: https://www.cheathappens.com/12238-PlayStation_2-LEGO_Star_Wars_2_The_Original_Trilogy_cheats
+- GamesRadar — senha de 10 Studs, códigos gerais da Cantina e diferenças de plataforma: https://www.gamesradar.com/lego-star-wars-ii-the-original-trilogy/cheats/
+- Cheatbook — lista de personagens e extras por senha e separação de desbloqueios por progresso/Power Bricks: https://www.cheatbook.de/files/legostars2.htm
+- Critical Hits — referência enviada pelo usuário, com personagens, extras e veículos; a lista mistura códigos sem identificação precisa da plataforma: https://criticalhits.com.br/dicas/lego-star-wars-2-the-original-trilogy-todos-os-codigos-e-cheats/
+- LEGO Games Fandom — página de códigos do LSW2 enviada pelo usuário: https://legogames.fandom.com/wiki/Enter_Code/LSW2
+
+**Critério de plataforma:** códigos identificados nas fontes como exclusivos de PSP, Xbox ou Xbox 360 (por exemplo, as senhas adicionais de 4-LOM, Admiral Ackbar e alguns veículos) não são misturados à ficha PS2 Classic. O Tusken Raider usa PEJ821; NAH118 é Greedo.
 
 ## Compilação
 
-O workflow **Native Android APK** compila o aplicativo com Gradle e publica o APK na seção Releases do GitHub. A versão 1.5.7 unifica o sorteio e a identificação de códigos em um só recurso, com cobertura global das duas bibliotecas e ciclos sem repetição.
+O workflow **Native Android APK** compila o aplicativo com Gradle e publica o APK na seção Releases do GitHub. A versão 1.5.8 unifica o sorteio e a identificação de códigos em um só recurso, com cobertura global das duas bibliotecas e ciclos sem repetição.
