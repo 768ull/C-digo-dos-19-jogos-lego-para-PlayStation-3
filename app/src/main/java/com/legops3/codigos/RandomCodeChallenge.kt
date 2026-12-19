@@ -72,7 +72,7 @@ private fun makeRandomChallengeHint(item: CodeItem): String {
     }
 
     hint = hint.replace(Regex("\\s+"), " ").trim()
-    val sentenceEnd = listOf(hint.indexOf('.'), hint.indexOf('\\n'))
+    val sentenceEnd = listOf(hint.indexOf('.'), hint.indexOf('\n'))
         .filter { it >= 0 }
         .minOrNull()
     if (sentenceEnd != null) hint = hint.substring(0, sentenceEnd).trim()
