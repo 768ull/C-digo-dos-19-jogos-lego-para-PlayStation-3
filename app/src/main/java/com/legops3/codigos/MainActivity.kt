@@ -1241,13 +1241,13 @@ fun LegoCodesApp(
                             }
                         }
                         Surface(
-                            color = Color(0x2610B981),
+                            color = Color(0x26FBBF24),
                             shape = RoundedCornerShape(999.dp),
-                            border = BorderStroke(1.dp, Color(0x6610B981))
+                            border = BorderStroke(1.dp, Color(0x66FBBF24))
                         ) {
                             Text(
                                 text = "$usedCount/$totalCodes usados ($usedPct%)",
-                                color = Color(0xFF6EE7B7),
+                                color = Color(0xFFFCD34D),
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.Bold,
                                 modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
@@ -2221,9 +2221,9 @@ fun LegoCodesApp(
                                 val isUsed = usedCodes[key] == true
 
                                 Surface(
-                                    color = if (isUsed) Color(0x33022C22) else platformSurface,
+                                    color = if (isUsed) Color(0x33FBBF24) else platformSurface,
                                     shape = RoundedCornerShape(14.dp),
-                                    border = BorderStroke(1.dp, if (isUsed) Color(0x6610B981) else platformCard),
+                                    border = BorderStroke(1.dp, if (isUsed) Color(0x66FBBF24) else platformCard),
                                     modifier = Modifier.fillMaxWidth()
                                 ) {
                                     Column(
@@ -2268,7 +2268,7 @@ fun LegoCodesApp(
                                                     Checkbox(
                                                         checked = isUsed,
                                                         onCheckedChange = { toggleUsed(key) },
-                                                        colors = CheckboxDefaults.colors(checkedColor = Color(0xFF10B981))
+                                                        colors = CheckboxDefaults.colors(checkedColor = Color(0xFFFBBF24))
                                                     )
                                                     Text("Usado", fontSize = 11.sp, color = Color(0xFF94A3B8))
                                                 }
@@ -2539,7 +2539,7 @@ private fun CodeItemActions(
         ) {
             Text(
                 if (isSaved) "✓ Salvo" else "🔖 Salvar",
-                color = if (isSaved) Color(0xFF6EE7B7) else accentColor,
+                color = if (isSaved) Color(0xFFFCD34D) else accentColor,
                 fontSize = 11.sp,
                 fontWeight = FontWeight.Bold
             )
@@ -2708,7 +2708,7 @@ private fun RandomCodeDialog(
                         Text(
                             if (answerIsCorrect) "Você acertou: " + item.name
                             else "A resposta correta é: " + item.name,
-                            color = if (answerIsCorrect) Color(0xFF4ADE80) else Color(0xFFF87171),
+                            color = if (answerIsCorrect) Color(0xFF93C5FD) else Color(0xFFF87171),
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Bold
                         )
