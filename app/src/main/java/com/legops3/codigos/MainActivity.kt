@@ -489,12 +489,12 @@ private fun GameGuideDialog(
     onDismiss: () -> Unit
 ) {
     val uriHandler = LocalUriHandler.current
-    val dialogBackground = if (isXbox360Ui) Color(0xFF031009) else Color(0xFF020617)
-    val panel = if (isXbox360Ui) Color(0xFF0B1D10) else Color(0xFF0F172A)
-    val card = if (isXbox360Ui) Color(0xFF102719) else Color(0xFF111C30)
-    val border = if (isXbox360Ui) Color(0xFF28633A) else Color(0xFF334155)
-    val accent = if (isXbox360Ui) Color(0xFF8BF0A5) else Color(0xFFFCD34D)
-    val link = if (isXbox360Ui) Color(0xFF86EFAC) else Color(0xFF93C5FD)
+    val dialogBackground = Color(0xFF020617)
+    val panel = Color(0xFF0F172A)
+    val card = Color(0xFF111C30)
+    val border = Color(0xFF334155)
+    val accent = Color(0xFFFCD34D)
+    val link = Color(0xFF93C5FD)
     val entries = if (isXbox360Ui) XBOX_GUIDE_ENTRIES else PS3_GUIDE_ENTRIES
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(dismissOnBackPress = false, dismissOnClickOutside = false)) {
         Surface(
@@ -673,11 +673,11 @@ class MainActivity : ComponentActivity() {
 
             MaterialTheme(
                 colorScheme = darkColorScheme(
-                    background = if (isXbox360Interface) Color(0xFF031009) else Color(0xFF020617),
-                    surface = if (isXbox360Interface) Color(0xFF0B1D10) else Color(0xFF0F172A),
-                    primary = if (isXbox360Interface) Color(0xFF42D15D) else Color(0xFFFBBF24),
-                    secondary = if (isXbox360Interface) Color(0xFF8BF0A5) else Color(0xFFFCD34D),
-                    onPrimary = if (isXbox360Interface) Color(0xFF031009) else Color(0xFF020617),
+                    background = Color(0xFF020617),
+                    surface = Color(0xFF0F172A),
+                    primary = Color(0xFFFBBF24),
+                    secondary = Color(0xFFFCD34D),
+                    onPrimary = Color(0xFF020617),
                     onBackground = Color(0xFFF1F5F9),
                     onSurface = Color(0xFFF1F5F9)
                 )
@@ -696,7 +696,7 @@ class MainActivity : ComponentActivity() {
                 } else {
                     Box(
                         modifier = Modifier.fillMaxSize().background(
-                            if (isXbox360Interface) Color(0xFF031009) else Color(0xFF020617)
+                            Color(0xFF020617)
                         ),
                         contentAlignment = Alignment.Center
                     ) {
@@ -814,9 +814,9 @@ private fun CodesInventorySummary(
     isXbox360Ui: Boolean
 ) {
     val platformLabel = if (isXbox360Ui) "Xbox 360" else "PlayStation 3"
-    val summarySurfaceColor = if (isXbox360Ui) Color(0xFF0B1D10) else Color(0xFF0F172A)
-    val summaryBorderColor = if (isXbox360Ui) Color(0xFF28633A) else Color(0x66FBBF24)
-    val summaryDividerColor = if (isXbox360Ui) Color(0xFF28633A) else Color(0xFF334155)
+    val summarySurfaceColor = Color(0xFF0F172A)
+    val summaryBorderColor = Color(0x66FBBF24)
+    val summaryDividerColor = Color(0xFF334155)
     val allItems = remember(games) { games.flatMap { it.items } }
     val codeEntries = remember(allItems) { allItems.filter { it.isDigitavel } }
     val specialEntries = remember(allItems) { allItems.filter { !it.isDigitavel && !it.isInformationOnly } }
@@ -998,13 +998,13 @@ fun LegoCodesApp(
     val focusManager = LocalFocusManager.current
     val keyboardController = LocalSoftwareKeyboardController.current
 
-    val platformBackground = if (isXbox360Ui) Color(0xFF031009) else Color(0xFF020617)
-    val platformSurface = if (isXbox360Ui) Color(0xFF0B1D10) else Color(0xFF0F172A)
-    val platformCard = if (isXbox360Ui) Color(0xFF102719) else Color(0xFF111C30)
-    val platformBorder = if (isXbox360Ui) Color(0xFF28633A) else Color(0xFF334155)
-    val platformAccent = if (isXbox360Ui) Color(0xFF42D15D) else Color(0xFFFBBF24)
-    val platformAccentBright = if (isXbox360Ui) Color(0xFF8BF0A5) else Color(0xFFFCD34D)
-    val platformLink = if (isXbox360Ui) Color(0xFF86EFAC) else Color(0xFF93C5FD)
+    val platformBackground = Color(0xFF020617)
+    val platformSurface = Color(0xFF0F172A)
+    val platformCard = Color(0xFF111C30)
+    val platformBorder = Color(0xFF334155)
+    val platformAccent = Color(0xFFFBBF24)
+    val platformAccentBright = Color(0xFFFCD34D)
+    val platformLink = Color(0xFF93C5FD)
 
     var selectedGameId by remember {
         mutableStateOf(prefs.getString("selectedGameId_${if (isXbox360Ui) "xbox360" else "ps3"}", games.firstOrNull()?.id ?: "all") ?: "all")
@@ -1472,7 +1472,7 @@ fun LegoCodesApp(
                                 },
                                 color = platformSurface,
                                 shape = RoundedCornerShape(9.dp),
-                                border = BorderStroke(1.dp, if (isXbox360Ui) Color(0xFF42D15D) else Color(0xFFF87171)),
+                                border = BorderStroke(1.dp, Color(0xFFF87171)),
                                 modifier = Modifier.fillMaxWidth()
                             ) {
                                 Row(
@@ -1517,7 +1517,7 @@ fun LegoCodesApp(
                                         prefs.edit().putString("selectedGameId", "all").putString("searchScope", "all").apply()
                                         scope.launch { drawerState.close() }
                                     },
-                                    color = if (isAll) { if (isXbox360Ui) Color(0x3342D15D) else Color(0x33FBBF24) } else { if (isXbox360Ui) Color(0x80102719) else Color(0x801E293B) },
+                                    color = if (isAll) { Color(0x33FBBF24) } else { Color(0x801E293B) },
                                     shape = RoundedCornerShape(12.dp),
                                     border = BorderStroke(1.dp, if (isAll) platformAccent else platformBorder),
                                     modifier = Modifier.fillMaxWidth().padding(bottom = 4.dp)
@@ -1551,9 +1551,9 @@ fun LegoCodesApp(
                                     prefs.edit().putString("selectedGameId", game.id).putString("searchScope", "game").apply()
                                     scope.launch { drawerState.close() }
                                 },
-                                color = if (isSelected && isXbox360Ui) Color(0x2642D15D) else if (isSelected) Color(0x26FBBF24) else Color.Transparent,
+                                color = if (isSelected) Color(0x26FBBF24) else Color.Transparent,
                                 shape = RoundedCornerShape(12.dp),
-                                border = BorderStroke(1.dp, if (isSelected && isXbox360Ui) platformAccent else if (isSelected) Color(0x80FBBF24) else Color.Transparent),
+                                border = BorderStroke(1.dp, if (isSelected) Color(0x80FBBF24) else Color.Transparent),
                                 modifier = Modifier.fillMaxWidth()
                             ) {
                                 Row(
@@ -1570,7 +1570,7 @@ fun LegoCodesApp(
                                         )
                                         Text(
                                             text = game.title,
-                                            color = if (isXbox360Ui) Color(0xFF42D15D) else Color(0xFF60A5FA),
+                                            color = Color(0xFF60A5FA),
                                             fontSize = 14.sp,
                                             fontWeight = FontWeight.SemiBold
                                         )
@@ -1726,7 +1726,7 @@ fun LegoCodesApp(
                     )
                 }
 
-                // Identidade visual nativa: interface visual alterna entre Xbox 360 e PS3.
+                // As plataformas mantêm seus bancos e rótulos próprios, mas compartilham a identidade visual escura azul/dourada da interface PS3.
                 item(key = "brand-hero") {
                     Surface(
                         color = platformSurface,
@@ -1837,7 +1837,7 @@ fun LegoCodesApp(
                             }
 
                             Text(
-                                text = if (isXbox360Ui) "INTERFACE LEGO • XBOX 360" else if (isXbox360Ui) "21 JOGOS LEGO PARA XBOX 360" else "20 JOGOS LEGO PARA PLAYSTATION 3",
+                                text = if (isXbox360Ui) "21 JOGOS LEGO PARA XBOX 360" else "20 JOGOS LEGO PARA PLAYSTATION 3",
                                 color = platformAccentBright,
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.ExtraBold
@@ -1845,7 +1845,7 @@ fun LegoCodesApp(
                             if (isXbox360Ui) {
                                 Text(
                                     "Banco de códigos e combinações exclusivo da plataforma Xbox 360. As entradas não confirmadas ficam identificadas como informação, não como senha.",
-                                    color = Color(0xFFB7C9BC),
+                                    color = Color(0xFF94A3B8),
                                     fontSize = 9.sp,
                                     lineHeight = 13.sp,
                                     textAlign = TextAlign.Center
@@ -2151,7 +2151,7 @@ fun LegoCodesApp(
                                     }
                                 }
                                 Surface(
-                                    color = if (isXbox360Ui) Color(0xFF061A0E) else Color(0xB3020617),
+                                    color = Color(0xB3020617),
                                     shape = RoundedCornerShape(12.dp),
                                     border = BorderStroke(1.dp, platformCard)
                                 ) {
@@ -2221,7 +2221,7 @@ fun LegoCodesApp(
                                 val isUsed = usedCodes[key] == true
 
                                 Surface(
-                                    color = if (isUsed) Color(0x33022C22) else if (isXbox360Ui) Color(0xFF0A2415) else platformSurface,
+                                    color = if (isUsed) Color(0x33022C22) else platformSurface,
                                     shape = RoundedCornerShape(14.dp),
                                     border = BorderStroke(1.dp, if (isUsed) Color(0x6610B981) else platformCard),
                                     modifier = Modifier.fillMaxWidth()
@@ -2569,9 +2569,9 @@ private fun RandomCodeDialog(
     onCopy: (String) -> Unit,
     onDismiss: () -> Unit
 ) {
-    val panel = if (isXbox360Ui) Color(0xFF0B1D10) else Color(0xFF0F172A)
-    val accent = if (isXbox360Ui) Color(0xFF8BF0A5) else Color(0xFFFCD34D)
-    val border = if (isXbox360Ui) Color(0xFF28633A) else Color(0xFF334155)
+    val panel = Color(0xFF0F172A)
+    val accent = Color(0xFFFCD34D)
+    val border = Color(0xFF334155)
     var enteredAnswer by remember(pick) { mutableStateOf("") }
     var answerWasChecked by remember(pick) { mutableStateOf(false) }
     var answerWasRevealed by remember(pick) { mutableStateOf(false) }
@@ -2684,7 +2684,7 @@ private fun RandomCodeDialog(
                             modifier = Modifier.weight(1f),
                             colors = ButtonDefaults.buttonColors(
                                 containerColor = accent,
-                                contentColor = if (isXbox360Ui) Color(0xFF031009) else Color(0xFF111827)
+                                contentColor = Color(0xFF111827)
                             ),
                             contentPadding = PaddingValues(horizontal = 8.dp, vertical = 8.dp)
                         ) {
@@ -2746,7 +2746,7 @@ private fun RandomCodeDialog(
                             modifier = Modifier.weight(1f),
                             colors = ButtonDefaults.buttonColors(
                                 containerColor = accent,
-                                contentColor = if (isXbox360Ui) Color(0xFF031009) else Color(0xFF111827)
+                                contentColor = Color(0xFF111827)
                             ),
                             contentPadding = PaddingValues(horizontal = 8.dp, vertical = 8.dp)
                         ) {
@@ -2793,10 +2793,10 @@ private fun PlatformSwipeSelector(
                 .width(trackWidth)
                 .height(44.dp)
                 .clip(RoundedCornerShape(999.dp))
-                .background(if (isXbox360) Color(0xFF071A0B) else Color(0xFF101827))
+                .background(Color(0xFF101827))
                 .border(
                     1.dp,
-                    if (isXbox360) Color(0xFF28633A) else Color(0xFF334155),
+                    Color(0xFF334155),
                     RoundedCornerShape(999.dp)
                 )
                 .pointerInput(isXbox360) {
@@ -2825,11 +2825,11 @@ private fun PlatformSwipeSelector(
                     .fillMaxHeight()
                     .padding(3.dp)
                     .clip(RoundedCornerShape(999.dp))
-                    .background(if (isXbox360) Color(0xFF107C10) else Color(0xFF39465A))
+                    .background(Color(0xFF39465A))
             )
 
             Row(modifier = Modifier.fillMaxSize()) {
-                // PRIMEIRO BOTÃO: PS3 -> interface azul/original.
+                // PRIMEIRO BOTÃO: PS3. A seleção de plataforma usa o mesmo estilo para as duas opções.
                 Box(
                     modifier = Modifier
                         .weight(1f)
@@ -2846,7 +2846,7 @@ private fun PlatformSwipeSelector(
                     )
                 }
 
-                // SEGUNDO BOTÃO: Xbox 360 -> interface verde.
+                // SEGUNDO BOTÃO: Xbox 360 usa a mesma paleta visual do PS3.
                 Box(
                     modifier = Modifier
                         .weight(1f)
@@ -2877,14 +2877,14 @@ private fun ReleaseDatesDialog(
     onOpenSource: (String) -> Unit,
     onDismiss: () -> Unit
 ) {
-    val dialogBackground = if (isXbox360Ui) Color(0xFF031009) else Color(0xFF0F172A)
-    val panelBackground = if (isXbox360Ui) Color(0xFF0B1D10) else Color(0xFF1E293B)
-    val cardBackground = if (isXbox360Ui) Color(0xFF102719) else Color(0xFF111C30)
-    val deepBackground = if (isXbox360Ui) Color(0xFF06130B) else Color(0xFF020617)
-    val borderColor = if (isXbox360Ui) Color(0xFF28633A) else Color(0xFF334155)
-    val accentColor = if (isXbox360Ui) Color(0xFF8BF0A5) else Color(0xFFFCD34D)
-    val dateColor = if (isXbox360Ui) Color(0xFF86EFAC) else Color(0xFF93C5FD)
-    val selectedBorder = if (isXbox360Ui) Color(0x808BF0A5) else Color(0x80FBBF24)
+    val dialogBackground = Color(0xFF0F172A)
+    val panelBackground = Color(0xFF1E293B)
+    val cardBackground = Color(0xFF111C30)
+    val deepBackground = Color(0xFF020617)
+    val borderColor = Color(0xFF334155)
+    val accentColor = Color(0xFFFCD34D)
+    val dateColor = Color(0xFF93C5FD)
+    val selectedBorder = Color(0x80FBBF24)
     val orderedGames = remember(games) { games.sortedBy { it.releaseDate } }
     val expandedGames = remember(initialExpandedGameId) {
         mutableStateMapOf<String, Boolean>().apply {
@@ -3137,11 +3137,11 @@ private fun SavedCodesDialog(
 ) {
     val expandedGames = remember(games) { mutableStateMapOf<String, Boolean>() }
     val totalSaved = savedCodeKeys.size
-    val panel = if (isXbox360Ui) Color(0xFF0B1D10) else Color(0xFF0F172A)
-    val card = if (isXbox360Ui) Color(0xFF102719) else Color(0xFF111C30)
-    val background = if (isXbox360Ui) Color(0xFF031009) else Color(0xFF020617)
-    val border = if (isXbox360Ui) Color(0xFF28633A) else Color(0xFF334155)
-    val accent = if (isXbox360Ui) Color(0xFF8BF0A5) else Color(0xFFFCD34D)
+    val panel = Color(0xFF0F172A)
+    val card = Color(0xFF111C30)
+    val background = Color(0xFF020617)
+    val border = Color(0xFF334155)
+    val accent = Color(0xFFFCD34D)
 
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(dismissOnBackPress = false, dismissOnClickOutside = false)) {
         Surface(
@@ -3386,11 +3386,11 @@ private fun CodeSafetyWarningDialog(
     }
     val screenHeight = LocalConfiguration.current.screenHeightDp.dp
     val dialogMaxHeight = (screenHeight * 0.84f).coerceAtMost(640.dp).coerceAtLeast(320.dp)
-    val panel = if (isXbox360Ui) Color(0xFF0B1D10) else Color(0xFF0F172A)
-    val border = if (isXbox360Ui) Color(0xFF28633A) else Color(0xFF334155)
-    val accent = if (isXbox360Ui) Color(0xFF8BF0A5) else Color(0xFFFCD34D)
-    val subPanel = if (isXbox360Ui) Color(0xFF102719) else Color(0xFF172554)
-    val highlight = if (isXbox360Ui) Color(0xFF12381F) else Color(0xFF172554)
+    val panel = Color(0xFF0F172A)
+    val border = Color(0xFF334155)
+    val accent = Color(0xFFFCD34D)
+    val subPanel = Color(0xFF172554)
+    val highlight = Color(0xFF172554)
 
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(dismissOnBackPress = false, dismissOnClickOutside = false)) {
         Surface(
@@ -3464,7 +3464,7 @@ private fun CodeSafetyWarningDialog(
                     contentPadding = PaddingValues(vertical = 9.dp),
                     colors = ButtonDefaults.buttonColors(
                         containerColor = accent,
-                        contentColor = if (isXbox360Ui) Color(0xFF031009) else Color(0xFF111827)
+                        contentColor = Color(0xFF111827)
                     )
                 ) {
                     Text("Entendi", fontWeight = FontWeight.Bold)
