@@ -44,4 +44,4 @@ Aplicativo Android nativo feito com Kotlin e Jetpack Compose. Reúne duas biblio
 
 ## Compilação
 
-O workflow **Native Android APK** compila o aplicativo com Gradle e publica o APK na seção Releases do GitHub. A versão 1.6.2 unifica o sorteio e a identificação de códigos em um só recurso, com cobertura global das duas bibliotecas e ciclos sem repetição.
+O workflow **Native Android APK** compila o aplicativo com Gradle e publica o APK na seção Releases do GitHub. A versão 1.6.2 valida automaticamente as mesmas 70 senhas de Cantina de LEGO Star Wars II nas fichas PS2 Classic e Xbox 360; a sequência de Menu Debug é validada separadamente. A versão 1.6.2 unifica o sorteio e a identificação de códigos em um só recurso, com cobertura global das duas bibliotecas e ciclos sem repetição.
