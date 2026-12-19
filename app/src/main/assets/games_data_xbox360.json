@@ -137,7 +137,7 @@
       "cover": "https://images.launchbox-app.com/56e6be02-799d-4b83-aab5-27ec0ea86a55.jpg",
       "coverFallback": "https://retrospillkongen.no/cdn/shop/files/MG_0386.webp?v=1730470155&width=1200",
       "howTo": "Na Cantina Mos Eisley, use o balcão Enter Code. Personagens e veículos desbloqueados por senha podem precisar ser comprados em Free Play. As categorias Vantagens no Jogo e Extras agora estão separadas: vantagens alteram a jogabilidade; Extras reúnem efeitos visuais e modificadores.",
-      "note": "Versão nativa Xbox 360. Lista revisada com 34 códigos de personagens, 5 códigos de veículos voadores, 20 entradas de vantagens (incluindo códigos alternativos) e 9 extras visuais/funcionais. Os códigos compartilhados de personagens coincidem com os publicados para PS2; Xbox 360 também possui entradas próprias de personagens e três senhas de veículos adicionais. As categorias seguem o efeito de cada código, em vez de agrupar tudo em Extras.",
+      "note": "Versão nativa Xbox 360. Inventário revisado com 36 códigos de personagens, 5 senhas de veículos voadores, 20 entradas de vantagens (incluindo códigos alternativos) e 9 extras visuais/funcionais. Os 27 efeitos de Extras/Vantagens têm 29 senhas listadas por causa de duas alternativas (Minikit Detector e Score x10). Inclui Admiral Ackbar (VFR800) e Princess Leia (Prisoner, BVX872), ausentes na revisão anterior. A lista PS2 permanece separada: somente os códigos documentados para PS2 entram na ficha PS2 Classic.",
       "items": [
         [
           "personagens",
@@ -572,9 +572,9 @@
             "sourceUrl": "https://www.ttgames.com/games"
           }
         ],
-        "sourceName": "TT Games • catálogo oficial",
-        "sourceUrl": "https://www.ttgames.com/games",
-        "note": "Data da edição Xbox 360. Quando a fonte especifica uma região, ela aparece junto da data; nos registros oficiais com data geral, a região não foi presumida. Outras regiões podem ter datas diferentes."
+        "sourceName": "GameFAQs Xbox 360 • SuperCheats Xbox 360 • Critical Hits (lista geral)",
+        "sourceUrl": "https://gamefaqs.gamespot.com/xbox/931975-lego-star-wars-ii-the-original-trilogy/cheats",
+        "note": "Senhas conferidas contra as seções Xbox/Xbox 360 do GameFAQs e a lista Xbox 360 do SuperCheats. Os 5 códigos de veículos incluem três adicionais da edição Xbox (YTD318, BAJ199 e PPL442), ausentes da lista PS2 específica. As 20 entradas de vantagens e 9 extras correspondem a 27 efeitos, com senhas alternativas para Minikit Detector e Score x10."
       },
       "coverAsset": "covers/42518eae4f8fb07083c0.webp"
     },
