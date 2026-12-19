@@ -136,428 +136,464 @@
       "year": 2006,
       "cover": "https://images.launchbox-app.com/56e6be02-799d-4b83-aab5-27ec0ea86a55.jpg",
       "coverFallback": "https://retrospillkongen.no/cdn/shop/files/MG_0386.webp?v=1730470155&width=1200",
-      "howTo": "Na Cantina Mos Eisley, use o balcão Enter Code. Personagens e veículos desbloqueados por senha podem precisar ser comprados em Free Play. As categorias Vantagens no Jogo e Extras agora estão separadas: vantagens alteram a jogabilidade; Extras reúnem efeitos visuais e modificadores.",
-      "note": "Versão nativa Xbox 360. Inventário revisado com 36 códigos de personagens, 5 senhas de veículos voadores, 20 entradas de vantagens (incluindo códigos alternativos) e 9 extras visuais/funcionais. Os 27 efeitos de Extras/Vantagens têm 29 senhas listadas por causa de duas alternativas (Minikit Detector e Score x10). Inclui Admiral Ackbar (VFR800) e Princess Leia (Prisoner, BVX872), ausentes na revisão anterior. A lista PS2 permanece separada: somente os códigos documentados para PS2 entram na ficha PS2 Classic.",
+      "howTo": "Na Cantina de Mos Eisley, aproxime-se do balcão, selecione Enter Code (?) e digite uma senha de seis caracteres. A versão nativa Xbox 360 usa as mesmas 70 senhas da Cantina da versão PS2. Personagens e veículos liberados por senha ainda precisam ser comprados com Studs. A sequência do Menu Debug é inserida no controle e não na Cantina.",
+      "note": "Edição nativa Xbox 360. Revisão 1.6.2: PS2 e Xbox 360 compartilham o mesmo conjunto de 70 senhas alfanuméricas da Cantina: 36 personagens, 5 veículos e 27 Extras (19 de jogabilidade e 8 cosméticos). São 68 itens desbloqueáveis; Minikit Detector e Score x10 têm dois códigos válidos cada. Personagens e veículos liberados por senha ainda precisam ser comprados com Studs. Bossk (75.000 Studs), Dengar (70.000) e Rebel Trooper (10.000) não possuem código funcional. Adaptive difficulty e Use old save também não possuem senha; este último custa 250.000 Studs e importa o save de LEGO Star Wars I, única forma de obter Darth Maul em LEGO Star Wars II. A sequência YBBAAAXXXXYYYYY é um segredo separado do Xbox 360 físico original, não conta como senha da Cantina. O Menu Debug é exclusivo do primeiro disco físico sem atualização e não faz parte das 70 senhas compartilhadas da Cantina.",
       "items": [
+        [
+          "personagens",
+          "Admiral Ackbar",
+          "VFR800",
+          "Senha de Cantina compartilhada entre PS2 e Xbox 360. Preço na loja: 33.000 Studs. Desbloqueio natural: Capítulo 6-6. O código libera a opção de compra; não entrega a personagem gratuitamente."
+        ],
+        [
+          "personagens",
+          "Anakin Skywalker (Ghost)",
+          "SYK967",
+          "Senha de Cantina compartilhada entre PS2 e Xbox 360. Preço na loja: 1.000.000 Studs. Desbloqueio natural: Após terminar o Modo História. O código libera a opção de compra; não entrega a personagem gratuitamente."
+        ],
         [
           "personagens",
           "Beach Trooper",
           "UCK868",
-          "Senha Xbox 360 para Beach Trooper; desbloqueia para compra em Free Play."
+          "Senha de Cantina compartilhada entre PS2 e Xbox 360. Preço na loja: 20.000 Studs. Desbloqueio natural: Capítulo 4-4. O código libera a opção de compra; não entrega a personagem gratuitamente."
         ],
         [
           "personagens",
-          "Ben Kenobi (Fantasma)",
+          "Ben Kenobi (Ghost)",
           "BEN917",
-          "Senha Xbox 360 para Ben Kenobi (Fantasma); desbloqueia para compra em Free Play."
+          "Senha de Cantina compartilhada entre PS2 e Xbox 360. Preço na loja: 1.100.000 Studs. Desbloqueio natural: Após terminar o Modo História. O código libera a opção de compra; não entrega a personagem gratuitamente."
         ],
         [
           "personagens",
           "Bespin Guard",
           "VHY832",
-          "Senha Xbox 360 para Bespin Guard; desbloqueia para compra em Free Play."
+          "Senha de Cantina compartilhada entre PS2 e Xbox 360. Preço na loja: 15.000 Studs. Desbloqueio natural: Capítulo 5-6. O código libera a opção de compra; não entrega a personagem gratuitamente."
         ],
         [
           "personagens",
           "Bib Fortuna",
           "WTY721",
-          "Senha Xbox 360 para Bib Fortuna; desbloqueia para compra em Free Play."
+          "Senha de Cantina compartilhada entre PS2 e Xbox 360. Preço na loja: 16.000 Studs. Desbloqueio natural: Capítulo 6-1. O código libera a opção de compra; não entrega a personagem gratuitamente."
         ],
         [
           "personagens",
           "Boba Fett",
           "HLP221",
-          "Senha Xbox 360 para Boba Fett; desbloqueia para compra em Free Play."
+          "Senha de Cantina compartilhada entre PS2 e Xbox 360. Preço na loja: 175.000 Studs. Desbloqueio natural: Capítulo 6-2. O código libera a opção de compra; não entrega a personagem gratuitamente."
         ],
         [
           "personagens",
           "Death Star Trooper",
           "BNC332",
-          "Senha Xbox 360 para Death Star Trooper; desbloqueia para compra em Free Play."
+          "Senha de Cantina compartilhada entre PS2 e Xbox 360. Preço na loja: 19.000 Studs. Desbloqueio natural: Capítulo 4-4. O código libera a opção de compra; não entrega a personagem gratuitamente."
         ],
         [
           "personagens",
           "Ewok",
           "TTT289",
-          "Senha Xbox 360 para Ewok; desbloqueia para compra em Free Play."
+          "Senha de Cantina compartilhada entre PS2 e Xbox 360. Preço na loja: 34.000 Studs. Desbloqueio natural: Capítulo 6-4. O código libera a opção de compra; não entrega a personagem gratuitamente."
         ],
         [
           "personagens",
           "Gamorrean Guard",
           "YZF999",
-          "Senha Xbox 360 para Gamorrean Guard; desbloqueia para compra em Free Play."
+          "Senha de Cantina compartilhada entre PS2 e Xbox 360. Preço na loja: 40.000 Studs. Desbloqueio natural: Capítulo 6-1. O código libera a opção de compra; não entrega a personagem gratuitamente."
         ],
         [
           "personagens",
           "Gonk Droid",
           "NFX582",
-          "Senha Xbox 360 para Gonk Droid; desbloqueia para compra em Free Play."
+          "Senha de Cantina compartilhada entre PS2 e Xbox 360. Preço na loja: 1.550 Studs. Desbloqueio natural: Disponível por padrão para compra. O código libera a opção de compra; não entrega a personagem gratuitamente."
         ],
         [
           "personagens",
           "Grand Moff Tarkin",
           "SMG219",
-          "Senha Xbox 360 para Grand Moff Tarkin; desbloqueia para compra em Free Play."
+          "Senha de Cantina compartilhada entre PS2 e Xbox 360. Preço na loja: 38.000 Studs. Desbloqueio natural: Capítulo 4-5. O código libera a opção de compra; não entrega a personagem gratuitamente."
         ],
         [
           "personagens",
           "Greedo",
           "NAH118",
-          "Senha Xbox 360 para Greedo; desbloqueia para compra em Free Play."
+          "Senha de Cantina compartilhada entre PS2 e Xbox 360. Preço na loja: 60.000 Studs. Desbloqueio natural: Capítulo 4-3. O código libera a opção de compra; não entrega a personagem gratuitamente."
         ],
         [
           "personagens",
-          "Han Solo (com capuz)",
+          "Han Solo (Hood)",
           "YWM840",
-          "Senha Xbox 360 para Han Solo (com capuz); desbloqueia para compra em Free Play."
+          "Senha de Cantina compartilhada entre PS2 e Xbox 360. Preço na loja: 20.000 Studs. Desbloqueio natural: Capítulo 5-2. O código libera a opção de compra; não entrega a personagem gratuitamente."
         ],
         [
           "personagens",
           "IG-88",
           "NXL973",
-          "Senha Xbox 360 para IG-88; desbloqueia para compra em Free Play."
+          "Senha de Cantina compartilhada entre PS2 e Xbox 360. Preço na loja: 100.000 Studs. Desbloqueio natural: Após terminar o Modo História. O código libera a opção de compra; não entrega a personagem gratuitamente."
         ],
         [
           "personagens",
           "Imperial Guard",
           "MMM111",
-          "Senha Xbox 360 para Imperial Guard; desbloqueia para compra em Free Play."
+          "Senha de Cantina compartilhada entre PS2 e Xbox 360. Preço na loja: 45.000 Studs. Desbloqueio natural: Capítulo 6-5. O código libera a opção de compra; não entrega a personagem gratuitamente."
         ],
         [
           "personagens",
           "Imperial Officer",
           "BBV889",
-          "Senha Xbox 360 para Imperial Officer; desbloqueia para compra em Free Play."
+          "Senha de Cantina compartilhada entre PS2 e Xbox 360. Preço na loja: 28.000 Studs. Desbloqueio natural: Capítulo 4-4. O código libera a opção de compra; não entrega a personagem gratuitamente."
         ],
         [
           "personagens",
           "Imperial Shuttle Pilot",
           "VAP664",
-          "Senha Xbox 360 para Imperial Shuttle Pilot; desbloqueia para compra em Free Play."
+          "Senha de Cantina compartilhada entre PS2 e Xbox 360. Preço na loja: 29.000 Studs. Desbloqueio natural: Capítulo 4-1. O código libera a opção de compra; não entrega a personagem gratuitamente."
         ],
         [
           "personagens",
           "Imperial Spy",
           "CVT125",
-          "Senha Xbox 360 para Imperial Spy; desbloqueia para compra em Free Play."
+          "Senha de Cantina compartilhada entre PS2 e Xbox 360. Preço na loja: 13.500 Studs. Desbloqueio natural: Capítulo 4-3. O código libera a opção de compra; não entrega a personagem gratuitamente."
         ],
         [
           "personagens",
           "Jawa",
           "JAW499",
-          "Senha Xbox 360 para Jawa; desbloqueia para compra em Free Play."
+          "Senha de Cantina compartilhada entre PS2 e Xbox 360. Preço na loja: 24.000 Studs. Desbloqueio natural: Capítulo 4-2. O código libera a opção de compra; não entrega a personagem gratuitamente."
         ],
         [
           "personagens",
           "Lobot",
           "UUB319",
-          "Senha Xbox 360 para Lobot; desbloqueia para compra em Free Play."
-        ],
-        [
-          "personagens",
-          "Palace Guard",
-          "SGE549",
-          "Senha Xbox 360 para Palace Guard; desbloqueia para compra em Free Play."
-        ],
-        [
-          "personagens",
-          "Rebel Pilot",
-          "CYG336",
-          "Senha Xbox 360 para Rebel Pilot; desbloqueia para compra em Free Play."
-        ],
-        [
-          "personagens",
-          "Rebel Trooper (Hoth)",
-          "EKU849",
-          "Senha Xbox 360 para Rebel Trooper (Hoth); desbloqueia para compra em Free Play."
-        ],
-        [
-          "personagens",
-          "Skiff Guard",
-          "GBU888",
-          "Senha Xbox 360 para Skiff Guard; desbloqueia para compra em Free Play."
-        ],
-        [
-          "personagens",
-          "Sandtrooper",
-          "YDV451",
-          "Senha Xbox 360 para Sandtrooper; desbloqueia para compra em Free Play."
-        ],
-        [
-          "personagens",
-          "Snowtrooper",
-          "NYU989",
-          "Senha Xbox 360 para Snowtrooper; desbloqueia para compra em Free Play."
-        ],
-        [
-          "personagens",
-          "Stormtrooper",
-          "PTR345",
-          "Senha Xbox 360 para Stormtrooper; desbloqueia para compra em Free Play."
-        ],
-        [
-          "personagens",
-          "The Emperor",
-          "HHY382",
-          "Senha Xbox 360 para The Emperor; desbloqueia para compra em Free Play."
-        ],
-        [
-          "voadores",
-          "TIE Fighter",
-          "HDY739",
-          "Senha Xbox 360 para desbloquear o veículo TIE Fighter para compra em Free Play."
-        ],
-        [
-          "personagens",
-          "TIE Fighter Pilot",
-          "NNZ316",
-          "Senha Xbox 360 para TIE Fighter Pilot; desbloqueia para compra em Free Play."
-        ],
-        [
-          "voadores",
-          "TIE Interceptor",
-          "QYA828",
-          "Senha Xbox 360 para desbloquear o veículo TIE Interceptor para compra em Free Play."
-        ],
-        [
-          "personagens",
-          "Tusken Raider",
-          "PEJ821",
-          "Senha Xbox 360 para Tusken Raider; desbloqueia para compra em Free Play."
-        ],
-        [
-          "personagens",
-          "Ugnaught",
-          "UGN694",
-          "Senha Xbox 360 para Ugnaught; desbloqueia para compra em Free Play."
-        ],
-        [
-          "extras",
-          "Extra Toggle",
-          "MZY445",
-          "Código Xbox 360 para o extra Extra Toggle."
-        ],
-        [
-          "extras",
-          "Fertilizer",
-          "6HUJ32",
-          "Código Xbox 360 para o extra Fertilizer."
-        ],
-        [
-          "extras",
-          "Disguise 1",
-          "BRJ923",
-          "Código Xbox 360 para o extra Disguise 1."
-        ],
-        [
-          "extras",
-          "Disguise 2 (Nariz vermelho)",
-          "NBP398",
-          "Código Xbox 360 para o extra Disguise 2 (Nariz vermelho)."
-        ],
-        [
-          "extras",
-          "Disguise 3 (Barba branca)",
-          "TYH319",
-          "Código Xbox 360 para o extra Disguise 3 (Barba branca)."
-        ],
-        [
-          "extras",
-          "Daisy Chains",
-          "KAU532",
-          "Código Xbox 360 para o extra Daisy Chains."
-        ],
-        [
-          "extras",
-          "Chewbacca carregando C-3PO",
-          "5HD89A",
-          "Código Xbox 360 para o extra Chewbacca carregando C-3PO."
-        ],
-        [
-          "extras",
-          "Tow Death Star",
-          "JNK32L",
-          "Código Xbox 360 para o extra Tow Death Star."
-        ],
-        [
-          "extras",
-          "Chapéu e roupas de Papai Noel",
-          "CL4U5H",
-          "Código Xbox 360 para o extra Chapéu e roupas de Papai Noel."
-        ],
-        [
-          "vantagens",
-          "Super Blasters",
-          "HHD998",
-          "Código Xbox 360 para o extra Super Blasters."
-        ],
-        [
-          "vantagens",
-          "Fast Force",
-          "BYY421",
-          "Código Xbox 360 para o extra Fast Force."
-        ],
-        [
-          "vantagens",
-          "Super Lightsabers",
-          "GHL592",
-          "Código Xbox 360 para o extra Super Lightsabers."
-        ],
-        [
-          "vantagens",
-          "Tractor Beam",
-          "53NKL6",
-          "Código Xbox 360 para o extra Tractor Beam."
-        ],
-        [
-          "vantagens",
-          "Invincibility",
-          "HS9J31",
-          "Código Xbox 360 para o extra Invincibility."
-        ],
-        [
-          "vantagens",
-          "Self Destruct",
-          "DRX728",
-          "Código Xbox 360 para o extra Self Destruct."
-        ],
-        [
-          "vantagens",
-          "Fast Build",
-          "KJU294",
-          "Código Xbox 360 para o extra Fast Build."
-        ],
-        [
-          "vantagens",
-          "Regenerate Hearts",
-          "528HYY",
-          "Código Xbox 360 para o extra Regenerate Hearts."
-        ],
-        [
-          "vantagens",
-          "Minikit Detector (1)",
-          "1RGRWG",
-          "Código Xbox 360 para o extra Minikit Detector (1)."
-        ],
-        [
-          "vantagens",
-          "Minikit Detector (2)",
-          "FBM834",
-          "Código Xbox 360 para o extra Minikit Detector (2)."
-        ],
-        [
-          "vantagens",
-          "Super Zapper",
-          "DFY327",
-          "Código Xbox 360 para o extra Super Zapper."
-        ],
-        [
-          "vantagens",
-          "Bounty Hunter Rockets",
-          "BKJ385",
-          "Código Xbox 360 para o extra Bounty Hunter Rockets."
-        ],
-        [
-          "vantagens",
-          "Super Ewok Catapult",
-          "ERF174",
-          "Código Xbox 360 para o extra Super Ewok Catapult."
-        ],
-        [
-          "vantagens",
-          "Infinite Torpedoes",
-          "NUJ789",
-          "Código Xbox 360 para o extra Infinite Torpedoes."
-        ],
-        [
-          "vantagens",
-          "Score x2",
-          "HBB339",
-          "Código Xbox 360 para o extra Score x2."
-        ],
-        [
-          "vantagens",
-          "Score x4",
-          "DQY394",
-          "Código Xbox 360 para o extra Score x4."
-        ],
-        [
-          "vantagens",
-          "Score x6",
-          "NMP422",
-          "Código Xbox 360 para o extra Score x6."
-        ],
-        [
-          "vantagens",
-          "Score x8",
-          "XXY53U",
-          "Código Xbox 360 para o extra Score x8."
-        ],
-        [
-          "vantagens",
-          "Score x10 (1)",
-          "6Z2VX5",
-          "Código Xbox 360 para o extra Score x10 (1)."
-        ],
-        [
-          "vantagens",
-          "Score x10 (2)",
-          "VXZ191",
-          "Código Xbox 360 para o extra Score x10 (2)."
-        ],
-        [
-          "personagens",
-          "4-LOM",
-          "KSY792",
-          "Senha Xbox 360 para desbloquear 4-LOM, personagem caçador de recompensas para compra em Free Play."
-        ],
-        [
-          "personagens",
-          "Anakin Skywalker (Fantasma)",
-          "SYK967",
-          "Senha Xbox 360 para desbloquear Anakin Skywalker em sua forma fantasma para compra em Free Play."
+          "Senha de Cantina compartilhada entre PS2 e Xbox 360. Preço na loja: 11.000 Studs. Desbloqueio natural: Capítulo 5-6. O código libera a opção de compra; não entrega a personagem gratuitamente."
         ],
         [
           "personagens",
           "Luke Skywalker (Hoth)",
           "HUF729",
-          "Senha Xbox 360 para desbloquear Luke Skywalker com roupa de frio de Hoth para compra em Free Play."
+          "Senha de Cantina compartilhada entre PS2 e Xbox 360. Preço na loja: 14.000 Studs. Desbloqueio natural: Capítulo 5-2. O código libera a opção de compra; não entrega a personagem gratuitamente."
         ],
         [
           "personagens",
-          "Yoda (Fantasma)",
-          "YOD476",
-          "Senha Xbox 360 para desbloquear Yoda em sua forma fantasma para compra em Free Play."
-        ],
-        [
-          "voadores",
-          "Imperial Shuttle",
-          "YTD318",
-          "Senha Xbox 360 para desbloquear a nave Imperial Shuttle para compra em Free Play."
-        ],
-        [
-          "voadores",
-          "TIE Bomber",
-          "BAJ199",
-          "Senha Xbox 360 para desbloquear o bombardeiro TIE Bomber para compra em Free Play."
-        ],
-        [
-          "voadores",
-          "TIE Fighter (Darth Vader)",
-          "PPL442",
-          "Senha Xbox 360 para desbloquear o TIE Fighter Advanced de Darth Vader para compra em Free Play."
-        ],
-        [
-          "personagens",
-          "Admiral Ackbar",
-          "VFR800",
-          "Desbloqueia Admiral Ackbar para compra na Cantina. Código listado para Xbox 360 no guia Xbox do GameFAQs e na lista geral do Critical Hits."
+          "Palace Guard",
+          "SGE549",
+          "Senha de Cantina compartilhada entre PS2 e Xbox 360. Preço na loja: 14.000 Studs. Desbloqueio natural: Capítulo 6-1. O código libera a opção de compra; não entrega a personagem gratuitamente."
         ],
         [
           "personagens",
           "Princess Leia (Prisoner)",
           "BVX872",
-          "Desbloqueia Princess Leia (Prisoner) para compra na Cantina. Código confirmado na seção Xbox 360 do GameFAQs."
+          "Senha de Cantina compartilhada entre PS2 e Xbox 360. Preço na loja: 22.000 Studs. Desbloqueio natural: Capítulo 5-6. O código libera a opção de compra; não entrega a personagem gratuitamente."
+        ],
+        [
+          "personagens",
+          "Rebel Pilot",
+          "CYG336",
+          "Senha de Cantina compartilhada entre PS2 e Xbox 360. Preço na loja: 15.000 Studs. Desbloqueio natural: Capítulo 5-2. O código libera a opção de compra; não entrega a personagem gratuitamente."
+        ],
+        [
+          "personagens",
+          "Rebel Trooper (Hoth)",
+          "EKU849",
+          "Senha de Cantina compartilhada entre PS2 e Xbox 360. Preço na loja: 16.000 Studs. Desbloqueio natural: Capítulo 5-2. O código libera a opção de compra; não entrega a personagem gratuitamente."
+        ],
+        [
+          "personagens",
+          "Sandtrooper",
+          "YDV451",
+          "Senha de Cantina compartilhada entre PS2 e Xbox 360. Preço na loja: 14.000 Studs. Desbloqueio natural: Capítulo 4-3. O código libera a opção de compra; não entrega a personagem gratuitamente."
+        ],
+        [
+          "personagens",
+          "Skiff Guard",
+          "GBU888",
+          "Senha de Cantina compartilhada entre PS2 e Xbox 360. Preço na loja: 12.000 Studs. Desbloqueio natural: Capítulo 6-2. O código libera a opção de compra; não entrega a personagem gratuitamente."
+        ],
+        [
+          "personagens",
+          "Snowtrooper",
+          "NYU989",
+          "Senha de Cantina compartilhada entre PS2 e Xbox 360. Preço na loja: 16.000 Studs. Desbloqueio natural: Capítulo 5-2. O código libera a opção de compra; não entrega a personagem gratuitamente."
+        ],
+        [
+          "personagens",
+          "Stormtrooper",
+          "PTR345",
+          "Senha de Cantina compartilhada entre PS2 e Xbox 360. Preço na loja: 10.000 Studs. Desbloqueio natural: Capítulo 4-1. O código libera a opção de compra; não entrega a personagem gratuitamente."
+        ],
+        [
+          "personagens",
+          "The Emperor",
+          "HHY382",
+          "Senha de Cantina compartilhada entre PS2 e Xbox 360. Preço na loja: 275.000 Studs. Desbloqueio natural: Capítulo 6-5. O código libera a opção de compra; não entrega a personagem gratuitamente."
+        ],
+        [
+          "personagens",
+          "Tusken Raider",
+          "PEJ821",
+          "Senha de Cantina compartilhada entre PS2 e Xbox 360. Preço na loja: 23.000 Studs. Desbloqueio natural: Capítulo 4-2. O código libera a opção de compra; não entrega a personagem gratuitamente."
+        ],
+        [
+          "personagens",
+          "Ugnaught",
+          "UGN694",
+          "Senha de Cantina compartilhada entre PS2 e Xbox 360. Preço na loja: 36.000 Studs. Desbloqueio natural: Capítulo 5-6. O código libera a opção de compra; não entrega a personagem gratuitamente."
+        ],
+        [
+          "personagens",
+          "Yoda (Ghost)",
+          "YOD476",
+          "Senha de Cantina compartilhada entre PS2 e Xbox 360. Preço na loja: 1.200.000 Studs. Desbloqueio natural: Após terminar o Modo História. O código libera a opção de compra; não entrega a personagem gratuitamente."
+        ],
+        [
+          "personagens",
+          "TIE Fighter Pilot",
+          "NNZ316",
+          "Senha de Cantina compartilhada entre PS2 e Xbox 360. Preço na loja: 21.000 Studs. Desbloqueio natural: Capítulo 4-4. O código libera a opção de compra; não entrega a personagem gratuitamente."
+        ],
+        [
+          "personagens",
+          "4-LOM",
+          "KSY792",
+          "Senha de Cantina compartilhada entre PS2 e Xbox 360. Preço na loja: 45.000 Studs. Desbloqueio natural: Capítulo 6-2. O código libera a opção de compra; não entrega a personagem gratuitamente."
+        ],
+        [
+          "voadores",
+          "TIE Fighter",
+          "HDY739",
+          "Senha de Cantina compartilhada entre PS2 e Xbox 360. Preço na loja: 30.000 Studs. Desbloqueio natural: Capítulo 4-6: Rebel Attack. Libera o veículo para compra e uso no Free Play das fases aéreas."
+        ],
+        [
+          "voadores",
+          "TIE Interceptor",
+          "QYA828",
+          "Senha de Cantina compartilhada entre PS2 e Xbox 360. Preço na loja: 40.000 Studs. Desbloqueio natural: Capítulo 4-6: Rebel Attack. Libera o veículo para compra e uso no Free Play das fases aéreas."
+        ],
+        [
+          "voadores",
+          "TIE Fighter (Darth Vader)",
+          "PPL442",
+          "Senha de Cantina compartilhada entre PS2 e Xbox 360. Preço na loja: 50.000 Studs. Desbloqueio natural: Capítulo 4-6: Rebel Attack. Libera o veículo para compra e uso no Free Play das fases aéreas."
+        ],
+        [
+          "voadores",
+          "TIE Bomber",
+          "BAJ199",
+          "Senha de Cantina compartilhada entre PS2 e Xbox 360. Preço na loja: 60.000 Studs. Desbloqueio natural: Capítulo 5-3: Falcon Flight. Libera o veículo para compra e uso no Free Play das fases aéreas."
+        ],
+        [
+          "voadores",
+          "Imperial Shuttle",
+          "YTD318",
+          "Senha de Cantina compartilhada entre PS2 e Xbox 360. Preço na loja: 25.000 Studs. Desbloqueio natural: Capítulo 5-3: Falcon Flight. Libera o veículo para compra e uso no Free Play das fases aéreas."
+        ],
+        [
+          "vantagens",
+          "Score x2",
+          "HBB339",
+          "Senha de Cantina. Preço na loja: 2.000.000 Studs. Duplica o valor de todos os Studs coletados."
+        ],
+        [
+          "vantagens",
+          "Score x4",
+          "DQY394",
+          "Senha de Cantina. Preço na loja: 6.000.000 Studs. Multiplica por quatro o valor dos Studs coletados."
+        ],
+        [
+          "vantagens",
+          "Score x6",
+          "NMP422",
+          "Senha de Cantina. Preço na loja: 12.000.000 Studs. Multiplica por seis o valor dos Studs coletados."
+        ],
+        [
+          "vantagens",
+          "Score x8",
+          "XXY53U",
+          "Senha de Cantina. Preço na loja: 20.000.000 Studs. Multiplica por oito o valor dos Studs coletados."
+        ],
+        [
+          "vantagens",
+          "Score x10",
+          "6Z2VX5",
+          "Senha de Cantina. Preço na loja: 30.000.000 Studs. Multiplica por dez o valor dos Studs coletados."
+        ],
+        [
+          "vantagens",
+          "Score x10 (código alternativo)",
+          "VXZ191",
+          "Senha de Cantina. Preço na loja: 30.000.000 Studs. Código alternativo válido para o mesmo Extra Score x10."
+        ],
+        [
+          "vantagens",
+          "Invincibility",
+          "HS9J31",
+          "Senha de Cantina. Preço na loja: 900.000 Studs. Protege contra ataques inimigos. As fontes divergem sobre a proteção contra quedas em buracos."
+        ],
+        [
+          "vantagens",
+          "Regenerate Hearts",
+          "528HYY",
+          "Senha de Cantina. Preço na loja: 290.000 Studs. Regenera automaticamente os corações após sofrer dano."
+        ],
+        [
+          "vantagens",
+          "Minikit Detector",
+          "1RGRWG",
+          "Senha de Cantina. Preço na loja: 500.000 Studs. Exibe setas que apontam para a localização dos Minikits."
+        ],
+        [
+          "vantagens",
+          "Minikit Detector (código alternativo)",
+          "FBM834",
+          "Senha de Cantina. Preço na loja: 500.000 Studs. Código alternativo válido para o mesmo Extra Minikit Detector."
+        ],
+        [
+          "vantagens",
+          "Super Blasters",
+          "HHD998",
+          "Senha de Cantina. Preço na loja: 30.000 Studs. Duplica o dano dos blasters; Boba Fett e 4-LOM podem eliminar inimigos comuns com um tiro."
+        ],
+        [
+          "vantagens",
+          "Super Lightsabers",
+          "GHL592",
+          "Senha de Cantina. Preço na loja: 26.000 Studs. Duplica o poder de ataque dos sabres de luz."
+        ],
+        [
+          "vantagens",
+          "Fast Force",
+          "BYY421",
+          "Senha de Cantina. Preço na loja: 25.000 Studs. Acelera o uso da Força sobre objetos do cenário."
+        ],
+        [
+          "vantagens",
+          "Fast Build",
+          "KJU294",
+          "Senha de Cantina. Preço na loja: 40.000 Studs. Acelera a construção de peças LEGO."
+        ],
+        [
+          "vantagens",
+          "Super Zapper",
+          "DFY327",
+          "Senha de Cantina. Preço na loja: 15.000 Studs. Melhora o zapper de Jawas, Ugnaughts e droides astromecânicos."
+        ],
+        [
+          "vantagens",
+          "Bounty Hunter Rockets",
+          "BKJ385",
+          "Senha de Cantina. Preço na loja: 75.000 Studs. Adiciona foguetes teleguiados a Boba Fett e a Jango Fett se o save de LEGO Star Wars I tiver sido importado."
+        ],
+        [
+          "vantagens",
+          "Super Ewok Catapult",
+          "ERF174",
+          "Senha de Cantina. Preço na loja: 50.000 Studs. Faz a funda dos Ewoks disparar torpedos de nave."
+        ],
+        [
+          "vantagens",
+          "Tractor Beam",
+          "53NKL6",
+          "Senha de Cantina. Preço na loja: 40.000 Studs. Nas missões de naves, cria um raio trator que puxa e destrói naves inimigas."
+        ],
+        [
+          "vantagens",
+          "Infinite Torpedoes",
+          "NUJ789",
+          "Senha de Cantina. Preço na loja: 90.000 Studs. Fornece torpedos ilimitados nas missões de veículos e naves."
+        ],
+        [
+          "vantagens",
+          "Self Destruct",
+          "DRX728",
+          "Senha de Cantina. Preço na loja: 20.000 Studs. Permite a droides (exceto IG-88 e 4-LOM) autodestruírem-se pelo botão Especial."
+        ],
+        [
+          "vantagens",
+          "Extra Toggle",
+          "MZY445",
+          "Senha de Cantina. Preço na loja: 30.000 Studs. Adiciona personagens extras normalmente não jogáveis à seleção do Free Play, variando conforme o nível."
+        ],
+        [
+          "extras",
+          "Disguise 1",
+          "BRJ923",
+          "Senha de Cantina. Preço na loja: 10.000 Studs. Aplica máscara com óculos e bigode às personagens do grupo."
+        ],
+        [
+          "extras",
+          "Disguise 2 (nariz vermelho)",
+          "NBP398",
+          "Senha de Cantina. Preço na loja: sem preço informado; desbloqueio direto por código. Desbloqueio exclusivo por código: adiciona um nariz vermelho de palhaço às personagens."
+        ],
+        [
+          "extras",
+          "Disguise 3 (barba branca)",
+          "TYH319",
+          "Senha de Cantina. Preço na loja: sem preço informado; desbloqueio direto por código. Desbloqueio exclusivo por código: adiciona uma barba branca às personagens."
+        ],
+        [
+          "extras",
+          "Santa Hat and Red Clothes",
+          "CL4U5H",
+          "Senha de Cantina. Preço na loja: sem preço informado; desbloqueio direto por código. Desbloqueio exclusivo por código: libera gorro e roupa vermelha no criador de personagens."
+        ],
+        [
+          "extras",
+          "Fertilizer",
+          "6HUJ32",
+          "Senha de Cantina. Preço na loja: 10.000 Studs. Ao montar uma criatura, o botão Especial faz a criatura defecar."
+        ],
+        [
+          "extras",
+          "Daisy Chains",
+          "KAU532",
+          "Senha de Cantina. Preço na loja: 5.000 Studs. Substitui os cabos do gancho por trepadeiras com flores."
+        ],
+        [
+          "extras",
+          "Chewbacca Carrying C-3PO",
+          "5HD89A",
+          "Senha de Cantina. Preço na loja: 10.000 Studs. Coloca as peças desmontadas de C-3PO nas costas de Chewbacca."
+        ],
+        [
+          "extras",
+          "Tow Death Star",
+          "JNK32L",
+          "Senha de Cantina. Preço na loja: 5.000 Studs. Transforma as bombas rolantes em pequenas Estrelas da Morte."
+        ],
+        [
+          "personagens",
+          "Bossk",
+          "—",
+          "Não possui senha funcional de Cantina nesta edição. É comprado por 75.000 Studs após avançar no Modo História."
+        ],
+        [
+          "personagens",
+          "Dengar",
+          "—",
+          "Não possui senha funcional de Cantina nesta edição. É comprado por 70.000 Studs após avançar no Modo História."
+        ],
+        [
+          "personagens",
+          "Rebel Trooper",
+          "—",
+          "Não possui senha funcional de Cantina nesta edição. É comprado por 10.000 Studs após avançar no Modo História."
+        ],
+        [
+          "extras",
+          "Adaptive difficulty",
+          "—",
+          "Extra ativo por padrão: ajusta a perda de Studs ao morrer conforme o desempenho."
+        ],
+        [
+          "extras",
+          "Use old save",
+          "—",
+          "Custa 250.000 Studs e importa personagens/desbloqueios de um save de LEGO Star Wars I no mesmo armazenamento. É necessário importar o save para obter Darth Maul."
+        ],
+        [
+          "combinacoes",
+          "Menu Debug (disco Xbox 360 original)",
+          "YBBAAAXXXXYYYYY",
+          "Sequência de botões do controle: Y, B, B, A, A, A, X, X, X, X, Y, Y, Y, Y, Y. Abre o Menu Debug abaixo de Quit. Exclusivo da primeira tiragem física do disco Xbox 360 sem atualização; não funciona por retrocompatibilidade no Xbox One/Series X|S. Para evitar a atualização que removeu o acesso, os relatos recomendam desconectar a consola da internet ou limpar a cache. Não é senha de Cantina."
         ]
       ],
       "releaseInfo": {
@@ -572,9 +608,9 @@
             "sourceUrl": "https://www.ttgames.com/games"
           }
         ],
-        "sourceName": "GameFAQs Xbox 360 • SuperCheats Xbox 360 • Critical Hits (lista geral)",
+        "sourceName": "Guia consolidado fornecido pelo usuário • GameFAQs Xbox 360 • SuperCheats Xbox 360 • GameFAQs PS2 • SuperCheats PS2",
         "sourceUrl": "https://gamefaqs.gamespot.com/xbox/931975-lego-star-wars-ii-the-original-trilogy/cheats",
-        "note": "Senhas conferidas contra as seções Xbox/Xbox 360 do GameFAQs e a lista Xbox 360 do SuperCheats. Os 5 códigos de veículos incluem três adicionais da edição Xbox (YTD318, BAJ199 e PPL442), ausentes da lista PS2 específica. As 20 entradas de vantagens e 9 extras correspondem a 27 efeitos, com senhas alternativas para Minikit Detector e Score x10."
+        "note": "Base 1.6.2: 70 senhas da Cantina, idênticas às da ficha PS2 Classic: 36 personagens, 5 veículos e 27 Extras com 29 códigos por causa de duas alternativas. A sequência YBBAAAXXXXYYYYY é adicionada separadamente como Menu Debug Xbox 360 e não é uma senha alfanumérica da Cantina."
       },
       "coverAsset": "covers/42518eae4f8fb07083c0.webp"
     },
