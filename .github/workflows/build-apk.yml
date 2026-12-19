@@ -1,4 +1,4 @@
-name: Native Android APK — 1.5.9
+name: Native Android APK — 1.6.0
 
 on:
   push:
@@ -433,7 +433,7 @@ jobs:
         run: |
           set -euo pipefail
           APK="app/build/outputs/apk/debug/app-debug.apk"
-          RELEASE_APK="app/build/outputs/apk/debug/LEGO-Games-Cheat-Codes-v1.5.9.apk"
+          RELEASE_APK="app/build/outputs/apk/debug/LEGO-Games-Cheat-Codes-v1.6.0.apk"
           unzip -l "$APK" | grep -q "classes.dex"
           unzip -l "$APK" | grep -q "assets/games_data.json"
           unzip -l "$APK" | grep -q "assets/games_data_xbox360.json"
@@ -537,38 +537,41 @@ jobs:
           python3 - <<'PY'
           from pathlib import Path
           source = Path("app/src/main/java/com/legops3/codigos/MainActivity.kt").read_text(encoding="utf-8")
-          xbox_theme_colors = (
-              "0xFF031009", "0xFF0B1D10", "0xFF102719", "0xFF28633A",
-              "0xFF42D15D", "0xFF8BF0A5", "0xFF86EFAC", "0xFF06130B",
-              "0xFF071A0B", "0xFF107C10", "0xFF12381F", "0xFF061A0E",
-              "0xFF0A2415", "0xFFB7C9BC",
+          forbidden_green_ui = (
+              "0xFF10B981", "0x2610B981", "0x6610B981", "0xFF6EE7B7",
+              "0xFF4ADE80", "0x33022C22",
           )
-          leftovers = [color for color in xbox_theme_colors if color in source]
+          leftovers = [color for color in forbidden_green_ui if color in source]
           if leftovers:
-              raise SystemExit("Xbox green theme colors remain in MainActivity.kt: " + ", ".join(leftovers))
+              raise SystemExit("Green status/highlight colors remain in the app UI: " + ", ".join(leftovers))
           required_ps3_palette = ("0xFF020617", "0xFF0F172A", "0xFF111C30", "0xFF334155", "0xFFFBBF24", "0xFFFCD34D", "0xFF93C5FD")
           missing = [color for color in required_ps3_palette if color not in source]
           if missing:
               raise SystemExit("Shared PS3 palette is incomplete: " + ", ".join(missing))
-          print("Verified: Xbox 360 uses the shared PS3 visual palette; no Xbox green theme tokens remain.")
+          logo = Path("app/src/main/res/drawable/xbox_360_wordmark.xml").read_text(encoding="utf-8")
+          if "#95C343" in logo:
+              raise SystemExit("Xbox wordmark still contains the original green fill.")
+          if "#FCD34D" not in logo:
+              raise SystemExit("Xbox wordmark is missing the shared PS3 gold accent.")
+          print("Verified: PS3 navy/slate/gold/blue palette across both libraries; green UI indicators and green Xbox wordmark removed.")
           PY
           echo "Verified: native DEX, offline data, single unified Códigos Aleatórios feature, 20 PS3 and 21 Xbox games, vehicle passwords and BIONICLE button sequences, LEGO Star Wars II inventories, 21 Xbox 360 release dates, valid WebP images, and no WebView/PWA bundle."
 
       - name: Upload native debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: LEGO-Games-Cheat-Codes-native-debug-apk-v1.5.9
-          path: app/build/outputs/apk/debug/LEGO-Games-Cheat-Codes-v1.5.9.apk
+          name: LEGO-Games-Cheat-Codes-native-debug-apk-v1.6.0
+          path: app/build/outputs/apk/debug/LEGO-Games-Cheat-Codes-v1.6.0.apk
           if-no-files-found: error
           retention-days: 30
 
       - name: Publish native APK in Versions
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.5.9-native
-          name: "LEGO Games: Cheat Codes — Android nativo 1.5.9"
+          tag_name: v1.6.0-native
+          name: "LEGO Games: Cheat Codes — Android nativo 1.6.0"
           body: |
-            LEGO Games: Cheat Codes — Android nativo 1.5.9 — duas bibliotecas de códigos independentes:
+            LEGO Games: Cheat Codes — Android nativo 1.6.0 — duas bibliotecas de códigos independentes:
             - Corrigido o buscador do menu lateral: ele só recebe foco e abre o teclado após um novo toque no campo, depois que o menu terminou de abrir.
             - PS3: 20 fichas. Inclui LEGO Star Wars II: The Original Trilogy como PS2 Classic/emulação, claramente identificado como não nativo de PS3.
             - Xbox 360: 21 jogos nativos, incluindo BIONICLE Heroes e LEGO Star Wars II: The Original Trilogy.
@@ -580,12 +583,12 @@ jobs:
             - O sorteio percorre os 20 jogos da biblioteca PS3 ou os 21 jogos Xbox 360, independentemente do jogo/filtro selecionado; inclui senhas reais de veículos e demais categorias, além das combinações de botões do BIONICLE. Desbloqueios por fases/Power Bricks/Studs sem senha são excluídos.
             - A mesma janela reúne sorteio, dica, verificação/revelação do item, cópia do código e ciclo sem repetição salvo separadamente para PS3 e Xbox 360.
             - O PS3 continua como interface inicial; Xbox 360 é a segunda opção do seletor.
-            - Interface Xbox 360 agora usa exatamente a mesma paleta visual azul-marinho/ardósia/dourado da interface PS3; somente o conteúdo, os nomes da plataforma e os dados dos jogos permanecem específicos do Xbox.
+            - Toda a interface Xbox 360 usa a mesma identidade visual da interface PS3: azul-marinho, ardósia, dourado e azul. Removidos os indicadores verdes de progresso, códigos usados e respostas; o wordmark Xbox 360 foi recolorido para dourado/cinza. Banco de dados, nomes dos jogos e funções Xbox foram preservados.
             - LEGO Dimensions: os mesmos 33 códigos nas interfaces PS3 e Xbox 360 (4 códigos exclusivos de Peças Vermelhas + 29 códigos comunitários de Studs), com a divergência do POWH42 documentada.
             - O painel Resumo dos jogos e toda a interface Xbox 360 usam a mesma paleta azul-marinho/ardósia/dourado da interface PS3.
             - O ícone combinado PS3 + Xbox 360 + LEGO e os recursos originais foram preservados.
             Os efeitos em conquistas e salvamento automático podem variar por jogo; consulte o aviso dentro de cada interface.
-          files: app/build/outputs/apk/debug/LEGO-Games-Cheat-Codes-v1.5.9.apk
+          files: app/build/outputs/apk/debug/LEGO-Games-Cheat-Codes-v1.6.0.apk
           draft: false
           overwrite_files: true
           prerelease: false
