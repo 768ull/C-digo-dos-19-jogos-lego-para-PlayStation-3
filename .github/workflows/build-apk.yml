@@ -516,7 +516,7 @@ jobs:
               return {category: sum(1 for item in game["items"] if item[0] == category)
                       for category in {item[0] for item in game["items"]}}
           p2_counts, x2_counts = counts(p2), counts(x2)
-          if len(p2["items"]) != 74 or [p2_counts.get(k, 0) for k in ("personagens", "voadores", "vantagens", "extras")] != [32, 10, 19, 13]:
+          if len(p2["items"]) != 73 or [p2_counts.get(k, 0) for k in ("personagens", "voadores", "vantagens", "extras")] != [32, 10, 19, 12]:
               raise SystemExit(f"Unexpected PS2 Classic LEGO Star Wars II inventory: {len(p2['items'])}, {p2_counts}")
           if len(x2["items"]) != 68 or [x2_counts.get(k, 0) for k in ("personagens", "voadores", "vantagens", "extras")] != [34, 5, 20, 9]:
               raise SystemExit(f"Unexpected Xbox 360 LEGO Star Wars II inventory: {len(x2['items'])}, {x2_counts}")
@@ -524,11 +524,11 @@ jobs:
               passwords = [item[2].strip().upper() for item in game["items"] if item[2] != "—" and len(item[2]) in range(4, 11) and item[2].isalnum()]
               if len(passwords) != len(set(passwords)):
                   raise SystemExit(f"Duplicate passwords in {game['title']}")
-                    required_ps2_codes = {"4PR28U", "DRX728", "6613166", "991319", "PEJ821"}
+                    required_ps2_codes = {"4PR28U", "6613166", "991319", "PEJ821"}
           ps2_passwords = [item[2].strip().upper() for item in p2["items"] if item[2] != "—"]
           if not required_ps2_codes.issubset(set(ps2_passwords)):
               raise SystemExit("Missing one or more verified LEGO Star Wars II PS2 Cantina codes.")
-          print("Verified LEGO Star Wars II: PS2 74 entries (including no-password progression unlocks) and newly checked Cantina passwords; Xbox 360 68 entries; categories and unique codes correct.")
+          print("Verified LEGO Star Wars II: PS2 73 entries (including no-password progression unlocks), platform-verified Cantina passwords and platform-specific exclusions; Xbox 360 68 entries; categories and unique codes correct.")
           PY
           echo "Verified: native DEX, offline data, single unified Códigos Aleatórios feature, 20 PS3 and 21 Xbox games, vehicle passwords and BIONICLE button sequences, LEGO Star Wars II inventories, 21 Xbox 360 release dates, valid WebP images, and no WebView/PWA bundle."
 
@@ -552,7 +552,7 @@ jobs:
             - Xbox 360: 21 jogos nativos, incluindo BIONICLE Heroes e LEGO Star Wars II: The Original Trilogy.
             - Banco Xbox independente: 905 senhas alfanuméricas e 8 combinações de botões do BIONICLE. LEGO Indiana Jones 1 (59 códigos) e LEGO The Lord of the Rings (35 códigos) têm listas próprias confirmadas para Xbox 360.
             - O menu Datas de lançamento também está disponível na interface Xbox 360, com uma data documentada para cada um dos 21 jogos e link da fonte.
-            - LEGO Star Wars II no PS2 Classic: 32 personagens, 2 veículos por senha, 6 senhas de extras/cheats e 1 código de bônus de Studs; os 18 Power Bricks e desbloqueios por progresso seguem separados, sem serem tratados como senhas.
+            - LEGO Star Wars II no PS2 Classic: 32 personagens, 2 veículos por senha, 4 senhas de extras/códigos gerais e 1 código de bônus de Studs; os 18 Power Bricks e desbloqueios por progresso seguem separados, sem serem tratados como senhas. Códigos marcados como exclusivos de GameCube/PSP não são atribuídos ao PS2.
             - LEGO Star Wars II no Xbox 360: 34 personagens, 5 veículos, 20 códigos de vantagens (com alternativas) e 9 extras separados por categoria; as senhas comuns de personagens coincidem com a lista PS2.
             - Um único recurso Códigos Aleatórios aparece no menu Recursos e em um cartão da tela inicial, como no APK 1.5.5.
             - O sorteio percorre os 20 jogos da biblioteca PS3 ou os 21 jogos Xbox 360, independentemente do jogo/filtro selecionado; inclui senhas reais de veículos e demais categorias, além das combinações de botões do BIONICLE. Desbloqueios por fases/Power Bricks/Studs sem senha são excluídos.
