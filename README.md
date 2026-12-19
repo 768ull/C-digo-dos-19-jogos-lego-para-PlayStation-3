@@ -21,8 +21,8 @@ Aplicativo Android nativo feito com Kotlin e Jetpack Compose. Reúne duas biblio
 
 ## LEGO Star Wars II: The Original Trilogy
 
-- **PS2 Classic (interface PS3):** 40 senhas/cheats inseríveis na Cantina: 32 personagens, 2 veículos, 5 extras/códigos gerais e 1 bônus de Studs. Os 18 efeitos obtidos por Power Bricks e os veículos/extras liberados por progresso continuam identificados à parte, sem serem apresentados como códigos.
-- **Xbox 360:** 34 personagens, 5 veículos, 20 códigos de vantagens (incluindo alternativas) e 9 extras visuais/funcionais. As senhas de personagens comuns coincidem com a lista PS2; três senhas adicionais de veículos Xbox estão em Veículos Voadores.
+- **PS2 Classic (interface PS3):** 38 senhas/cheats PS2 confirmadas para a Cantina: 32 personagens, 2 veículos (TIE Fighter e TIE Interceptor), 3 extras/disfarces e o multiplicador de Studs x8 (NKG023). Os 18 efeitos de Power Brick e desbloqueios de campanha continuam separados. Códigos de PSP, Xbox 360 e Nintendo DS não são misturados à ficha PS2.
+- **Xbox 360:** 36 personagens, 5 veículos (incluindo TIE Bomber, TIE Fighter de Vader e Imperial Shuttle), 20 entradas de vantagens (incluindo senhas alternativas) e 9 extras visuais/funcionais. Inclui Admiral Ackbar (VFR800) e Princess Leia (Prisoner, BVX872). O conjunto de 27 efeitos de Extras/Vantagens é o publicado em listas Xbox 360.
 - O PS2 Classic continua identificado como edição emulada de PS2, não como jogo nativo de PS3.
 
 ## Identidade e versão atual
@@ -31,13 +31,13 @@ Aplicativo Android nativo feito com Kotlin e Jetpack Compose. Reúne duas biblio
 
 ## Fontes usadas na revisão de LEGO Star Wars II
 
-- GameFAQs — lista PS2 (senhas de personagens/veículos e extras), além das categorias separadas de PSP e Xbox: https://gamefaqs.gamespot.com/ps2/931976-lego-star-wars-ii-the-original-trilogy/cheats
-- Cheat Happens — lista de senhas para PlayStation 2: https://www.cheathappens.com/12238-PlayStation_2-LEGO_Star_Wars_2_The_Original_Trilogy_cheats
-- GamesRadar — senha de 10 Studs, códigos gerais da Cantina e diferenças de plataforma: https://www.gamesradar.com/lego-star-wars-ii-the-original-trilogy/cheats/
-- Cheatbook — lista de personagens e extras por senha e separação de desbloqueios por progresso/Power Bricks: https://www.cheatbook.de/files/legostars2.htm
-- Critical Hits — referência enviada pelo usuário, com personagens, extras e veículos; a lista mistura códigos sem identificação precisa da plataforma: https://criticalhits.com.br/dicas/lego-star-wars-2-the-original-trilogy-todos-os-codigos-e-cheats/
-- LiveAbout — guia identificado como PS2, inclui Anakin fantasma, Yoda fantasma e Big Red Nose: https://www.liveabout.com/lego-star-wars-ii-trilogy-cheats-3406209
-- LEGO Games Fandom — página de códigos do LSW2 enviada pelo usuário: https://legogames.fandom.com/wiki/Enter_Code/LSW2
+- PSX Data Center — dados da edição PS2 PAL, códigos de Cantina e identificação do disco: https://psxdatacenter.com/psx2/games2/SLES-54221.html
+- SuperCheats PS2 — códigos da edição PlayStation 2, separando extras/códigos de desbloqueios por progresso: https://www.supercheats.com/playstation2/legostarwarsiitheoriginaltrilogy.htm
+- AbsolutCheats PS2 — códigos PS2, incluindo o multiplicador de Studs x8 NKG023: https://www.absolutcheats.com/ps2/lego-star-wars-ii-the-original-trilogy-cheats
+- Cheat Code Central e Dicas e Detonados — listas independentes de senhas PS2 para personagens e dois veículos: https://www.cheatcc.com/articles/lego-star-wars-2-the-original-trilogy-cheats-codes-cheat-codes-walkthrough-guide-faq-unlockables-for-playstation-2-ps2-psx2/ e https://www.dicasedetonados.com/ps2/lego-star-wars-ii-the-original-trilogy/dicas-codigos-manhas/
+- GameFAQs Xbox — confirma YTD318, BAJ199 e PPL442 na lista Xbox; GameFAQs PSP identifica os três como bônus PSP em seção própria: https://gamefaqs.gamespot.com/xbox/931975-lego-star-wars-ii-the-original-trilogy/cheats e https://gamefaqs.gamespot.com/ps2/931976-lego-star-wars-ii-the-original-trilogy/cheats
+- SuperCheats Xbox 360 — lista dos 27 efeitos de Extras/Vantagens e senhas alternativas, incluindo os códigos de pontuação, invencibilidade e detector de minikits: https://www.supercheats.com/xbox360/lego-star-wars-ii-the-original-trilogy/10117/unlock-extras/
+- Critical Hits — referência geral enviada pelo usuário, sem separar por plataforma e com uma atribuição incorreta de NAH118 ao Tusken Raider; a edição PS2 usa PEJ821 para Tusken Raider e NAH118 para Greedo: https://criticalhits.com.br/games/lego-star-wars-2-the-original-trilogy-todos-os-codigos-e-cheats
 
 **Critério de plataforma:** códigos identificados nas fontes como exclusivos de PSP, Xbox ou Xbox 360 (por exemplo, as senhas adicionais de 4-LOM, Admiral Ackbar e alguns veículos) não são misturados à ficha PS2 Classic. O Tusken Raider usa PEJ821; NAH118 é Greedo. DRX728 foi excluído da ficha PS2 porque aparece na seção marcada GameCube do GameFAQs.
 
