@@ -6292,7 +6292,7 @@
       "cover": "https://psgames.ca/images/products/ps2-lego-star-wars-2-the-original-trilogy.jpg",
       "coverFallback": "",
       "howTo": "Esta é a edição original de PlayStation 2. Na Cantina de Mos Eisley, aproxime-se do balcão e escolha Enter Code. Personagens e veículos liberados por senha ainda podem precisar ser comprados. Os itens descritos como desbloqueios sem código não são digitados no balcão: exigem progresso, Minikits, Power Bricks vermelhos ou compra com Studs.",
-      "note": "Esta ficha representa a versão original de PlayStation 2 executada no PS3 por emulação oficial PS2 Classics, não um lançamento nativo de PS3. A base agora separa senhas de personagens, naves e extras das vantagens obtidas por 18 Power Bricks e dos demais desbloqueios por progresso/Studs. As entradas sem senha são identificadas no cartão e ficam fora do sorteio aleatório.",
+      "note": "Esta ficha representa a edição original de PlayStation 2 executada no PS3 por emulação oficial PS2 Classics, não um lançamento nativo de PS3. Inclui senhas inseríveis na Cantina para personagens, naves, extras e códigos gerais/benefícios. Os 18 Power Bricks e demais liberações por fases, Minikits ou Studs continuam identificados separadamente como desbloqueios sem senha e ficam fora do sorteio. Listas genéricas também misturam códigos específicos de PSP, Xbox/Xbox 360 e outras versões; eles não são apresentados como códigos PS2 sem confirmação.",
       "items": [
         [
           "personagens",
@@ -6713,15 +6713,39 @@
           "Tow Death Star",
           "—",
           "Extra comprado na Cantina por 5.000 Studs. Substitui o objeto rebocado nas fases de voo por uma pequena Estrela da Morte. Não é uma senha de Cantina."
+        ],
+        [
+          "vantagens",
+          "10 Studs extras",
+          "4PR28U",
+          "Senha inserida na Cantina de Mos Eisley que concede 10 Studs extras. Não é o código de invencibilidade."
+        ],
+        [
+          "extras",
+          "Autodestruição (Self Destruct)",
+          "DRX728",
+          "Libera a opção Self Destruct para compra na Cantina; depois, ative-a no menu Extras para os droides se autodestruírem."
+        ],
+        [
+          "extras",
+          "Desbloquear todos os conteúdos (senha principal)",
+          "6613166",
+          "Código geral da Cantina listado como senha para desbloquear todo o conteúdo em versões que aceitam esta sequência."
+        ],
+        [
+          "extras",
+          "Desbloquear todos os conteúdos (senha alternativa)",
+          "991319",
+          "Senha alternativa divulgada junto da 6613166 para desbloquear todo o conteúdo; a aceitação pode variar entre edições."
         ]
       ],
       "releaseInfo": {
         "originalDate": "2006-09-12",
         "originalRegion": "Lançamento original da versão PS2",
         "regionalDates": [],
-        "sourceName": "Dicas e Detonados • PS2",
-        "sourceUrl": "https://www.dicasedetonados.com/ps2/lego-star-wars-ii-the-original-trilogy/dicas-codigos-manhas/",
-        "note": "Data e senhas correspondem à edição PS2. O PS3 Developer Wiki classifica o jogo como PS2 Classic emulado, não como título nativo PS3."
+        "sourceName": "GameFAQs (PS2) • Cheat Happens (PS2) • GamesRadar • Cheatbook • Critical Hits",
+        "sourceUrl": "https://gamefaqs.gamespot.com/ps2/931976-lego-star-wars-ii-the-original-trilogy/cheats",
+        "note": "A conferência usa listas específicas de PS2 do GameFAQs e Cheat Happens, cruzadas com GamesRadar, Cheatbook e Critical Hits. Tusken Raider permanece com PEJ821 (NAH118 é Greedo). Senhas que os próprios guias identificam como PSP/Xbox/Xbox 360, como códigos adicionais de veículos e personagens, não são misturadas à ficha PS2. Códigos gerais divulgados para várias plataformas são assinalados na descrição do item."
       },
       "coverAsset": "covers/bd99b1f73fe08c8b5400.webp"
     }
