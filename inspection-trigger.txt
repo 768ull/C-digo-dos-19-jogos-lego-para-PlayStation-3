@@ -1,0 +1,1 @@
+Temporary trigger for the isolated base.apk decompilation job. This file is confined to branch inspect-base-apk-1-5-5.
