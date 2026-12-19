@@ -12,6 +12,7 @@ Aplicativo Android nativo feito com Kotlin e Jetpack Compose. Reúne duas biblio
 - Guia nativo com instruções para inserir códigos e consultar coletáveis especiais.
 - Menu de datas de lançamento disponível nas duas interfaces: no PS3, datas por países/regiões; no Xbox 360, uma data documentada para cada um dos 21 jogos, com indicação da plataforma e link da fonte.
 - Novo ícone combinado PS3 + Xbox 360 + LEGO fornecido pelo usuário, nos formatos quadrado, redondo e adaptativo para todas as densidades Android. A interface PS3 continua selecionada por padrão.
+- **Tema unificado:** a interface PS3 e a interface Xbox 360 usam exatamente a mesma paleta azul-marinho, ardósia, dourado e links azuis. A seleção continua trocando os bancos de dados, nomes, guias e informações próprios de cada plataforma; o tema verde do Xbox foi removido.
 - Interface Android nativa: não usa WebView nem carrega a interface como site.
 
 ## LEGO Harry Potter
@@ -27,7 +28,7 @@ Aplicativo Android nativo feito com Kotlin e Jetpack Compose. Reúne duas biblio
 
 ## Identidade e versão atual
 
-**LEGO Games: Cheat Codes — 1.5.8**. O nome aparece no inicializador Android e na interface do aplicativo. A interface PlayStation 3 continua sendo a opção inicial; Xbox 360 é a segunda opção. Cada plataforma mantém sua própria base de códigos e seu próprio menu de datas de lançamento. LEGO Dimensions agora apresenta os mesmos 33 códigos únicos nas duas interfaces, com a divergência de POWH42 documentada.
+**LEGO Games: Cheat Codes — 1.5.9**. O nome aparece no inicializador Android e na interface do aplicativo. A interface PlayStation 3 continua sendo a opção inicial; Xbox 360 é a segunda opção. Cada plataforma mantém sua própria base de códigos e seu próprio menu de datas de lançamento. LEGO Dimensions agora apresenta os mesmos 33 códigos únicos nas duas interfaces, com a divergência de POWH42 documentada.
 
 ## Fontes usadas na revisão de LEGO Star Wars II
 
