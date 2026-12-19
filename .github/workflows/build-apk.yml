@@ -1,4 +1,4 @@
-name: Native Android APK — 1.5.3
+name: Native Android APK — 1.5.4
 
 on:
   push:
@@ -433,7 +433,7 @@ jobs:
         run: |
           set -euo pipefail
           APK="app/build/outputs/apk/debug/app-debug.apk"
-          RELEASE_APK="app/build/outputs/apk/debug/LEGO-Games-Cheat-Codes-v1.5.3.apk"
+          RELEASE_APK="app/build/outputs/apk/debug/LEGO-Games-Cheat-Codes-v1.5.4.apk"
           unzip -l "$APK" | grep -q "classes.dex"
           unzip -l "$APK" | grep -q "assets/games_data.json"
           unzip -l "$APK" | grep -q "assets/games_data_xbox360.json"
@@ -499,34 +499,59 @@ jobs:
           fi
           cp "$APK" "$RELEASE_APK"
           test -s "$RELEASE_APK"
-          echo "Verified: native DEX, offline data, 21 Xbox 360 release dates, new app label, valid WebP images, and no WebView/PWA bundle."
+          grep -q "RandomCodeDialog" app/src/main/java/com/legops3/codigos/MainActivity.kt
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          ps3 = json.loads(Path("app/src/main/assets/games_data.json").read_text(encoding="utf-8"))
+          xbox = json.loads(Path("app/src/main/assets/games_data_xbox360.json").read_text(encoding="utf-8"))
+          p2 = next(g for g in ps3["games"] if g["id"] == "lsw-2-ps2-classic")
+          x2 = next(g for g in xbox["games"] if g["id"] == "x360-lsw-2")
+          def counts(game):
+              return {category: sum(1 for item in game["items"] if item[0] == category)
+                      for category in {item[0] for item in game["items"]}}
+          p2_counts, x2_counts = counts(p2), counts(x2)
+          if len(p2["items"]) != 70 or [p2_counts.get(k, 0) for k in ("personagens", "voadores", "vantagens", "extras")] != [32, 10, 18, 10]:
+              raise SystemExit(f"Unexpected PS2 Classic LEGO Star Wars II inventory: {len(p2['items'])}, {p2_counts}")
+          if len(x2["items"]) != 68 or [x2_counts.get(k, 0) for k in ("personagens", "voadores", "vantagens", "extras")] != [34, 5, 20, 9]:
+              raise SystemExit(f"Unexpected Xbox 360 LEGO Star Wars II inventory: {len(x2['items'])}, {x2_counts}")
+          for game in (p2, x2):
+              passwords = [item[2].strip().upper() for item in game["items"] if item[2] != "—" and len(item[2]) in range(4, 11) and item[2].isalnum()]
+              if len(passwords) != len(set(passwords)):
+                  raise SystemExit(f"Duplicate passwords in {game['title']}")
+          print("Verified LEGO Star Wars II: PS2 70 entries (including no-password progression unlocks); Xbox 360 68 entries; categories and unique codes correct.")
+          PY
+          echo "Verified: native DEX, offline data, random-code dialog, LEGO Star Wars II PS2/Xbox inventories and categories, 21 Xbox 360 release dates, valid WebP images, and no WebView/PWA bundle."
 
       - name: Upload native debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: LEGO-Games-Cheat-Codes-native-debug-apk-v1.5.3
-          path: app/build/outputs/apk/debug/LEGO-Games-Cheat-Codes-v1.5.3.apk
+          name: LEGO-Games-Cheat-Codes-native-debug-apk-v1.5.4
+          path: app/build/outputs/apk/debug/LEGO-Games-Cheat-Codes-v1.5.4.apk
           if-no-files-found: error
           retention-days: 30
 
       - name: Publish native APK in Versions
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.5.3-native
-          name: "LEGO Games: Cheat Codes — Android nativo 1.5.3"
+          tag_name: v1.5.4-native
+          name: "LEGO Games: Cheat Codes — Android nativo 1.5.4"
           body: |
-            LEGO Games: Cheat Codes — Android nativo 1.5.3 — duas bibliotecas de códigos independentes:
+            LEGO Games: Cheat Codes — Android nativo 1.5.4 — duas bibliotecas de códigos independentes:
             - Corrigido o buscador do menu lateral: ele só recebe foco e abre o teclado após um novo toque no campo, depois que o menu terminou de abrir.
             - PS3: 20 fichas. Inclui LEGO Star Wars II: The Original Trilogy como PS2 Classic/emulação, claramente identificado como não nativo de PS3.
             - Xbox 360: 21 jogos nativos, incluindo BIONICLE Heroes e LEGO Star Wars II: The Original Trilogy.
             - Banco Xbox independente: 905 senhas alfanuméricas e 8 combinações de botões do BIONICLE. LEGO Indiana Jones 1 (59 códigos) e LEGO The Lord of the Rings (35 códigos) têm listas próprias confirmadas para Xbox 360.
             - O menu Datas de lançamento também está disponível na interface Xbox 360, com uma data documentada para cada um dos 21 jogos e link da fonte.
+            - LEGO Star Wars II no PS2 Classic: 32 personagens, 2 veículos por senha, 3 senhas de extras, 18 vantagens de Power Brick e demais veículos/extras identificados como desbloqueios sem senha.
+            - LEGO Star Wars II no Xbox 360: 34 personagens, 5 veículos, 20 códigos de vantagens (com alternativas) e 9 extras separados por categoria; as senhas comuns de personagens coincidem com a lista PS2.
+            - Códigos Aleatórios no menu Recursos: sorteia senhas e combinações reais da plataforma/jogo selecionado e ignora desbloqueios sem senha.
             - O PS3 continua como interface inicial; Xbox 360 é a segunda opção do seletor.
             - LEGO Dimensions: os mesmos 33 códigos nas interfaces PS3 e Xbox 360 (4 códigos exclusivos de Peças Vermelhas + 29 códigos comunitários de Studs), com a divergência do POWH42 documentada.
             - Corrigido o painel Resumo dos jogos: tema verde também no Xbox 360; o painel permanece azul no PS3.
             - O ícone combinado PS3 + Xbox 360 + LEGO e os recursos originais foram preservados.
             Os efeitos em conquistas e salvamento automático podem variar por jogo; consulte o aviso dentro de cada interface.
-          files: app/build/outputs/apk/debug/LEGO-Games-Cheat-Codes-v1.5.3.apk
+          files: app/build/outputs/apk/debug/LEGO-Games-Cheat-Codes-v1.5.4.apk
           draft: false
           overwrite_files: true
           prerelease: false

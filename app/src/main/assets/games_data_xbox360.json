@@ -136,8 +136,8 @@
       "year": 2006,
       "cover": "https://images.launchbox-app.com/56e6be02-799d-4b83-aab5-27ec0ea86a55.jpg",
       "coverFallback": "https://retrospillkongen.no/cdn/shop/files/MG_0386.webp?v=1730470155&width=1200",
-      "howTo": "Na Cantina Mos Eisley, use o balcão Enter Code. Personagens desbloqueados podem precisar ser comprados em Free Play; extras liberam efeitos no jogo.",
-      "note": "Versão nativa Xbox 360. Esta lista usa os códigos Xbox 360 publicados no SuperCheats e os códigos de personagem compatíveis documentados para o título. Não confunda com a edição PS2 Classic apresentada na coleção PS3.",
+      "howTo": "Na Cantina Mos Eisley, use o balcão Enter Code. Personagens e veículos desbloqueados por senha podem precisar ser comprados em Free Play. As categorias Vantagens no Jogo e Extras agora estão separadas: vantagens alteram a jogabilidade; Extras reúnem efeitos visuais e modificadores.",
+      "note": "Versão nativa Xbox 360. Lista revisada com 34 códigos de personagens, 5 códigos de veículos voadores, 20 entradas de vantagens (incluindo códigos alternativos) e 9 extras visuais/funcionais. Os códigos compartilhados de personagens coincidem com os publicados para PS2; Xbox 360 também possui entradas próprias de personagens e três senhas de veículos adicionais. As categorias seguem o efeito de cada código, em vez de agrupar tudo em Extras.",
       "items": [
         [
           "personagens",
@@ -302,10 +302,10 @@
           "Senha Xbox 360 para The Emperor; desbloqueia para compra em Free Play."
         ],
         [
-          "personagens",
+          "voadores",
           "TIE Fighter",
           "HDY739",
-          "Senha Xbox 360 para TIE Fighter; desbloqueia para compra em Free Play."
+          "Senha Xbox 360 para desbloquear o veículo TIE Fighter para compra em Free Play."
         ],
         [
           "personagens",
@@ -314,10 +314,10 @@
           "Senha Xbox 360 para TIE Fighter Pilot; desbloqueia para compra em Free Play."
         ],
         [
-          "personagens",
+          "voadores",
           "TIE Interceptor",
           "QYA828",
-          "Senha Xbox 360 para TIE Interceptor; desbloqueia para compra em Free Play."
+          "Senha Xbox 360 para desbloquear o veículo TIE Interceptor para compra em Free Play."
         ],
         [
           "personagens",
@@ -386,124 +386,166 @@
           "Código Xbox 360 para o extra Chapéu e roupas de Papai Noel."
         ],
         [
-          "extras",
+          "vantagens",
           "Super Blasters",
           "HHD998",
           "Código Xbox 360 para o extra Super Blasters."
         ],
         [
-          "extras",
+          "vantagens",
           "Fast Force",
           "BYY421",
           "Código Xbox 360 para o extra Fast Force."
         ],
         [
-          "extras",
+          "vantagens",
           "Super Lightsabers",
           "GHL592",
           "Código Xbox 360 para o extra Super Lightsabers."
         ],
         [
-          "extras",
+          "vantagens",
           "Tractor Beam",
           "53NKL6",
           "Código Xbox 360 para o extra Tractor Beam."
         ],
         [
-          "extras",
+          "vantagens",
           "Invincibility",
           "HS9J31",
           "Código Xbox 360 para o extra Invincibility."
         ],
         [
-          "extras",
+          "vantagens",
           "Self Destruct",
           "DRX728",
           "Código Xbox 360 para o extra Self Destruct."
         ],
         [
-          "extras",
+          "vantagens",
           "Fast Build",
           "KJU294",
           "Código Xbox 360 para o extra Fast Build."
         ],
         [
-          "extras",
+          "vantagens",
           "Regenerate Hearts",
           "528HYY",
           "Código Xbox 360 para o extra Regenerate Hearts."
         ],
         [
-          "extras",
+          "vantagens",
           "Minikit Detector (1)",
           "1RGRWG",
           "Código Xbox 360 para o extra Minikit Detector (1)."
         ],
         [
-          "extras",
+          "vantagens",
           "Minikit Detector (2)",
           "FBM834",
           "Código Xbox 360 para o extra Minikit Detector (2)."
         ],
         [
-          "extras",
+          "vantagens",
           "Super Zapper",
           "DFY327",
           "Código Xbox 360 para o extra Super Zapper."
         ],
         [
-          "extras",
+          "vantagens",
           "Bounty Hunter Rockets",
           "BKJ385",
           "Código Xbox 360 para o extra Bounty Hunter Rockets."
         ],
         [
-          "extras",
+          "vantagens",
           "Super Ewok Catapult",
           "ERF174",
           "Código Xbox 360 para o extra Super Ewok Catapult."
         ],
         [
-          "extras",
+          "vantagens",
           "Infinite Torpedoes",
           "NUJ789",
           "Código Xbox 360 para o extra Infinite Torpedoes."
         ],
         [
-          "extras",
+          "vantagens",
           "Score x2",
           "HBB339",
           "Código Xbox 360 para o extra Score x2."
         ],
         [
-          "extras",
+          "vantagens",
           "Score x4",
           "DQY394",
           "Código Xbox 360 para o extra Score x4."
         ],
         [
-          "extras",
+          "vantagens",
           "Score x6",
           "NMP422",
           "Código Xbox 360 para o extra Score x6."
         ],
         [
-          "extras",
+          "vantagens",
           "Score x8",
           "XXY53U",
           "Código Xbox 360 para o extra Score x8."
         ],
         [
-          "extras",
+          "vantagens",
           "Score x10 (1)",
           "6Z2VX5",
           "Código Xbox 360 para o extra Score x10 (1)."
         ],
         [
-          "extras",
+          "vantagens",
           "Score x10 (2)",
           "VXZ191",
           "Código Xbox 360 para o extra Score x10 (2)."
+        ],
+        [
+          "personagens",
+          "4-LOM",
+          "KSY792",
+          "Senha Xbox 360 para desbloquear 4-LOM, personagem caçador de recompensas para compra em Free Play."
+        ],
+        [
+          "personagens",
+          "Anakin Skywalker (Fantasma)",
+          "SYK967",
+          "Senha Xbox 360 para desbloquear Anakin Skywalker em sua forma fantasma para compra em Free Play."
+        ],
+        [
+          "personagens",
+          "Luke Skywalker (Hoth)",
+          "HUF729",
+          "Senha Xbox 360 para desbloquear Luke Skywalker com roupa de frio de Hoth para compra em Free Play."
+        ],
+        [
+          "personagens",
+          "Yoda (Fantasma)",
+          "YOD476",
+          "Senha Xbox 360 para desbloquear Yoda em sua forma fantasma para compra em Free Play."
+        ],
+        [
+          "voadores",
+          "Imperial Shuttle",
+          "YTD318",
+          "Senha Xbox 360 para desbloquear a nave Imperial Shuttle para compra em Free Play."
+        ],
+        [
+          "voadores",
+          "TIE Bomber",
+          "BAJ199",
+          "Senha Xbox 360 para desbloquear o bombardeiro TIE Bomber para compra em Free Play."
+        ],
+        [
+          "voadores",
+          "TIE Fighter (Darth Vader)",
+          "PPL442",
+          "Senha Xbox 360 para desbloquear o TIE Fighter Advanced de Darth Vader para compra em Free Play."
         ]
       ],
       "releaseInfo": {

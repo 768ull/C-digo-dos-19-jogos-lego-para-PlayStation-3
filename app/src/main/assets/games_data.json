@@ -6291,8 +6291,8 @@
       "year": 2006,
       "cover": "https://psgames.ca/images/products/ps2-lego-star-wars-2-the-original-trilogy.jpg",
       "coverFallback": "",
-      "howTo": "Esta é a edição original de PlayStation 2. Na Cantina de Mos Eisley, aproxime-se do balcão e escolha Enter Code. Personagens desbloqueados ainda precisam ser comprados para o modo Free Play.",
-      "note": "IMPORTANTE: este jogo NÃO foi lançado nativamente para PlayStation 3. Esta ficha representa a versão original de PlayStation 2 executada no PS3 por emulação oficial PS2 Classics, quando compatível com o modelo/ambiente do console. Não confunda com LEGO Star Wars: The Complete Saga, que é outro jogo nativo de PS3.",
+      "howTo": "Esta é a edição original de PlayStation 2. Na Cantina de Mos Eisley, aproxime-se do balcão e escolha Enter Code. Personagens e veículos liberados por senha ainda podem precisar ser comprados. Os itens descritos como desbloqueios sem código não são digitados no balcão: exigem progresso, Minikits, Power Bricks vermelhos ou compra com Studs.",
+      "note": "Esta ficha representa a versão original de PlayStation 2 executada no PS3 por emulação oficial PS2 Classics, não um lançamento nativo de PS3. A base agora separa senhas de personagens, naves e extras das vantagens obtidas por 18 Power Bricks e dos demais desbloqueios por progresso/Studs. As entradas sem senha são identificadas no cartão e ficam fora do sorteio aleatório.",
       "items": [
         [
           "personagens",
@@ -6457,10 +6457,10 @@
           "Código da edição original PS2: The Emperor. Esta ficha é a versão PS2 Classic emulada, não um lançamento nativo de PS3."
         ],
         [
-          "personagens",
+          "voadores",
           "TIE Fighter",
           "HDY739",
-          "Código da edição original PS2: TIE Fighter. Esta ficha é a versão PS2 Classic emulada, não um lançamento nativo de PS3."
+          "Código PS2 para desbloquear o veículo TIE Fighter para compra e uso nas fases de voo."
         ],
         [
           "personagens",
@@ -6469,10 +6469,10 @@
           "Código da edição original PS2: TIE Fighter Pilot. Esta ficha é a versão PS2 Classic emulada, não um lançamento nativo de PS3."
         ],
         [
-          "personagens",
+          "voadores",
           "TIE Interceptor",
           "QYA828",
-          "Código da edição original PS2: TIE Interceptor. Esta ficha é a versão PS2 Classic emulada, não um lançamento nativo de PS3."
+          "Código PS2 para desbloquear o veículo TIE Interceptor para compra e uso nas fases de voo."
         ],
         [
           "personagens",
@@ -6497,6 +6497,222 @@
           "Barba branca",
           "TYH319",
           "Extra estético da versão PS2."
+        ],
+        [
+          "personagens",
+          "Anakin Skywalker (Fantasma)",
+          "SYK967",
+          "Código PS2: libera Anakin Skywalker em sua forma fantasma para compra na Cantina."
+        ],
+        [
+          "personagens",
+          "Yoda (Fantasma)",
+          "YOD476",
+          "Código PS2: libera Yoda em sua forma fantasma para compra na Cantina."
+        ],
+        [
+          "extras",
+          "Nariz vermelho (todos os personagens)",
+          "NBP398",
+          "Código PS2 para ativar nariz vermelho em todos os personagens; é um efeito visual, não um personagem."
+        ],
+        [
+          "voadores",
+          "X-Wing",
+          "—",
+          "Desbloqueio por progresso/minikits nas fases; não existe senha alfanumérica de Cantina confirmada para esta nave."
+        ],
+        [
+          "voadores",
+          "Y-Wing",
+          "—",
+          "Desbloqueio por progresso/minikits nas fases; não existe senha alfanumérica de Cantina confirmada para esta nave."
+        ],
+        [
+          "voadores",
+          "Snowspeeder",
+          "—",
+          "Desbloqueio durante o progresso da campanha; não é uma senha de Cantina."
+        ],
+        [
+          "voadores",
+          "Millennium Falcon",
+          "—",
+          "Desbloqueio por progresso da campanha; não é uma senha de Cantina."
+        ],
+        [
+          "voadores",
+          "TIE Fighter (Darth Vader)",
+          "—",
+          "Desbloqueio como veículo de Free Play durante o progresso da campanha; não é uma senha PS2 confirmada."
+        ],
+        [
+          "voadores",
+          "TIE Bomber",
+          "—",
+          "Desbloqueio como veículo de Free Play após avançar na campanha; não é uma senha PS2 confirmada."
+        ],
+        [
+          "voadores",
+          "Imperial Shuttle",
+          "—",
+          "Desbloqueio como veículo de Free Play após avançar na campanha; não é uma senha PS2 confirmada."
+        ],
+        [
+          "voadores",
+          "Slave I",
+          "—",
+          "Desbloqueia ao completar os 180 Minikits do jogo; não é uma senha de Cantina."
+        ],
+        [
+          "vantagens",
+          "Super Blasters",
+          "—",
+          "Power Brick 1 • Encontre o Tijolo de Poder vermelho do capítulo e compre na Cantina por 30.000 Studs. Aumenta o dano das armas blaster. Não é uma senha inserível."
+        ],
+        [
+          "vantagens",
+          "Fast Force",
+          "—",
+          "Power Brick 2 • Encontre o Tijolo de Poder vermelho do capítulo e compre na Cantina por 25.000 Studs. Acelera o uso da Força. Não é uma senha inserível."
+        ],
+        [
+          "vantagens",
+          "Super Lightsabers",
+          "—",
+          "Power Brick 3 • Encontre o Tijolo de Poder vermelho do capítulo e compre na Cantina por 26.000 Studs. Aumenta o dano dos sabres de luz. Não é uma senha inserível."
+        ],
+        [
+          "vantagens",
+          "Tractor Beam",
+          "—",
+          "Power Brick 4 • Encontre o Tijolo de Poder vermelho do capítulo e compre na Cantina por 40.000 Studs. Adiciona um raio trator às fases de veículos para prender inimigos. Não é uma senha inserível."
+        ],
+        [
+          "vantagens",
+          "Invincibility",
+          "—",
+          "Power Brick 5 • Encontre o Tijolo de Poder vermelho do capítulo e compre na Cantina por 900.000 Studs. Deixa o personagem imune à maioria dos danos. Não é uma senha inserível."
+        ],
+        [
+          "vantagens",
+          "Score x2",
+          "—",
+          "Power Brick 6 • Encontre o Tijolo de Poder vermelho do capítulo e compre na Cantina por 2.000.000 Studs. Duplica os Studs coletados. Não é uma senha inserível."
+        ],
+        [
+          "vantagens",
+          "Self Destruct",
+          "—",
+          "Power Brick 7 • Encontre o Tijolo de Poder vermelho do capítulo e compre na Cantina por 20.000 Studs. Permite que a maioria dos droides se autodestrua durante a fase. Não é uma senha inserível."
+        ],
+        [
+          "vantagens",
+          "Fast Build",
+          "—",
+          "Power Brick 8 • Encontre o Tijolo de Poder vermelho do capítulo e compre na Cantina por 40.000 Studs. Acelera a montagem de estruturas LEGO. Não é uma senha inserível."
+        ],
+        [
+          "vantagens",
+          "Score x4",
+          "—",
+          "Power Brick 9 • Encontre o Tijolo de Poder vermelho do capítulo e compre na Cantina por 6.000.000 Studs. Multiplica por quatro os Studs coletados. Não é uma senha inserível."
+        ],
+        [
+          "vantagens",
+          "Regenerate Hearts",
+          "—",
+          "Power Brick 10 • Encontre o Tijolo de Poder vermelho do capítulo e compre na Cantina por 390.000 Studs. Recupera corações de vida automaticamente. Não é uma senha inserível."
+        ],
+        [
+          "vantagens",
+          "Minikit Detector",
+          "—",
+          "Power Brick 11 • Encontre o Tijolo de Poder vermelho do capítulo e compre na Cantina por 500.000 Studs. Exibe indicadores que apontam para os Minikits. Não é uma senha inserível."
+        ],
+        [
+          "vantagens",
+          "Score x6",
+          "—",
+          "Power Brick 12 • Encontre o Tijolo de Poder vermelho do capítulo e compre na Cantina por 12.000.000 Studs. Multiplica por seis os Studs coletados. Não é uma senha inserível."
+        ],
+        [
+          "vantagens",
+          "Super Zapper",
+          "—",
+          "Power Brick 13 • Encontre o Tijolo de Poder vermelho do capítulo e compre na Cantina por 15.000 Studs. Melhora o efeito das armas de choque dos personagens que as utilizam. Não é uma senha inserível."
+        ],
+        [
+          "vantagens",
+          "Bounty Hunter Rockets",
+          "—",
+          "Power Brick 14 • Encontre o Tijolo de Poder vermelho do capítulo e compre na Cantina por 75.000 Studs. Adiciona foguetes teleguiados aos caçadores de recompensa compatíveis. Não é uma senha inserível."
+        ],
+        [
+          "vantagens",
+          "Score x8",
+          "—",
+          "Power Brick 15 • Encontre o Tijolo de Poder vermelho do capítulo e compre na Cantina por 20.000.000 Studs. Multiplica por oito os Studs coletados. Não é uma senha inserível."
+        ],
+        [
+          "vantagens",
+          "Super Ewok Catapult",
+          "—",
+          "Power Brick 16 • Encontre o Tijolo de Poder vermelho do capítulo e compre na Cantina por 50.000 Studs. Modifica os projéteis da catapulta dos Ewoks. Não é uma senha inserível."
+        ],
+        [
+          "vantagens",
+          "Infinite Torpedoes",
+          "—",
+          "Power Brick 17 • Encontre o Tijolo de Poder vermelho do capítulo e compre na Cantina por 90.000 Studs. Fornece torpedos ilimitados nas fases de veículos compatíveis. Não é uma senha inserível."
+        ],
+        [
+          "vantagens",
+          "Score x10",
+          "—",
+          "Power Brick 18 • Encontre o Tijolo de Poder vermelho do capítulo e compre na Cantina por 30.000.000 Studs. Multiplica por dez os Studs coletados. Não é uma senha inserível."
+        ],
+        [
+          "extras",
+          "Use Old Save",
+          "—",
+          "Extra comprado na Cantina por 250.000 Studs. Permite importar personagens/desbloqueios de um save anterior de LEGO Star Wars. Não é uma senha de Cantina."
+        ],
+        [
+          "extras",
+          "Extra Toggle",
+          "—",
+          "Extra comprado na Cantina por 30.000 Studs. Ativa personagens/objetos extras alternáveis durante a partida. Não é uma senha de Cantina."
+        ],
+        [
+          "extras",
+          "Fertilizer",
+          "—",
+          "Extra comprado na Cantina por 10.000 Studs. Adiciona o efeito cômico Fertilizer ao montar criaturas. Não é uma senha de Cantina."
+        ],
+        [
+          "extras",
+          "Disguise",
+          "—",
+          "Extra comprado na Cantina por 10.000 Studs. Aplica disfarce visual aos personagens. Não é uma senha de Cantina."
+        ],
+        [
+          "extras",
+          "Daisy Chains",
+          "—",
+          "Extra comprado na Cantina por 5.000 Studs. Altera visualmente a corda do gancho para uma corrente de flores. Não é uma senha de Cantina."
+        ],
+        [
+          "extras",
+          "Chewbacca carrying C-3PO",
+          "—",
+          "Extra comprado na Cantina por 10.000 Studs. Mostra C-3PO nas costas de Chewbacca. Não é uma senha de Cantina."
+        ],
+        [
+          "extras",
+          "Tow Death Star",
+          "—",
+          "Extra comprado na Cantina por 5.000 Studs. Substitui o objeto rebocado nas fases de voo por uma pequena Estrela da Morte. Não é uma senha de Cantina."
         ]
       ],
       "releaseInfo": {
