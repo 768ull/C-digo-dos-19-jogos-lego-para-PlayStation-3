@@ -8,24 +8,87 @@ permissions:
   contents: read
 
 jobs:
-  package:
+  inspect:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout this repository
         uses: actions/checkout@v4
-      - name: Confirm the repository APK
+
+      - name: Set up Java for JADX
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Android SDK inspection tools
+        uses: android-actions/setup-android@v4
+        with:
+          packages: "platform-tools build-tools;37.0.0"
+
+      - name: Verify exact repository APK
         run: |
           set -euo pipefail
           test -f base.apk
-          echo "SOURCE_REPOSITORY=$GITHUB_REPOSITORY"
-          echo "SOURCE_REF=$GITHUB_REF"
-          echo "APK_BYTES=$(stat -c%s base.apk)"
+          echo "Repository: $GITHUB_REPOSITORY"
+          echo "Branch: $GITHUB_REF_NAME"
+          echo "APK size: $(stat -c%s base.apk) bytes"
           sha256sum base.apk
           file base.apk
-      - name: Upload exact base.apk for inspection
+
+      - name: Read package and Android manifest metadata
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p inspection-report
+          ANALYZER="$(find "$ANDROID_HOME" -type f -name apkanalyzer | head -n 1)"
+          test -n "$ANALYZER"
+          {
+            echo "APK SHA256:"
+            sha256sum base.apk
+            echo
+            echo "Application ID:"
+            "$ANALYZER" manifest application-id base.apk
+            echo "Version name:"
+            "$ANALYZER" manifest version-name base.apk
+            echo "Version code:"
+            "$ANALYZER" manifest version-code base.apk
+            echo "Min SDK:"
+            "$ANALYZER" manifest min-sdk base.apk
+            echo "Target SDK:"
+            "$ANALYZER" manifest target-sdk base.apk
+            echo
+            echo "Manifest:"
+            "$ANALYZER" manifest print base.apk
+          } > inspection-report/metadata.txt
+
+      - name: Decompile APK with JADX
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 --retry-all-errors             "https://github.com/skylot/jadx/releases/download/v1.5.7/jadx-1.5.7.zip"             -o /tmp/jadx.zip
+          unzip -q /tmp/jadx.zip -d /tmp/jadx
+          chmod +x /tmp/jadx/bin/jadx
+          /tmp/jadx/bin/jadx --show-bad-code --threads-count 2 -d decompiled-base-apk base.apk             2>&1 | tee inspection-report/jadx.log
+          find decompiled-base-apk/sources -type f -name '*.java' | sort             > inspection-report/source-files.txt
+          find decompiled-base-apk/resources -type f 2>/dev/null | sort             > inspection-report/resource-files.txt || true
+          {
+            echo "Java source files: $(wc -l < inspection-report/source-files.txt)"
+            echo "Decoded resource files: $(wc -l < inspection-report/resource-files.txt)"
+            echo
+            echo "Top-level app packages:"
+            find decompiled-base-apk/sources -mindepth 1 -maxdepth 4 -type d | sort | head -100
+            echo
+            echo "Potential feature strings and handlers:"
+            grep -RniE "random|aleat|favorit|favorite|save.?code|search|filter|date|release|guide|tutorial|share|export|import|backup|restore|notification|widget|theme|platform|category|character|vehicle|extra|advantage|power.?brick"               decompiled-base-apk/sources --include='*.java'               | head -500 || true
+          } > inspection-report/code-index.txt
+          cp base.apk inspection-report/base.apk
+
+      - name: Upload decoded source and inspection report
         uses: actions/upload-artifact@v4
         with:
-          name: repository-base-apk
-          path: base.apk
+          name: decompiled-repository-base-apk
+          path: |
+            decompiled-base-apk/
+            inspection-report/
           if-no-files-found: error
           retention-days: 2
