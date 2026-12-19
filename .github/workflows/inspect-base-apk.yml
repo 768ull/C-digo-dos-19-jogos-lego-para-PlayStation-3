@@ -61,6 +61,49 @@ jobs:
             "$ANALYZER" manifest print base.apk
           } > inspection-report/metadata.txt
 
+      - name: Compare APK databases and assets against source tree
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          import zipfile
+          from pathlib import Path
+
+          report = []
+          with zipfile.ZipFile("base.apk") as apk:
+              for relative in ("games_data.json", "games_data_xbox360.json"):
+                  embedded = json.loads(apk.read("assets/" + relative))
+                  source = json.loads((Path("app/src/main/assets") / relative).read_text(encoding="utf-8"))
+                  report.append("## " + relative)
+                  report.append(f"Embedded games: {len(embedded.get('games', []))}; source games: {len(source.get('games', []))}")
+                  def game_map(data):
+                      return {g["id"]: g for g in data.get("games", [])}
+                  a, b = game_map(embedded), game_map(source)
+                  report.append("Only in APK: " + repr(sorted(set(a) - set(b))))
+                  report.append("Only in source: " + repr(sorted(set(b) - set(a))))
+                  for game_id in sorted(set(a) & set(b)):
+                      left, right = a[game_id], b[game_id]
+                      if left != right:
+                          left_items = {tuple(x) for x in left.get("items", [])}
+                          right_items = {tuple(x) for x in right.get("items", [])}
+                          report.append(f"{game_id}: APK-only items={len(left_items-right_items)}, source-only items={len(right_items-left_items)}")
+                          for item in sorted(left_items - right_items)[:12]:
+                              report.append("  APK + " + " | ".join(map(str, item)))
+                          for item in sorted(right_items - left_items)[:12]:
+                              report.append("  SRC - " + " | ".join(map(str, item)))
+                          for field in sorted((set(left) | set(right)) - {"items"}):
+                              if left.get(field) != right.get(field):
+                                  report.append(f"  Field differs: {field}")
+              apk_assets = sorted(n for n in apk.namelist() if n.startswith("assets/"))
+              source_assets = sorted("assets/" + str(p.relative_to("app/src/main/assets")) for p in Path("app/src/main/assets").rglob("*") if p.is_file())
+              report.append(f"APK asset files: {len(apk_assets)}; source asset files: {len(source_assets)}")
+              report.append("APK-only assets: " + repr(sorted(set(apk_assets) - set(source_assets))[:100]))
+              report.append("Source-only assets: " + repr(sorted(set(source_assets) - set(apk_assets))[:100]))
+          Path("inspection-report/data-and-assets-diff.txt").write_text("\\n".join(report) + "\\n", encoding="utf-8")
+          print(Path("inspection-report/data-and-assets-diff.txt").read_text(encoding="utf-8"))
+          PY
+
       - name: Decompile APK with JADX
         shell: bash
         run: |
@@ -68,27 +111,44 @@ jobs:
           curl -fL --retry 3 --retry-all-errors             "https://github.com/skylot/jadx/releases/download/v1.5.7/jadx-1.5.7.zip"             -o /tmp/jadx.zip
           unzip -q /tmp/jadx.zip -d /tmp/jadx
           chmod +x /tmp/jadx/bin/jadx
+          set +e
           /tmp/jadx/bin/jadx --show-bad-code --threads-count 2 -d decompiled-base-apk base.apk             2>&1 | tee inspection-report/jadx.log
+          JADX_STATUS=${PIPESTATUS[0]}
+          set -e
+          echo "JADX exit code: $JADX_STATUS (partial source is retained for inspection)"
+          test -d decompiled-base-apk/sources
           find decompiled-base-apk/sources -type f -name '*.java' | sort             > inspection-report/source-files.txt
           find decompiled-base-apk/resources -type f 2>/dev/null | sort             > inspection-report/resource-files.txt || true
           {
             echo "Java source files: $(wc -l < inspection-report/source-files.txt)"
             echo "Decoded resource files: $(wc -l < inspection-report/resource-files.txt)"
             echo
-            echo "Top-level app packages:"
-            find decompiled-base-apk/sources -mindepth 1 -maxdepth 4 -type d | sort | head -100
+            echo "APK application classes:"
+            find decompiled-base-apk/sources/com/legops3/codigos -maxdepth 1 -type f -print 2>/dev/null | sort || true
             echo
-            echo "Potential feature strings and handlers:"
-            grep -RniE "random|aleat|favorit|favorite|save.?code|search|filter|date|release|guide|tutorial|share|export|import|backup|restore|notification|widget|theme|platform|category|character|vehicle|extra|advantage|power.?brick"               decompiled-base-apk/sources --include='*.java'               | head -500 || true
+            echo "Random challenge implementation:"
+            grep -RniE "RandomCodeChallenge|makeRandomChallengeHint|normalizeRandomChallenge|showRandomCodeChallenge"               decompiled-base-apk/sources/com/legops3/codigos --include='*.java' || true
+            echo
+            echo "Safety warning, inventory, save, guide, release dates, and platform components:"
+            grep -RniE "CodeSafetyWarningDialog|CodesInventorySummary|SavedCodesDialog|GameGuideDialog|ReleaseDatesDialog|PlatformSwipeSelector"               decompiled-base-apk/sources/com/legops3/codigos --include='*.java' || true
           } > inspection-report/code-index.txt
-          cp base.apk inspection-report/base.apk
+          echo "APK metadata:"
+          cat inspection-report/metadata.txt
+          echo
+          echo "Data and assets diff:"
+          cat inspection-report/data-and-assets-diff.txt
+          echo
+          echo "App code index:"
+          cat inspection-report/code-index.txt
 
       - name: Upload decoded source and inspection report
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: decompiled-repository-base-apk
           path: |
-            decompiled-base-apk/
+            decompiled-base-apk/sources/com/legops3/codigos/
+            decompiled-base-apk/resources/
             inspection-report/
           if-no-files-found: error
           retention-days: 2
