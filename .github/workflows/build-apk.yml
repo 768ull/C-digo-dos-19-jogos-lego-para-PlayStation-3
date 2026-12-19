@@ -1,4 +1,4 @@
-name: Native Android APK — 1.6.1
+name: Native Android APK — 1.6.2
 
 on:
   push:
@@ -433,7 +433,7 @@ jobs:
         run: |
           set -euo pipefail
           APK="app/build/outputs/apk/debug/app-debug.apk"
-          RELEASE_APK="app/build/outputs/apk/debug/LEGO-Games-Cheat-Codes-v1.6.1.apk"
+          RELEASE_APK="app/build/outputs/apk/debug/LEGO-Games-Cheat-Codes-v1.6.2.apk"
           unzip -l "$APK" | grep -q "classes.dex"
           unzip -l "$APK" | grep -q "assets/games_data.json"
           unzip -l "$APK" | grep -q "assets/games_data_xbox360.json"
@@ -512,37 +512,44 @@ jobs:
           xbox = json.loads(Path("app/src/main/assets/games_data_xbox360.json").read_text(encoding="utf-8"))
           p2 = next(g for g in ps3["games"] if g["id"] == "lsw-2-ps2-classic")
           x2 = next(g for g in xbox["games"] if g["id"] == "x360-lsw-2")
-          def counts(game):
-              return {category: sum(1 for item in game["items"] if item[0] == category)
-                      for category in {item[0] for item in game["items"]}}
-          p2_counts, x2_counts = counts(p2), counts(x2)
-          if len(p2["items"]) != 73 or [p2_counts.get(k, 0) for k in ("personagens", "voadores", "vantagens", "extras")] != [32, 10, 21, 10]:
-              raise SystemExit(f"Unexpected PS2 Classic LEGO Star Wars II inventory: {len(p2['items'])}, {p2_counts}")
-          if len(x2["items"]) != 70 or [x2_counts.get(k, 0) for k in ("personagens", "voadores", "vantagens", "extras")] != [36, 5, 20, 9]:
-              raise SystemExit(f"Unexpected Xbox 360 LEGO Star Wars II inventory: {len(x2['items'])}, {x2_counts}")
-          for game in (p2, x2):
-              passwords = [item[2].strip().upper() for item in game["items"] if item[2] != "—" and len(item[2]) in range(4, 11) and item[2].isalnum()]
-              if len(passwords) != len(set(passwords)):
-                  raise SystemExit(f"Duplicate passwords in {game['title']}")
-          ps2_passwords = {item[2].strip().upper() for item in p2["items"] if item[2] != "—"}
-          required_ps2_codes = {
-              "NKG023", "HDY739", "QYA828", "PEJ821",
-              "HHD998", "BYY421", "GHL592", "53NKL6", "HS9J31",
-              "HBB339", "DRX728", "KJU294", "DQY394", "528HYY",
-              "1RGRWG", "FBM834", "NMP422", "DFY327", "BKJ385",
-              "XXY53U", "ERF174", "NUJ789", "6Z2VX5", "VXZ191",
-              "MZY445", "6HUJ32", "BRJ923", "NBP398", "TYH319",
-              "KAU532", "5HD89A", "JNK32L", "CL4U5H"
+          expected = {
+              "VFR800","SYK967","UCK868","BEN917","VHY832","WTY721","HLP221","BNC332",
+              "TTT289","YZF999","NFX582","SMG219","NAH118","YWM840","NXL973","MMM111",
+              "BBV889","VAP664","CVT125","JAW499","UUB319","HUF729","SGE549","BVX872",
+              "CYG336","EKU849","YDV451","GBU888","NYU989","PTR345","HHY382","PEJ821",
+              "UGN694","YOD476","NNZ316","KSY792","HDY739","QYA828","PPL442","BAJ199",
+              "YTD318","HBB339","DQY394","NMP422","XXY53U","6Z2VX5","VXZ191","HS9J31",
+              "528HYY","1RGRWG","FBM834","HHD998","GHL592","BYY421","KJU294","DFY327",
+              "BKJ385","ERF174","53NKL6","NUJ789","DRX728","MZY445","BRJ923","NBP398",
+              "TYH319","CL4U5H","6HUJ32","KAU532","5HD89A","JNK32L"
           }
-          if not required_ps2_codes.issubset(ps2_passwords) or {"4PR28U", "PPL442", "BAJ199", "YTD318"} & ps2_passwords:
-              raise SystemExit("PS2 Cantina list is missing entries or includes codes classified for DS/PSP/Xbox vehicles.")
-          if len(ps2_passwords) != 64:
-              raise SystemExit(f"Expected 64 unique PS2 Cantina passwords, found {len(ps2_passwords)}")
-          xbox_passwords = {item[2].strip().upper() for item in x2["items"] if item[2] != "—"}
-          required_xbox_codes = {"VFR800", "BVX872", "PPL442", "BAJ199", "YTD318", "HBB339", "HS9J31", "GHL592"}
-          if not required_xbox_codes.issubset(xbox_passwords):
-              raise SystemExit("Xbox 360 LEGO Star Wars II is missing verified characters, vehicles, or Extras codes.")
-          print("Verified LEGO Star Wars II: PS2 73 entries / 64 unique Cantina passwords (including 27 Extras/Vantagens passwords); Xbox 360 70 entries and full 36-character / 5-vehicle / 20-advantage / 9-extra inventory.")
+          def passwords(game):
+              return [item[2].strip().upper() for item in game["items"]
+                      if item[0] in {"personagens","voadores","vantagens","extras"}
+                      and item[2] != "—" and len(item[2]) == 6 and item[2].isalnum()]
+          expected_counts = {"personagens":36, "voadores":5, "vantagens":21, "extras":8}
+          for game in (p2, x2):
+              found = passwords(game)
+              counts = {category:sum(1 for item in game["items"]
+                                     if item[0] == category and item[2] != "—"
+                                     and len(item[2]) == 6 and item[2].isalnum())
+                        for category in expected_counts}
+              if len(found) != 70 or len(set(found)) != 70 or set(found) != expected:
+                  raise SystemExit(f"Invalid LEGO Star Wars II Cantina password list for {game['title']}: {len(found)} / {counts}")
+              if counts != expected_counts:
+                  raise SystemExit(f"Invalid LEGO Star Wars II category counts for {game['title']}: {counts}")
+          if set(passwords(p2)) != set(passwords(x2)):
+              raise SystemExit("PS2 and Xbox 360 LEGO Star Wars II Cantina codes must match exactly.")
+          if "NKG023" in passwords(p2) or "4PR28U" in passwords(p2):
+              raise SystemExit("Legacy/non-Cantina or Nintendo DS codes must not be listed as PS2 Cantina codes.")
+          debug = [item for item in x2["items"] if item[0] == "combinacoes" and item[2] == "YBBAAAXXXXYYYYY"]
+          if len(debug) != 1 or any(item[2] == "YBBAAAXXXXYYYYY" for item in p2["items"]):
+              raise SystemExit("Xbox 360-only physical-disc Debug Menu sequence is missing or appears in PS2.")
+          for game in (p2, x2):
+              no_code = [item for item in game["items"] if item[2] == "—"]
+              if not any(item[1] == "Adaptive difficulty" for item in no_code) or not any(item[1] == "Use old save" for item in no_code):
+                  raise SystemExit(f"Missing no-code Extras in {game['title']}.")
+          print("Verified LEGO Star Wars II: identical 70 Cantina passwords on PS2 and Xbox 360 (36 characters, 5 vehicles, 27 Extras / 68 unlockable items); Xbox 360 physical-disc Debug Menu sequence is separate.")
           PY
           python3 - <<'PY'
           from pathlib import Path
@@ -570,25 +577,25 @@ jobs:
       - name: Upload native debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: LEGO-Games-Cheat-Codes-native-debug-apk-v1.6.1
-          path: app/build/outputs/apk/debug/LEGO-Games-Cheat-Codes-v1.6.1.apk
+          name: LEGO-Games-Cheat-Codes-native-debug-apk-v1.6.2
+          path: app/build/outputs/apk/debug/LEGO-Games-Cheat-Codes-v1.6.2.apk
           if-no-files-found: error
           retention-days: 30
 
       - name: Publish native APK in Versions
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.6.1-native
-          name: "LEGO Games: Cheat Codes — Android nativo 1.6.1"
+          tag_name: v1.6.2-native
+          name: "LEGO Games: Cheat Codes — Android nativo 1.6.2"
           body: |
-            LEGO Games: Cheat Codes — Android nativo 1.6.1 — duas bibliotecas de códigos independentes:
+            LEGO Games: Cheat Codes — Android nativo 1.6.2 — duas bibliotecas de códigos independentes:
             - Corrigido o buscador do menu lateral: ele só recebe foco e abre o teclado após um novo toque no campo, depois que o menu terminou de abrir.
             - PS3: 20 fichas. Inclui LEGO Star Wars II: The Original Trilogy como PS2 Classic/emulação, claramente identificado como não nativo de PS3.
             - Xbox 360: 21 jogos nativos, incluindo BIONICLE Heroes e LEGO Star Wars II: The Original Trilogy.
             - Banco Xbox independente: 905 senhas alfanuméricas e 8 combinações de botões do BIONICLE. LEGO Indiana Jones 1 (59 códigos) e LEGO The Lord of the Rings (35 códigos) têm listas próprias confirmadas para Xbox 360.
             - O menu Datas de lançamento também está disponível na interface Xbox 360, com uma data documentada para cada um dos 21 jogos e link da fonte.
-            - LEGO Star Wars II no PS2 Classic: 64 senhas digitáveis cadastradas — 32 personagens, 2 veículos, 9 Extras e 21 entradas de Vantagens. O app inclui também o conjunto de 27 senhas de Extras/Vantagens reportadas como funcionais em PS2 pelo usuário; as fontes públicas localizadas publicam esse conjunto sob Xbox 360 e os guias PS2 também documentam os efeitos como Power Bricks. Nenhum código hexadecimal de GameShark/CodeBreaker foi incluído. NKG023 permanece como senha alternativa PS2 para Studs x8.
-            - LEGO Star Wars II no Xbox 360: 36 personagens, 5 veículos, 20 entradas de vantagens (incluindo senhas alternativas) e 9 extras separados por categoria. Inclui códigos próprios de Xbox 360, como Admiral Ackbar e Leia Prisioneira.
+            - LEGO Star Wars II no PS2 Classic: as mesmas 70 senhas de Cantina da edição nativa Xbox 360 — 36 personagens, 5 veículos e 27 Extras (19 de gameplay e 8 cosméticos; 21 senhas de gameplay devido a duas alternativas). O conjunto libera 68 itens. As entradas sem senha permanecem identificadas como desbloqueios por progresso/compra.
+            - LEGO Star Wars II no Xbox 360: a mesma lista de 70 senhas de Cantina do PS2, organizada em 36 personagens, 5 veículos, 21 códigos de Vantagens e 8 códigos de Extras cosméticos. O Menu Debug YBBAAAXXXXYYYYY foi adicionado separadamente, exclusivo do disco físico original sem atualização.
             - Um único recurso Códigos Aleatórios aparece no menu Recursos e em um cartão da tela inicial, como no APK 1.5.5.
             - O sorteio percorre os 20 jogos da biblioteca PS3 ou os 21 jogos Xbox 360, independentemente do jogo/filtro selecionado; inclui senhas reais de veículos e demais categorias, além das combinações de botões do BIONICLE. Desbloqueios por fases/Power Bricks/Studs sem senha são excluídos.
             - A mesma janela reúne sorteio, dica, verificação/revelação do item, cópia do código e ciclo sem repetição salvo separadamente para PS3 e Xbox 360.
@@ -598,7 +605,7 @@ jobs:
             - O painel Resumo dos jogos e toda a interface Xbox 360 usam a mesma paleta azul-marinho/ardósia/dourado da interface PS3.
             - O ícone combinado PS3 + Xbox 360 + LEGO e os recursos originais foram preservados.
             Os efeitos em conquistas e salvamento automático podem variar por jogo; consulte o aviso dentro de cada interface.
-          files: app/build/outputs/apk/debug/LEGO-Games-Cheat-Codes-v1.6.1.apk
+          files: app/build/outputs/apk/debug/LEGO-Games-Cheat-Codes-v1.6.2.apk
           draft: false
           overwrite_files: true
           prerelease: false
