@@ -1,4 +1,4 @@
-name: Native Android APK — 1.5.4
+name: Native Android APK — 1.5.6
 
 on:
   push:
@@ -433,7 +433,7 @@ jobs:
         run: |
           set -euo pipefail
           APK="app/build/outputs/apk/debug/app-debug.apk"
-          RELEASE_APK="app/build/outputs/apk/debug/LEGO-Games-Cheat-Codes-v1.5.4.apk"
+          RELEASE_APK="app/build/outputs/apk/debug/LEGO-Games-Cheat-Codes-v1.5.6.apk"
           unzip -l "$APK" | grep -q "classes.dex"
           unzip -l "$APK" | grep -q "assets/games_data.json"
           unzip -l "$APK" | grep -q "assets/games_data_xbox360.json"
@@ -500,6 +500,13 @@ jobs:
           cp "$APK" "$RELEASE_APK"
           test -s "$RELEASE_APK"
           grep -q "RandomCodeDialog" app/src/main/java/com/legops3/codigos/MainActivity.kt
+          grep -q "RandomCodeChallengeDialog" app/src/main/java/com/legops3/codigos/MainActivity.kt
+          grep -q "buildRandomCodeChallengePool" app/src/main/java/com/legops3/codigos/MainActivity.kt
+          grep -q "randomChallengeUsedCodes_" app/src/main/java/com/legops3/codigos/MainActivity.kt
+          grep -q "Digite o nome deste código" app/src/main/java/com/legops3/codigos/RandomCodeChallenge.kt
+          grep -q "Verificar nome" app/src/main/java/com/legops3/codigos/RandomCodeChallenge.kt
+          grep -q "Próximo desafio" app/src/main/java/com/legops3/codigos/RandomCodeChallenge.kt
+          grep -q "Reiniciar ciclo" app/src/main/java/com/legops3/codigos/RandomCodeChallenge.kt
           python3 - <<'PY'
           import json
           from pathlib import Path
@@ -521,23 +528,23 @@ jobs:
                   raise SystemExit(f"Duplicate passwords in {game['title']}")
           print("Verified LEGO Star Wars II: PS2 70 entries (including no-password progression unlocks); Xbox 360 68 entries; categories and unique codes correct.")
           PY
-          echo "Verified: native DEX, offline data, random-code dialog, LEGO Star Wars II PS2/Xbox inventories and categories, 21 Xbox 360 release dates, valid WebP images, and no WebView/PWA bundle."
+          echo "Verified: native DEX, offline data, random draw and unique-code challenge mode with persistent cycles, LEGO Star Wars II PS2/Xbox inventories and categories, 21 Xbox 360 release dates, valid WebP images, and no WebView/PWA bundle."
 
       - name: Upload native debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: LEGO-Games-Cheat-Codes-native-debug-apk-v1.5.4
-          path: app/build/outputs/apk/debug/LEGO-Games-Cheat-Codes-v1.5.4.apk
+          name: LEGO-Games-Cheat-Codes-native-debug-apk-v1.5.6
+          path: app/build/outputs/apk/debug/LEGO-Games-Cheat-Codes-v1.5.6.apk
           if-no-files-found: error
           retention-days: 30
 
       - name: Publish native APK in Versions
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.5.4-native
-          name: "LEGO Games: Cheat Codes — Android nativo 1.5.4"
+          tag_name: v1.5.6-native
+          name: "LEGO Games: Cheat Codes — Android nativo 1.5.6"
           body: |
-            LEGO Games: Cheat Codes — Android nativo 1.5.4 — duas bibliotecas de códigos independentes:
+            LEGO Games: Cheat Codes — Android nativo 1.5.6 — duas bibliotecas de códigos independentes:
             - Corrigido o buscador do menu lateral: ele só recebe foco e abre o teclado após um novo toque no campo, depois que o menu terminou de abrir.
             - PS3: 20 fichas. Inclui LEGO Star Wars II: The Original Trilogy como PS2 Classic/emulação, claramente identificado como não nativo de PS3.
             - Xbox 360: 21 jogos nativos, incluindo BIONICLE Heroes e LEGO Star Wars II: The Original Trilogy.
@@ -551,7 +558,7 @@ jobs:
             - Corrigido o painel Resumo dos jogos: tema verde também no Xbox 360; o painel permanece azul no PS3.
             - O ícone combinado PS3 + Xbox 360 + LEGO e os recursos originais foram preservados.
             Os efeitos em conquistas e salvamento automático podem variar por jogo; consulte o aviso dentro de cada interface.
-          files: app/build/outputs/apk/debug/LEGO-Games-Cheat-Codes-v1.5.4.apk
+          files: app/build/outputs/apk/debug/LEGO-Games-Cheat-Codes-v1.5.6.apk
           draft: false
           overwrite_files: true
           prerelease: false
