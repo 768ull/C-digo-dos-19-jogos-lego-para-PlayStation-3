@@ -6292,7 +6292,7 @@
       "cover": "https://psgames.ca/images/products/ps2-lego-star-wars-2-the-original-trilogy.jpg",
       "coverFallback": "",
       "howTo": "Esta é a edição original de PlayStation 2. Na Cantina de Mos Eisley, aproxime-se do balcão e escolha Enter Code. Personagens e veículos liberados por senha ainda podem precisar ser comprados. Os itens descritos como desbloqueios sem código não são digitados no balcão: exigem progresso, Minikits, Power Bricks vermelhos ou compra com Studs.",
-      "note": "Esta ficha representa a edição original de PlayStation 2 executada no PS3 por emulação oficial PS2 Classics, não um lançamento nativo de PS3. Inclui códigos inseríveis na Cantina para personagens, naves, extras e códigos gerais/benefícios que aparecem em fontes de PS2 ou em listas gerais que incluem explicitamente PS2. Os 18 Power Bricks e demais liberações por fases, Minikits ou Studs continuam identificados separadamente como desbloqueios sem senha e ficam fora do sorteio. Códigos identificados como exclusivos de GameCube, PSP, Xbox/Xbox 360 ou outras plataformas não são atribuídos à versão PS2; DRX728, por exemplo, aparece na seção marcada GC do GameFAQs e foi excluído.",
+      "note": "Esta ficha representa a edição original de PlayStation 2 executada no PS3 por emulação oficial PS2 Classics, não um lançamento nativo de PS3. Inclui apenas códigos de Cantina sustentados por fontes específicas de PS2. Há 2 senhas confirmadas para veículos (TIE Fighter e TIE Interceptor); outros veículos da campanha ou senhas listadas como PSP/Xbox não são atribuídos à edição PS2. Os efeitos obtidos por Power Bricks, progressão, Minikits ou Studs continuam separados e fora do sorteio. Códigos gerais sem plataforma indicada e códigos de Nintendo DS também não são contados como senhas PS2 confirmadas.",
       "items": [
         [
           "personagens",
@@ -6716,30 +6716,18 @@
         ],
         [
           "vantagens",
-          "10 Studs extras",
-          "4PR28U",
-          "Senha inserida na Cantina de Mos Eisley que concede 10 Studs extras. Não é o código de invencibilidade."
-        ],
-        [
-          "extras",
-          "Desbloquear todos os conteúdos (senha principal)",
-          "6613166",
-          "Código geral da Cantina listado como senha para desbloquear todo o conteúdo em versões que aceitam esta sequência."
-        ],
-        [
-          "extras",
-          "Desbloquear todos os conteúdos (senha alternativa)",
-          "991319",
-          "Senha alternativa divulgada junto da 6613166 para desbloquear todo o conteúdo; a aceitação pode variar entre edições."
+          "Pontuação x8 (Stud Multiplier)",
+          "NKG023",
+          "Código de Cantina para desbloquear o multiplicador de Studs x8 na edição PS2. Confirmado em lista específica de PlayStation 2 (AbsolutCheats)."
         ]
       ],
       "releaseInfo": {
         "originalDate": "2006-09-12",
         "originalRegion": "Lançamento original da versão PS2",
         "regionalDates": [],
-        "sourceName": "GameFAQs (PS2) • Cheat Code Central (PS2) • Cheat Happens (PS2) • GamesRadar • LiveAbout (PS2) • Critical Hits",
-        "sourceUrl": "https://gamefaqs.gamespot.com/ps2/931976-lego-star-wars-ii-the-original-trilogy/cheats",
-        "note": "As listas específicas de PS2 confirmam 32 personagens (incluindo os dois fantasmas em listas complementares), dois veículos (TIE Fighter e TIE Interceptor) e dois extras de Papai Noel. A lista geral de GamesRadar inclui 4PR28U (10 Studs) e 6613166/991319 (desbloqueio geral) em plataformas que incluem PS2. O código DRX728 foi excluído desta edição porque o GameFAQs o identifica no bloco de códigos de GameCube. PEJ821 é Tusken Raider e NAH118 é Greedo."
+        "sourceName": "PSX Data Center (PS2) • SuperCheats (PS2) • Cheat Code Central (PS2) • Cheat Happens (PS2) • Dicas e Detonados (PS2)",
+        "sourceUrl": "https://psxdatacenter.com/psx2/games2/SLES-54221.html",
+        "note": "Cruzamento com listas específicas de PS2. Além das 32 senhas de personagens (incluindo as formas fantasma), constam os códigos dos veículos TIE Fighter (HDY739) e TIE Interceptor (QYA828), extras NBP398/CL4U5H/TYH319 e o multiplicador x8 NKG023. PPL442, BAJ199 e YTD318 aparecem em listas de PSP/Xbox, não nas listas específicas de PS2. Os 27 códigos de extras e vantagens HS9J31, HHD998 etc. foram localizados como conjunto de Xbox 360, não transferidos para esta ficha. 4PR28U é código DS; 6613166/991319 estão em guia genérico sem identificação da plataforma. Tusken Raider = PEJ821; Greedo = NAH118."
       },
       "coverAsset": "covers/bd99b1f73fe08c8b5400.webp"
     }
