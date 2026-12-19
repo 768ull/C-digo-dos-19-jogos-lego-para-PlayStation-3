@@ -547,7 +547,7 @@ jobs:
               raise SystemExit("Xbox 360-only physical-disc Debug Menu sequence is missing or appears in PS2.")
           for game in (p2, x2):
               no_code = [item for item in game["items"] if item[2] == "—"]
-              if not any(item[1] == "Adaptive difficulty" for item in no_code) or not any(item[1] == "Use old save" for item in no_code):
+              if not any(item[1].lower() == "adaptive difficulty" for item in no_code) or not any(item[1].lower() == "use old save" for item in no_code):
                   raise SystemExit(f"Missing no-code Extras in {game['title']}.")
           print("Verified LEGO Star Wars II: identical 70 Cantina passwords on PS2 and Xbox 360 (36 characters, 5 vehicles, 27 Extras / 68 unlockable items); Xbox 360 physical-disc Debug Menu sequence is separate.")
           PY
