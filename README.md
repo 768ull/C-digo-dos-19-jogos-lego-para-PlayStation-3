@@ -40,7 +40,7 @@ Aplicativo Android nativo feito com Kotlin e Jetpack Compose. Reúne duas biblio
 - SuperCheats Xbox 360 — lista dos 27 efeitos de Extras/Vantagens e senhas alternativas, incluindo os códigos de pontuação, invencibilidade e detector de minikits: https://www.supercheats.com/xbox360/lego-star-wars-ii-the-original-trilogy/10117/unlock-extras/
 - Critical Hits — referência geral enviada pelo usuário, sem separar por plataforma e com uma atribuição incorreta de NAH118 ao Tusken Raider; a edição PS2 usa PEJ821 para Tusken Raider e NAH118 para Greedo: https://criticalhits.com.br/games/lego-star-wars-2-the-original-trilogy-todos-os-codigos-e-cheats
 
-**Critério de plataforma:** códigos identificados nas fontes como exclusivos de PSP, Xbox ou Xbox 360 (por exemplo, as senhas adicionais de 4-LOM, Admiral Ackbar e alguns veículos) não são misturados à ficha PS2 Classic. O Tusken Raider usa PEJ821; NAH118 é Greedo. DRX728 foi excluído da ficha PS2 porque aparece na seção marcada GameCube do GameFAQs.
+**Critério de plataforma:** códigos identificados nas fontes como exclusivos de PSP, Xbox ou Xbox 360 (por exemplo, as senhas adicionais de 4-LOM, Admiral Ackbar e alguns veículos) não são misturados à ficha PS2 Classic. O Tusken Raider usa PEJ821; NAH118 é Greedo. DRX728 aparece marcado como GameCube no índice do GameFAQs, mas foi incluído na ficha PS2 nesta revisão como senha de Self Destruct por constar na lista de 27 códigos incorporada com base no relato de uso do usuário; a origem pública localizada para esse código ainda é a lista Xbox 360, não uma confirmação independente PS2.
 
 ## Compilação
 
