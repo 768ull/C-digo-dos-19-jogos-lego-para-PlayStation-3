@@ -1,0 +1,31 @@
+name: Inspect repository base APK
+
+on:
+  push:
+    branches: ["inspect-base-apk-1-5-5"]
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout this repository
+        uses: actions/checkout@v4
+      - name: Confirm the repository APK
+        run: |
+          set -euo pipefail
+          test -f base.apk
+          echo "SOURCE_REPOSITORY=$GITHUB_REPOSITORY"
+          echo "SOURCE_REF=$GITHUB_REF"
+          echo "APK_BYTES=$(stat -c%s base.apk)"
+          sha256sum base.apk
+          file base.apk
+      - name: Upload exact base.apk for inspection
+        uses: actions/upload-artifact@v4
+        with:
+          name: repository-base-apk
+          path: base.apk
+          if-no-files-found: error
+          retention-days: 2
