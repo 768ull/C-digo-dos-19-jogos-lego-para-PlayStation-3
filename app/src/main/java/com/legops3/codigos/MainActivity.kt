@@ -1002,6 +1002,20 @@ fun LegoCodesApp(
     var showCodeSafetyWarning by remember { mutableStateOf(false) }
     var showRandomCodes by remember { mutableStateOf(false) }
     var randomCodePick by remember { mutableStateOf<Pair<LegoGame, CodeItem>?>(null) }
+    var showRandomCodeChallenge by remember { mutableStateOf(false) }
+    val challengePlatformSuffix = if (isXbox360Ui) "xbox360" else "ps3"
+    val randomChallengeUsedKey = "randomChallengeUsedCodes_$challengePlatformSuffix"
+    val randomChallengeCurrentKey = "randomChallengeCurrentCode_$challengePlatformSuffix"
+    val randomChallengePool = remember(games) { buildRandomCodeChallengePool(games) }
+    var activeRandomChallengeId by remember(prefs, challengePlatformSuffix) {
+        mutableStateOf(
+            prefs.getString(randomChallengeCurrentKey, null)
+                ?.takeIf { savedId -> randomChallengePool.any { it.id == savedId } }
+        )
+    }
+    val activeRandomChallenge = remember(activeRandomChallengeId, randomChallengePool) {
+        randomChallengePool.firstOrNull { it.id == activeRandomChallengeId }
+    }
     var releaseDialogGameId by remember { mutableStateOf<String?>(null) }
     var guideTab by remember { mutableIntStateOf(0) }
 
@@ -1072,6 +1086,34 @@ fun LegoCodesApp(
         randomCodePoolGames.flatMap { game -> game.items.filter { it.isDigitavel }.map { item -> game to item } }
     }
     fun drawRandomCode() { randomCodePick = randomCodePool.randomOrNull() }
+
+    // The challenge pool covers the full active platform and de-duplicates identical passwords.
+    // Each platform has its own persistent cycle; a code is marked used when first drawn.
+    fun drawNextRandomChallenge() {
+        val usedIds = prefs.getStringSet(randomChallengeUsedKey, emptySet())
+            ?.toMutableSet() ?: mutableSetOf()
+        val next = randomChallengePool.filterNot { it.id in usedIds }.randomOrNull()
+        if (next == null) {
+            activeRandomChallengeId = null
+            prefs.edit().remove(randomChallengeCurrentKey).apply()
+        } else {
+            usedIds += next.id
+            prefs.edit()
+                .putStringSet(randomChallengeUsedKey, usedIds.toSet())
+                .putString(randomChallengeCurrentKey, next.id)
+                .apply()
+            activeRandomChallengeId = next.id
+        }
+    }
+
+    fun restartRandomChallengeCycle() {
+        prefs.edit()
+            .remove(randomChallengeUsedKey)
+            .remove(randomChallengeCurrentKey)
+            .apply()
+        activeRandomChallengeId = null
+        drawNextRandomChallenge()
+    }
     val usedCount = remember(usedCodes.size, games) {
         var count = 0
         games.forEach { game ->
@@ -1294,7 +1336,7 @@ fun LegoCodesApp(
                             Column(modifier = Modifier.weight(1f)) {
                                 Text("Recursos", color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.ExtraBold)
                                 Text(
-                                    if (isXbox360Ui) "Códigos Aleatórios • Save Code • Datas • Guia • Aviso"
+                                    if (isXbox360Ui) "Códigos Aleatórios • Desafio • Save Code • Datas • Guia • Aviso"
                                     else "Códigos Aleatórios • Save Code • Datas • Guia • Aviso",
                                     color = Color(0xFF94A3B8), fontSize = 10.sp
                                 )
@@ -1367,6 +1409,43 @@ fun LegoCodesApp(
                             }
 
                                 Surface(
+                                onClick = {
+                                    if (activeRandomChallenge == null && randomChallengePool.isNotEmpty()) {
+                                        val usedIds = prefs.getStringSet(randomChallengeUsedKey, emptySet()).orEmpty()
+                                        if (randomChallengePool.any { it.id !in usedIds }) {
+                                            drawNextRandomChallenge()
+                                        }
+                                    }
+                                    scope.launch {
+                                        drawerState.close()
+                                        showRandomCodeChallenge = true
+                                    }
+                                },
+                                color = platformSurface,
+                                shape = RoundedCornerShape(9.dp),
+                                border = BorderStroke(1.dp, platformAccent),
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Row(
+                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 9.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(9.dp)
+                                ) {
+                                    Text("🎯", fontSize = 16.sp)
+                                    Text(
+                                        "Desafio de códigos",
+                                        color = Color.White,
+                                        fontSize = 12.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        modifier = Modifier.weight(1f)
+                                    )
+                                    Badge(containerColor = platformAccent) {
+                                        Text(randomChallengePool.size.toString(), color = platformBackground, fontWeight = FontWeight.Bold)
+                                    }
+                                }
+                            }
+
+                            Surface(
                                     onClick = {
                                         scope.launch {
                                             drawerState.close()
@@ -2290,6 +2369,22 @@ fun LegoCodesApp(
                 Toast.makeText(context, "Código $code copiado!", Toast.LENGTH_SHORT).show()
             },
             onDismiss = { showRandomCodes = false }
+        )
+    }
+
+    if (showRandomCodeChallenge) {
+        RandomCodeChallengeDialog(
+            challenge = activeRandomChallenge,
+            accentColor = platformAccentBright,
+            cardColor = platformCard,
+            onDismiss = { showRandomCodeChallenge = false },
+            onNextChallenge = { drawNextRandomChallenge() },
+            onRestartCycle = { restartRandomChallengeCycle() },
+            onCopy = { code ->
+                val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+                cm.setPrimaryClip(ClipData.newPlainText("Código do jogo", code))
+                Toast.makeText(context, "Código copiado!", Toast.LENGTH_SHORT).show()
+            }
         )
     }
 
