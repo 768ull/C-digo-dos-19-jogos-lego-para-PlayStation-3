@@ -16,8 +16,8 @@ android {
         applicationId = "com.legops3.codigos"
         minSdk = 24
         targetSdk = 37
-        versionCode = 41
-        versionName = "1.5.7"
+        versionCode = 42
+        versionName = "1.5.8"
     }
 
     buildFeatures {
