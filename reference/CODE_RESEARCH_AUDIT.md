@@ -156,13 +156,40 @@ Isso corrige a afirmação de que não haveria qualquer lista disponível. Ainda
 5. “Encontrado em fonte” não significa “testado fisicamente no console”. O teste final de compatibilidade deve ser feito no PS3.
 
 
-## LEGO Star Wars II — revisão de senhas de Extras/Vantagens (19/12/2026)
+## LEGO Star Wars II — correção da lista compartilhada PS2 / Xbox 360 (19/12/2026)
 
-A ficha PS2 Classic foi ampliada com as 27 senhas alfanuméricas de Extras/Vantagens abaixo, que o usuário relata ter usado na edição PS2. Nenhuma sequência hexadecimal de Action Replay, GameShark ou CodeBreaker foi incluída.
+A revisão 1.6.2 substitui a separação anterior incorreta entre as listas PS2 e Xbox 360. A base agora usa o mesmo conjunto de códigos da Cantina nas duas edições:
 
-- Vantagens: HHD998 (Super Blasters), BYY421 (Fast Force), GHL592 (Super Lightsabers), 53NKL6 (Tractor Beam), HS9J31 (Invincibility), HBB339 (Score x2), DRX728 (Self Destruct), KJU294 (Fast Build), DQY394 (Score x4), 528HYY (Regenerate Hearts), 1RGRWG/FBM834 (Minikit Detector), NMP422 (Score x6), DFY327 (Super Zapper), BKJ385 (Bounty Hunter Rockets), XXY53U (Score x8), ERF174 (Super Ewok Catapult), NUJ789 (Infinite Torpedoes) e 6Z2VX5/VXZ191 (Score x10).
-- Extras: MZY445 (Extra Toggle), 6HUJ32 (Fertilizer), BRJ923 (Disguise 1), NBP398 (Disguise 2), TYH319 (Disguise 3), KAU532 (Daisy Chains), 5HD89A (Chewbacca carrying C-3PO), JNK32L (Tow Death Star) e CL4U5H (Santa hat/red clothes).
+| Grupo | Itens desbloqueáveis | Senhas |
+|---|---:|---:|
+| Personagens | 36 | 36 |
+| Veículos | 5 | 5 |
+| Extras de gameplay | 19 | 21 |
+| Extras cosméticos / disfarces | 8 | 8 |
+| **Total da Cantina** | **68** | **70** |
 
-**Ressalva de plataforma:** a lista completa de 27 códigos foi encontrada no SuperCheats sob a categoria Xbox 360. As páginas de PS2 consultadas (SuperCheats PS2 e GameFAQs PS2) confirmam senhas de Cantina para personagens e os três disfarces/roupas, enquanto o FAQ PS2 do GameFAQs descreve as vantagens como Power Bricks a recolher e comprar. A ficha PS2 mantém os 27 códigos devido ao relato de uso no console do usuário, mas registra explicitamente essa diferença de atribuição das fontes; é uma inclusão reportada pelo usuário, não uma validação independente extraída de uma imagem de disco PS2.
+As duas senhas adicionais correspondem às alternativas válidas de **Minikit Detector** (1RGRWG / FBM834) e **Score x10** (6Z2VX5 / VXZ191). A ficha do Xbox 360 também contém a sequência de botões **YBBAAAXXXXYYYYY**, separada das senhas da Cantina e identificada como Menu Debug da primeira tiragem física do disco, sem atualização. Portanto, a Xbox 360 tem 71 códigos/segredos documentados no total, enquanto a PS2 tem 70 senhas de Cantina.
 
-Fontes: https://www.supercheats.com/xbox360/lego-star-wars-ii-the-original-trilogy/10117/unlock-extras/ ; https://www.supercheats.com/playstation2/legostarwarsiitheoriginaltrilogy.htm ; https://gamefaqs.gamespot.com/ps2/931976-lego-star-wars-ii-the-original-trilogy/faqs/45626 ; https://www.strategywiki.org/wiki/LEGO_Star_Wars_II:_The_Original_Trilogy/Extras
+### Personagens (36 senhas)
+
+VFR800 Admiral Ackbar; SYK967 Anakin Skywalker (Ghost); UCK868 Beach Trooper; BEN917 Ben Kenobi (Ghost); VHY832 Bespin Guard; WTY721 Bib Fortuna; HLP221 Boba Fett; BNC332 Death Star Trooper; TTT289 Ewok; YZF999 Gamorrean Guard; NFX582 Gonk Droid; SMG219 Grand Moff Tarkin; NAH118 Greedo; YWM840 Han Solo (Hood); NXL973 IG-88; MMM111 Imperial Guard; BBV889 Imperial Officer; VAP664 Imperial Shuttle Pilot; CVT125 Imperial Spy; JAW499 Jawa; UUB319 Lobot; HUF729 Luke Skywalker (Hoth); SGE549 Palace Guard; BVX872 Princess Leia (Prisoner); CYG336 Rebel Pilot; EKU849 Rebel Trooper (Hoth); YDV451 Sandtrooper; GBU888 Skiff Guard; NYU989 Snowtrooper; PTR345 Stormtrooper; HHY382 The Emperor; PEJ821 Tusken Raider; UGN694 Ugnaught; YOD476 Yoda (Ghost); NNZ316 TIE Fighter Pilot; KSY792 4-LOM.
+
+### Veículos (5 senhas)
+
+HDY739 TIE Fighter; QYA828 TIE Interceptor; PPL442 TIE Fighter (Darth Vader); BAJ199 TIE Bomber; YTD318 Imperial Shuttle.
+
+### Extras de gameplay (19 efeitos / 21 senhas)
+
+HBB339 Score x2; DQY394 Score x4; NMP422 Score x6; XXY53U Score x8; 6Z2VX5 ou VXZ191 Score x10; HS9J31 Invincibility; 528HYY Regenerate Hearts; 1RGRWG ou FBM834 Minikit Detector; HHD998 Super Blasters; GHL592 Super Lightsabers; BYY421 Fast Force; KJU294 Fast Build; DFY327 Super Zapper; BKJ385 Bounty Hunter Rockets; ERF174 Super Ewok Catapult; 53NKL6 Tractor Beam; NUJ789 Infinite Torpedoes; DRX728 Self Destruct; MZY445 Extra Toggle.
+
+### Extras cosméticos e disfarces (8 senhas)
+
+BRJ923 Disguise 1; NBP398 Disguise 2; TYH319 Disguise 3; CL4U5H Santa Hat and Red Clothes; 6HUJ32 Fertilizer; KAU532 Daisy Chains; 5HD89A Chewbacca Carrying C-3PO; JNK32L Tow Death Star.
+
+### Regras e itens sem senha
+
+As senhas de personagens e veículos apenas liberam a opção de compra com Studs na Cantina. Bossk (75.000 Studs), Dengar (70.000) e Rebel Trooper (10.000) não possuem senha funcional. Adaptive difficulty é ativo por padrão e não tem código; Use old save custa 250.000 Studs e importa personagens de um save de LEGO Star Wars I. Darth Maul só pode ser obtido por essa importação. 4PR28U e os demais códigos da Nintendo DS não pertencem à lista das versões PS2/Xbox 360. PRJ821 não substitui NAH118 para Greedo nem PEJ821 para Tusken Raider.
+
+### Fontes e ressalva editorial
+
+Foram consideradas as listas PS2 do GameFAQs, SuperCheats, Cheat Code Central e Dicas e Detonados, além das listas Xbox 360 do GameFAQs e SuperCheats. Algumas referências ainda divergem sobre os Extras: há guias que afirmam que os efeitos são obtidos apenas recolhendo Power Bricks, enquanto listas especializadas registram códigos da Cantina. A revisão 1.6.2 aplica à base as 70 senhas consolidadas apresentadas pelo usuário para as duas plataformas e mantém a divergência documentada, sem converter códigos de GameShark/CodeBreaker/Action Replay em senhas do jogo.
