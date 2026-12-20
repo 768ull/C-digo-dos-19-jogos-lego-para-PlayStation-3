@@ -2230,16 +2230,122 @@ fun LegoCodesApp(
                                         }
                                     }
                                 }
-                                Surface(
-                                    color = Color(0xB3020617),
-                                    shape = RoundedCornerShape(12.dp),
-                                    border = BorderStroke(1.dp, platformCard)
-                                ) {
-                                    Column(modifier = Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                                        Text(if (isXbox360Ui) "🎮 COMO INSERIR CÓDIGOS NO XBOX 360" else "🕹️ COMO INSERIR CÓDIGOS NO PS3", color = platformAccentBright, fontSize = 11.sp, fontWeight = FontWeight.Bold)
-                                        Text(game.howTo, color = Color(0xFFCBD5E1), fontSize = 12.sp, lineHeight = 18.sp)
-                                        if (game.note.isNotEmpty()) {
-                                            Text("💡 ${game.note}", color = Color(0xFF94A3B8), fontSize = 11.sp, lineHeight = 16.sp)
+                                if (game.id == "lsw-2-ps2-classic" || game.id == "x360-lsw-2") {
+                                    // LEGO Star Wars II gets a compact, structured info card
+                                    // instead of one oversized paragraph.
+                                    Surface(
+                                        color = Color(0xFF101B2D),
+                                        shape = RoundedCornerShape(14.dp),
+                                        border = BorderStroke(1.dp, platformAccent.copy(alpha = 0.5f)),
+                                        modifier = Modifier.fillMaxWidth()
+                                    ) {
+                                        Column(
+                                            modifier = Modifier.padding(12.dp),
+                                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                                        ) {
+                                            Row(
+                                                modifier = Modifier.fillMaxWidth(),
+                                                verticalAlignment = Alignment.CenterVertically
+                                            ) {
+                                                Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                                    Text(
+                                                        "GUIA DE CÓDIGOS",
+                                                        color = platformAccentBright,
+                                                        fontSize = 9.sp,
+                                                        fontWeight = FontWeight.ExtraBold
+                                                    )
+                                                    Text(
+                                                        "LEGO Star Wars II: The Original Trilogy",
+                                                        color = Color.White,
+                                                        fontSize = 12.sp,
+                                                        fontWeight = FontWeight.Bold
+                                                    )
+                                                }
+                                                Surface(
+                                                    color = platformAccent.copy(alpha = 0.14f),
+                                                    shape = RoundedCornerShape(999.dp)
+                                                ) {
+                                                    Text(
+                                                        if (game.id == "lsw-2-ps2-classic") "PS2 CLASSICS" else "XBOX 360",
+                                                        color = platformAccentBright,
+                                                        fontSize = 9.sp,
+                                                        fontWeight = FontWeight.Bold,
+                                                        modifier = Modifier.padding(horizontal = 9.dp, vertical = 5.dp)
+                                                    )
+                                                }
+                                            }
+
+                                            Text(
+                                                game.howTo,
+                                                color = Color(0xFFE2E8F0),
+                                                fontSize = 11.sp,
+                                                lineHeight = 16.sp
+                                            )
+
+                                            Row(
+                                                modifier = Modifier.fillMaxWidth(),
+                                                horizontalArrangement = Arrangement.spacedBy(7.dp),
+                                                verticalAlignment = Alignment.CenterVertically
+                                            ) {
+                                                Surface(
+                                                    color = platformAccent.copy(alpha = 0.15f),
+                                                    shape = RoundedCornerShape(8.dp)
+                                                ) {
+                                                    Text(
+                                                        "70 SENHAS",
+                                                        color = platformAccentBright,
+                                                        fontSize = 10.sp,
+                                                        fontWeight = FontWeight.ExtraBold,
+                                                        modifier = Modifier.padding(horizontal = 9.dp, vertical = 6.dp)
+                                                    )
+                                                }
+                                                Surface(
+                                                    color = Color(0xFF17263B),
+                                                    shape = RoundedCornerShape(8.dp)
+                                                ) {
+                                                    Text(
+                                                        "68 ITENS",
+                                                        color = Color(0xFFE2E8F0),
+                                                        fontSize = 10.sp,
+                                                        fontWeight = FontWeight.Bold,
+                                                        modifier = Modifier.padding(horizontal = 9.dp, vertical = 6.dp)
+                                                    )
+                                                }
+                                            }
+                                            Text(
+                                                "36 personagens • 5 veículos • 27 Extras",
+                                                color = Color(0xFFCBD5E1),
+                                                fontSize = 10.sp,
+                                                fontWeight = FontWeight.SemiBold
+                                            )
+                                            Text(
+                                                "19 de jogabilidade • 8 cosméticos",
+                                                color = Color(0xFF94A3B8),
+                                                fontSize = 9.sp
+                                            )
+                                            HorizontalDivider(color = Color(0x55334155))
+                                            if (game.note.isNotEmpty()) {
+                                                Text(
+                                                    game.note,
+                                                    color = Color(0xFFCBD5E1),
+                                                    fontSize = 10.sp,
+                                                    lineHeight = 14.sp
+                                                )
+                                            }
+                                        }
+                                    }
+                                } else {
+                                    Surface(
+                                        color = Color(0xB3020617),
+                                        shape = RoundedCornerShape(12.dp),
+                                        border = BorderStroke(1.dp, platformCard)
+                                    ) {
+                                        Column(modifier = Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                            Text(if (isXbox360Ui) "🎮 COMO INSERIR CÓDIGOS NO XBOX 360" else "🕹️ COMO INSERIR CÓDIGOS NO PS3", color = platformAccentBright, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                                            Text(game.howTo, color = Color(0xFFCBD5E1), fontSize = 12.sp, lineHeight = 18.sp)
+                                            if (game.note.isNotEmpty()) {
+                                                Text("💡 ${game.note}", color = Color(0xFF94A3B8), fontSize = 11.sp, lineHeight = 16.sp)
+                                            }
                                         }
                                     }
                                 }
