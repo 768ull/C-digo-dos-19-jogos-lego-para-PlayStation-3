@@ -425,6 +425,22 @@ jobs:
             git push origin "HEAD:${GITHUB_REF_NAME}"
           fi
 
+      - name: Download and package original game-specific character figures
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tools/package_character_figures.py
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A app/src/main/assets/characters app/src/main/assets/character_art_manifest.json app/src/main/assets/games_data.json app/src/main/assets/games_data_xbox360.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Bundle verified offline LEGO character figures [skip ci]"
+            git fetch origin "${GITHUB_REF_NAME}"
+            git rebase "origin/${GITHUB_REF_NAME}"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
+
       - name: Build native debug APK
         run: gradle --no-daemon :app:assembleDebug
 
@@ -469,6 +485,62 @@ jobs:
                           raise SystemExit(f"Invalid APK cover {member}: {image.format} {image.size}")
           print(f"Verified all {len(games)} games use {len(asset_paths)} valid, embedded cover images.")
           PY
+
+          # Verify original, game-scoped character figures are really inside the offline APK.
+          python3 - <<'PY'
+          import json
+          import zipfile
+          from io import BytesIO
+          from pathlib import Path
+          from PIL import Image
+
+          apk = Path("app/build/outputs/apk/debug/app-debug.apk")
+          manifest = json.loads(Path("app/src/main/assets/character_art_manifest.json").read_text(encoding="utf-8"))
+          figures = manifest.get("figures", [])
+          if len(figures) < 20:
+              raise SystemExit(f"Expected at least 20 game-specific character portraits; found {len(figures)}")
+          expected_sources = {
+              "LEGO Batman: The Videogame",
+              "LEGO Batman 2: DC Super Heroes",
+              "LEGO Marvel's Avengers",
+          }
+          used_sources = {entry.get("sourceGame") for entry in figures}
+          if not used_sources.issubset(expected_sources):
+              raise SystemExit("Character manifest contains an unknown game-specific art source.")
+          for entry in figures:
+              if entry.get("gameTitle") != entry.get("sourceGame"):
+                  raise SystemExit(
+                      "Cross-game portrait mapping rejected: "
+                      + entry.get("gameTitle", "?") + " <- " + entry.get("sourceGame", "?")
+                  )
+          with zipfile.ZipFile(apk) as package:
+              members = set(package.namelist())
+              for entry in figures:
+                  member = "assets/" + entry["asset"]
+                  if member not in members:
+                      raise SystemExit("Character figure missing from APK: " + member)
+                  payload = package.read(member)
+                  with Image.open(BytesIO(payload)) as image:
+                      image.verify()
+                  with Image.open(BytesIO(payload)) as image:
+                      if image.format != "WEBP" or image.width < 16 or image.height < 16:
+                          raise SystemExit(f"Invalid character portrait {member}: {image.format} {image.size}")
+          db_paths = (
+              ("app/src/main/assets/games_data.json", "PS3"),
+              ("app/src/main/assets/games_data_xbox360.json", "Xbox 360"),
+          )
+          for database_path, platform in db_paths:
+              database = json.loads(Path(database_path).read_text(encoding="utf-8"))
+              for game in database["games"]:
+                  for item in game["items"]:
+                      if item[0] == "personagens" and len(item) > 4 and item[4]:
+                          if "characters/" not in item[4]:
+                              raise SystemExit(f"Invalid figure path in {platform}: {game['title']} / {item[1]}")
+          print(f"Verified {len(figures)} original, title-matched character portraits embedded in the offline APK.")
+          PY
+
+          grep -q 'Ver Figuras' app/src/main/java/com/legops3/codigos/MainActivity.kt
+          grep -q 'CharacterFigurePortrait' app/src/main/java/com/legops3/codigos/MainActivity.kt
           grep -q '<string name="app_name">LEGO Games: Cheat Codes</string>' app/src/main/res/values/strings.xml
           python3 - <<'PY'
           import json
@@ -629,6 +701,8 @@ jobs:
             - Um único recurso Códigos Aleatórios aparece no menu Recursos e em um cartão da tela inicial, como no APK 1.5.5.
             - O sorteio percorre os 20 jogos da biblioteca PS3 ou os 21 jogos Xbox 360, independentemente do jogo/filtro selecionado; inclui senhas reais de veículos e demais categorias, além das combinações de botões do BIONICLE. Desbloqueios por fases/Power Bricks/Studs sem senha são excluídos.
             - A mesma janela reúne sorteio, dica, verificação/revelação do item, cópia do código e ciclo sem repetição salvo separadamente para PS3 e Xbox 360.
+            - Botão Ver Figuras nos cartões de personagens: abre uma visualização em tela cheia e mantém as imagens fora da lista principal. Retratos individuais dos jogos LEGO Batman 1, LEGO Batman 2 e LEGO Marvel's Avengers são guardados no APK e funcionam offline; personagens sem arte individual confirmada não recebem imagem genérica nem imagem de outro jogo.
+            - A coleção de figuras é organizada por jogo e por nome exato do personagem. Os créditos e as páginas de origem dos pacotes estão em reference/CHARACTER_FIGURE_ART_SOURCES.md.
             - O PS3 continua como interface inicial; Xbox 360 é a segunda opção do seletor.
             - Toda a interface Xbox 360 usa a mesma identidade visual da interface PS3: azul-marinho, ardósia, dourado e azul. Removidos os indicadores verdes de progresso, códigos usados e respostas; o wordmark Xbox 360 foi recolorido para dourado/cinza. Banco de dados, nomes dos jogos e funções Xbox foram preservados.
             - LEGO Dimensions: os mesmos 33 códigos nas interfaces PS3 e Xbox 360 (4 códigos exclusivos de Peças Vermelhas + 29 códigos comunitários de Studs), com a divergência do POWH42 documentada.
