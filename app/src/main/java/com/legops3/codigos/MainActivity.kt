@@ -820,6 +820,7 @@ private fun GameUnlockSummaryCard(
 ) {
     val isRockBand = game.id == "lego-rock-band" || game.id == "x360-lego-rock-band"
     val isBionicle = game.id == "x360-bionicle-heroes"
+    val isStarWars2 = game.id == "lsw-2-ps2-classic" || game.id == "x360-lsw-2"
 
     val digitCodes = game.items
         .filter { it.isDigitavel && !it.isButtonSequence }
@@ -871,6 +872,32 @@ private fun GameUnlockSummaryCard(
     var detailsExpanded by remember(game.id) { mutableStateOf(false) }
     val hasLongDetails = game.note.length > 125
 
+    val firstValue = when {
+        isRockBand -> "0"
+        isBionicle -> buttonCombinations.size.toString()
+        isStarWars2 -> "70"
+        else -> digitCodes.size.toString()
+    }
+    val firstLabel = when {
+        isRockBand -> "CÓDIGOS"
+        isBionicle -> "COMBINAÇÕES"
+        isStarWars2 -> "SENHAS"
+        else -> "CÓDIGOS ÚNICOS"
+    }
+    val secondValue = if (isStarWars2) "68" else rewardCount.toString()
+    val secondLabel = if (isRockBand) "DESBLOQUEIOS" else "REGISTROS"
+    val thirdValue = when {
+        isRockBand -> "WORLD TOUR"
+        isBionicle -> "$invincibilityCombos ÁREAS"
+        isStarWars2 -> "4"
+        else -> categoryCount.toString()
+    }
+    val thirdLabel = when {
+        isRockBand -> "PROGRESSÃO"
+        isBionicle -> "INVENCIBILIDADE"
+        else -> "TIPOS DE ITEM"
+    }
+
     Surface(
         color = Color(0xFF101B2D),
         shape = RoundedCornerShape(14.dp),
@@ -889,6 +916,7 @@ private fun GameUnlockSummaryCard(
                     when {
                         isRockBand -> "DESBLOQUEIOS POR PROGRESSÃO"
                         isBionicle -> "COMBINAÇÕES DO CONTROLE"
+                        isStarWars2 -> "GUIA DE CÓDIGOS"
                         else -> "RESUMO DE CÓDIGOS E DESBLOQUEIOS"
                     },
                     color = accentBright,
@@ -901,7 +929,11 @@ private fun GameUnlockSummaryCard(
                     shape = RoundedCornerShape(999.dp)
                 ) {
                     Text(
-                        if (isXbox360Ui) "XBOX 360" else "PS3",
+                        when {
+                            isStarWars2 && !isXbox360Ui -> "PS2 CLASSICS"
+                            isXbox360Ui -> "XBOX 360"
+                            else -> "PS3"
+                        },
                         color = accentBright,
                         fontSize = 9.sp,
                         fontWeight = FontWeight.Bold,
@@ -914,58 +946,36 @@ private fun GameUnlockSummaryCard(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(7.dp)
             ) {
-                val firstValue = when {
-                    isRockBand -> "0"
-                    isBionicle -> buttonCombinations.size.toString()
-                    else -> digitCodes.size.toString()
-                }
-                val firstLabel = when {
-                    isRockBand -> "CÓDIGOS"
-                    isBionicle -> "COMBINAÇÕES"
-                    else -> "CÓDIGOS ÚNICOS"
-                }
-                val secondValue = rewardCount.toString()
-                val secondLabel = if (isRockBand) "DESBLOQUEIOS" else "REGISTROS"
-                val thirdValue = when {
-                    isRockBand -> "WORLD TOUR"
-                    isBionicle -> "$invincibilityCombos ÁREAS"
-                    noCodeCount > 0 -> noCodeCount.toString()
-                    else -> categoryCount.toString()
-                }
-                val thirdLabel = when {
-                    isRockBand -> "PROGRESSÃO"
-                    isBionicle -> "INVENCIBILIDADE"
-                    noCodeCount > 0 -> "SEM SENHA"
-                    else -> "TIPOS DE ITEM"
-                }
                 listOf(
                     Triple(firstValue, firstLabel, true),
                     Triple(secondValue, secondLabel, false),
                     Triple(thirdValue, thirdLabel, false)
                 ).forEach { (value, label, primary) ->
                     Surface(
-                        color = if (primary) accent.copy(alpha = 0.14f) else Color(0xFF17263B),
-                        shape = RoundedCornerShape(9.dp),
+                        color = if (primary) accent.copy(alpha = 0.15f) else Color(0xFF17263B),
+                        shape = RoundedCornerShape(8.dp),
                         modifier = Modifier.weight(1f)
                     ) {
                         Column(
-                            modifier = Modifier.padding(horizontal = 7.dp, vertical = 8.dp),
-                            verticalArrangement = Arrangement.spacedBy(3.dp)
+                            modifier = Modifier.padding(horizontal = 5.dp, vertical = 7.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(2.dp)
                         ) {
                             Text(
                                 value,
-                                color = if (primary) accentBright else Color.White,
-                                fontSize = if (value.length > 7) 8.sp else 14.sp,
+                                color = if (primary) accentBright else Color(0xFFE2E8F0),
+                                fontSize = if (value.length > 7) 9.sp else 13.sp,
                                 fontWeight = FontWeight.ExtraBold,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis
                             )
                             Text(
                                 label,
-                                color = Color(0xFF94A3B8),
+                                color = if (primary) accentBright else Color(0xFF94A3B8),
                                 fontSize = 7.sp,
                                 fontWeight = FontWeight.Bold,
                                 maxLines = 1,
+                                softWrap = false,
                                 overflow = TextOverflow.Ellipsis
                             )
                         }
@@ -973,20 +983,57 @@ private fun GameUnlockSummaryCard(
                 }
             }
 
-            if (isBionicle) {
-                Text(
-                    "$studBonusCombos sequência de 500.000 Studs • $invincibilityCombos sequências de invencibilidade limitadas às áreas indicadas",
-                    color = Color(0xFFCBD5E1),
-                    fontSize = 10.sp,
-                    lineHeight = 14.sp
-                )
-            } else if (breakdown.isNotEmpty()) {
-                Text(
-                    breakdown.joinToString("  •  "),
-                    color = Color(0xFFCBD5E1),
-                    fontSize = 10.sp,
-                    lineHeight = 14.sp
-                )
+            when {
+                isStarWars2 -> {
+                    Text(
+                        "4 tipos: personagens • veículos • vantagens • Extras",
+                        color = Color(0xFFCBD5E1),
+                        fontSize = 9.sp,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                    Text(
+                        "36 personagens • 5 veículos • 27 Extras",
+                        color = Color(0xFFCBD5E1),
+                        fontSize = 10.sp,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                    Text(
+                        "19 de jogabilidade • 8 cosméticos",
+                        color = Color(0xFF94A3B8),
+                        fontSize = 9.sp
+                    )
+                    Text(
+                        "Lista da Cantina compartilhada entre PS2 e Xbox 360",
+                        color = accentBright,
+                        fontSize = 9.sp,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                }
+                isBionicle -> {
+                    Text(
+                        "$studBonusCombos sequência de 500.000 Studs • $invincibilityCombos sequências de invencibilidade limitadas às áreas indicadas",
+                        color = Color(0xFFCBD5E1),
+                        fontSize = 10.sp,
+                        lineHeight = 14.sp
+                    )
+                }
+                else -> {
+                    if (breakdown.isNotEmpty()) {
+                        Text(
+                            breakdown.joinToString("  •  "),
+                            color = Color(0xFFCBD5E1),
+                            fontSize = 10.sp,
+                            lineHeight = 14.sp
+                        )
+                    }
+                    if (noCodeCount > 0) {
+                        Text(
+                            "$noCodeCount registros sem código",
+                            color = Color(0xFF94A3B8),
+                            fontSize = 9.sp
+                        )
+                    }
+                }
             }
 
             HorizontalDivider(color = Color(0x55334155))
@@ -1038,7 +1085,6 @@ private fun GameUnlockSummaryCard(
         }
     }
 }
-
 @Composable
 private fun Ps3ConsoleArtwork(modifier: Modifier = Modifier) {
     Image(
@@ -2458,139 +2504,12 @@ fun LegoCodesApp(
                                         }
                                     }
                                 }
-                                if (game.id == "lsw-2-ps2-classic" || game.id == "x360-lsw-2") {
-                                    // LEGO Star Wars II gets a compact, structured info card
-                                    // instead of one oversized paragraph.
-                                    Surface(
-                                        color = Color(0xFF101B2D),
-                                        shape = RoundedCornerShape(14.dp),
-                                        border = BorderStroke(1.dp, platformAccent.copy(alpha = 0.5f)),
-                                        modifier = Modifier.fillMaxWidth()
-                                    ) {
-                                        Column(
-                                            modifier = Modifier.padding(12.dp),
-                                            verticalArrangement = Arrangement.spacedBy(8.dp)
-                                        ) {
-                                            Row(
-                                                modifier = Modifier.fillMaxWidth(),
-                                                verticalAlignment = Alignment.CenterVertically
-                                            ) {
-                                                Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                                                    Text(
-                                                        "GUIA DE CÓDIGOS",
-                                                        color = platformAccentBright,
-                                                        fontSize = 9.sp,
-                                                        fontWeight = FontWeight.ExtraBold
-                                                    )
-                                                    Text(
-                                                        "LEGO Star Wars II: The Original Trilogy",
-                                                        color = Color.White,
-                                                        fontSize = 12.sp,
-                                                        fontWeight = FontWeight.Bold
-                                                    )
-                                                }
-                                                Surface(
-                                                    color = platformAccent.copy(alpha = 0.14f),
-                                                    shape = RoundedCornerShape(999.dp)
-                                                ) {
-                                                    Text(
-                                                        if (game.id == "lsw-2-ps2-classic") "PS2 CLASSICS" else "XBOX 360",
-                                                        color = platformAccentBright,
-                                                        fontSize = 9.sp,
-                                                        fontWeight = FontWeight.Bold,
-                                                        modifier = Modifier.padding(horizontal = 9.dp, vertical = 5.dp)
-                                                    )
-                                                }
-                                            }
-
-                                            Text(
-                                                game.howTo,
-                                                color = Color(0xFFE2E8F0),
-                                                fontSize = 11.sp,
-                                                lineHeight = 16.sp
-                                            )
-
-                                            Row(
-                                                modifier = Modifier.fillMaxWidth(),
-                                                horizontalArrangement = Arrangement.spacedBy(7.dp),
-                                                verticalAlignment = Alignment.CenterVertically
-                                            ) {
-                                                listOf(
-                                                    Triple("70", "SENHAS", true),
-                                                    Triple("68", "REGISTROS", false),
-                                                    Triple("4", "TIPOS DE ITEM", false)
-                                                ).forEach { (value, label, primary) ->
-                                                    Surface(
-                                                        color = if (primary) platformAccent.copy(alpha = 0.15f) else Color(0xFF17263B),
-                                                        shape = RoundedCornerShape(8.dp),
-                                                        modifier = Modifier.weight(1f)
-                                                    ) {
-                                                        Column(
-                                                            modifier = Modifier.padding(horizontal = 5.dp, vertical = 7.dp),
-                                                            horizontalAlignment = Alignment.CenterHorizontally,
-                                                            verticalArrangement = Arrangement.spacedBy(2.dp)
-                                                        ) {
-                                                            Text(
-                                                                value,
-                                                                color = if (primary) platformAccentBright else Color(0xFFE2E8F0),
-                                                                fontSize = 13.sp,
-                                                                fontWeight = FontWeight.ExtraBold,
-                                                                maxLines = 1
-                                                            )
-                                                            Text(
-                                                                label,
-                                                                color = if (primary) platformAccentBright else Color(0xFF94A3B8),
-                                                                fontSize = 7.sp,
-                                                                fontWeight = FontWeight.Bold,
-                                                                maxLines = 1,
-                                                                softWrap = false
-                                                            )
-                                                        }
-                                                    }
-                                                }
-                                            }
-                                            Text(
-                                                "4 tipos: personagens • veículos • vantagens • Extras",
-                                                color = Color(0xFFCBD5E1),
-                                                fontSize = 9.sp,
-                                                fontWeight = FontWeight.SemiBold
-                                            )
-                                            Text(
-                                                "36 personagens • 5 veículos • 27 Extras",
-                                                color = Color(0xFFCBD5E1),
-                                                fontSize = 10.sp,
-                                                fontWeight = FontWeight.SemiBold
-                                            )
-                                            Text(
-                                                "19 de jogabilidade • 8 cosméticos",
-                                                color = Color(0xFF94A3B8),
-                                                fontSize = 9.sp
-                                            )
-                                            Text(
-                                                "Lista da Cantina compartilhada entre PS2 e Xbox 360",
-                                                color = platformAccentBright,
-                                                fontSize = 9.sp,
-                                                fontWeight = FontWeight.SemiBold
-                                            )
-                                            HorizontalDivider(color = Color(0x55334155))
-                                            if (game.note.isNotEmpty()) {
-                                                Text(
-                                                    game.note,
-                                                    color = Color(0xFFCBD5E1),
-                                                    fontSize = 10.sp,
-                                                    lineHeight = 14.sp
-                                                )
-                                            }
-                                        }
-                                    }
-                                } else {
-                                    GameUnlockSummaryCard(
-                                        game = game,
-                                        isXbox360Ui = isXbox360Ui,
-                                        accent = platformAccent,
-                                        accentBright = platformAccentBright
-                                    )
-                                }
+                                GameUnlockSummaryCard(
+                                    game = game,
+                                    isXbox360Ui = isXbox360Ui,
+                                    accent = platformAccent,
+                                    accentBright = platformAccentBright
+                                )
                             }
                         }
                     }
