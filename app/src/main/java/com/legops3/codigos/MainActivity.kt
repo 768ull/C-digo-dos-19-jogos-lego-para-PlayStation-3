@@ -2650,6 +2650,14 @@ private fun RandomCodeDialog(
     var enteredAnswer by remember(pick) { mutableStateOf("") }
     var answerWasChecked by remember(pick) { mutableStateOf(false) }
     var answerWasRevealed by remember(pick) { mutableStateOf(false) }
+    val focusManager = LocalFocusManager.current
+    val keyboardController = LocalSoftwareKeyboardController.current
+    var answerFieldBounds by remember { mutableStateOf<Rect?>(null) }
+    val latestAnswerFieldBounds = rememberUpdatedState(answerFieldBounds)
+    val answerImeVisible = WindowInsets.isImeVisible
+    LaunchedEffect(answerImeVisible) {
+        if (!answerImeVisible) focusManager.clearFocus(force = true)
+    }
     val answerIsCorrect = pick?.let {
         enteredAnswer.isNotBlank() &&
             normalizeRandomCodeAnswer(enteredAnswer) == normalizeRandomCodeAnswer(it.second.name)
@@ -2667,6 +2675,18 @@ private fun RandomCodeDialog(
                     .fillMaxWidth()
                     .heightIn(max = 700.dp)
                     .verticalScroll(rememberScrollState())
+                    .pointerInput(Unit) {
+                        awaitPointerEventScope {
+                            while (true) {
+                                val event = awaitPointerEvent(PointerEventPass.Initial)
+                                val pressed = event.changes.firstOrNull { it.pressed && !it.previousPressed }
+                                if (pressed != null && latestAnswerFieldBounds.value?.contains(pressed.position) != true) {
+                                    focusManager.clearFocus(force = true)
+                                    keyboardController?.hide()
+                                }
+                            }
+                        }
+                    }
                     .padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
@@ -2736,7 +2756,9 @@ private fun RandomCodeDialog(
                             enteredAnswer = it
                             answerWasChecked = false
                         },
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .onGloballyPositioned { answerFieldBounds = it.boundsInRoot() },
                         label = { Text("O que este código desbloqueia?") },
                         singleLine = true,
                         colors = OutlinedTextFieldDefaults.colors(
