@@ -1355,7 +1355,7 @@ fun LegoCodesApp(
         }
     }
 
-    // Save Code is independent from "Usado" and persists by game + item.
+    // Saved codes are independent from "Usado" and persist by game + item.
     val savedCodes = remember {
         mutableStateMapOf<String, Boolean>().apply {
             prefs.getStringSet("savedCodes", emptySet())?.forEach { put(it, true) }
@@ -1675,7 +1675,7 @@ fun LegoCodesApp(
                             Column(modifier = Modifier.weight(1f)) {
                                 Text("Recursos", color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.ExtraBold)
                                 Text(
-                                    "Códigos Aleatórios • Save Code • Datas • Guia • Aviso",
+                                    "Códigos Aleatórios • Salvar Códigos • Datas • Guia • Aviso",
                                     color = Color(0xFF94A3B8), fontSize = 10.sp
                                 )
                             }
@@ -1708,7 +1708,7 @@ fun LegoCodesApp(
                                 ) {
                                     Text("🔖", fontSize = 16.sp)
                                     Text(
-                                        "Save Code",
+                                        "Salvar Códigos",
                                         color = Color.White,
                                         fontSize = 12.sp,
                                         fontWeight = FontWeight.Bold,
@@ -2637,7 +2637,7 @@ fun LegoCodesApp(
                                             val wasSaved = savedCodes[key] == true
                                             toggleSaved(key)
                                             val message = if (wasSaved) {
-                                                "Código removido do Save Code."
+                                                "Código removido dos códigos salvos."
                                             } else {
                                                 "Código salvo em ${game.title}."
                                             }
@@ -3678,13 +3678,13 @@ private fun SavedCodesDialog(
                 Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            if (isXbox360Ui) "🔖 SAVE CODE • XBOX 360" else "🔖 SAVE CODE • PS3",
+                            if (isXbox360Ui) "🔖 CÓDIGOS SALVOS • XBOX 360" else "🔖 CÓDIGOS SALVOS • PS3",
                             color = accent, fontSize = 17.sp, fontWeight = FontWeight.ExtraBold
                         )
                         Text("$totalSaved itens salvos • separados por jogo e plataforma", color = Color(0xFF94A3B8), fontSize = 11.sp)
                     }
                     IconButton(onClick = onDismiss) {
-                        Icon(Icons.Default.Close, contentDescription = "Fechar Save Code", tint = Color.White)
+                        Icon(Icons.Default.Close, contentDescription = "Fechar códigos salvos", tint = Color.White)
                     }
                 }
 

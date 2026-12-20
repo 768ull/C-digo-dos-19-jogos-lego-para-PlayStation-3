@@ -7,7 +7,7 @@ Aplicativo Android nativo feito com Kotlin e Jetpack Compose. Reúne duas biblio
 - Banco de códigos offline, armazenado em `app/src/main/assets/games_data.json`.
 - Pesquisa, filtros por jogo e categoria, contagens e visualização das capas.
 - Categorias de personagens, veículos terrestres, veículos voadores, barcos, Blocos Dourados, vantagens e extras.
-- Marcação de códigos usados, progresso salvo localmente, botão para copiar e Save Code para guardar códigos favoritos separados por jogo, com categoria e descrição.
+- Marcação de códigos usados, progresso salvo localmente, botão para copiar e **Salvar Códigos** para guardar favoritos separados por jogo, com categoria e descrição.
 - **Códigos Aleatórios** é um recurso disponível no menu Recursos e em um cartão na tela inicial. O sorteio percorre sempre os 20 jogos da biblioteca PS3 ou os 21 jogos Xbox 360, sem ficar preso ao jogo/filtro selecionado. Inclui senhas reais de personagens, veículos terrestres, veículos voadores, barcos, vantagens, extras e combinações de botões; itens liberados apenas por fases, Power Bricks ou Studs não entram. Cada ciclo evita repetir a mesma entrada, com progresso salvo separadamente por plataforma. A janela permite ver o código completo, copiar, usar uma dica e conferir/revelar o nome do item, além de abrir uma lista completa de todos os códigos elegíveis da plataforma.
 - Guia nativo com instruções para inserir códigos e consultar coletáveis especiais.
 - Menu de datas de lançamento disponível nas duas interfaces: no PS3, datas por países/regiões; no Xbox 360, uma data documentada para cada um dos 21 jogos, com indicação da plataforma e link da fonte.
