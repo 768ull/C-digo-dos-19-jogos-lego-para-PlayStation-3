@@ -6,10 +6,12 @@ matched. No fuzzy cross-game lookup or generic character fallback is allowed.
 """
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import re
 import unicodedata
+import urllib.error
 import urllib.request
 import zipfile
 from collections import defaultdict
@@ -120,6 +122,14 @@ def download_pack(pack_id: str, source: dict) -> zipfile.ZipFile:
                 )
             print(f"Downloaded {pack_id}: {len(payload):,} bytes")
             return zipfile.ZipFile(BytesIO(payload))
+        except urllib.error.HTTPError as error:
+            last_error = error
+            print(f"Download attempt {attempt}/3 failed for {pack_id}: HTTP {error.code}")
+            # The source explicitly denied this request. Repeating it will not
+            # bypass the site's access policy, so stop and let --allow-unavailable
+            # record the missing pack without making the app build fail.
+            if error.code in (401, 403, 404):
+                break
         except Exception as error:  # retry temporary CDN/network errors
             last_error = error
             print(f"Download attempt {attempt}/3 failed for {pack_id}: {error}")
@@ -131,7 +141,7 @@ def existing_manifest_is_complete() -> bool:
         return False
     try:
         manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
-        if manifest.get("mappingVersion") != MAPPING_VERSION:
+        if manifest.get("mappingVersion") != MAPPING_VERSION or not manifest.get("complete", False):
             return False
         for figure in manifest.get("figures", []):
             if not (ASSETS / figure["asset"]).is_file():
@@ -142,6 +152,14 @@ def existing_manifest_is_complete() -> bool:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--allow-unavailable",
+        action="store_true",
+        help="Keep the app buildable when a public artwork source is inaccessible; never substitute other images.",
+    )
+    args = parser.parse_args()
+
     ASSETS.mkdir(parents=True, exist_ok=True)
     if existing_manifest_is_complete():
         manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
@@ -160,17 +178,36 @@ def main() -> None:
     # fallback for a different game, even when a character name is identical.
     extracted: dict[str, dict[str, list[tuple[int, str, bytes]]]] = {}
     source_records = {}
+    blocked_packs = {}
     for pack_id, source in PACKS.items():
         by_key: dict[str, list[tuple[int, str, bytes]]] = defaultdict(list)
-        with download_pack(pack_id, source) as archive:
-            for member in archive.namelist():
-                if member.endswith("/") or Path(member).suffix.lower() != ".png":
-                    continue
-                key, priority = source_file_key(member)
-                if not key:
-                    continue
-                payload = archive.read(member)
-                by_key[key].append((priority, member, payload))
+        try:
+            with download_pack(pack_id, source) as archive:
+                for member in archive.namelist():
+                    if member.endswith("/") or Path(member).suffix.lower() != ".png":
+                        continue
+                    key, priority = source_file_key(member)
+                    if not key:
+                        continue
+                    payload = archive.read(member)
+                    by_key[key].append((priority, member, payload))
+        except SystemExit as error:
+            if not args.allow_unavailable:
+                raise
+            blocked_packs[pack_id] = str(error)
+            extracted[pack_id] = by_key
+            source_records[pack_id] = {
+                "title": source["title"],
+                "page": source["page"],
+                "archiveUrl": source["url"].split("?")[0],
+                "status": "unavailable",
+                "error": str(error),
+            }
+            print(
+                f"WARNING: {pack_id} artwork unavailable. No substitute images "
+                f"will be used. Reason: {error}"
+            )
+            continue
         for variants in by_key.values():
             variants.sort(key=lambda row: (row[0], row[1].lower()))
         extracted[pack_id] = by_key
@@ -178,6 +215,7 @@ def main() -> None:
             "title": source["title"],
             "page": source["page"],
             "archiveUrl": source["url"].split("?")[0],
+            "status": "downloaded",
         }
         print(f"{pack_id}: indexed {sum(len(v) for v in by_key.values())} named PNG files")
 
@@ -257,8 +295,17 @@ def main() -> None:
                 encoding="utf-8",
             )
 
+    listed_total = sum(entry["listed"] for entry in totals.values())
+    matched_total = sum(entry["matched"] for entry in totals.values())
+    complete = not blocked_packs and listed_total > 0 and matched_total == listed_total
+
     manifest = {
         "mappingVersion": MAPPING_VERSION,
+        "complete": complete,
+        "status": "complete" if complete else "incomplete",
+        "blockedPacks": blocked_packs,
+        "listedCharacterEntries": listed_total,
+        "matchedCharacterEntries": matched_total,
         "policy": "Exact game-scoped filename match only; no cross-game or generic fallback.",
         "sources": source_records,
         "figures": figures,
@@ -272,7 +319,13 @@ def main() -> None:
     for game_id, result in sorted(totals.items()):
         print(f"{game_id}: {result['matched']}/{result['listed']} exact original portraits")
     print(f"Packaged {len(figures)} game-specific portraits into {ASSETS / 'characters'}")
-    print("Some character entries intentionally remain without artwork until an exact game-specific asset is found.")
+    if complete:
+        print("COMPLETE: every character entry in both catalogs has a confirmed, exact-game portrait.")
+    else:
+        print(
+            f"INCOMPLETE: {matched_total}/{listed_total} character entries have exact-game portraits. "
+            "The Android preview remains available, but entries without source art show the explicit empty state."
+        )
 
 
 if __name__ == "__main__":
