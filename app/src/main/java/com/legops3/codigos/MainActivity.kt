@@ -8,6 +8,7 @@ import android.content.Context
 import android.graphics.BitmapFactory
 import android.os.Build
 import android.os.Bundle
+import android.view.ViewTreeObserver
 import android.view.WindowManager
 import android.widget.Toast
 import androidx.activity.ComponentActivity
@@ -82,6 +83,7 @@ import coil3.compose.AsyncImage
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
+import androidx.core.view.ViewCompat
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.collect
@@ -2974,6 +2976,16 @@ private fun RandomCodeDialog(
         mutableStateOf<androidx.compose.ui.layout.LayoutCoordinates?>(null)
     }
     val latestAnswerFieldBounds = rememberUpdatedState(answerFieldBounds)
+    val latestAnswerFieldFocused = rememberUpdatedState(answerFieldFocused)
+
+    fun clearAnswerFocus() {
+        keyboardController?.hide()
+        dialogWindow?.let { window ->
+            WindowInsetsControllerCompat(window, window.decorView)
+                .hide(WindowInsetsCompat.Type.ime())
+        }
+        focusManager.clearFocus(force = true)
+    }
 
     // Random Codes is hosted by a separate Android Dialog window, unlike the
     // main search fields. Expand the actual window so outside taps reach this root.
@@ -2985,19 +2997,42 @@ private fun RandomCodeDialog(
         dialogWindow?.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE)
     }
 
+    DisposableEffect(dialogWindow, focusManager) {
+        val decorView = dialogWindow?.decorView
+        if (decorView == null) {
+            onDispose {}
+        } else {
+            var imeWasVisible = ViewCompat.getRootWindowInsets(decorView)
+                ?.isVisible(WindowInsetsCompat.Type.ime()) == true
+            val imeVisibilityListener = ViewTreeObserver.OnGlobalLayoutListener {
+                val imeIsVisible = ViewCompat.getRootWindowInsets(decorView)
+                    ?.isVisible(WindowInsetsCompat.Type.ime()) == true
+                if (imeWasVisible && !imeIsVisible && latestAnswerFieldFocused.value) {
+                    focusManager.clearFocus(force = true)
+                }
+                imeWasVisible = imeIsVisible
+            }
+            decorView.viewTreeObserver.addOnGlobalLayoutListener(imeVisibilityListener)
+            onDispose {
+                if (decorView.viewTreeObserver.isAlive) {
+                    decorView.viewTreeObserver.removeOnGlobalLayoutListener(imeVisibilityListener)
+                }
+            }
+        }
+    }
+
     // Keep the same IME-dismissal behavior used by the main and drawer search fields.
     val imeVisible = WindowInsets.isImeVisible
     LaunchedEffect(imeVisible) {
         if (!imeVisible && answerFieldFocused) {
-            focusManager.clearFocus(force = true)
+            clearAnswerFocus()
         }
     }
 
     // First Back hides the keyboard and clears focus; a later Back closes the dialog.
     BackHandler {
         if (imeVisible || answerFieldFocused) {
-            keyboardController?.hide()
-            focusManager.clearFocus(force = true)
+            clearAnswerFocus()
         } else {
             onDismiss()
         }
@@ -3033,8 +3068,7 @@ private fun RandomCodeDialog(
                                 val tappedAnswerField = tapInWindow != null &&
                                     latestAnswerFieldBounds.value?.contains(tapInWindow) == true
                                 if (!tappedAnswerField) {
-                                    focusManager.clearFocus(force = true)
-                                    keyboardController?.hide()
+                                    clearAnswerFocus()
                                 }
                             }
                         }
