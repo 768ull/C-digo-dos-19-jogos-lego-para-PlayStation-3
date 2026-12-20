@@ -2532,7 +2532,7 @@ fun LegoCodesApp(
                                                     shape = RoundedCornerShape(8.dp)
                                                 ) {
                                                     Text(
-                                                        "68 ITENS",
+                                                        "68 REGISTROS",
                                                         color = Color(0xFFE2E8F0),
                                                         fontSize = 10.sp,
                                                         fontWeight = FontWeight.Bold,
