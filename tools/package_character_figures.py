@@ -67,7 +67,7 @@ ALIASES = {
     },
     "avengers": {
         "ironmanmark33silvercenturion": ["ironmanmarkcenturion"],
-        "ironmanmark33silvercenturion": ["ironmanmarkcenturion"],
+        "amadeus": ["amadeuscho"],
     },
 }
 
@@ -215,7 +215,7 @@ def main() -> None:
                 _, archive_member, raw_image = selected
                 safe_slug = normalise(character_name) or "character"
                 suffix = hashlib.sha1(
-                    f"{game['id']}::{character_name}".encode("utf-8")
+                    f"{pack_id}::{name_key}".encode("utf-8")
                 ).hexdigest()[:8]
                 relative = f"characters/{pack_id}/{safe_slug}_{suffix}.webp"
                 destination = ASSETS / relative
