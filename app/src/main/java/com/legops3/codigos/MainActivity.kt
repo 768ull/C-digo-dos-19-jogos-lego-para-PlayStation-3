@@ -1356,7 +1356,7 @@ fun LegoCodesApp(
                         }
                     }
 
-                    if (resourcesExpanded) {                    // Resource actions are rendered as compact entries in the drawer's
+                    // Resource actions are rendered as compact entries in the drawer's
                     // existing scroll list. They do not open a second menu window.
                     LazyColumn(
                         modifier = Modifier.weight(1f).padding(8.dp),
