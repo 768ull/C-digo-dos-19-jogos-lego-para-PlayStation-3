@@ -1035,9 +1035,9 @@ fun LegoCodesApp(
     var menuSearchBounds by remember { mutableStateOf<Rect?>(null) }
     val latestMainSearchBounds = rememberUpdatedState(mainSearchBounds)
     val latestMenuSearchBounds = rememberUpdatedState(menuSearchBounds)
-    val latestMenuFilterActive = rememberUpdatedState(menuFilterActive)
     // The drawer filter stays non-focusable until the user deliberately taps it.
     var menuFilterActive by remember { mutableStateOf(false) }
+    val latestMenuFilterActive = rememberUpdatedState(menuFilterActive)
     val menuFilterFocusRequester = remember { FocusRequester() }
     var selectedCoverGame by remember { mutableStateOf<LegoGame?>(null) }
     var showGuide by remember { mutableStateOf(false) }
