@@ -1792,7 +1792,7 @@ fun LegoCodesApp(
                                     ) {
                                         Text(
                                             "XBOX",
-                                            color = platformAccentBright,
+                                            color = Color.White,
                                             fontSize = 27.sp,
                                             fontWeight = FontWeight.Black,
                                             letterSpacing = 2.sp
