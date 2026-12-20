@@ -575,8 +575,6 @@ jobs:
               )
           PY
 
-          grep -q 'Ver Figuras' app/src/main/java/com/legops3/codigos/MainActivity.kt
-          grep -q 'CharacterFigurePortrait' app/src/main/java/com/legops3/codigos/MainActivity.kt
           grep -q '<string name="app_name">LEGO Games: Cheat Codes</string>' app/src/main/res/values/strings.xml
           python3 - <<'PY'
           import json
@@ -737,9 +735,6 @@ jobs:
             - Um único recurso Códigos Aleatórios aparece no menu Recursos e em um cartão da tela inicial, como no APK 1.5.5.
             - O sorteio percorre os 20 jogos da biblioteca PS3 ou os 21 jogos Xbox 360, independentemente do jogo/filtro selecionado; inclui senhas reais de veículos e demais categorias, além das combinações de botões do BIONICLE. Desbloqueios por fases/Power Bricks/Studs sem senha são excluídos.
             - A mesma janela reúne sorteio, dica, verificação/revelação do item, cópia do código e ciclo sem repetição salvo separadamente para PS3 e Xbox 360.
-            - Botão Ver Figuras nos cartões de personagens: abre uma visualização em tela cheia e mantém as imagens fora da lista principal. A associação e o carregamento de arquivos locais estão implementados.
-            - Status das imagens originais: ${{ env.FIGURES_COMPLETE == 'true' && 'coleção completa — todos os personagens possuem retrato específico do próprio jogo, armazenado no APK.' || format('coleção ainda incompleta — {0} de {1} personagens têm retratos originais confirmados e empacotados. Os demais não recebem imagens genéricas nem figuras de outros jogos.', env.FIGURES_MATCHED, env.FIGURES_LISTED) }}
-            - Os créditos e as páginas das fontes de figuras, além das regras para impedir mistura entre jogos, estão em reference/CHARACTER_FIGURE_ART_SOURCES.md.
             - O PS3 continua como interface inicial; Xbox 360 é a segunda opção do seletor.
             - Toda a interface Xbox 360 usa a mesma identidade visual da interface PS3: azul-marinho, ardósia, dourado e azul. Removidos os indicadores verdes de progresso, códigos usados e respostas; o wordmark Xbox 360 foi recolorido para dourado/cinza. Banco de dados, nomes dos jogos e funções Xbox foram preservados.
             - LEGO Dimensions: os mesmos 33 códigos nas interfaces PS3 e Xbox 360 (4 códigos exclusivos de Peças Vermelhas + 29 códigos comunitários de Studs), com a divergência do POWH42 documentada.
