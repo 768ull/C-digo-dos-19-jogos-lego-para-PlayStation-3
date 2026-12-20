@@ -2515,31 +2515,46 @@ fun LegoCodesApp(
                                                 horizontalArrangement = Arrangement.spacedBy(7.dp),
                                                 verticalAlignment = Alignment.CenterVertically
                                             ) {
-                                                Surface(
-                                                    color = platformAccent.copy(alpha = 0.15f),
-                                                    shape = RoundedCornerShape(8.dp)
-                                                ) {
-                                                    Text(
-                                                        "70 SENHAS",
-                                                        color = platformAccentBright,
-                                                        fontSize = 10.sp,
-                                                        fontWeight = FontWeight.ExtraBold,
-                                                        modifier = Modifier.padding(horizontal = 9.dp, vertical = 6.dp)
-                                                    )
-                                                }
-                                                Surface(
-                                                    color = Color(0xFF17263B),
-                                                    shape = RoundedCornerShape(8.dp)
-                                                ) {
-                                                    Text(
-                                                        "68 REGISTROS",
-                                                        color = Color(0xFFE2E8F0),
-                                                        fontSize = 10.sp,
-                                                        fontWeight = FontWeight.Bold,
-                                                        modifier = Modifier.padding(horizontal = 9.dp, vertical = 6.dp)
-                                                    )
+                                                listOf(
+                                                    Triple("70", "SENHAS", true),
+                                                    Triple("68", "REGISTROS", false),
+                                                    Triple("4", "TIPOS DE ITEM", false)
+                                                ).forEach { (value, label, primary) ->
+                                                    Surface(
+                                                        color = if (primary) platformAccent.copy(alpha = 0.15f) else Color(0xFF17263B),
+                                                        shape = RoundedCornerShape(8.dp),
+                                                        modifier = Modifier.weight(1f)
+                                                    ) {
+                                                        Column(
+                                                            modifier = Modifier.padding(horizontal = 5.dp, vertical = 7.dp),
+                                                            horizontalAlignment = Alignment.CenterHorizontally,
+                                                            verticalArrangement = Arrangement.spacedBy(2.dp)
+                                                        ) {
+                                                            Text(
+                                                                value,
+                                                                color = if (primary) platformAccentBright else Color(0xFFE2E8F0),
+                                                                fontSize = 13.sp,
+                                                                fontWeight = FontWeight.ExtraBold,
+                                                                maxLines = 1
+                                                            )
+                                                            Text(
+                                                                label,
+                                                                color = if (primary) platformAccentBright else Color(0xFF94A3B8),
+                                                                fontSize = 7.sp,
+                                                                fontWeight = FontWeight.Bold,
+                                                                maxLines = 1,
+                                                                softWrap = false
+                                                            )
+                                                        }
+                                                    }
                                                 }
                                             }
+                                            Text(
+                                                "4 tipos: personagens • veículos • vantagens • Extras",
+                                                color = Color(0xFFCBD5E1),
+                                                fontSize = 9.sp,
+                                                fontWeight = FontWeight.SemiBold
+                                            )
                                             Text(
                                                 "36 personagens • 5 veículos • 27 Extras",
                                                 color = Color(0xFFCBD5E1),
