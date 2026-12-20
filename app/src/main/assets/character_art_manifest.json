@@ -1,0 +1,175 @@
+{
+  "mappingVersion": 1,
+  "complete": false,
+  "status": "incomplete",
+  "blockedPacks": {
+    "batman1": "Could not download verified batman1 character pack: HTTP Error 403: Forbidden",
+    "batman2": "Could not download verified batman2 character pack: HTTP Error 403: Forbidden",
+    "avengers": "Could not download verified avengers character pack: HTTP Error 403: Forbidden"
+  },
+  "listedCharacterEntries": 1135,
+  "matchedCharacterEntries": 0,
+  "policy": "Exact game-scoped filename match only; no cross-game or generic fallback.",
+  "sources": {
+    "batman1": {
+      "title": "LEGO Batman: The Videogame",
+      "page": "https://www.spriters-resource.com/pc_computer/legobatman/asset/502729/",
+      "archiveUrl": "https://www.spriters-resource.com/media/assets/483/502729.zip",
+      "status": "unavailable",
+      "error": "Could not download verified batman1 character pack: HTTP Error 403: Forbidden"
+    },
+    "batman2": {
+      "title": "LEGO Batman 2: DC Super Heroes",
+      "page": "https://www.spriters-resource.com/pc_computer/legobatman2dcsuperheroes/asset/488728/",
+      "archiveUrl": "https://www.spriters-resource.com/media/assets/470/488728.zip",
+      "status": "unavailable",
+      "error": "Could not download verified batman2 character pack: HTTP Error 403: Forbidden"
+    },
+    "avengers": {
+      "title": "LEGO Marvel's Avengers",
+      "page": "https://www.spriters-resource.com/pc_computer/legomarvelsavengers/asset/502972/",
+      "archiveUrl": "https://www.spriters-resource.com/media/assets/483/502972.zip",
+      "status": "unavailable",
+      "error": "Could not download verified avengers character pack: HTTP Error 403: Forbidden"
+    }
+  },
+  "figures": [],
+  "coverage": {
+    "lsw-tcs": {
+      "listed": 80,
+      "matched": 0
+    },
+    "lego-indy-1": {
+      "listed": 59,
+      "matched": 0
+    },
+    "lego-batman-1": {
+      "listed": 30,
+      "matched": 0
+    },
+    "lego-rock-band": {
+      "listed": 4,
+      "matched": 0
+    },
+    "lego-indy-2": {
+      "listed": 23,
+      "matched": 0
+    },
+    "lsw-3": {
+      "listed": 115,
+      "matched": 0
+    },
+    "lego-potc": {
+      "listed": 20,
+      "matched": 0
+    },
+    "lego-batman-2": {
+      "listed": 6,
+      "matched": 0
+    },
+    "lego-lotr": {
+      "listed": 20,
+      "matched": 0
+    },
+    "lego-marvel-sh": {
+      "listed": 14,
+      "matched": 0
+    },
+    "lego-movie": {
+      "listed": 27,
+      "matched": 0
+    },
+    "lego-hobbit": {
+      "listed": 26,
+      "matched": 0
+    },
+    "lego-batman-3": {
+      "listed": 20,
+      "matched": 0
+    },
+    "lego-jw": {
+      "listed": 32,
+      "matched": 0
+    },
+    "lego-avengers": {
+      "listed": 20,
+      "matched": 0
+    },
+    "lego-sw-tfa": {
+      "listed": 33,
+      "matched": 0
+    },
+    "lsw-2-ps2-classic": {
+      "listed": 39,
+      "matched": 0
+    },
+    "x360-lsw-2": {
+      "listed": 39,
+      "matched": 0
+    },
+    "x360-lsw-tcs": {
+      "listed": 80,
+      "matched": 0
+    },
+    "x360-lego-indy-1": {
+      "listed": 59,
+      "matched": 0
+    },
+    "x360-lego-batman-1": {
+      "listed": 30,
+      "matched": 0
+    },
+    "x360-lego-rock-band": {
+      "listed": 4,
+      "matched": 0
+    },
+    "x360-lego-indy-2": {
+      "listed": 23,
+      "matched": 0
+    },
+    "x360-lsw-3": {
+      "listed": 115,
+      "matched": 0
+    },
+    "x360-lego-potc": {
+      "listed": 20,
+      "matched": 0
+    },
+    "x360-lego-batman-2": {
+      "listed": 6,
+      "matched": 0
+    },
+    "x360-lego-lotr": {
+      "listed": 19,
+      "matched": 0
+    },
+    "x360-lego-marvel-sh": {
+      "listed": 14,
+      "matched": 0
+    },
+    "x360-lego-movie": {
+      "listed": 27,
+      "matched": 0
+    },
+    "x360-lego-hobbit": {
+      "listed": 26,
+      "matched": 0
+    },
+    "x360-lego-batman-3": {
+      "listed": 20,
+      "matched": 0
+    },
+    "x360-lego-jw": {
+      "listed": 32,
+      "matched": 0
+    },
+    "x360-lego-avengers": {
+      "listed": 21,
+      "matched": 0
+    },
+    "x360-lego-sw-tfa": {
+      "listed": 32,
+      "matched": 0
+    }
+  }
+}
