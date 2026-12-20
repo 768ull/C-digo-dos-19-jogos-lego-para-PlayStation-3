@@ -54,20 +54,20 @@ GAME_PACK = {
 # Each alias remains scoped to one exact game's asset archive.
 ALIASES = {
     "batman1": {
-        "freeze girl": ["freezeeskimogirl"],
-        "joker goon": ["jgoon"],
-        "penguin goon": ["pgoon"],
-        "military policeman": ["militarypolice"],
-        "the joker tropical": ["jokerhawaiian"],
+        "freezegirl": ["freezeeskimogirl"],
+        "jokergoon": ["jgoon"],
+        "penguingoon": ["pgoon"],
+        "militarypoliceman": ["militarypolice"],
+        "thejokertropical": ["jokerhawaiian"],
         "yeti": ["freezeyeti"],
     },
     "batman2": {
-        "clown goon": ["jokergoonclown"],
-        "mime goon": ["jokergoonmime"],
+        "clowngoon": ["jokergoonclown"],
+        "mimegoon": ["jokergoonmime"],
     },
     "avengers": {
-        "iron man mark 33 silver centurion": ["ironmanmarkcenturion"],
-        "iron man mark 33 - silver centurion": ["ironmanmarkcenturion"],
+        "ironmanmark33silvercenturion": ["ironmanmarkcenturion"],
+        "ironmanmark33silvercenturion": ["ironmanmarkcenturion"],
     },
 }
 
