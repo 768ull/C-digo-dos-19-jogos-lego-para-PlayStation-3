@@ -1,6 +1,6 @@
 # Auditoria de códigos — 19 jogos LEGO para PlayStation 3
 
-Atualizado em 14 de dezembro de 2026. Este documento registra a pesquisa externa e as diferenças encontradas. As páginas consultadas são guias comunitários/editoriais; não são documentação oficial da TT Games nem substituem teste no console.
+Atualizado em 19 de dezembro de 2026. Este documento registra a pesquisa externa e as diferenças encontradas. As páginas consultadas são guias comunitários/editoriais; não são documentação oficial da TT Games nem substituem teste no console.
 
 ## Contagem da base atual do APK
 
@@ -9,10 +9,10 @@ A aplicação mantém os registros originais e acrescenta códigos alternativos 
 | Métrica | Total |
 |---|---:|
 | Jogos | 19 |
-| Registros no banco | 909 |
+| Registros no banco | 911 |
 | Entradas com código alfanumérico digitável | 903 |
 | Sequências únicas, contando cada jogo separadamente | 900 |
-| Registros sem sequência digitável (desbloqueios especiais) | 6 |
+| Registros sem sequência digitável (desbloqueios especiais) | 8 |
 | Entradas que compartilham a mesma sequência no mesmo jogo | 3 |
 
 ### Total por categoria
@@ -33,7 +33,7 @@ A aplicação mantém os registros originais e acrescenta códigos alternativos 
 |---|---:|---:|---:|
 | LEGO Star Wars: The Complete Saga | 127 | 127 | 127 |
 | LEGO Indiana Jones: The Original Adventures | 83 | 83 | 83 |
-| LEGO Batman: The Videogame | 84 | 84 | 84 |
+| LEGO Batman: The Videogame | 86 | 84 | 84 |
 | LEGO Rock Band | 6 | 0 | 0 |
 | LEGO Indiana Jones 2: The Adventure Continues | 46 | 46 | 46 |
 | LEGO Harry Potter: Years 1-4 | 54 | 54 | 54 |
@@ -141,7 +141,7 @@ Isso corrige a afirmação de que não haveria qualquer lista disponível. Ainda
 ### Outros títulos
 
 - LEGO Star Wars: The Complete Saga: foram localizadas listas em GameFAQs, GamesRadar e GameRevolution; a base atual tem 127 linhas, mas ainda é necessária reconciliação completa de variantes e códigos promocionais.
-- LEGO Batman: The Videogame: a página PS3 do GameRevolution lista personagens, veículos e melhorias de fato; os códigos promocionais de brinquedos McDonald's aparecem em seções separadas: https://www.gamerevolution.com/guides/41870-lego-batman-the-videogame-ps3-cheats
+- LEGO Batman: The Videogame: a página PS3 do GameRevolution lista personagens, veículos e melhorias de fato; os códigos promocionais de brinquedos McDonald's aparecem em seções separadas: https://www.gamerevolution.com/guides/41870-lego-batman-the-videogame-ps3-cheats. Hush e Ra's al Ghul foram incluídos como desbloqueios especiais sem senha: resgatar os 25 civis libera Hush; coletar os 300 Minikits (10 em cada uma das 30 fases) libera Ra's al Ghul. Os requisitos também constam nos guias de PS2, PS3 e Xbox 360: https://www.supercheats.com/playstation2/legobatmanthevideogame.htm ; https://www.supercheats.com/playstation3/legobatmanthevideogame/919/unlock-hush-and-ras-al-ghul/ ; https://www.supercheats.com/xbox360/lego-batman-the-videogame/4447/unlock-bonus-characters/. Eles não entram no total de códigos digitáveis.
 - LEGO Harry Potter: Years 1-4: há listas de Red Bricks, feitiços e Gold Bricks em guias como https://www.supercheats.com/guides/lego-harry-potter-years-1-4/cheat-codes/ . A base atual conserva 54 linhas; itens que aparecem em apenas uma fonte precisam de confirmação.
 - LEGO The Hobbit: existem listas de códigos, mas algumas páginas identificam a tabela como Xbox 360 ou PC. As 27 linhas existentes foram preservadas sem afirmar que todas foram confirmadas especificamente na PS3.
 - LEGO Star Wars: The Force Awakens: página PS3 do GameFAQs: https://gamefaqs.gamespot.com/ps3/180814-lego-star-wars-the-force-awakens/cheats . Há tabelas alternativas e códigos de variante para alguns personagens; as 33 linhas atuais permanecem para comparação.
