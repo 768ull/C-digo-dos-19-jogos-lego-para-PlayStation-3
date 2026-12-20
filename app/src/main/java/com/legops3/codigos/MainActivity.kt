@@ -1962,10 +1962,18 @@ fun LegoCodesApp(
                         }
                         if (newlyPressed != null) {
                             val offset = drawerState.currentOffset
+                            val visibleDrawerWidth = if (offset.isNaN()) {
+                                if (drawerState.currentValue == DrawerValue.Open) drawerWidthPx else 0f
+                            } else {
+                                (drawerWidthPx + offset).coerceIn(0f, drawerWidthPx)
+                            }
                             blockMainContent =
-                                drawerState.currentValue != DrawerValue.Closed ||
-                                    drawerState.targetValue != DrawerValue.Closed ||
-                                    (!offset.isNaN() && kotlin.math.abs(offset) < drawerWidthPx)
+                                newlyPressed.position.x >= visibleDrawerWidth &&
+                                    (
+                                        drawerState.currentValue != DrawerValue.Closed ||
+                                            drawerState.targetValue != DrawerValue.Closed ||
+                                            (!offset.isNaN() && kotlin.math.abs(offset) < drawerWidthPx)
+                                    )
                             allowDrawerSwipe = false
                             startX = newlyPressed.position.x
                             startY = newlyPressed.position.y
