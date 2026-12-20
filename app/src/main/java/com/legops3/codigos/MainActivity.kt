@@ -46,6 +46,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
@@ -53,6 +54,8 @@ import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -1027,6 +1030,11 @@ fun LegoCodesApp(
     var menuFilter by remember {
         mutableStateOf(prefs.getString("menuFilter_${if (isXbox360Ui) "xbox360" else "ps3"}", "") ?: "")
     }
+    // Bounds are used to distinguish taps inside a search field from taps elsewhere.
+    var mainSearchBounds by remember { mutableStateOf<Rect?>(null) }
+    var menuSearchBounds by remember { mutableStateOf<Rect?>(null) }
+    val latestMainSearchBounds = rememberUpdatedState(mainSearchBounds)
+    val latestMenuSearchBounds = rememberUpdatedState(menuSearchBounds)
     // The drawer filter stays non-focusable until the user deliberately taps it.
     var menuFilterActive by remember { mutableStateOf(false) }
     val menuFilterFocusRequester = remember { FocusRequester() }
@@ -1178,6 +1186,16 @@ fun LegoCodesApp(
             keyboardController?.show()
         }
     }
+
+    // If Android hides the keyboard (including the system Back button), also
+    // remove focus so the blinking cursor/highlight cannot remain active.
+    val imeVisible = WindowInsets.isImeVisible
+    LaunchedEffect(imeVisible) {
+        if (!imeVisible) {
+            focusManager.clearFocus(force = true)
+            if (menuFilterActive) menuFilterActive = false
+        }
+    }
     val listState = rememberLazyListState(
         initialFirstVisibleItemIndex = prefs.getInt("mainListIndex", 0).coerceAtLeast(0),
         initialFirstVisibleItemScrollOffset = prefs.getInt("mainListOffset", 0).coerceAtLeast(0)
@@ -1204,6 +1222,20 @@ fun LegoCodesApp(
                 awaitPointerEventScope {
                     while (true) {
                         val event = awaitPointerEvent(PointerEventPass.Initial)
+                        val newlyPressed = event.changes.firstOrNull { it.pressed && !it.previousPressed }
+                        if (newlyPressed != null) {
+                            val tapPosition = newlyPressed.position
+                            val tappedMainSearch = latestMainSearchBounds.value?.contains(tapPosition) == true
+                            val tappedMenuSearch = menuFilterActive &&
+                                latestMenuSearchBounds.value?.contains(tapPosition) == true
+
+                            if (!tappedMainSearch && !tappedMenuSearch) {
+                                focusManager.clearFocus(force = true)
+                                keyboardController?.hide()
+                                if (menuFilterActive) menuFilterActive = false
+                            }
+                        }
+
                         val pressed = event.changes.any { it.pressed }
                         if (drawerPointerPressed != pressed) {
                             drawerPointerPressed = pressed
@@ -1280,7 +1312,8 @@ fun LegoCodesApp(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .padding(10.dp)
-                                .focusRequester(menuFilterFocusRequester),
+                                .focusRequester(menuFilterFocusRequester)
+                                .onGloballyPositioned { menuSearchBounds = it.boundsInRoot() },
                             shape = RoundedCornerShape(10.dp),
                             colors = OutlinedTextFieldDefaults.colors(
                                 focusedBorderColor = platformAccent,
@@ -1918,7 +1951,9 @@ fun LegoCodesApp(
                                 },
                                 placeholder = { Text("Buscar personagem, veículo, vantagem ou código...", fontSize = 13.sp, color = Color(0xFF64748B)) },
                                 singleLine = true,
-                                modifier = Modifier.fillMaxWidth(),
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .onGloballyPositioned { mainSearchBounds = it.boundsInRoot() },
                                 shape = RoundedCornerShape(12.dp),
                                 colors = OutlinedTextFieldDefaults.colors(
                                     focusedBorderColor = platformAccent,
