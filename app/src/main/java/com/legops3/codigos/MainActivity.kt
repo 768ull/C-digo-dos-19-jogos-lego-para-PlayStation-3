@@ -2683,7 +2683,7 @@ private fun RandomCodeDialog(
 
     // First Back hides the keyboard and clears focus; a later Back closes the dialog.
     BackHandler {
-        if (WindowInsets.isImeVisible) {
+        if (imeVisible) {
             keyboardController?.hide()
             focusManager.clearFocus(force = true)
         } else {
