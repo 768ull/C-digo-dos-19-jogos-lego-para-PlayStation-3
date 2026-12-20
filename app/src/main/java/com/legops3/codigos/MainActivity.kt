@@ -1633,13 +1633,15 @@ fun LegoCodesApp(
             containerColor = platformBackground,
             topBar = {
                 Surface(
-                    color = platformSurface.copy(alpha = 0.95f),
+                    // A área acima da barra fica igual ao fundo do campo de busca.
+                    color = platformBackground,
                     border = BorderStroke(1.dp, platformCard)
                 ) {
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
                             .windowInsetsPadding(WindowInsets.displayCutout.union(WindowInsets.statusBars))
+                            .background(platformSurface.copy(alpha = 0.95f))
                             .padding(horizontal = 14.dp, vertical = 10.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.SpaceBetween
