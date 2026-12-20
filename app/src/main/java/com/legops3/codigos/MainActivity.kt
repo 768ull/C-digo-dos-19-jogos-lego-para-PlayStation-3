@@ -2250,12 +2250,12 @@ fun LegoCodesApp(
                                         if (selectedGameId == "all") selectedGameId = games.first().id
                                         searchScope = "game"
                                     },
-                                    label = { Text("Neste jogo", fontWeight = FontWeight.Bold, fontSize = 12.sp) }
+                                    label = { Text("🎮 Neste jogo", fontWeight = FontWeight.Bold, fontSize = 12.sp) }
                                 )
                                 FilterChip(
                                     selected = isAllMode,
                                     onClick = { searchScope = "all" },
-                                    label = { Text("Todos os ${games.size} jogos", fontWeight = FontWeight.Bold, fontSize = 12.sp) }
+                                    label = { Text("🗂️ Todos os ${games.size} jogos", fontWeight = FontWeight.Bold, fontSize = 12.sp) }
                                 )
                             }
 
