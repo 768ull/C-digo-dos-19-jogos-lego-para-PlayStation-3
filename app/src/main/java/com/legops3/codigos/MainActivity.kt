@@ -5,6 +5,7 @@ package com.legops3.codigos
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
+import android.graphics.BitmapFactory
 import android.os.Build
 import android.os.Bundle
 import android.view.WindowManager
@@ -46,6 +47,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
@@ -452,8 +455,8 @@ private fun SafeGuideImage(
     contentScale: ContentScale = ContentScale.Fit
 ) {
     val context = LocalContext.current
-    val imageBitmap = remember(context, resourceId) {
-        runCatching {
+    val imageBitmap: ImageBitmap? = remember(context, resourceId) {
+        runCatching<ImageBitmap?> {
             BitmapFactory.decodeResource(context.resources, resourceId)?.asImageBitmap()
         }.getOrNull()
     }
