@@ -65,6 +65,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -75,6 +76,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import androidx.compose.ui.window.DialogWindowProvider
 import coil3.compose.AsyncImage
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
@@ -2655,17 +2657,40 @@ private fun RandomCodeDialog(
     var answerWasRevealed by remember(pick) { mutableStateOf(false) }
     val focusManager = LocalFocusManager.current
     val keyboardController = LocalSoftwareKeyboardController.current
+    val dialogWindow = (LocalView.current.parent as? DialogWindowProvider)?.window
     var answerFieldBounds by remember { mutableStateOf<Rect?>(null) }
+    var dialogRootCoordinates by remember {
+        mutableStateOf<androidx.compose.ui.layout.LayoutCoordinates?>(null)
+    }
     val latestAnswerFieldBounds = rememberUpdatedState(answerFieldBounds)
 
-    // Same behavior as the other search fields: when Android hides the IME
-    // (including the system Back button), clear focus without deleting the text.
+    // Random Codes is hosted by a separate Android Dialog window, unlike the
+    // main search fields. Expand the actual window so outside taps reach this root.
+    LaunchedEffect(dialogWindow) {
+        dialogWindow?.setLayout(
+            WindowManager.LayoutParams.MATCH_PARENT,
+            WindowManager.LayoutParams.MATCH_PARENT
+        )
+    }
+
+    // Keep the same IME-dismissal behavior used by the main and drawer search fields.
     val imeVisible = WindowInsets.isImeVisible
     LaunchedEffect(imeVisible) {
         if (!imeVisible) {
             focusManager.clearFocus(force = true)
         }
     }
+
+    // First Back hides the keyboard and clears focus; a later Back closes the dialog.
+    BackHandler {
+        if (WindowInsets.isImeVisible) {
+            keyboardController?.hide()
+            focusManager.clearFocus(force = true)
+        } else {
+            onDismiss()
+        }
+    }
+
     val answerIsCorrect = pick?.let {
         enteredAnswer.isNotBlank() &&
             normalizeRandomCodeAnswer(enteredAnswer) == normalizeRandomCodeAnswer(it.second.name)
@@ -2675,14 +2700,15 @@ private fun RandomCodeDialog(
         onDismissRequest = onDismiss,
         properties = DialogProperties(
             dismissOnClickOutside = false,
+            dismissOnBackPress = false,
             usePlatformDefaultWidth = false
         )
     ) {
-        // A transparent full-window hit area lets a tap anywhere outside the
-        // answer field dismiss the keyboard without closing the random-code dialog.
+        // This root now spans the phone window, not just the visible card.
         Box(
             modifier = Modifier
                 .fillMaxSize()
+                .onGloballyPositioned { dialogRootCoordinates = it }
                 .pointerInput(Unit) {
                     awaitPointerEventScope {
                         while (true) {
@@ -2691,9 +2717,9 @@ private fun RandomCodeDialog(
                                 it.pressed && !it.previousPressed
                             }
                             if (newlyPressed != null) {
-                                // Same bounds test used by the main and drawer search fields.
-                                val tappedAnswerField =
-                                    latestAnswerFieldBounds.value?.contains(newlyPressed.position) == true
+                                val tapInRoot = dialogRootCoordinates?.localToRoot(newlyPressed.position)
+                                val tappedAnswerField = tapInRoot != null &&
+                                    latestAnswerFieldBounds.value?.contains(tapInRoot) == true
                                 if (!tappedAnswerField) {
                                     focusManager.clearFocus(force = true)
                                     keyboardController?.hide()
