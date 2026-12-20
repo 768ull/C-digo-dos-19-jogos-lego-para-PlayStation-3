@@ -1432,6 +1432,10 @@ fun LegoCodesApp(
     val drawerBlocksMainContent =
         drawerState.currentValue == DrawerValue.Open || drawerState.targetValue == DrawerValue.Open
     val latestDrawerBlocksMainContent = rememberUpdatedState(drawerBlocksMainContent)
+    var drawerContentBounds by remember { mutableStateOf<Rect?>(null) }
+    var mainContentCoordinates by remember { mutableStateOf<LayoutCoordinates?>(null) }
+    val latestDrawerContentBounds = rememberUpdatedState(drawerContentBounds)
+    val latestMainContentCoordinates = rememberUpdatedState(mainContentCoordinates)
 
     // A drawer-opening gesture must finish before its search can receive a new tap.
     var menuFilterReady by remember { mutableStateOf(false) }
@@ -1532,7 +1536,10 @@ fun LegoCodesApp(
             ModalDrawerSheet(
                 // A faixa reservada para a câmera fica no azul escuro de disfarce.
                 drawerContainerColor = platformBackground,
-                modifier = Modifier.width(310.dp).fillMaxHeight()
+                modifier = Modifier
+                    .width(310.dp)
+                    .fillMaxHeight()
+                    .onGloballyPositioned { drawerContentBounds = it.boundsInRoot() }
             ) {
                 Column(
                     modifier = Modifier
@@ -1953,16 +1960,27 @@ fun LegoCodesApp(
         }
     ) {
         Scaffold(
-            modifier = Modifier.pointerInput(Unit) {
-                awaitPointerEventScope {
-                    while (true) {
-                        val event = awaitPointerEvent(PointerEventPass.Initial)
-                        if (latestDrawerBlocksMainContent.value) {
-                            event.changes.forEach { it.consume() }
+            modifier = Modifier
+                .onGloballyPositioned { mainContentCoordinates = it }
+                .pointerInput(Unit) {
+                    awaitPointerEventScope {
+                        while (true) {
+                            val event = awaitPointerEvent(PointerEventPass.Initial)
+                            if (latestDrawerBlocksMainContent.value) {
+                                val drawerBounds = latestDrawerContentBounds.value
+                                val contentCoordinates = latestMainContentCoordinates.value
+                                if (drawerBounds != null && contentCoordinates != null) {
+                                    event.changes.forEach { change ->
+                                        val positionInRoot = contentCoordinates.localToRoot(change.position)
+                                        if (!drawerBounds.contains(positionInRoot)) {
+                                            change.consume()
+                                        }
+                                    }
+                                }
+                            }
                         }
                     }
-                }
-            },
+                },
             containerColor = platformBackground,
             topBar = {
                 Surface(
