@@ -429,11 +429,27 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python3 tools/package_character_figures.py
+          python3 tools/package_character_figures.py --allow-unavailable
+
+          if python3 - <<'PY'
+          import json
+          from pathlib import Path
+          manifest = json.loads(Path("app/src/main/assets/character_art_manifest.json").read_text(encoding="utf-8"))
+          raise SystemExit(0 if manifest.get("complete") else 1)
+          PY
+          then
+            echo "FIGURES_COMPLETE=true" >> "$GITHUB_ENV"
+          else
+            echo "FIGURES_COMPLETE=false" >> "$GITHUB_ENV"
+            echo "Character artwork is incomplete; the APK may be built for preview but will not be published as a completed release."
+          fi
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A app/src/main/assets/characters app/src/main/assets/character_art_manifest.json app/src/main/assets/games_data.json app/src/main/assets/games_data_xbox360.json
+          git add app/src/main/assets/character_art_manifest.json app/src/main/assets/games_data.json app/src/main/assets/games_data_xbox360.json
+          if [ -d app/src/main/assets/characters ]; then
+            git add -A app/src/main/assets/characters
+          fi
           if ! git diff --cached --quiet; then
             git commit -m "Bundle verified offline LEGO character figures [skip ci]"
             git fetch origin "${GITHUB_REF_NAME}"
@@ -497,8 +513,6 @@ jobs:
           apk = Path("app/build/outputs/apk/debug/app-debug.apk")
           manifest = json.loads(Path("app/src/main/assets/character_art_manifest.json").read_text(encoding="utf-8"))
           figures = manifest.get("figures", [])
-          if len(figures) < 20:
-              raise SystemExit(f"Expected at least 20 game-specific character portraits; found {len(figures)}")
           expected_sources = {
               "LEGO Batman: The Videogame",
               "LEGO Batman 2: DC Super Heroes",
@@ -536,7 +550,17 @@ jobs:
                       if item[0] == "personagens" and len(item) > 4 and item[4]:
                           if "characters/" not in item[4]:
                               raise SystemExit(f"Invalid figure path in {platform}: {game['title']} / {item[1]}")
-          print(f"Verified {len(figures)} original, title-matched character portraits embedded in the offline APK.")
+          if manifest.get("complete"):
+              if manifest.get("listedCharacterEntries") != manifest.get("matchedCharacterEntries"):
+                  raise SystemExit("Character figure manifest claims completion with missing character portraits.")
+              print(f"Verified complete collection: {len(figures)} original, title-matched character portraits.")
+          else:
+              print(
+                  "Character artwork is incomplete: "
+                  f"{manifest.get('matchedCharacterEntries', 0)}/"
+                  f"{manifest.get('listedCharacterEntries', 0)} records matched. "
+                  "Only confirmed local images are embedded; no generic or cross-game artwork is used."
+              )
           PY
 
           grep -q 'Ver Figuras' app/src/main/java/com/legops3/codigos/MainActivity.kt
@@ -684,6 +708,7 @@ jobs:
           retention-days: 30
 
       - name: Publish native APK in Versions
+        if: env.FIGURES_COMPLETE == 'true'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.6.3-native
