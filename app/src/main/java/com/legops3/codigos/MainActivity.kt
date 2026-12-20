@@ -25,6 +25,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -93,7 +94,8 @@ data class CodeItem(
     val category: String,
     val name: String,
     val code: String,
-    val description: String
+    val description: String,
+    val characterAsset: String = ""
 ) {
     // Prepared once when the offline database is parsed.
     val isInformationOnly: Boolean = category == "informacoes"
@@ -767,7 +769,8 @@ class MainActivity : ComponentActivity() {
                                 category = arr.getString(0),
                                 name = arr.getString(1),
                                 code = arr.getString(2),
-                                description = arr.getString(3)
+                                description = arr.getString(3),
+                                characterAsset = arr.optString(4, "")
                             )
                         )
                     }
@@ -1025,6 +1028,7 @@ fun LegoCodesApp(
     var menuFilterActive by remember { mutableStateOf(false) }
     val menuFilterFocusRequester = remember { FocusRequester() }
     var selectedCoverGame by remember { mutableStateOf<LegoGame?>(null) }
+    var selectedCharacterFigure by remember { mutableStateOf<Pair<LegoGame, CodeItem>?>(null) }
     var showGuide by remember { mutableStateOf(false) }
     var showSavedCodes by remember { mutableStateOf(false) }
     var showReleaseDates by remember { mutableStateOf(false) }
@@ -2282,6 +2286,25 @@ fun LegoCodesApp(
                                             lineHeight = 17.sp
                                         )
 
+                                        if (item.category == "personagens") {
+                                            Row(
+                                                modifier = Modifier.fillMaxWidth(),
+                                                horizontalArrangement = Arrangement.End
+                                            ) {
+                                                TextButton(
+                                                    onClick = { selectedCharacterFigure = game to item },
+                                                    contentPadding = PaddingValues(horizontal = 10.dp, vertical = 3.dp)
+                                                ) {
+                                                    Text(
+                                                        "Ver Figuras",
+                                                        color = platformAccentBright,
+                                                        fontSize = 11.sp,
+                                                        fontWeight = FontWeight.Bold
+                                                    )
+                                                }
+                                            }
+                                        }
+
                                         val saveCodeAction = {
                                             val wasSaved = savedCodes[key] == true
                                             toggleSaved(key)
@@ -2434,6 +2457,124 @@ fun LegoCodesApp(
                 releaseDialogGameId = null
             }
         )
+    }
+
+    selectedCharacterFigure?.let { (game, item) ->
+        Dialog(
+            onDismissRequest = { selectedCharacterFigure = null },
+            properties = DialogProperties(
+                usePlatformDefaultWidth = false,
+                dismissOnBackPress = true,
+                dismissOnClickOutside = false
+            )
+        ) {
+            Surface(
+                modifier = Modifier.fillMaxSize(),
+                color = platformBackground
+            ) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(18.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                item.name,
+                                color = Color.White,
+                                fontSize = 20.sp,
+                                fontWeight = FontWeight.ExtraBold
+                            )
+                            Text(
+                                game.title,
+                                color = platformAccentBright,
+                                fontSize = 11.sp,
+                                fontWeight = FontWeight.Bold
+                            )
+                        }
+                        IconButton(onClick = { selectedCharacterFigure = null }) {
+                            Icon(
+                                Icons.Default.Close,
+                                contentDescription = "Fechar figura",
+                                tint = Color.White
+                            )
+                        }
+                    }
+
+                    Box(
+                        modifier = Modifier
+                            .weight(1f)
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(24.dp))
+                            .background(platformSurface)
+                            .border(1.dp, Color(0x66FBBF24), RoundedCornerShape(24.dp)),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        if (item.characterAsset.isNotBlank()) {
+                            CharacterFigurePortrait(
+                                assetPath = item.characterAsset,
+                                contentDescription = "${item.name} — ${game.title}",
+                                modifier = Modifier
+                                    .size(
+                                        (LocalConfiguration.current.screenWidthDp * 0.76f)
+                                            .dp
+                                            .coerceIn(220.dp, 360.dp)
+                                    )
+                                    .clip(CircleShape)
+                                    .border(3.dp, platformAccent, CircleShape)
+                            )
+                        } else {
+                            Column(
+                                modifier = Modifier.padding(28.dp),
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                                verticalArrangement = Arrangement.spacedBy(10.dp)
+                            ) {
+                                Text(
+                                    "Figura original ainda não disponível",
+                                    color = Color.White,
+                                    fontSize = 16.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    textAlign = TextAlign.Center
+                                )
+                                Text(
+                                    "Este personagem ainda não tem um retrato individual confirmado para ${game.title}. Nenhuma imagem genérica ou de outro jogo será usada.",
+                                    color = Color(0xFF94A3B8),
+                                    fontSize = 12.sp,
+                                    lineHeight = 18.sp,
+                                    textAlign = TextAlign.Center
+                                )
+                            }
+                        }
+                    }
+
+                    Text(
+                        if (item.characterAsset.isNotBlank()) {
+                            "Imagem original identificada para este jogo e armazenada no APK para uso offline."
+                        } else {
+                            "A imagem será exibida aqui quando houver um arquivo original específico e corretamente identificado."
+                        },
+                        color = Color(0xFF94A3B8),
+                        fontSize = 10.sp,
+                        lineHeight = 15.sp,
+                        textAlign = TextAlign.Center
+                    )
+
+                    OutlinedButton(
+                        onClick = { selectedCharacterFigure = null },
+                        border = BorderStroke(1.dp, platformAccent),
+                        colors = ButtonDefaults.outlinedButtonColors(contentColor = platformAccentBright),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text("Fechar", fontWeight = FontWeight.Bold)
+                    }
+                }
+            }
+        }
     }
 
     selectedCoverGame?.let { game ->
@@ -3325,6 +3466,47 @@ private fun LegoCoverImage(
             CircularProgressIndicator(
                 modifier = Modifier.size(22.dp),
                 color = Color(0xFF64748B),
+                strokeWidth = 2.dp
+            )
+        }
+    }
+}
+
+@Composable
+private fun CharacterFigurePortrait(
+    assetPath: String,
+    contentDescription: String,
+    modifier: Modifier = Modifier
+) {
+    val context = LocalContext.current
+    val characterBitmap by produceState<androidx.compose.ui.graphics.ImageBitmap?>(
+        initialValue = null,
+        key1 = assetPath
+    ) {
+        value = withContext(Dispatchers.IO) {
+            runCatching {
+                context.assets.open(assetPath).use { input ->
+                    BitmapFactory.decodeStream(input)?.asImageBitmap()
+                }
+            }.getOrNull()
+        }
+    }
+
+    if (characterBitmap != null) {
+        Image(
+            bitmap = characterBitmap!!,
+            contentDescription = contentDescription,
+            modifier = modifier,
+            contentScale = ContentScale.Fit
+        )
+    } else {
+        Box(
+            modifier = modifier.background(Color(0xFF020617), CircleShape),
+            contentAlignment = Alignment.Center
+        ) {
+            CircularProgressIndicator(
+                modifier = Modifier.size(26.dp),
+                color = Color(0xFFFCD34D),
                 strokeWidth = 2.dp
             )
         }
