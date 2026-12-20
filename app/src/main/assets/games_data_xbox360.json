@@ -1877,7 +1877,7 @@
       "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/21000/library_600x900.jpg",
       "coverFallback": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/21000/header.jpg",
       "howTo": "Heróis: use o computador na Batcaverna e escolha Enter Code. Vilões: use o computador hackeado no Arkham Asylum.",
-      "note": "CheatArcade confirma os mesmos códigos para PC e Xbox 360. O banco contém 84 entradas atuais; a fonte contabiliza 86, então duas entradas ainda estão pendentes de reconciliação.",
+      "note": "O banco contém 84 códigos digitáveis e inclui Hush e Ra's al Ghul como dois desbloqueios por progresso, sem senha: resgate os 25 civis e colete os 300 Minikits, respectivamente. Assim, são 86 registros de recompensas/personagens, mas apenas 84 códigos.",
       "items": [
         [
           "personagens",
@@ -1926,6 +1926,12 @@
           "Freeze Girl",
           "XVK541",
           "Desbloqueia a capanga de gelo do Sr. Frio."
+        ],
+        [
+          "personagens",
+          "Hush",
+          "—",
+          "Desbloqueio por progresso, sem código: resgate os 25 civis em perigo espalhados pelas fases para liberar Hush."
         ],
         [
           "personagens",
@@ -1992,6 +1998,12 @@
           "Police Officer",
           "JRY983",
           "Desbloqueia o policial comum de Gotham."
+        ],
+        [
+          "personagens",
+          "Ra's al Ghul",
+          "—",
+          "Desbloqueio por progresso, sem código: colete todos os 300 Minikits (10 em cada uma das 30 fases) para liberar Ra's al Ghul."
         ],
         [
           "personagens",
