@@ -812,6 +812,235 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
+private fun GameUnlockSummaryCard(
+    game: LegoGame,
+    isXbox360Ui: Boolean,
+    accent: Color,
+    accentBright: Color,
+    borderColor: Color
+) {
+    val isRockBand = game.id == "lego-rock-band" || game.id == "x360-lego-rock-band"
+    val isBionicle = game.id == "x360-bionicle-heroes"
+
+    val digitCodes = game.items
+        .filter { it.isDigitavel && !it.isButtonSequence }
+        .map { it.code.trim().uppercase() }
+        .filter { it.isNotEmpty() }
+        .distinct()
+    val buttonCombinations = game.items
+        .filter { it.isButtonSequence }
+        .map { it.code.trim().uppercase() }
+        .filter { it.isNotEmpty() }
+        .distinct()
+    val rewardCount = game.items.count { !it.isInformationOnly }
+    val noCodeCount = game.items.count { !it.isDigitavel && !it.isInformationOnly }
+    val invincibilityCombos = game.items.count { it.category.startsWith("bionicle_inv_") }
+    val studBonusCombos = game.items.count { it.category == "bionicle_studs" }
+
+    val characters = game.items.count { it.category == "personagens" }
+    val landVehicles = game.items.count { it.category == "veiculos" }
+    val flyingVehicles = game.items.count { it.category == "voadores" }
+    val boats = game.items.count { it.category == "barcos" }
+    val advantages = game.items.count { it.category == "vantagens" }
+    val extras = game.items.count { it.category == "extras" }
+    val goldBricks = game.items.count { it.category == "blocos_dourados" }
+    val vehicleCount = landVehicles + flyingVehicles + boats
+
+    val breakdown = buildList {
+        if (characters > 0) add("$characters personagens")
+        if (vehicleCount > 0) {
+            val vehicleDetail = buildList {
+                if (landVehicles > 0) add("$landVehicles terrestres")
+                if (flyingVehicles > 0) add("$flyingVehicles voadores")
+                if (boats > 0) add("$boats barcos")
+            }.joinToString(", ")
+            add("$vehicleCount veículos ($vehicleDetail)")
+        }
+        if (advantages > 0) add("$advantages vantagens")
+        if (extras > 0) add("$extras Extras")
+        if (goldBricks > 0) add("$goldBricks Blocos Dourados")
+        if (buttonCombinations.isNotEmpty() && !isBionicle) {
+            add("${buttonCombinations.size} combinações de botões")
+        }
+    }
+
+    val categoryCount = listOf(
+        characters, vehicleCount, advantages, extras, goldBricks,
+        if (isBionicle) invincibilityCombos + studBonusCombos else buttonCombinations.size
+    ).count { it > 0 }
+
+    var detailsExpanded by remember(game.id) { mutableStateOf(false) }
+    val hasLongDetails = game.note.length > 190
+
+    Surface(
+        color = Color(0xFF101B2D),
+        shape = RoundedCornerShape(14.dp),
+        border = BorderStroke(1.dp, accent.copy(alpha = 0.5f)),
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Column(
+            modifier = Modifier.padding(12.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    when {
+                        isRockBand -> "DESBLOQUEIOS POR PROGRESSÃO"
+                        isBionicle -> "COMBINAÇÕES DO CONTROLE"
+                        else -> "RESUMO DE CÓDIGOS E DESBLOQUEIOS"
+                    },
+                    color = accentBright,
+                    fontSize = 9.sp,
+                    fontWeight = FontWeight.ExtraBold,
+                    modifier = Modifier.weight(1f)
+                )
+                Surface(
+                    color = accent.copy(alpha = 0.14f),
+                    shape = RoundedCornerShape(999.dp)
+                ) {
+                    Text(
+                        if (isXbox360Ui) "XBOX 360" else "PS3",
+                        color = accentBright,
+                        fontSize = 9.sp,
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.padding(horizontal = 9.dp, vertical = 5.dp)
+                    )
+                }
+            }
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(7.dp)
+            ) {
+                val firstValue = when {
+                    isRockBand -> "0"
+                    isBionicle -> buttonCombinations.size.toString()
+                    else -> digitCodes.size.toString()
+                }
+                val firstLabel = when {
+                    isRockBand -> "CÓDIGOS"
+                    isBionicle -> "COMBINAÇÕES"
+                    else -> "CÓDIGOS ÚNICOS"
+                }
+                val secondValue = rewardCount.toString()
+                val secondLabel = if (isRockBand) "DESBLOQUEIOS" else "REGISTROS"
+                val thirdValue = when {
+                    isRockBand -> "WORLD TOUR"
+                    isBionicle -> "$invincibilityCombos ÁREAS"
+                    noCodeCount > 0 -> noCodeCount.toString()
+                    else -> categoryCount.toString()
+                }
+                val thirdLabel = when {
+                    isRockBand -> "PROGRESSÃO"
+                    isBionicle -> "INVENCIBILIDADE"
+                    noCodeCount > 0 -> "SEM SENHA"
+                    else -> "TIPOS DE ITEM"
+                }
+                listOf(
+                    Triple(firstValue, firstLabel, true),
+                    Triple(secondValue, secondLabel, false),
+                    Triple(thirdValue, thirdLabel, false)
+                ).forEach { (value, label, primary) ->
+                    Surface(
+                        color = if (primary) accent.copy(alpha = 0.14f) else Color(0xFF17263B),
+                        shape = RoundedCornerShape(9.dp),
+                        modifier = Modifier.weight(1f)
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(horizontal = 7.dp, vertical = 8.dp),
+                            verticalArrangement = Arrangement.spacedBy(3.dp)
+                        ) {
+                            Text(
+                                value,
+                                color = if (primary) accentBright else Color.White,
+                                fontSize = if (value.length > 7) 8.sp else 14.sp,
+                                fontWeight = FontWeight.ExtraBold,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                            Text(
+                                label,
+                                color = Color(0xFF94A3B8),
+                                fontSize = 7.sp,
+                                fontWeight = FontWeight.Bold,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                    }
+                }
+            }
+
+            if (isBionicle) {
+                Text(
+                    "$studBonusCombos sequência de 500.000 Studs • $invincibilityCombos sequências de invencibilidade limitadas às áreas indicadas",
+                    color = Color(0xFFCBD5E1),
+                    fontSize = 10.sp,
+                    lineHeight = 14.sp
+                )
+            } else if (breakdown.isNotEmpty()) {
+                Text(
+                    breakdown.joinToString("  •  "),
+                    color = Color(0xFFCBD5E1),
+                    fontSize = 10.sp,
+                    lineHeight = 14.sp
+                )
+            }
+
+            HorizontalDivider(color = Color(0x55334155))
+
+            Text(
+                if (isRockBand) "COMO DESBLOQUEAR" else "COMO USAR",
+                color = accentBright,
+                fontSize = 9.sp,
+                fontWeight = FontWeight.Bold
+            )
+            Text(
+                game.howTo,
+                color = Color(0xFFE2E8F0),
+                fontSize = 10.sp,
+                lineHeight = 14.sp,
+                maxLines = if (detailsExpanded) Int.MAX_VALUE else 4,
+                overflow = TextOverflow.Ellipsis
+            )
+
+            if (game.note.isNotBlank()) {
+                Text(
+                    if (isRockBand) "OBSERVAÇÃO" else "DETALHES",
+                    color = accentBright,
+                    fontSize = 9.sp,
+                    fontWeight = FontWeight.Bold
+                )
+                Text(
+                    game.note,
+                    color = Color(0xFF94A3B8),
+                    fontSize = 9.sp,
+                    lineHeight = 13.sp,
+                    maxLines = if (detailsExpanded) Int.MAX_VALUE else 3,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+            if (hasLongDetails || game.howTo.length > 170) {
+                TextButton(
+                    onClick = { detailsExpanded = !detailsExpanded },
+                    contentPadding = PaddingValues(horizontal = 4.dp, vertical = 0.dp)
+                ) {
+                    Text(
+                        if (detailsExpanded) "Mostrar menos" else "Ver detalhes",
+                        color = accentBright,
+                        fontSize = 9.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
 private fun Ps3ConsoleArtwork(modifier: Modifier = Modifier) {
     Image(
         painter = painterResource(id = R.drawable.ps3_fat_prepared),
@@ -2341,19 +2570,13 @@ fun LegoCodesApp(
                                         }
                                     }
                                 } else {
-                                    Surface(
-                                        color = Color(0xB3020617),
-                                        shape = RoundedCornerShape(12.dp),
-                                        border = BorderStroke(1.dp, platformCard)
-                                    ) {
-                                        Column(modifier = Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                                            Text(if (isXbox360Ui) "🎮 COMO INSERIR CÓDIGOS NO XBOX 360" else "🕹️ COMO INSERIR CÓDIGOS NO PS3", color = platformAccentBright, fontSize = 11.sp, fontWeight = FontWeight.Bold)
-                                            Text(game.howTo, color = Color(0xFFCBD5E1), fontSize = 12.sp, lineHeight = 18.sp)
-                                            if (game.note.isNotEmpty()) {
-                                                Text("💡 ${game.note}", color = Color(0xFF94A3B8), fontSize = 11.sp, lineHeight = 16.sp)
-                                            }
-                                        }
-                                    }
+                                    GameUnlockSummaryCard(
+                                        game = game,
+                                        isXbox360Ui = isXbox360Ui,
+                                        accent = platformAccent,
+                                        accentBright = platformAccentBright,
+                                        borderColor = platformCard
+                                    )
                                 }
                             }
                         }
