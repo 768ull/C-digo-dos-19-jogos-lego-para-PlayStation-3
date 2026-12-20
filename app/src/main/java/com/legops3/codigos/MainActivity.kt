@@ -1220,7 +1220,7 @@ fun LegoCodesApp(
                 Column(
                     modifier = Modifier
                         .fillMaxSize()
-                        .windowInsetsPadding(WindowInsets.displayCutout.union(WindowInsets.statusBars))
+                        .windowInsetsPadding(WindowInsets.statusBars)
                 ) {
                     Column(
                         modifier = Modifier
@@ -1640,7 +1640,7 @@ fun LegoCodesApp(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .windowInsetsPadding(WindowInsets.displayCutout.union(WindowInsets.statusBars))
+                            .windowInsetsPadding(WindowInsets.statusBars)
                             .background(platformSurface.copy(alpha = 0.95f))
                             .padding(horizontal = 14.dp, vertical = 10.dp),
                         verticalAlignment = Alignment.CenterVertically,
@@ -3338,10 +3338,15 @@ private fun LegoCoverImage(
         }
     }
 
+    // Recorta a imagem no próprio limite para não deixar filetes abertos
+    // nem revelar a cor da superfície anterior durante a ampliação.
+    val clippedCoverModifier = modifier
+        .clip(RoundedCornerShape(8.dp))
+        .background(Color(0xFF020617))
     val coverModifier = if (onClick != null) {
-        modifier.clickable { onClick.invoke() }
+        clippedCoverModifier.clickable { onClick.invoke() }
     } else {
-        modifier
+        clippedCoverModifier
     }
 
     if (coverBitmap != null) {
