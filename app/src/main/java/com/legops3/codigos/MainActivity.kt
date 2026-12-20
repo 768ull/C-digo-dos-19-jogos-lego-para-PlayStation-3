@@ -2655,23 +2655,19 @@ private fun RandomCodeDialog(
     var answerWasRevealed by remember(pick) { mutableStateOf(false) }
     val focusManager = LocalFocusManager.current
     val keyboardController = LocalSoftwareKeyboardController.current
-    val density = LocalDensity.current
     var answerFieldBounds by remember { mutableStateOf<Rect?>(null) }
     var dialogContentCoordinates by remember { mutableStateOf<LayoutCoordinates?>(null) }
     var answerFieldFocused by remember { mutableStateOf(false) }
     val latestAnswerFieldBounds = rememberUpdatedState(answerFieldBounds)
 
-    // Watch the actual IME inset. When Android's Back button closes the keyboard,
-    // clear the TextField focus as well, while preserving the typed answer.
-    LaunchedEffect(density) {
-        snapshotFlow { WindowInsets.ime.getBottom(density) }
-            .distinctUntilChanged()
-            .collect { imeBottom ->
-                if (imeBottom == 0) {
-                    focusManager.clearFocus(force = true)
-                    answerFieldFocused = false
-                }
-            }
+    // When Android's Back button closes the keyboard, remove field focus too.
+    // Keep the typed answer untouched.
+    val answerImeVisible = WindowInsets.isImeVisible
+    LaunchedEffect(answerImeVisible) {
+        if (!answerImeVisible) {
+            focusManager.clearFocus(force = true)
+            answerFieldFocused = false
+        }
     }
 
     // Handle Back explicitly if the answer field still owns focus.
