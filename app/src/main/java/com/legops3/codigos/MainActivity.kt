@@ -1428,6 +1428,9 @@ fun LegoCodesApp(
     val usedPct = if (totalCodes > 0) (usedCount * 100) / totalCodes else 0
 
     val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
+    val drawerWidthPx = with(LocalDensity.current) {
+        minOf(310.dp, LocalConfiguration.current.screenWidthDp.dp).toPx()
+    }
 
     // A drawer-opening gesture must finish before its search can receive a new tap.
     var menuFilterReady by remember { mutableStateOf(false) }
@@ -1946,6 +1949,53 @@ fun LegoCodesApp(
         }
     ) {
         Scaffold(
+            modifier = Modifier.pointerInput(drawerState, drawerWidthPx) {
+                awaitPointerEventScope {
+                    var blockMainContent = false
+                    var allowDrawerSwipe = false
+                    var startX = 0f
+                    var startY = 0f
+                    while (true) {
+                        val event = awaitPointerEvent(PointerEventPass.Initial)
+                        val newlyPressed = event.changes.firstOrNull {
+                            it.pressed && !it.previousPressed
+                        }
+                        if (newlyPressed != null) {
+                            val offset = drawerState.currentOffset
+                            blockMainContent =
+                                drawerState.currentValue != DrawerValue.Closed ||
+                                    drawerState.targetValue != DrawerValue.Closed ||
+                                    (!offset.isNaN() && kotlin.math.abs(offset) < drawerWidthPx)
+                            allowDrawerSwipe = false
+                            startX = newlyPressed.position.x
+                            startY = newlyPressed.position.y
+                        }
+
+                        if (blockMainContent && !allowDrawerSwipe) {
+                            val change = event.changes.firstOrNull {
+                                it.pressed || it.previousPressed
+                            }
+                            if (change != null) {
+                                val dx = change.position.x - startX
+                                val dy = change.position.y - startY
+                                val pastTouchSlop =
+                                    kotlin.math.abs(dx) > viewConfiguration.touchSlop ||
+                                        kotlin.math.abs(dy) > viewConfiguration.touchSlop
+                                if (pastTouchSlop && kotlin.math.abs(dx) > kotlin.math.abs(dy)) {
+                                    allowDrawerSwipe = true
+                                } else if (pastTouchSlop || !change.pressed) {
+                                    event.changes.forEach { it.consume() }
+                                }
+                            }
+                        }
+
+                        if (event.changes.none { it.pressed }) {
+                            blockMainContent = false
+                            allowDrawerSwipe = false
+                        }
+                    }
+                }
+            },
             containerColor = platformBackground,
             topBar = {
                 Surface(
