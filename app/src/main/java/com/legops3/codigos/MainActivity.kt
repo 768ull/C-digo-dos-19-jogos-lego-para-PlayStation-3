@@ -2722,6 +2722,7 @@ fun LegoCodesApp(
     if (showRandomCodes) {
         RandomCodeDialog(
             pick = randomCodePick,
+            pool = randomCodePool,
             categories = categories,
             isXbox360Ui = isXbox360Ui,
             onDrawAnother = { drawRandomCode() },
@@ -2915,6 +2916,7 @@ private fun CodeItemActions(
 @Composable
 private fun RandomCodeDialog(
     pick: Pair<LegoGame, CodeItem>?,
+    pool: List<Pair<LegoGame, CodeItem>>,
     categories: List<CategoryInfo>,
     isXbox360Ui: Boolean,
     onDrawAnother: () -> Unit,
@@ -2924,6 +2926,7 @@ private fun RandomCodeDialog(
     val panel = Color(0xFF0F172A)
     val accent = Color(0xFFFCD34D)
     val border = Color(0xFF334155)
+    var showAllCodes by remember { mutableStateOf(false) }
     var enteredAnswer by remember(pick) { mutableStateOf("") }
     var answerWasChecked by remember(pick) { mutableStateOf(false) }
     var answerWasRevealed by remember(pick) { mutableStateOf(false) }
@@ -3038,7 +3041,92 @@ private fun RandomCodeDialog(
                     fontWeight = FontWeight.Bold
                 )
 
-                if (pick == null) {
+                OutlinedButton(
+                    onClick = { showAllCodes = !showAllCodes },
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = OutlinedButtonDefaults.colors(
+                        contentColor = accent
+                    ),
+                    border = BorderStroke(1.dp, accent)
+                ) {
+                    Text(
+                        if (showAllCodes) "Voltar ao sorteio" else "Ver todos os códigos (${pool.size})",
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+
+                if (showAllCodes) {
+                    LazyColumn(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 260.dp, max = 540.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        items(pool.size) { index ->
+                            val (game, item) = pool[index]
+                            val category = categories.firstOrNull { it.id == item.category }
+                            Surface(
+                                color = Color(0xFF020617),
+                                shape = RoundedCornerShape(10.dp),
+                                border = BorderStroke(1.dp, border),
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Column(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(10.dp),
+                                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                                ) {
+                                    Text(
+                                        game.title,
+                                        color = Color(0xFF94A3B8),
+                                        fontSize = 9.sp,
+                                        fontWeight = FontWeight.Bold
+                                    )
+                                    Row(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                    ) {
+                                        Column(modifier = Modifier.weight(1f)) {
+                                            Text(
+                                                item.name,
+                                                color = Color.White,
+                                                fontSize = 12.sp,
+                                                fontWeight = FontWeight.Bold
+                                            )
+                                            Text(
+                                                (category?.emoji ?: "🔹") + " " + (category?.label ?: item.category),
+                                                color = accent,
+                                                fontSize = 9.sp
+                                            )
+                                        }
+                                        Text(
+                                            item.code,
+                                            color = accent,
+                                            fontFamily = FontFamily.Monospace,
+                                            fontSize = if (item.isButtonSequence) 12.sp else 16.sp,
+                                            fontWeight = FontWeight.Black,
+                                            textAlign = TextAlign.End
+                                        )
+                                        IconButton(
+                                            onClick = { onCopy(item.code) },
+                                            modifier = Modifier.size(36.dp)
+                                        ) {
+                                            Icon(
+                                                Icons.Default.ContentCopy,
+                                                contentDescription = "Copiar código ${item.code}",
+                                                tint = accent,
+                                                modifier = Modifier.size(18.dp)
+                                            )
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                } else if (pick == null) {
                     Text(
                         "Não há senhas ou combinações reais disponíveis nesta biblioteca.",
                         color = Color(0xFFE2E8F0),
