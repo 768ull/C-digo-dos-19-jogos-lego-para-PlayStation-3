@@ -12,6 +12,7 @@ import android.view.WindowManager
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.activity.compose.BackHandler
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
@@ -46,6 +47,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
@@ -55,6 +57,7 @@ import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
@@ -2652,11 +2655,30 @@ private fun RandomCodeDialog(
     var answerWasRevealed by remember(pick) { mutableStateOf(false) }
     val focusManager = LocalFocusManager.current
     val keyboardController = LocalSoftwareKeyboardController.current
+    val density = LocalDensity.current
     var answerFieldBounds by remember { mutableStateOf<Rect?>(null) }
+    var dialogContentCoordinates by remember { mutableStateOf<LayoutCoordinates?>(null) }
+    var answerFieldFocused by remember { mutableStateOf(false) }
     val latestAnswerFieldBounds = rememberUpdatedState(answerFieldBounds)
-    val answerImeVisible = WindowInsets.isImeVisible
-    LaunchedEffect(answerImeVisible) {
-        if (!answerImeVisible) focusManager.clearFocus(force = true)
+
+    // Watch the actual IME inset. When Android's Back button closes the keyboard,
+    // clear the TextField focus as well, while preserving the typed answer.
+    LaunchedEffect(density) {
+        snapshotFlow { WindowInsets.ime.getBottom(density) }
+            .distinctUntilChanged()
+            .collect { imeBottom ->
+                if (imeBottom == 0) {
+                    focusManager.clearFocus(force = true)
+                    answerFieldFocused = false
+                }
+            }
+    }
+
+    // Handle Back explicitly if the answer field still owns focus.
+    BackHandler(enabled = answerFieldFocused) {
+        keyboardController?.hide()
+        focusManager.clearFocus(force = true)
+        answerFieldFocused = false
     }
     val answerIsCorrect = pick?.let {
         enteredAnswer.isNotBlank() &&
@@ -2675,14 +2697,24 @@ private fun RandomCodeDialog(
                     .fillMaxWidth()
                     .heightIn(max = 700.dp)
                     .verticalScroll(rememberScrollState())
+                    .onGloballyPositioned { dialogContentCoordinates = it }
                     .pointerInput(Unit) {
                         awaitPointerEventScope {
                             while (true) {
                                 val event = awaitPointerEvent(PointerEventPass.Initial)
                                 val pressed = event.changes.firstOrNull { it.pressed && !it.previousPressed }
-                                if (pressed != null && latestAnswerFieldBounds.value?.contains(pressed.position) != true) {
-                                    focusManager.clearFocus(force = true)
-                                    keyboardController?.hide()
+                                if (pressed != null) {
+                                    // Pointer positions are local to this dialog node;
+                                    // TextField bounds are in root coordinates. Convert
+                                    // before comparing so taps outside the field are reliable.
+                                    val positionInRoot = dialogContentCoordinates?.localToRoot(pressed.position)
+                                    if (positionInRoot != null &&
+                                        latestAnswerFieldBounds.value?.contains(positionInRoot) != true
+                                    ) {
+                                        focusManager.clearFocus(force = true)
+                                        keyboardController?.hide()
+                                        answerFieldFocused = false
+                                    }
                                 }
                             }
                         }
@@ -2758,6 +2790,7 @@ private fun RandomCodeDialog(
                         },
                         modifier = Modifier
                             .fillMaxWidth()
+                            .onFocusChanged { answerFieldFocused = it.isFocused }
                             .onGloballyPositioned { answerFieldBounds = it.boundsInRoot() },
                         label = { Text("O que este código desbloqueia?") },
                         singleLine = true,
