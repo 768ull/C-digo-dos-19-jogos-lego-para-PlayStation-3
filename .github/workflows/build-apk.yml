@@ -703,9 +703,9 @@ jobs:
           logo = Path("app/src/main/res/drawable/xbox_360_wordmark.xml").read_text(encoding="utf-8")
           if "#95C343" in logo:
               raise SystemExit("Xbox wordmark still contains the original green fill.")
-          if "#FCD34D" not in logo:
-              raise SystemExit("Xbox wordmark is missing the shared PS3 gold accent.")
-          print("Verified: PS3 navy/slate/gold/blue palette across both libraries; green UI indicators and green Xbox wordmark removed.")
+          if "#FFFFFF" not in logo or "#FCD34D" in logo:
+              raise SystemExit("Xbox wordmark lettering must be white, matching the 360 lettering.")
+          print("Verified: PS3 navy/slate/gold/blue UI palette across both libraries; Xbox 360 wordmark lettering is fully white.")
           PY
           echo "Verified: native DEX, offline data, single unified Códigos Aleatórios feature, 20 PS3 and 21 Xbox games, vehicle passwords and BIONICLE button sequences, LEGO Star Wars II inventories, 21 Xbox 360 release dates, valid WebP images, and no WebView/PWA bundle."
 
