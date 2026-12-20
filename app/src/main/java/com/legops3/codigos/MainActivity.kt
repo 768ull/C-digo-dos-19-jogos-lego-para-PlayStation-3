@@ -1324,6 +1324,7 @@ fun LegoCodesApp(
     var showReleaseDates by remember { mutableStateOf(false) }
     var showCodeSafetyWarning by remember { mutableStateOf(false) }
     var showRandomCodes by remember { mutableStateOf(false) }
+    var showSettings by remember { mutableStateOf(false) }
     var randomCodePick by remember { mutableStateOf<Pair<LegoGame, CodeItem>?>(null) }
     val randomCodePlatformSuffix = if (isXbox360Ui) "xbox360" else "ps3"
     val randomCodeUsedKey = "randomCodesUsed_" + randomCodePlatformSuffix
@@ -1835,6 +1836,39 @@ fun LegoCodesApp(
                                     )
                                 }
                             }
+                        }
+                    }
+
+                    Surface(
+                        onClick = {
+                            focusManager.clearFocus(force = true)
+                            keyboardController?.hide()
+                            menuFilterActive = false
+                            scope.launch {
+                                drawerState.close()
+                                showSettings = true
+                            }
+                        },
+                        color = platformCard,
+                        shape = RoundedCornerShape(12.dp),
+                        border = BorderStroke(1.dp, platformBorder),
+                        modifier = Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 6.dp)
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(10.dp)
+                        ) {
+                            Text("⚙️", fontSize = 19.sp)
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text("Configurações", color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.ExtraBold)
+                                Text(
+                                    "Plataforma • Pesquisa • Filtros",
+                                    color = Color(0xFF94A3B8),
+                                    fontSize = 10.sp
+                                )
+                            }
+                            Text("›", color = platformAccentBright, fontSize = 20.sp, fontWeight = FontWeight.Bold)
                         }
                     }
 
@@ -2719,6 +2753,34 @@ fun LegoCodesApp(
         }
     }
 
+    if (showSettings) {
+        SettingsDialog(
+            isXbox360Ui = isXbox360Ui,
+            onPlatformChange = { platform ->
+                showSettings = false
+                onPlatformChange(platform)
+            },
+            onResetFilters = {
+                selectedGameId = "all"
+                searchScope = "all"
+                activeCategory = "all"
+                searchQuery = ""
+                menuFilter = ""
+                val suffix = if (isXbox360Ui) "xbox360" else "ps3"
+                prefs.edit()
+                    .putString("selectedGameId_$suffix", "all")
+                    .putString("searchScope_$suffix", "all")
+                    .putString("activeCategory_$suffix", "all")
+                    .putString("searchQuery_$suffix", "")
+                    .putString("menuFilter_$suffix", "")
+                    .apply()
+                focusManager.clearFocus(force = true)
+                keyboardController?.hide()
+            },
+            onDismiss = { showSettings = false }
+        )
+    }
+
     if (showRandomCodes) {
         RandomCodeDialog(
             pick = randomCodePick,
@@ -2908,6 +2970,131 @@ private fun CodeItemActions(
             Text("📋", fontSize = 12.sp)
             Spacer(Modifier.width(4.dp))
             Text("Copiar", color = Color(0xFFFCD34D), fontSize = 11.sp, fontWeight = FontWeight.Bold)
+        }
+    }
+}
+
+@Composable
+private fun SettingsDialog(
+    isXbox360Ui: Boolean,
+    onPlatformChange: (Boolean) -> Unit,
+    onResetFilters: () -> Unit,
+    onDismiss: () -> Unit
+) {
+    val accent = Color(0xFFFBBF24)
+    val accentBright = Color(0xFFFCD34D)
+    val panel = Color(0xFF0F172A)
+    val card = Color(0xFF17263B)
+    val border = Color(0xFF334155)
+
+    Dialog(onDismissRequest = onDismiss) {
+        Surface(
+            color = panel,
+            shape = RoundedCornerShape(18.dp),
+            border = BorderStroke(1.dp, Color(0x66FBBF24)),
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Column(
+                modifier = Modifier.padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(9.dp)
+                ) {
+                    Text("⚙️", fontSize = 22.sp)
+                    Text(
+                        "Configurações",
+                        color = Color.White,
+                        fontSize = 17.sp,
+                        fontWeight = FontWeight.ExtraBold,
+                        modifier = Modifier.weight(1f)
+                    )
+                    IconButton(onClick = onDismiss, modifier = Modifier.size(28.dp)) {
+                        Icon(Icons.Default.Close, contentDescription = "Fechar", tint = Color(0xFF94A3B8))
+                    }
+                }
+
+                HorizontalDivider(color = border)
+
+                Text(
+                    "PLATAFORMA DE CÓDIGOS",
+                    color = accentBright,
+                    fontSize = 10.sp,
+                    fontWeight = FontWeight.ExtraBold
+                )
+                Text(
+                    "Biblioteca atual: ${if (isXbox360Ui) "Xbox 360" else "PlayStation 3"}",
+                    color = Color(0xFFCBD5E1),
+                    fontSize = 12.sp
+                )
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    OutlinedButton(
+                        onClick = { onPlatformChange(false) },
+                        enabled = isXbox360Ui,
+                        modifier = Modifier.weight(1f),
+                        colors = ButtonDefaults.outlinedButtonColors(
+                            contentColor = accentBright,
+                            disabledContentColor = Color(0xFF64748B)
+                        ),
+                        border = BorderStroke(1.dp, if (isXbox360Ui) accent else border),
+                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 8.dp)
+                    ) {
+                        Text("🎮 PS3", fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                    }
+                    OutlinedButton(
+                        onClick = { onPlatformChange(true) },
+                        enabled = !isXbox360Ui,
+                        modifier = Modifier.weight(1f),
+                        colors = ButtonDefaults.outlinedButtonColors(
+                            contentColor = accentBright,
+                            disabledContentColor = Color(0xFF64748B)
+                        ),
+                        border = BorderStroke(1.dp, if (!isXbox360Ui) accent else border),
+                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 8.dp)
+                    ) {
+                        Text("🟢 Xbox 360", fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                    }
+                }
+
+                HorizontalDivider(color = border)
+
+                Text(
+                    "PESQUISA E FILTROS",
+                    color = accentBright,
+                    fontSize = 10.sp,
+                    fontWeight = FontWeight.ExtraBold
+                )
+                Text(
+                    "Volta para Todos os Jogos e limpa o texto de pesquisa e a categoria selecionada. Os códigos salvos e marcados como usados não serão apagados.",
+                    color = Color(0xFFCBD5E1),
+                    fontSize = 11.sp,
+                    lineHeight = 16.sp
+                )
+                Button(
+                    onClick = onResetFilters,
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = card,
+                        contentColor = accentBright
+                    ),
+                    border = null,
+                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 10.dp)
+                ) {
+                    Text("↺ Restaurar filtros", fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                }
+
+                TextButton(
+                    onClick = onDismiss,
+                    modifier = Modifier.align(Alignment.End)
+                ) {
+                    Text("Fechar", color = Color(0xFF94A3B8), fontWeight = FontWeight.Bold)
+                }
+            }
         }
     }
 }
