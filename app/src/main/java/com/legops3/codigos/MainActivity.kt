@@ -57,6 +57,7 @@ import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalConfiguration
@@ -2927,6 +2928,7 @@ private fun RandomCodeDialog(
     val accent = Color(0xFFFCD34D)
     val border = Color(0xFF334155)
     var showAllCodes by remember { mutableStateOf(false) }
+    var answerFieldFocused by remember { mutableStateOf(false) }
     var enteredAnswer by remember(pick) { mutableStateOf("") }
     var answerWasChecked by remember(pick) { mutableStateOf(false) }
     var answerWasRevealed by remember(pick) { mutableStateOf(false) }
@@ -2946,19 +2948,20 @@ private fun RandomCodeDialog(
             WindowManager.LayoutParams.MATCH_PARENT,
             WindowManager.LayoutParams.MATCH_PARENT
         )
+        dialogWindow?.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE)
     }
 
     // Keep the same IME-dismissal behavior used by the main and drawer search fields.
     val imeVisible = WindowInsets.isImeVisible
     LaunchedEffect(imeVisible) {
-        if (!imeVisible) {
+        if (!imeVisible && answerFieldFocused) {
             focusManager.clearFocus(force = true)
         }
     }
 
     // First Back hides the keyboard and clears focus; a later Back closes the dialog.
     BackHandler {
-        if (imeVisible) {
+        if (imeVisible || answerFieldFocused) {
             keyboardController?.hide()
             focusManager.clearFocus(force = true)
         } else {
@@ -2992,9 +2995,9 @@ private fun RandomCodeDialog(
                                 it.pressed && !it.previousPressed
                             }
                             if (newlyPressed != null) {
-                                val tapInRoot = dialogRootCoordinates?.localToRoot(newlyPressed.position)
-                                val tappedAnswerField = tapInRoot != null &&
-                                    latestAnswerFieldBounds.value?.contains(tapInRoot) == true
+                                val tapInWindow = dialogRootCoordinates?.localToWindow(newlyPressed.position)
+                                val tappedAnswerField = tapInWindow != null &&
+                                    latestAnswerFieldBounds.value?.contains(tapInWindow) == true
                                 if (!tappedAnswerField) {
                                     focusManager.clearFocus(force = true)
                                     keyboardController?.hide()
@@ -3174,7 +3177,8 @@ private fun RandomCodeDialog(
                         },
                         modifier = Modifier
                             .fillMaxWidth()
-                            .onGloballyPositioned { answerFieldBounds = it.boundsInRoot() },
+                            .onGloballyPositioned { answerFieldBounds = it.boundsInWindow() }
+                            .onFocusChanged { answerFieldFocused = it.isFocused },
                         label = { Text("O que este código desbloqueia?") },
                         singleLine = true,
                         colors = OutlinedTextFieldDefaults.colors(
