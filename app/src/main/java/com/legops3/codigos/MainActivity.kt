@@ -2685,43 +2685,55 @@ private fun RandomCodeDialog(
             normalizeRandomCodeAnswer(enteredAnswer) == normalizeRandomCodeAnswer(it.second.name)
     } ?: false
 
-    Dialog(onDismissRequest = onDismiss, properties = DialogProperties(dismissOnClickOutside = false)) {
-        Surface(
-            color = panel,
-            shape = RoundedCornerShape(18.dp),
-            border = BorderStroke(1.dp, accent),
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(max = 700.dp)
-                    .verticalScroll(rememberScrollState())
-                    .onGloballyPositioned { dialogContentCoordinates = it }
-                    .pointerInput(Unit) {
-                        awaitPointerEventScope {
-                            while (true) {
-                                val event = awaitPointerEvent(PointerEventPass.Initial)
-                                val pressed = event.changes.firstOrNull { it.pressed && !it.previousPressed }
-                                if (pressed != null) {
-                                    // Pointer positions are local to this dialog node;
-                                    // TextField bounds are in root coordinates. Convert
-                                    // before comparing so taps outside the field are reliable.
-                                    val positionInRoot = dialogContentCoordinates?.localToRoot(pressed.position)
-                                    if (positionInRoot != null &&
-                                        latestAnswerFieldBounds.value?.contains(positionInRoot) != true
-                                    ) {
-                                        focusManager.clearFocus(force = true)
-                                        keyboardController?.hide()
-                                        answerFieldFocused = false
-                                    }
+    Dialog(
+        onDismissRequest = onDismiss,
+        properties = DialogProperties(
+            dismissOnClickOutside = false,
+            usePlatformDefaultWidth = false
+        )
+    ) {
+        // A transparent full-window hit area lets a tap anywhere outside the
+        // answer field dismiss the keyboard without closing the random-code dialog.
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .onGloballyPositioned { dialogContentCoordinates = it }
+                .pointerInput(Unit) {
+                    awaitPointerEventScope {
+                        while (true) {
+                            val event = awaitPointerEvent(PointerEventPass.Initial)
+                            val pressed = event.changes.firstOrNull { it.pressed && !it.previousPressed }
+                            if (pressed != null) {
+                                val positionInRoot = dialogContentCoordinates?.localToRoot(pressed.position)
+                                if (positionInRoot != null &&
+                                    latestAnswerFieldBounds.value?.contains(positionInRoot) != true
+                                ) {
+                                    focusManager.clearFocus(force = true)
+                                    keyboardController?.hide()
+                                    answerFieldFocused = false
                                 }
                             }
                         }
                     }
-                    .padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp)
+                }
+        ) {
+            Surface(
+                color = panel,
+                shape = RoundedCornerShape(18.dp),
+                border = BorderStroke(1.dp, accent),
+                modifier = Modifier
+                    .align(Alignment.Center)
+                    .fillMaxWidth(0.92f)
+                    .widthIn(max = 560.dp)
             ) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(max = 700.dp)
+                        .verticalScroll(rememberScrollState())
+                        .padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
                         "🎲 CÓDIGOS ALEATÓRIOS",
