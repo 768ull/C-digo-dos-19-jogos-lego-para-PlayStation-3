@@ -441,8 +441,20 @@ jobs:
             echo "FIGURES_COMPLETE=true" >> "$GITHUB_ENV"
           else
             echo "FIGURES_COMPLETE=false" >> "$GITHUB_ENV"
-            echo "Character artwork is incomplete; the APK may be built for preview but will not be published as a completed release."
+            echo "Character artwork is incomplete; the APK will still be uploaded to Versions with an explicit status notice."
           fi
+
+          FIGURE_COUNTS="$(python3 - <<'PY'
+          import json
+          from pathlib import Path
+          manifest = json.loads(Path("app/src/main/assets/character_art_manifest.json").read_text(encoding="utf-8"))
+          print(f"{manifest.get('matchedCharacterEntries', 0)}|{manifest.get('listedCharacterEntries', 0)}")
+          PY
+          )"
+          FIGURES_MATCHED="${FIGURE_COUNTS%%|*}"
+          FIGURES_LISTED="${FIGURE_COUNTS##*|}"
+          echo "FIGURES_MATCHED=$FIGURES_MATCHED" >> "$GITHUB_ENV"
+          echo "FIGURES_LISTED=$FIGURES_LISTED" >> "$GITHUB_ENV"
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -708,7 +720,6 @@ jobs:
           retention-days: 30
 
       - name: Publish native APK in Versions
-        if: env.FIGURES_COMPLETE == 'true'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.6.3-native
@@ -726,8 +737,9 @@ jobs:
             - Um único recurso Códigos Aleatórios aparece no menu Recursos e em um cartão da tela inicial, como no APK 1.5.5.
             - O sorteio percorre os 20 jogos da biblioteca PS3 ou os 21 jogos Xbox 360, independentemente do jogo/filtro selecionado; inclui senhas reais de veículos e demais categorias, além das combinações de botões do BIONICLE. Desbloqueios por fases/Power Bricks/Studs sem senha são excluídos.
             - A mesma janela reúne sorteio, dica, verificação/revelação do item, cópia do código e ciclo sem repetição salvo separadamente para PS3 e Xbox 360.
-            - Botão Ver Figuras nos cartões de personagens: abre uma visualização em tela cheia e mantém as imagens fora da lista principal. Retratos individuais dos jogos LEGO Batman 1, LEGO Batman 2 e LEGO Marvel's Avengers são guardados no APK e funcionam offline; personagens sem arte individual confirmada não recebem imagem genérica nem imagem de outro jogo.
-            - A coleção de figuras é organizada por jogo e por nome exato do personagem. Os créditos e as páginas de origem dos pacotes estão em reference/CHARACTER_FIGURE_ART_SOURCES.md.
+            - Botão Ver Figuras nos cartões de personagens: abre uma visualização em tela cheia e mantém as imagens fora da lista principal. A associação e o carregamento de arquivos locais estão implementados.
+            - Status das imagens originais: ${{ env.FIGURES_COMPLETE == 'true' && 'coleção completa — todos os personagens possuem retrato específico do próprio jogo, armazenado no APK.' || format('coleção ainda incompleta — {0} de {1} personagens têm retratos originais confirmados e empacotados. Os demais não recebem imagens genéricas nem figuras de outros jogos.', env.FIGURES_MATCHED, env.FIGURES_LISTED) }}
+            - Os créditos e as páginas das fontes de figuras, além das regras para impedir mistura entre jogos, estão em reference/CHARACTER_FIGURE_ART_SOURCES.md.
             - O PS3 continua como interface inicial; Xbox 360 é a segunda opção do seletor.
             - Toda a interface Xbox 360 usa a mesma identidade visual da interface PS3: azul-marinho, ardósia, dourado e azul. Removidos os indicadores verdes de progresso, códigos usados e respostas; o wordmark Xbox 360 foi recolorido para dourado/cinza. Banco de dados, nomes dos jogos e funções Xbox foram preservados.
             - LEGO Dimensions: os mesmos 33 códigos nas interfaces PS3 e Xbox 360 (4 códigos exclusivos de Peças Vermelhas + 29 códigos comunitários de Studs), com a divergência do POWH42 documentada.
@@ -735,6 +747,7 @@ jobs:
             - O ícone combinado PS3 + Xbox 360 + LEGO e os recursos originais foram preservados.
             Os efeitos em conquistas e salvamento automático podem variar por jogo; consulte o aviso dentro de cada interface.
           files: app/build/outputs/apk/debug/LEGO-Games-Cheat-Codes-v1.6.3.apk
+          fail_on_unmatched_files: true
           draft: false
           overwrite_files: true
           prerelease: false
