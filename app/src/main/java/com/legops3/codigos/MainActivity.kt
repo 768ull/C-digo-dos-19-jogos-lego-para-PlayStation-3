@@ -816,8 +816,7 @@ private fun GameUnlockSummaryCard(
     game: LegoGame,
     isXbox360Ui: Boolean,
     accent: Color,
-    accentBright: Color,
-    borderColor: Color
+    accentBright: Color
 ) {
     val isRockBand = game.id == "lego-rock-band" || game.id == "x360-lego-rock-band"
     val isBionicle = game.id == "x360-bionicle-heroes"
@@ -870,7 +869,7 @@ private fun GameUnlockSummaryCard(
     ).count { it > 0 }
 
     var detailsExpanded by remember(game.id) { mutableStateOf(false) }
-    val hasLongDetails = game.note.length > 190
+    val hasLongDetails = game.note.length > 125
 
     Surface(
         color = Color(0xFF101B2D),
@@ -2574,8 +2573,7 @@ fun LegoCodesApp(
                                         game = game,
                                         isXbox360Ui = isXbox360Ui,
                                         accent = platformAccent,
-                                        accentBright = platformAccentBright,
-                                        borderColor = platformCard
+                                        accentBright = platformAccentBright
                                     )
                                 }
                             }
