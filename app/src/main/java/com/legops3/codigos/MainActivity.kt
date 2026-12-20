@@ -1561,9 +1561,12 @@ fun LegoCodesApp(
                             )
                             IconButton(
                                 onClick = { scope.launch { drawerState.close() } },
-                                modifier = Modifier.size(28.dp)
+                                modifier = Modifier
+                                    .clip(RoundedCornerShape(10.dp))
+                                    .background(platformCard)
+                                    .border(1.dp, platformBorder, RoundedCornerShape(10.dp))
                             ) {
-                                Icon(Icons.Default.Close, contentDescription = "Fechar", tint = Color(0xFF94A3B8))
+                                Icon(Icons.Default.Menu, contentDescription = "Fechar menu lateral", tint = platformAccent)
                             }
                         }
                         Surface(
