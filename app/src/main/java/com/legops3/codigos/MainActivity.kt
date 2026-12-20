@@ -2323,6 +2323,12 @@ fun LegoCodesApp(
                                                 color = Color(0xFF94A3B8),
                                                 fontSize = 9.sp
                                             )
+                                            Text(
+                                                "Lista da Cantina compartilhada entre PS2 e Xbox 360",
+                                                color = platformAccentBright,
+                                                fontSize = 9.sp,
+                                                fontWeight = FontWeight.SemiBold
+                                            )
                                             HorizontalDivider(color = Color(0x55334155))
                                             if (game.note.isNotEmpty()) {
                                                 Text(
