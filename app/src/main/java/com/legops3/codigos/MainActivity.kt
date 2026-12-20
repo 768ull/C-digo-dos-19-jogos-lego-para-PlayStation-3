@@ -640,7 +640,7 @@ class MainActivity : ComponentActivity() {
         window.decorView.setBackgroundColor(android.graphics.Color.rgb(2, 6, 23))
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
             window.attributes = window.attributes.apply {
-                layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+                layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_DEFAULT
             }
         }
         hideSystemBars()
@@ -1214,14 +1214,21 @@ fun LegoCodesApp(
         drawerState = drawerState,
         drawerContent = {
             ModalDrawerSheet(
-                drawerContainerColor = platformSurface,
+                // A faixa reservada para a câmera fica no azul escuro de disfarce.
+                drawerContainerColor = platformBackground,
                 modifier = Modifier.width(310.dp).fillMaxHeight()
             ) {
                 Column(
                     modifier = Modifier
                         .fillMaxSize()
-                        .windowInsetsPadding(WindowInsets.statusBars)
+                        .background(platformBackground)
                 ) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .windowInsetsPadding(WindowInsets.statusBars)
+                            .background(platformSurface)
+                    ) {
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -1624,6 +1631,7 @@ fun LegoCodesApp(
                                 }
                             }
                         }
+                    }
                     }
                 }
             }
