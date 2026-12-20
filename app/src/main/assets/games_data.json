@@ -1409,7 +1409,7 @@
       "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/21000/library_600x900.jpg",
       "coverFallback": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/21000/header.jpg",
       "howTo": "Na Batcaverna (Batcave), vá até a sala de troféus/computador no canto superior direito e interaja com o painel \"Enter Code\" (Inserir Código) para digitar os códigos.",
-      "note": "Possui uma grande lista de melhorias de trajes do Batman e Robin, além de veículos de heróis e vilões.",
+      "note": "Possui uma grande lista de melhorias de trajes do Batman e Robin, além de veículos de heróis e vilões. Hush e Ra's al Ghul também são desbloqueios secretos por progresso, sem códigos: resgate os 25 civis e colete os 300 Minikits, respectivamente.",
       "items": [
         [
           "personagens",
@@ -1458,6 +1458,12 @@
           "Freeze Girl",
           "XVK541",
           "Desbloqueia a capanga de gelo do Sr. Frio."
+        ],
+        [
+          "personagens",
+          "Hush",
+          "—",
+          "Desbloqueio por progresso, sem código: resgate os 25 civis em perigo espalhados pelas fases para liberar Hush."
         ],
         [
           "personagens",
@@ -1524,6 +1530,12 @@
           "Police Officer",
           "JRY983",
           "Desbloqueia o policial comum de Gotham."
+        ],
+        [
+          "personagens",
+          "Ra's al Ghul",
+          "—",
+          "Desbloqueio por progresso, sem código: colete todos os 300 Minikits (10 em cada uma das 30 fases) para liberar Ra's al Ghul."
         ],
         [
           "personagens",
