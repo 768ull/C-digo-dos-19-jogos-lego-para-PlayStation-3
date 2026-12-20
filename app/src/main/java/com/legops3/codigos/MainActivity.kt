@@ -3044,7 +3044,7 @@ private fun RandomCodeDialog(
                 OutlinedButton(
                     onClick = { showAllCodes = !showAllCodes },
                     modifier = Modifier.fillMaxWidth(),
-                    colors = OutlinedButtonDefaults.colors(
+                    colors = ButtonDefaults.outlinedButtonColors(
                         contentColor = accent
                     ),
                     border = BorderStroke(1.dp, accent)
