@@ -1429,6 +1429,9 @@ fun LegoCodesApp(
     val usedPct = if (totalCodes > 0) (usedCount * 100) / totalCodes else 0
 
     val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
+    val drawerIsFullyOpen =
+        drawerState.currentValue == DrawerValue.Open && drawerState.targetValue == DrawerValue.Open
+    val latestDrawerIsFullyOpen = rememberUpdatedState(drawerIsFullyOpen)
 
     // A drawer-opening gesture must finish before its search can receive a new tap.
     var menuFilterReady by remember { mutableStateOf(false) }
@@ -1950,6 +1953,16 @@ fun LegoCodesApp(
         }
     ) {
         Scaffold(
+            modifier = Modifier.pointerInput(Unit) {
+                awaitPointerEventScope {
+                    while (true) {
+                        val event = awaitPointerEvent(PointerEventPass.Initial)
+                        if (latestDrawerIsFullyOpen.value) {
+                            event.changes.forEach { it.consume() }
+                        }
+                    }
+                }
+            },
             containerColor = platformBackground,
             topBar = {
                 Surface(
