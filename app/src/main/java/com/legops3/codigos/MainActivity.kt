@@ -2902,6 +2902,7 @@ private fun RandomCodeDialog(
                 TextButton(onClick = onDismiss, modifier = Modifier.align(Alignment.End)) {
                     Text("Fechar", color = Color(0xFF94A3B8), fontWeight = FontWeight.Bold)
                 }
+                }
             }
         }
     }
