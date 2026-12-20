@@ -57,6 +57,14 @@
       "headerBg": "from-purple-500/15 to-transparent"
     },
     {
+      "id": "combinacoes",
+      "label": "Combinações de botões",
+      "emoji": "🎮",
+      "badgeClass": "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
+      "borderClass": "border-emerald-500/30",
+      "headerBg": "from-emerald-500/15 to-transparent"
+    },
+    {
       "id": "informacoes",
       "label": "Informações da versão",
       "emoji": "ℹ️",
