@@ -2880,13 +2880,18 @@ private fun CodeItemActions(
         horizontalArrangement = if (alignEnd) Arrangement.End else Arrangement.spacedBy(4.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        TextButton(
+        Button(
             onClick = onSave,
-            contentPadding = PaddingValues(horizontal = 6.dp, vertical = 4.dp)
+            colors = ButtonDefaults.buttonColors(
+                containerColor = cardColor,
+                contentColor = Color(0xFFFCD34D)
+            ),
+            shape = RoundedCornerShape(8.dp),
+            contentPadding = PaddingValues(horizontal = 9.dp, vertical = 6.dp)
         ) {
             Text(
                 if (isSaved) "✓ Salvo" else "🔖 Salvar",
-                color = if (isSaved) Color(0xFFFCD34D) else accentColor,
+                color = Color(0xFFFCD34D),
                 fontSize = 11.sp,
                 fontWeight = FontWeight.Bold
             )
