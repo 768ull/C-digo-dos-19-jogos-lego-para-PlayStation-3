@@ -2895,14 +2895,14 @@ private fun CodeItemActions(
             onClick = onCopy,
             colors = ButtonDefaults.buttonColors(
                 containerColor = cardColor,
-                contentColor = Color(0xFFE2E8F0)
+                contentColor = Color(0xFFFCD34D)
             ),
             shape = RoundedCornerShape(8.dp),
             contentPadding = PaddingValues(horizontal = 9.dp, vertical = 6.dp)
         ) {
-            Icon(Icons.Default.ContentCopy, contentDescription = null, modifier = Modifier.size(14.dp))
+            Text("📋", fontSize = 12.sp)
             Spacer(Modifier.width(4.dp))
-            Text("Copiar", fontSize = 11.sp, fontWeight = FontWeight.Bold)
+            Text("Copiar", color = Color(0xFFFCD34D), fontSize = 11.sp, fontWeight = FontWeight.Bold)
         }
     }
 }
@@ -3165,14 +3165,14 @@ private fun RandomCodeDialog(
                             onClick = { onCopy(item.code) },
                             modifier = Modifier.weight(1f),
                             colors = ButtonDefaults.buttonColors(
-                                containerColor = accent,
-                                contentColor = Color(0xFF111827)
+                                containerColor = Color(0xFF17263B),
+                                contentColor = Color(0xFFFCD34D)
                             ),
                             contentPadding = PaddingValues(horizontal = 8.dp, vertical = 8.dp)
                         ) {
-                            Icon(Icons.Default.ContentCopy, contentDescription = null, modifier = Modifier.size(14.dp))
+                            Text("📋", fontSize = 12.sp)
                             Spacer(Modifier.width(4.dp))
-                            Text("Copiar código", fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                            Text("Copiar código", color = Color(0xFFFCD34D), fontSize = 11.sp, fontWeight = FontWeight.Bold)
                         }
                     }
                 }
@@ -3676,10 +3676,17 @@ private fun SavedCodesDialog(
                                             horizontalArrangement = Arrangement.End,
                                             verticalAlignment = Alignment.CenterVertically
                                         ) {
-                                            TextButton(onClick = { onCopy(item.code) }) {
-                                                Icon(Icons.Default.ContentCopy, contentDescription = null, modifier = Modifier.size(14.dp))
+                                            TextButton(
+                                                onClick = { onCopy(item.code) },
+                                                colors = ButtonDefaults.textButtonColors(contentColor = Color(0xFFFCD34D))
+                                            ) {
+                                                Text("📋", fontSize = 12.sp)
                                                 Spacer(Modifier.width(4.dp))
-                                                Text(if (item.isButtonSequence) "Copiar combinação" else "Copiar", fontSize = 11.sp)
+                                                Text(
+                                                    if (item.isButtonSequence) "Copiar combinação" else "Copiar",
+                                                    color = Color(0xFFFCD34D),
+                                                    fontSize = 11.sp
+                                                )
                                             }
                                             TextButton(onClick = { onRemove(itemKey) }) {
                                                 Text("Remover", color = Color(0xFFFCA5A5), fontSize = 11.sp)
