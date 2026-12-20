@@ -1602,7 +1602,7 @@ fun LegoCodesApp(
                                         )
                                         Text(
                                             text = game.title,
-                                            color = if (isXbox360Ui) Color(0xFF8BC34A) else Color(0xFF60A5FA),
+                                            color = if (isXbox360Ui) Color(0xFF39FF14) else Color(0xFF60A5FA),
                                             fontSize = 14.sp,
                                             fontWeight = FontWeight.SemiBold
                                         )
