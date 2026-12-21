@@ -1495,7 +1495,7 @@
       "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/32330/library_600x900.jpg",
       "coverFallback": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/32330/header.jpg",
       "howTo": "Barnett College: entre na sala de Matemática e digite os códigos na lousa (blackboard). Não use o método de menu de pausa de outros títulos.",
-      "note": "Lista de 58 códigos Xbox 360 para personagens, publicada em página específica de Xbox 360. Os códigos são inseridos na lousa da sala de Matemática do Barnett College; personagens liberados precisam ser comprados com Studs.",
+      "note": "Lista completa de 83 códigos Xbox 360: 59 códigos de personagens, 15 de vantagens e 9 de Extras. Os 24 códigos de vantagens e Extras também estão documentados para Xbox 360; todos podem ser inseridos no quadro-negro da sala de Matemática do Barnett College. Personagens desbloqueados precisam ser comprados com Studs.",
       "items": [
         [
           "personagens",
@@ -1850,6 +1850,150 @@
           "Wuhan",
           "3NSLT8",
           "Código Xbox 360 para Wuhan; insira na lousa da sala de Matemática do Barnett College. Personagens liberados precisam ser comprados com Studs."
+        ],
+        [
+          "vantagens",
+          "Invincibility",
+          "B83EA1",
+          "Torna seus personagens invencíveis contra qualquer dano ou inimigo."
+        ],
+        [
+          "vantagens",
+          "Treasure x2",
+          "VM4TS9",
+          "Multiplica por 2 todos os Studs/tesouros coletados."
+        ],
+        [
+          "vantagens",
+          "Treasure x4",
+          "VLWEN3",
+          "Multiplica por 4 todos os Studs/tesouros coletados."
+        ],
+        [
+          "vantagens",
+          "Treasure x6",
+          "V84RYS",
+          "Multiplica por 6 todos os Studs/tesouros coletados."
+        ],
+        [
+          "vantagens",
+          "Treasure x8",
+          "A72E1M",
+          "Multiplica por 8 todos os Studs/tesouros coletados."
+        ],
+        [
+          "vantagens",
+          "Treasure x10",
+          "VI3PS8",
+          "Multiplica por 10 todos os Studs/tesouros coletados."
+        ],
+        [
+          "vantagens",
+          "Treasure Magnet",
+          "H86LA2",
+          "Atrai automaticamente Studs próximos para o seu personagem."
+        ],
+        [
+          "vantagens",
+          "Character Treasure",
+          "VIES2R",
+          "Faz inimigos derrotados deixarem cair Studs extras."
+        ],
+        [
+          "vantagens",
+          "Regenerate Hearts",
+          "MDLP69",
+          "Regenera os corações de vida automaticamente com o tempo."
+        ],
+        [
+          "vantagens",
+          "Artifact Detector",
+          "VIKED7",
+          "Mostra setas na tela indicando onde estão os Artefatos escondidos."
+        ],
+        [
+          "vantagens",
+          "Parcel Detector",
+          "VUT673",
+          "Mostra setas indicando onde estão os Pacotes Vermelhos (Extras) nas fases."
+        ],
+        [
+          "vantagens",
+          "Fast Build",
+          "V83SLO",
+          "Acelera muito a construção de objetos LEGO."
+        ],
+        [
+          "vantagens",
+          "Fast Dig",
+          "378RS6",
+          "Acelera a escavação de tesouros enterrados com a pá."
+        ],
+        [
+          "vantagens",
+          "Fast Fix",
+          "FJ59WS",
+          "Acelera o conserto de mecanismos com a chave inglesa."
+        ],
+        [
+          "vantagens",
+          "Disarm Enemies",
+          "VKRNS9",
+          "Faz inimigos perderem as armas ao entrar em combate."
+        ],
+        [
+          "extras",
+          "Secret Characters",
+          "3X44AA",
+          "Desbloqueia sete personagens secretos para o modo Jogo Livre: Santa, Dançarina 2, Capanga Ladrão 1 e 2, Operador de Rádio Inimigo e Coveiros 1 e 2, em fases específicas."
+        ],
+        [
+          "extras",
+          "Beep Beep",
+          "VNF59Q",
+          "Adiciona buzinas engraçadas aos veículos do jogo."
+        ],
+        [
+          "extras",
+          "Disguises",
+          "4ID1N6",
+          "Coloca disfarces cômicos (óculos e bigode) nos personagens."
+        ],
+        [
+          "extras",
+          "Fertilizer",
+          "B1GW1F",
+          "Faz os animais deixarem adubo pelo caminho."
+        ],
+        [
+          "extras",
+          "Ice Rink",
+          "33GM7J",
+          "Deixa o chão escorregadio como uma pista de gelo."
+        ],
+        [
+          "extras",
+          "Poo Treasure",
+          "WWQ1SA",
+          "Faz os animais soltarem Studs ao defecar."
+        ],
+        [
+          "extras",
+          "Silhouettes",
+          "3HE85H",
+          "Transforma os personagens em silhuetas negras."
+        ],
+        [
+          "extras",
+          "Super Scream",
+          "VN3R7S",
+          "Deixa o grito da Willie ainda mais potente para quebrar vidros à distância."
+        ],
+        [
+          "extras",
+          "Super Slap",
+          "0P1TA5",
+          "Substitui o soco normal por um tapa super forte e engraçado."
         ]
       ],
       "releaseInfo": {
