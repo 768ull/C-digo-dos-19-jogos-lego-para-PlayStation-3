@@ -1570,7 +1570,7 @@ fun LegoCodesApp(
                                 onClick = { scope.launch { drawerState.close() } },
                                 modifier = Modifier
                                     .clip(RoundedCornerShape(10.dp))
-                                    .background(platformCard)
+                                    .background(platformBackground)
                                     .border(1.dp, platformBorder, RoundedCornerShape(10.dp))
                             ) {
                                 Icon(Icons.Default.Menu, contentDescription = "Fechar menu lateral", tint = platformAccent)
@@ -2041,7 +2041,7 @@ fun LegoCodesApp(
                                 },
                                 modifier = Modifier
                                     .clip(RoundedCornerShape(10.dp))
-                                    .background(platformCard)
+                                    .background(platformBackground)
                                     .border(1.dp, platformBorder, RoundedCornerShape(10.dp))
                             ) {
                                 Icon(Icons.Default.Menu, contentDescription = "Abrir menu", tint = platformAccent)
