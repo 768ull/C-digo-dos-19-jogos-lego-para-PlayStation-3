@@ -2770,7 +2770,8 @@ fun LegoCodesApp(
                                                     CodeItemActions(
                                                         isSaved = savedCodes[key] == true,
                                                         accentColor = platformAccentBright,
-                                                        cardColor = platformCard,
+                                                        buttonColor = platformBackground,
+                                                        borderColor = platformBorder,
                                                         onSave = saveCodeAction,
                                                         onCopy = copyCodeAction
                                                     )
@@ -2969,10 +2970,11 @@ private fun CodeItemActions(
         Button(
             onClick = onCopy,
             colors = ButtonDefaults.buttonColors(
-                containerColor = cardColor,
+                containerColor = buttonColor,
                 contentColor = Color(0xFFFCD34D)
             ),
             shape = RoundedCornerShape(8.dp),
+            border = BorderStroke(1.dp, borderColor),
             contentPadding = PaddingValues(horizontal = 9.dp, vertical = 6.dp)
         ) {
             Text("📋", fontSize = 12.sp)
