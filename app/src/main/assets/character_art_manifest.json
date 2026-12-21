@@ -7,7 +7,7 @@
     "batman2": "Could not download verified batman2 character pack: HTTP Error 403: Forbidden",
     "avengers": "Could not download verified avengers character pack: HTTP Error 403: Forbidden"
   },
-  "listedCharacterEntries": 1135,
+  "listedCharacterEntries": 1133,
   "matchedCharacterEntries": 0,
   "policy": "Exact game-scoped filename match only; no cross-game or generic fallback.",
   "sources": {
@@ -56,7 +56,7 @@
       "matched": 0
     },
     "lsw-3": {
-      "listed": 115,
+      "listed": 114,
       "matched": 0
     },
     "lego-potc": {
@@ -128,7 +128,7 @@
       "matched": 0
     },
     "x360-lsw-3": {
-      "listed": 115,
+      "listed": 114,
       "matched": 0
     },
     "x360-lego-potc": {
