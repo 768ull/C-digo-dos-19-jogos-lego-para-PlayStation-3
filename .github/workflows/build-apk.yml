@@ -415,14 +415,16 @@ jobs:
           file "$DEST/red_power_brick.webp" | grep -qi 'Web/P'
           file app/src/main/res/drawable-nodpi/code_input_guide.webp | grep -qi 'Web/P'
 
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "$DEST/lego_logo.png" "$DEST/playstation_3_logo.png" "$DEST/playstation_3_wordmark.png" "$DEST/ps3_superslim_console.jpg" "$DEST/ps3_fat_prepared.webp" "$DEST/red_power_brick.webp" app/src/main/res/drawable-nodpi/code_input_guide.webp app/src/main/assets/ps3_app_icon_source.webp app/src/main/assets/ps3_xbox_launcher_source.webp app/src/main/assets/covers app/src/main/assets/games_data.json app/src/main/assets/games_data_xbox360.json app/src/main/res/mipmap-* tools/new_launcher_icon/part-*.b64
-          if ! git diff --cached --quiet; then
-            git commit -m "Add offline LEGO and PlayStation 3 image resources [skip ci]"
-            git fetch origin "${GITHUB_REF_NAME}"
-            git rebase "origin/${GITHUB_REF_NAME}"
-            git push origin "HEAD:${GITHUB_REF_NAME}"
+          if [[ "$GITHUB_EVENT_NAME" == "push" && "$GITHUB_REF" == "refs/heads/main" ]]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add "$DEST/lego_logo.png" "$DEST/playstation_3_logo.png" "$DEST/playstation_3_wordmark.png" "$DEST/ps3_superslim_console.jpg" "$DEST/ps3_fat_prepared.webp" "$DEST/red_power_brick.webp" app/src/main/res/drawable-nodpi/code_input_guide.webp app/src/main/assets/ps3_app_icon_source.webp app/src/main/assets/ps3_xbox_launcher_source.webp app/src/main/assets/covers app/src/main/assets/games_data.json app/src/main/assets/games_data_xbox360.json app/src/main/res/mipmap-* tools/new_launcher_icon/part-*.b64
+            if ! git diff --cached --quiet; then
+              git commit -m "Add offline LEGO and PlayStation 3 image resources [skip ci]"
+              git fetch origin "${GITHUB_REF_NAME}"
+              git rebase "origin/${GITHUB_REF_NAME}"
+              git push origin "HEAD:${GITHUB_REF_NAME}"
+            fi
           fi
 
       - name: Download and package original game-specific character figures
@@ -456,17 +458,19 @@ jobs:
           echo "FIGURES_MATCHED=$FIGURES_MATCHED" >> "$GITHUB_ENV"
           echo "FIGURES_LISTED=$FIGURES_LISTED" >> "$GITHUB_ENV"
 
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add app/src/main/assets/character_art_manifest.json app/src/main/assets/games_data.json app/src/main/assets/games_data_xbox360.json
-          if [ -d app/src/main/assets/characters ]; then
-            git add -A app/src/main/assets/characters
-          fi
-          if ! git diff --cached --quiet; then
-            git commit -m "Bundle verified offline LEGO character figures [skip ci]"
-            git fetch origin "${GITHUB_REF_NAME}"
-            git rebase "origin/${GITHUB_REF_NAME}"
-            git push origin "HEAD:${GITHUB_REF_NAME}"
+          if [[ "$GITHUB_EVENT_NAME" == "push" && "$GITHUB_REF" == "refs/heads/main" ]]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add app/src/main/assets/character_art_manifest.json app/src/main/assets/games_data.json app/src/main/assets/games_data_xbox360.json
+            if [ -d app/src/main/assets/characters ]; then
+              git add -A app/src/main/assets/characters
+            fi
+            if ! git diff --cached --quiet; then
+              git commit -m "Bundle verified offline LEGO character figures [skip ci]"
+              git fetch origin "${GITHUB_REF_NAME}"
+              git rebase "origin/${GITHUB_REF_NAME}"
+              git push origin "HEAD:${GITHUB_REF_NAME}"
+            fi
           fi
 
       - name: Build native debug APK
@@ -718,6 +722,7 @@ jobs:
           retention-days: 30
 
       - name: Publish native APK in Versions
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.6.3-native

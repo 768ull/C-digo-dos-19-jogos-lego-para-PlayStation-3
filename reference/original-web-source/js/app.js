@@ -1710,6 +1710,8 @@ const CATEGORIES = [
           }
         }
 
+        if (e.cancelable) e.preventDefault();
+
         if (opening) {
           const offset = Math.min(0, Math.max(-sidebarWidth, -sidebarWidth + Math.max(0, dx)));
           const progress = 1 + offset / sidebarWidth;
@@ -1721,7 +1723,7 @@ const CATEGORIES = [
           sidebarEl.style.transform = `translateX(${offset}px)`;
           backdropEl.style.opacity = String(progress);
         }
-      }, { passive: true });
+      }, { passive: false });
 
       function finishDrag(e) {
         if (!dragging) return;
