@@ -135,6 +135,14 @@
       "badgeClass": "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
       "borderClass": "border-emerald-500/30",
       "headerBg": "from-emerald-500/15 to-transparent"
+    },
+    {
+      "id": "segredos",
+      "label": "Segredos",
+      "emoji": "🔐",
+      "badgeClass": "bg-fuchsia-500/15 text-fuchsia-300 border-fuchsia-500/30",
+      "borderClass": "border-fuchsia-500/30",
+      "headerBg": "from-fuchsia-500/15 to-transparent"
     }
   ],
   "games": [
@@ -705,7 +713,7 @@
       "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/32440/library_600x900.jpg",
       "coverFallback": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/32440/header.jpg",
       "howTo": "Na Cantina de Mos Eisley, vá ao balcão e selecione Enter Code. Extras são ligados/desligados no menu Extras durante a pausa.",
-      "note": "A lista de códigos é compartilhada entre PC, PS3, Xbox 360 e Wii.. Os registros de código foram verificados para Xbox 360 na fonte indicada; não foi presumida compatibilidade apenas por ser a mesma franquia. Fonte: CheatArcade, revisão 10/11/2026.",
+      "note": "A lista de códigos é compartilhada entre PC, PS3, Xbox 360 e Wii.. Os registros de código foram verificados para Xbox 360 na fonte indicada; não foi presumida compatibilidade apenas por ser a mesma franquia. Fonte: CheatArcade, revisão 10/11/2026. Segredo de crossover: assistir ao trailer de LEGO Indiana Jones na sala de Bônus libera Indiana Jones para compra por 50.000 Studs; não há código para esse desbloqueio.",
       "items": [
         [
           "personagens",
@@ -1468,6 +1476,12 @@
           "Walkie Talkie Disable",
           "JKJ589",
           "Substitui os blasters dos soldados por walkie-talkies inofensivos."
+        ],
+        [
+          "segredos",
+          "Indiana Jones (segredo crossover)",
+          "",
+          "Desbloqueio sem código: na sala de Bônus da Cantina Mos Eisley, assista ao trailer de LEGO Indiana Jones: The Original Adventures. Depois, Indiana Jones fica disponível para compra por 50.000 Studs. Este segredo pertence a The Complete Saga, não a LEGO Star Wars III."
         ]
       ],
       "releaseInfo": {
@@ -1495,7 +1509,7 @@
       "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/32330/library_600x900.jpg",
       "coverFallback": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/32330/header.jpg",
       "howTo": "Barnett College: entre na sala de Matemática e digite os códigos na lousa (blackboard). Não use o método de menu de pausa de outros títulos.",
-      "note": "Lista completa de 83 códigos Xbox 360: 59 códigos de personagens, 15 de vantagens e 9 de Extras. Os 24 códigos de vantagens e Extras também estão documentados para Xbox 360; todos podem ser inseridos no quadro-negro da sala de Matemática do Barnett College. Personagens desbloqueados precisam ser comprados com Studs.",
+      "note": "Lista completa de 83 códigos Xbox 360: 59 códigos de personagens, 15 de vantagens e 9 de Extras. Os 24 códigos de vantagens e Extras também estão documentados para Xbox 360; todos podem ser inseridos no quadro-negro da sala de Matemática do Barnett College. Personagens desbloqueados precisam ser comprados com Studs. Segredo de crossover: encontrar C-3PO, Luke Skywalker, Chewbacca, Princesa Leia e R2-D2 nas fases libera Han Solo para compra por 100.000 Studs; não há código direto para Han Solo.",
       "items": [
         [
           "personagens",
@@ -1942,10 +1956,10 @@
           "Faz inimigos perderem as armas ao entrar em combate."
         ],
         [
-          "extras",
+          "segredos",
           "Secret Characters",
           "3X44AA",
-          "Desbloqueia sete personagens secretos para o modo Jogo Livre: Santa, Dançarina 2, Capanga Ladrão 1 e 2, Operador de Rádio Inimigo e Coveiros 1 e 2, em fases específicas."
+          "Código 3X44AA. Ativa o Extra Secret Characters, que adiciona personagens especiais em fases específicas do Jogo Livre (como Santa, Dançarina 2, capangas e coveiros). Não é o desbloqueio de Han Solo."
         ],
         [
           "extras",
@@ -1994,6 +2008,12 @@
           "Super Slap",
           "0P1TA5",
           "Substitui o soco normal por um tapa super forte e engraçado."
+        ],
+        [
+          "segredos",
+          "Han Solo (segredo Star Wars)",
+          "",
+          "Desbloqueio sem código: encontre os cinco personagens escondidos de Star Wars nas fases — C-3PO (The Lost Temple), Luke Skywalker (Into the Mountains), Chewbacca (City of Danger), Princesa Leia (Free the Slaves) e R2-D2 (Desert Ambush). Depois, compre Han Solo na Biblioteca de Barnett College por 100.000 Studs. Os cinco personagens encontrados são colecionáveis e não personagens jogáveis."
         ]
       ],
       "releaseInfo": {
@@ -3273,7 +3293,7 @@
       "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/32510/library_600x900.jpg",
       "coverFallback": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/32510/header.jpg",
       "howTo": "Pause o jogo, entre em Extras e escolha Enter Secret Code.",
-      "note": "A biblioteca do aplicativo registra 179 recompensas com senha e 177 códigos distintos. Duas senhas aparecem associadas a dois personagens cada: 2KLW5R (Bossk e Robonino) e 5C62YQ (Chancellor Palpatine e Sionver Boll). A distribuição cadastrada é: 115 personagens, 44 veículos (15 terrestres e 29 voadores), 18 vantagens e 2 extras. N0CUT5 pula cutscenes e precisa ser inserido novamente após reiniciar o jogo.",
+      "note": "A biblioteca do aplicativo registra 179 recompensas com senha e 177 códigos distintos. Duas senhas aparecem associadas a dois personagens cada: 2KLW5R (Bossk e Robonino) e 5C62YQ (Chancellor Palpatine e Sionver Boll). A distribuição cadastrada é: 115 personagens, 44 veículos (15 terrestres e 29 voadores), 18 vantagens e 2 extras. N0CUT5 pula cutscenes e precisa ser inserido novamente após reiniciar o jogo. Segredo confirmado por código: Savage Opress é desbloqueado com MELL07. Não há comprovação de Indiana Jones como personagem desbloqueável em LEGO Star Wars III.",
       "items": [
         [
           "personagens",
@@ -3834,10 +3854,10 @@
           "Desbloqueia o soldado clone Rys."
         ],
         [
-          "personagens",
+          "segredos",
           "Savage Opress",
           "MELL07",
-          "Desbloqueia Savage Opress (irmão de Darth Maul) com sabre duplo e Força Sombria!"
+          "Código secreto MELL07: desbloqueia Savage Opress, personagem especial que não é liberado pela progressão normal. Digite em Pause > Extras > Enter Secret Code."
         ],
         [
           "personagens",
