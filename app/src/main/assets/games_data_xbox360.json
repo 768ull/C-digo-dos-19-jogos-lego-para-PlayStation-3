@@ -713,7 +713,7 @@
       "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/32440/library_600x900.jpg",
       "coverFallback": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/32440/header.jpg",
       "howTo": "Na Cantina de Mos Eisley, vá ao balcão e selecione Enter Code. Extras são ligados/desligados no menu Extras durante a pausa.",
-      "note": "A lista de códigos é compartilhada entre PC, PS3, Xbox 360 e Wii.. Os registros de código foram verificados para Xbox 360 na fonte indicada; não foi presumida compatibilidade apenas por ser a mesma franquia. Fonte: CheatArcade, revisão 10/11/2026. Segredo de crossover: assistir ao trailer de LEGO Indiana Jones na sala de Bônus libera Indiana Jones para compra por 50.000 Studs; não há código para esse desbloqueio.",
+      "note": "A lista de códigos é compartilhada entre PC, PS3, Xbox 360 e Wii.. Os registros de código foram verificados para Xbox 360 na fonte indicada; não foi presumida compatibilidade apenas por ser a mesma franquia. Fonte: CheatArcade, revisão 10/11/2026. Segredo de crossover: assistir ao trailer de LEGO Indiana Jones na sala de Bônus libera Indiana Jones para compra por 50.000 Studs; não há código para esse desbloqueio. Segredos adicionais: minijogo Jedi Bowling na Cantina; Indiana Jones após assistir ao trailer; Fantasmas da Força após concluir a História; Slave I após os 360 Minikits; Anakin's Flight após 30 Gold Bricks (e Naboo Starfighter ao completar a missão); LEGO City após 10 Gold Bricks; New Town após 50 Gold Bricks; sala de missões de caçadores de recompensa após comprar os seis caçadores; fonte de Studs e visualização de todas as cenas após os 160 Gold Bricks.",
       "items": [
         [
           "personagens",
@@ -1481,7 +1481,61 @@
           "segredos",
           "Indiana Jones (segredo crossover)",
           "—",
-          "Desbloqueio sem código: na sala de Bônus da Cantina Mos Eisley, assista ao trailer de LEGO Indiana Jones: The Original Adventures. Depois, Indiana Jones fica disponível para compra por 50.000 Studs. Este segredo pertence a The Complete Saga, não a LEGO Star Wars III."
+          "Personagem secreto sem código: na sala de Bônus da Cantina Mos Eisley, entre na porta Trailers e assista ao trailer de LEGO Indiana Jones: The Original Adventures. Depois disso, Indiana Jones fica disponível para compra por 50.000 Studs."
+        ],
+        [
+          "segredos",
+          "Jedi Bowling — boliche secreto da Cantina",
+          "—",
+          "Easter egg/minijogo sem código: na sala principal da Cantina Mos Eisley, use a Força para recolher todos os copos azuis espalhados no chão e empilhe-os. Uma bola de boliche aparece; use a Força para arremessá-la contra os copos e ganhar Studs."
+        ],
+        [
+          "segredos",
+          "Fantasmas da Força — personagens secretos",
+          "—",
+          "Desbloqueio sem código: complete o modo História de toda a saga. Anakin Skywalker (Fantasma), Obi-Wan Kenobi (Fantasma) e Yoda (Fantasma) ficam disponíveis para compra no balcão da Cantina. São praticamente invulneráveis ao combate comum, mas ainda podem morrer em perigos instantâneos, como abismos."
+        ],
+        [
+          "segredos",
+          "Slave I — nave secreta",
+          "—",
+          "Desbloqueio sem código: complete as 36 coleções de Minikits, encontrando os 360 Minikits (10 por fase). A Slave I de Boba Fett fica disponível para as fases de veículos."
+        ],
+        [
+          "segredos",
+          "Anakin's Flight — missão bônus secreta",
+          "—",
+          "Desbloqueio sem código: reúna 30 Gold Bricks para abrir a missão bônus Anakin's Flight na sala de Bônus da Cantina. Complete a missão para liberar a Naboo Starfighter nas fases de veículos."
+        ],
+        [
+          "segredos",
+          "New Town — cidade bônus secreta",
+          "—",
+          "Desbloqueio sem código: reúna 50 Gold Bricks. Na sala de Bônus da Cantina, construa a porta número 6 para abrir a fase New Town."
+        ],
+        [
+          "segredos",
+          "LEGO City — fase bônus secreta",
+          "—",
+          "Desbloqueio sem código: reúna 10 Gold Bricks para abrir a fase bônus LEGO City. O objetivo é explorar a cidade e encontrar 1.000.000 de Studs espalhados pelo cenário."
+        ],
+        [
+          "segredos",
+          "Sala de Missões dos Caçadores de Recompensas",
+          "—",
+          "Desbloqueio sem código: conclua os níveis da História e compre os seis caçadores de recompensa Greedo, Boba Fett, IG-88, Bossk, Dengar e 4-LOM. A porta com o símbolo de Jabba, do lado de fora da Cantina, abre a sala das missões especiais de captura."
+        ],
+        [
+          "segredos",
+          "Fonte dourada de Studs no Ferro-Velho",
+          "—",
+          "Desbloqueio sem código: obtenha todos os 160 Gold Bricks. Uma fonte dourada aparece no Ferro-Velho e jorra Studs."
+        ],
+        [
+          "segredos",
+          "Todas as cenas — visualização secreta",
+          "—",
+          "Desbloqueio sem código: obtenha todos os 160 Gold Bricks para liberar a opção de assistir a todas as cenas da história na Cantina."
         ]
       ],
       "releaseInfo": {
@@ -3293,7 +3347,7 @@
       "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/32510/library_600x900.jpg",
       "coverFallback": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/32510/header.jpg",
       "howTo": "Pause o jogo, entre em Extras e escolha Enter Secret Code.",
-      "note": "A biblioteca do aplicativo registra 179 recompensas com senha e 177 códigos distintos. Duas senhas aparecem associadas a dois personagens cada: 2KLW5R (Bossk e Robonino) e 5C62YQ (Chancellor Palpatine e Sionver Boll). A distribuição cadastrada é: 115 personagens, 44 veículos (15 terrestres e 29 voadores), 18 vantagens e 2 extras. N0CUT5 pula cutscenes e precisa ser inserido novamente após reiniciar o jogo. Segredo confirmado por código: Savage Opress é desbloqueado com MELL07. Não há comprovação de Indiana Jones como personagem desbloqueável em LEGO Star Wars III. Easter eggs de Indiana Jones: The Hidden Enemy (Indiana e Henry Jones Sr.), Hostage Crisis (minijogo de Indy) e Ambush (Arca da Aliança) rendem Minikits, não personagens jogáveis nem códigos. Completar os 10 Minikits de cada missão libera, respectivamente, Greedo Classic, Tusken Raider Classic e Darth Vader Battle Damaged para compra.",
+      "note": "A biblioteca do aplicativo registra 179 recompensas com senha e 177 códigos distintos. Duas senhas aparecem associadas a dois personagens cada: 2KLW5R (Bossk e Robonino) e 5C62YQ (Chancellor Palpatine e Sionver Boll). A distribuição cadastrada é: 115 personagens, 44 veículos (15 terrestres e 29 voadores), 18 vantagens e 2 extras. N0CUT5 pula cutscenes e precisa ser inserido novamente após reiniciar o jogo. Segredo confirmado por código: Savage Opress é desbloqueado com MELL07. Não há comprovação de Indiana Jones como personagem desbloqueável em LEGO Star Wars III. Easter eggs de Indiana Jones: The Hidden Enemy (Indiana e Henry Jones Sr.), Hostage Crisis (minijogo de Indy) e Ambush (Arca da Aliança) rendem Minikits, não personagens jogáveis nem códigos. Completar os 10 Minikits de cada missão libera, respectivamente, Greedo Classic, Tusken Raider Classic e Darth Vader Battle Damaged para compra. Referências secretas a Indiana Jones: The Hidden Enemy esconde Indiana Jones e Henry Jones Sr. atrás de uma estante; Hostage Crisis tem um minijogo de Indy na tela de projeção; Ambush esconde a Arca da Aliança em uma caverna. Cada segredo rende um Minikit, não um código.",
       "items": [
         [
           "personagens",
@@ -4373,19 +4427,19 @@
           "segredos",
           "Indiana Jones e Henry Jones Sr. — The Hidden Enemy",
           "—",
-          "Easter egg sem código: em Free Play, na biblioteca da fase The Hidden Enemy, use os dois carros nos interruptores para abrir o compartimento secreto e libertar Indiana Jones e Henry Jones Sr. A recompensa imediata é 1 Minikit. Ao completar os 10 Minikits desta missão, Greedo (Classic) fica disponível para compra na sala dos Minikits."
+          "Easter egg sem código: em Free Play, depois da sequência em que Asajj Ventress derruba o piso, use a Força nos objetos vermelhos para criar dois carros. Leve um carro para cada interruptor da biblioteca. A estante abre e revela Indiana Jones e Henry Jones Sr. amarrados em cadeiras — referência a Indiana Jones e a Última Cruzada. O compartimento esconde um Minikit. Ao completar os 10 Minikits de The Hidden Enemy, Greedo (Classic) fica disponível para compra na sala dos Minikits."
         ],
         [
           "segredos",
           "Minijogo de Indiana Jones — Hostage Crisis",
           "—",
-          "Easter egg sem código: em Free Play, use a alavanca para baixar a tela de projeção e iniciar o minijogo de Indiana Jones. Fique sobre o botão e salte para Indy superar todos os buracos; ao terminar, recebe 1 Minikit. Ao completar os 10 Minikits de Hostage Crisis, Tusken Raider (Classic) fica disponível para compra na sala dos Minikits."
+          "Easter egg sem código: em Hostage Crisis, use a alavanca para baixar a tela de projeção e iniciar o minijogo inspirado em Indiana Jones. Fique sobre o botão de controle e salte para fazer Indy na tela pular os obstáculos. Ao concluir o minijogo, você recebe um Minikit. Ao completar os 10 Minikits de Hostage Crisis, Tusken Raider (Classic) fica disponível para compra na sala dos Minikits."
         ],
         [
           "segredos",
           "Arca da Aliança — Ambush",
           "—",
-          "Easter egg sem código: em Free Play, entre na caverna da área do segundo tanque, coloque os três objetos roxos nos suportes e use um personagem com gancho para abrir a Arca da Aliança. A recompensa é 1 Minikit. Ao completar os 10 Minikits de Ambush, Darth Vader (Battle Damaged / Classic) fica disponível para compra na sala dos Minikits."
+          "Easter egg sem código: em Free Play, perto do segundo tanque, abra a passagem para a caverna, mova os três objetos roxos até os suportes e use um personagem com gancho para puxar a Arca da Aliança — réplica do artefato de Os Caçadores da Arca Perdida. A Arca esconde um Minikit. Ao completar os 10 Minikits de Ambush, Darth Vader (Battle Damaged) fica disponível para compra na sala dos Minikits."
         ]
       ],
       "releaseInfo": {

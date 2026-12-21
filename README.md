@@ -49,7 +49,7 @@ O workflow **Native Android APK** compila o aplicativo com Gradle e publica o AP
 
 
 ### Atualização 1.6.4 — Categoria Segredos
-- Adicionada a categoria 🔐 Segredos às bibliotecas PS3 e Xbox 360.
+- Categoria 🔐 Segredos ampliada nas bibliotecas PS3 e Xbox 360, com referências de Indiana Jones em Star Wars III e minijogos/desbloqueios escondidos de The Complete Saga.
 - LEGO Indiana Jones: Han Solo é liberado após encontrar cinco personagens escondidos de Star Wars; não possui código direto. O Extra Secret Characters usa `3X44AA`.
-- LEGO Star Wars III: Indiana Jones e Henry Jones Sr. aparecem como Easter egg em The Hidden Enemy; o minijogo de Indy em Hostage Crisis e a Arca da Aliança em Ambush também rendem Minikits. Completar os 10 Minikits de cada missão libera, respectivamente, Greedo (Classic), Tusken Raider (Classic) e Darth Vader (Battle Damaged) para compra. Essas referências não desbloqueiam Indy como personagem jogável. Savage Opress é liberado pelo código `MELL07`.
-- LEGO Star Wars: The Complete Saga: Indiana Jones é liberado após assistir ao trailer de LEGO Indiana Jones na sala de Bônus e comprá-lo por 50.000 Studs.
+- LEGO Star Wars III: três referências de Indiana Jones: The Hidden Enemy esconde Indy e Henry Jones Sr. atrás de uma estante; Hostage Crisis tem um minijogo de Indy na tela; Ambush esconde a Arca da Aliança. Cada referência rende um Minikit; completar os 10 Minikits de cada fase libera, respectivamente, Greedo Classic, Tusken Raider Classic e Darth Vader Battle Damaged para compra. Savage Opress usa o código `MELL07`.
+- LEGO Star Wars: The Complete Saga: inclui Jedi Bowling (copos azuis e bola de boliche), Indiana Jones por 50.000 Studs após assistir ao trailer, Fantasmas da Força após concluir a História, Slave I após os 360 Minikits, Anakin's Flight após 30 Gold Bricks, LEGO City (10 Gold Bricks), New Town (50 Gold Bricks), sala de missões dos seis caçadores de recompensa, fonte dourada e visualização de cenas após os 160 Gold Bricks. Nenhum desses desbloqueios exige código digitável.

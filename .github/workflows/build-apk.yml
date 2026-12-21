@@ -757,47 +757,63 @@ jobs:
           print("Verified identical LEGO Indiana Jones lists on PS2/PS3 and Xbox 360: 83 codes (59 characters, 15 advantages, 9 Extras).")
           PY
 
-          # Verify the Indiana Jones crossover Easter eggs and their separate minikit unlock rewards.
+          # Verify crossover secrets in both Star Wars games and platform libraries.
           python3 - <<'PY'
           import json
           from pathlib import Path
 
-          expected = {
+          databases = (
+              ("app/src/main/assets/games_data.json", "lsw-3", "lsw-tcs"),
+              ("app/src/main/assets/games_data_xbox360.json", "x360-lsw-3", "x360-lsw-tcs"),
+          )
+          sw3_expected = {
               "Indiana Jones e Henry Jones Sr. — The Hidden Enemy": (
-                  "Minikit", "Greedo (Classic)"
+                  "dois carros", "biblioteca", "Indiana Jones", "Henry Jones Sr.", "Minikit", "Greedo (Classic)"
               ),
               "Minijogo de Indiana Jones — Hostage Crisis": (
-                  "Minikit", "Tusken Raider (Classic)"
+                  "minijogo", "tela de projeção", "Minikit", "Tusken Raider (Classic)"
               ),
               "Arca da Aliança — Ambush": (
-                  "Minikit", "Darth Vader (Battle Damaged"
+                  "Arca da Aliança", "Minikit", "Darth Vader (Battle Damaged)"
               ),
           }
-          for path, game_id in (
-              ("app/src/main/assets/games_data.json", "lsw-3"),
-              ("app/src/main/assets/games_data_xbox360.json", "x360-lsw-3"),
-          ):
+          tcs_expected = {
+              "Jedi Bowling — boliche secreto da Cantina": ("copos azuis", "bola de boliche", "Studs"),
+              "Fantasmas da Força — personagens secretos": ("Anakin Skywalker", "Obi-Wan Kenobi", "Yoda", "História"),
+              "Slave I — nave secreta": ("360 Minikits", "36", "Slave I"),
+              "Anakin's Flight — missão bônus secreta": ("30 Gold Bricks", "Naboo Starfighter"),
+              "New Town — cidade bônus secreta": ("50 Gold Bricks", "porta número 6"),
+              "LEGO City — fase bônus secreta": ("10 Gold Bricks", "1.000.000 de Studs"),
+              "Sala de Missões dos Caçadores de Recompensas": ("Greedo", "Boba Fett", "IG-88", "Bossk", "Dengar", "4-LOM"),
+              "Fonte dourada de Studs no Ferro-Velho": ("160 Gold Bricks", "Ferro-Velho", "Studs"),
+              "Todas as cenas — visualização secreta": ("160 Gold Bricks", "cenas"),
+              "Indiana Jones (segredo crossover)": ("trailer", "50.000 Studs"),
+          }
+
+          for path, sw3_id, tcs_id in databases:
               data = json.loads(Path(path).read_text(encoding="utf-8"))
               if not any(c.get("id") == "segredos" and c.get("emoji") == "🔐" for c in data["categories"]):
                   raise SystemExit(f"Missing 🔐 Segredos category in {path}")
-              game = next((g for g in data["games"] if g["id"] == game_id), None)
-              if game is None:
-                  raise SystemExit(f"Missing LEGO Star Wars III in {path}")
-              entries = {item[1]: item for item in game["items"] if item[0] == "segredos"}
-              for name, terms in expected.items():
-                  item = entries.get(name)
-                  if item is None or item[2] != "—":
-                      raise SystemExit(f"Missing no-code Easter egg entry: {name} ({path})")
-                  description = item[3]
-                  if not all(term in description for term in terms):
-                      raise SystemExit(f"Missing minikit/reward details for {name} ({path})")
-              savage = entries.get("Savage Opress")
-              if savage is None or savage[2] != "MELL07":
+              for game_id, expected in ((sw3_id, sw3_expected), (tcs_id, tcs_expected)):
+                  game = next((g for g in data["games"] if g["id"] == game_id), None)
+                  if game is None:
+                      raise SystemExit(f"Missing game {game_id} in {path}")
+                  entries = {item[1]: item for item in game["items"] if item[0] == "segredos"}
+                  for name, terms in expected.items():
+                      item = entries.get(name)
+                      if item is None or item[2] != "—":
+                          raise SystemExit(f"Missing no-code secret: {name} ({path})")
+                      description = item[3].lower()
+                      if not all(term.lower() in description for term in terms):
+                          raise SystemExit(f"Missing verified unlock instructions/reward for {name} ({path})")
+              savage_game = next(g for g in data["games"] if g["id"] == sw3_id)
+              savage = next((item for item in savage_game["items"] if item[1] == "Savage Opress"), None)
+              if savage is None or savage[0] != "segredos" or savage[2] != "MELL07":
                   raise SystemExit(f"Savage Opress code MELL07 missing from {path}")
-          print("Verified 3 Indiana Jones Easter eggs (each grants a Minikit) and the correct 10-Minikit mission rewards in PS3 and Xbox 360 LEGO Star Wars III; Savage Opress remains code MELL07.")
+          print("Verified Indiana Jones crossovers, the three Clone Wars Indy references, Jedi Bowling, and Complete Saga secret unlocks in both PS3 and Xbox 360 databases.")
           PY
 
-          echo "Verified: native DEX, offline data, single unified Códigos Aleatórios feature with complete code list, 20 PS3 and 21 Xbox games, identical 83-code LEGO Indiana Jones lists on PS2/PS3 and Xbox 360 (59 characters, 15 advantages, 9 extras), vehicle passwords and BIONICLE button sequences, LEGO Star Wars II inventories, 21 Xbox 360 release dates, valid WebP images, and no WebView/PWA bundle."
+          echo "Verified: native DEX, offline data, single unified Códigos Aleatórios feature with complete code list, 20 PS3 and 21 Xbox games, identical 83-code LEGO Indiana Jones lists on PS2/PS3 and Xbox 360 plus verified 🔐 Segredos for Star Wars III and The Complete Saga, vehicle passwords and BIONICLE button sequences, LEGO Star Wars II inventories, 21 Xbox 360 release dates, valid WebP images, and no WebView/PWA bundle."
 
       - name: Upload native debug APK
         uses: actions/upload-artifact@v4
