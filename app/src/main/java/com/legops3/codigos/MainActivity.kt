@@ -2321,7 +2321,7 @@ fun LegoCodesApp(
                                 FilterChip(
                                     selected = isAllMode,
                                     onClick = { searchScope = "all" },
-                                    label = { Text("🗂️ Todos os ${games.size} jogos", fontWeight = FontWeight.Bold, fontSize = 12.sp) }
+                                    label = { Text("📚 Todos os ${games.size} jogos", fontWeight = FontWeight.Bold, fontSize = 12.sp) }
                                 )
                             }
 
@@ -2735,7 +2735,8 @@ fun LegoCodesApp(
                                                     CodeItemActions(
                                                         isSaved = savedCodes[key] == true,
                                                         accentColor = platformAccentBright,
-                                                        cardColor = platformCard,
+                                                        buttonColor = platformBackground,
+                                                        borderColor = platformBorder,
                                                         onSave = saveCodeAction,
                                                         onCopy = copyCodeAction,
                                                         modifier = Modifier.fillMaxWidth(),
@@ -2936,7 +2937,8 @@ fun LegoCodesApp(
 private fun CodeItemActions(
     isSaved: Boolean,
     accentColor: Color,
-    cardColor: Color,
+    buttonColor: Color,
+    borderColor: Color,
     onSave: () -> Unit,
     onCopy: () -> Unit,
     modifier: Modifier = Modifier,
@@ -2950,10 +2952,11 @@ private fun CodeItemActions(
         Button(
             onClick = onSave,
             colors = ButtonDefaults.buttonColors(
-                containerColor = cardColor,
+                containerColor = buttonColor,
                 contentColor = Color(0xFFFCD34D)
             ),
             shape = RoundedCornerShape(8.dp),
+            border = BorderStroke(1.dp, borderColor),
             contentPadding = PaddingValues(horizontal = 9.dp, vertical = 6.dp)
         ) {
             Text(
