@@ -879,7 +879,7 @@
       "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/32330/library_600x900.jpg",
       "coverFallback": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/32330/header.jpg",
       "howTo": "No hub do Barnett College, entre na Sala de Aula (Classroom) e interaja com o quadro-negro (Chalkboard) para digitar os códigos. Depois, vá até a Biblioteca do Barnett College para comprar os personagens com Studs.",
-      "note": "Este jogo não possui códigos de veículos para digitar no quadro-negro.",
+      "note": "Não há códigos de veículos para digitar no quadro-negro. A lista reúne 83 códigos exclusivos: 59 de personagens, 15 de vantagens e 9 de Extras. Os códigos de personagens liberam personagens para compra; 3X44AA libera personagens secretos para o modo Jogo Livre.",
       "items": [
         [
           "personagens",
@@ -1326,10 +1326,10 @@
           "Faz inimigos perderem as armas ao entrar em combate."
         ],
         [
-          "vantagens",
+          "extras",
           "Secret Characters",
           "3X44AA",
-          "Libera personagens secretos extras do universo Star Wars/escondidos para compra."
+          "Desbloqueia sete personagens secretos para o modo Jogo Livre: Santa, Dançarina 2, Capanga Ladrão 1 e 2, Operador de Rádio Inimigo e Coveiros 1 e 2, em fases específicas."
         ],
         [
           "extras",

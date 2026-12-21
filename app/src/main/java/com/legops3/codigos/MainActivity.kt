@@ -8,6 +8,7 @@ import android.content.Context
 import android.graphics.BitmapFactory
 import android.os.Build
 import android.os.Bundle
+import android.view.ViewTreeObserver
 import android.view.WindowManager
 import android.widget.Toast
 import androidx.activity.ComponentActivity
@@ -57,6 +58,7 @@ import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalConfiguration
@@ -81,6 +83,7 @@ import coil3.compose.AsyncImage
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
+import androidx.core.view.ViewCompat
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.collect
@@ -1354,7 +1357,7 @@ fun LegoCodesApp(
         }
     }
 
-    // Save Code is independent from "Usado" and persists by game + item.
+    // Saved codes are independent from "Usado" and persist by game + item.
     val savedCodes = remember {
         mutableStateMapOf<String, Boolean>().apply {
             prefs.getStringSet("savedCodes", emptySet())?.forEach { put(it, true) }
@@ -1428,6 +1431,9 @@ fun LegoCodesApp(
     val usedPct = if (totalCodes > 0) (usedCount * 100) / totalCodes else 0
 
     val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
+    val drawerWidthPx = with(LocalDensity.current) {
+        minOf(310.dp, LocalConfiguration.current.screenWidthDp.dp).toPx()
+    }
 
     // A drawer-opening gesture must finish before its search can receive a new tap.
     var menuFilterReady by remember { mutableStateOf(false) }
@@ -1528,7 +1534,9 @@ fun LegoCodesApp(
             ModalDrawerSheet(
                 // A faixa reservada para a câmera fica no azul escuro de disfarce.
                 drawerContainerColor = platformBackground,
-                modifier = Modifier.width(310.dp).fillMaxHeight()
+                modifier = Modifier
+                    .width(310.dp)
+                    .fillMaxHeight()
             ) {
                 Column(
                     modifier = Modifier
@@ -1560,9 +1568,12 @@ fun LegoCodesApp(
                             )
                             IconButton(
                                 onClick = { scope.launch { drawerState.close() } },
-                                modifier = Modifier.size(28.dp)
+                                modifier = Modifier
+                                    .clip(RoundedCornerShape(10.dp))
+                                    .background(platformCard)
+                                    .border(1.dp, platformBorder, RoundedCornerShape(10.dp))
                             ) {
-                                Icon(Icons.Default.Close, contentDescription = "Fechar", tint = Color(0xFF94A3B8))
+                                Icon(Icons.Default.Menu, contentDescription = "Fechar menu lateral", tint = platformAccent)
                             }
                         }
                         Surface(
@@ -1671,7 +1682,7 @@ fun LegoCodesApp(
                             Column(modifier = Modifier.weight(1f)) {
                                 Text("Recursos", color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.ExtraBold)
                                 Text(
-                                    "Códigos Aleatórios • Save Code • Datas • Guia • Aviso",
+                                    "Códigos Aleatórios • Salvar Códigos • Datas • Guia • Aviso",
                                     color = Color(0xFF94A3B8), fontSize = 10.sp
                                 )
                             }
@@ -1704,7 +1715,7 @@ fun LegoCodesApp(
                                 ) {
                                     Text("🔖", fontSize = 16.sp)
                                     Text(
-                                        "Save Code",
+                                        "Salvar Códigos",
                                         color = Color.White,
                                         fontSize = 12.sp,
                                         fontWeight = FontWeight.Bold,
@@ -1946,6 +1957,61 @@ fun LegoCodesApp(
         }
     ) {
         Scaffold(
+            modifier = Modifier.pointerInput(drawerState, drawerWidthPx) {
+                awaitPointerEventScope {
+                    var blockMainContent = false
+                    var allowDrawerSwipe = false
+                    var startX = 0f
+                    var startY = 0f
+                    while (true) {
+                        val event = awaitPointerEvent(PointerEventPass.Initial)
+                        val newlyPressed = event.changes.firstOrNull {
+                            it.pressed && !it.previousPressed
+                        }
+                        if (newlyPressed != null) {
+                            val offset = drawerState.currentOffset
+                            val visibleDrawerWidth = if (offset.isNaN()) {
+                                if (drawerState.currentValue == DrawerValue.Open) drawerWidthPx else 0f
+                            } else {
+                                (drawerWidthPx + offset).coerceIn(0f, drawerWidthPx)
+                            }
+                            blockMainContent =
+                                newlyPressed.position.x >= visibleDrawerWidth &&
+                                    (
+                                        drawerState.currentValue != DrawerValue.Closed ||
+                                            drawerState.targetValue != DrawerValue.Closed ||
+                                            (!offset.isNaN() && kotlin.math.abs(offset) < drawerWidthPx)
+                                    )
+                            allowDrawerSwipe = false
+                            startX = newlyPressed.position.x
+                            startY = newlyPressed.position.y
+                        }
+
+                        if (blockMainContent && !allowDrawerSwipe) {
+                            val change = event.changes.firstOrNull {
+                                it.pressed || it.previousPressed
+                            }
+                            if (change != null) {
+                                val dx = change.position.x - startX
+                                val dy = change.position.y - startY
+                                val pastTouchSlop =
+                                    kotlin.math.abs(dx) > viewConfiguration.touchSlop ||
+                                        kotlin.math.abs(dy) > viewConfiguration.touchSlop
+                                if (pastTouchSlop && kotlin.math.abs(dx) > kotlin.math.abs(dy)) {
+                                    allowDrawerSwipe = true
+                                } else if (pastTouchSlop || !change.pressed) {
+                                    event.changes.forEach { it.consume() }
+                                }
+                            }
+                        }
+
+                        if (event.changes.none { it.pressed }) {
+                            blockMainContent = false
+                            allowDrawerSwipe = false
+                        }
+                    }
+                }
+            },
             containerColor = platformBackground,
             topBar = {
                 Surface(
@@ -2633,7 +2699,7 @@ fun LegoCodesApp(
                                             val wasSaved = savedCodes[key] == true
                                             toggleSaved(key)
                                             val message = if (wasSaved) {
-                                                "Código removido do Save Code."
+                                                "Código removido dos códigos salvos."
                                             } else {
                                                 "Código salvo em ${game.title}."
                                             }
@@ -2722,6 +2788,7 @@ fun LegoCodesApp(
     if (showRandomCodes) {
         RandomCodeDialog(
             pick = randomCodePick,
+            pool = randomCodePool,
             categories = categories,
             isXbox360Ui = isXbox360Ui,
             onDrawAnother = { drawRandomCode() },
@@ -2915,6 +2982,7 @@ private fun CodeItemActions(
 @Composable
 private fun RandomCodeDialog(
     pick: Pair<LegoGame, CodeItem>?,
+    pool: List<Pair<LegoGame, CodeItem>>,
     categories: List<CategoryInfo>,
     isXbox360Ui: Boolean,
     onDrawAnother: () -> Unit,
@@ -2924,6 +2992,8 @@ private fun RandomCodeDialog(
     val panel = Color(0xFF0F172A)
     val accent = Color(0xFFFCD34D)
     val border = Color(0xFF334155)
+    var showAllCodes by remember { mutableStateOf(false) }
+    var answerFieldFocused by remember { mutableStateOf(false) }
     var enteredAnswer by remember(pick) { mutableStateOf("") }
     var answerWasChecked by remember(pick) { mutableStateOf(false) }
     var answerWasRevealed by remember(pick) { mutableStateOf(false) }
@@ -2935,6 +3005,16 @@ private fun RandomCodeDialog(
         mutableStateOf<androidx.compose.ui.layout.LayoutCoordinates?>(null)
     }
     val latestAnswerFieldBounds = rememberUpdatedState(answerFieldBounds)
+    val latestAnswerFieldFocused = rememberUpdatedState(answerFieldFocused)
+
+    fun clearAnswerFocus() {
+        keyboardController?.hide()
+        dialogWindow?.let { window ->
+            WindowInsetsControllerCompat(window, window.decorView)
+                .hide(WindowInsetsCompat.Type.ime())
+        }
+        focusManager.clearFocus(force = true)
+    }
 
     // Random Codes is hosted by a separate Android Dialog window, unlike the
     // main search fields. Expand the actual window so outside taps reach this root.
@@ -2943,21 +3023,45 @@ private fun RandomCodeDialog(
             WindowManager.LayoutParams.MATCH_PARENT,
             WindowManager.LayoutParams.MATCH_PARENT
         )
+        dialogWindow?.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE)
+    }
+
+    DisposableEffect(dialogWindow, focusManager) {
+        val decorView = dialogWindow?.decorView
+        if (decorView == null) {
+            onDispose {}
+        } else {
+            var imeWasVisible = ViewCompat.getRootWindowInsets(decorView)
+                ?.isVisible(WindowInsetsCompat.Type.ime()) == true
+            val imeVisibilityListener = ViewTreeObserver.OnGlobalLayoutListener {
+                val imeIsVisible = ViewCompat.getRootWindowInsets(decorView)
+                    ?.isVisible(WindowInsetsCompat.Type.ime()) == true
+                if (imeWasVisible && !imeIsVisible && latestAnswerFieldFocused.value) {
+                    focusManager.clearFocus(force = true)
+                }
+                imeWasVisible = imeIsVisible
+            }
+            decorView.viewTreeObserver.addOnGlobalLayoutListener(imeVisibilityListener)
+            onDispose {
+                if (decorView.viewTreeObserver.isAlive) {
+                    decorView.viewTreeObserver.removeOnGlobalLayoutListener(imeVisibilityListener)
+                }
+            }
+        }
     }
 
     // Keep the same IME-dismissal behavior used by the main and drawer search fields.
     val imeVisible = WindowInsets.isImeVisible
     LaunchedEffect(imeVisible) {
-        if (!imeVisible) {
-            focusManager.clearFocus(force = true)
+        if (!imeVisible && answerFieldFocused) {
+            clearAnswerFocus()
         }
     }
 
     // First Back hides the keyboard and clears focus; a later Back closes the dialog.
     BackHandler {
-        if (imeVisible) {
-            keyboardController?.hide()
-            focusManager.clearFocus(force = true)
+        if (imeVisible || answerFieldFocused) {
+            clearAnswerFocus()
         } else {
             onDismiss()
         }
@@ -2989,12 +3093,11 @@ private fun RandomCodeDialog(
                                 it.pressed && !it.previousPressed
                             }
                             if (newlyPressed != null) {
-                                val tapInRoot = dialogRootCoordinates?.localToRoot(newlyPressed.position)
-                                val tappedAnswerField = tapInRoot != null &&
-                                    latestAnswerFieldBounds.value?.contains(tapInRoot) == true
+                                val tapInWindow = dialogRootCoordinates?.localToWindow(newlyPressed.position)
+                                val tappedAnswerField = tapInWindow != null &&
+                                    latestAnswerFieldBounds.value?.contains(tapInWindow) == true
                                 if (!tappedAnswerField) {
-                                    focusManager.clearFocus(force = true)
-                                    keyboardController?.hide()
+                                    clearAnswerFocus()
                                 }
                             }
                         }
@@ -3038,7 +3141,92 @@ private fun RandomCodeDialog(
                     fontWeight = FontWeight.Bold
                 )
 
-                if (pick == null) {
+                OutlinedButton(
+                    onClick = { showAllCodes = !showAllCodes },
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = ButtonDefaults.outlinedButtonColors(
+                        contentColor = accent
+                    ),
+                    border = BorderStroke(1.dp, accent)
+                ) {
+                    Text(
+                        if (showAllCodes) "Voltar ao sorteio" else "Ver todos os códigos (${pool.size})",
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+
+                if (showAllCodes) {
+                    LazyColumn(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 260.dp, max = 540.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        items(pool.size) { index ->
+                            val (game, item) = pool[index]
+                            val category = categories.firstOrNull { it.id == item.category }
+                            Surface(
+                                color = Color(0xFF020617),
+                                shape = RoundedCornerShape(10.dp),
+                                border = BorderStroke(1.dp, border),
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Column(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(10.dp),
+                                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                                ) {
+                                    Text(
+                                        game.title,
+                                        color = Color(0xFF94A3B8),
+                                        fontSize = 9.sp,
+                                        fontWeight = FontWeight.Bold
+                                    )
+                                    Row(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                    ) {
+                                        Column(modifier = Modifier.weight(1f)) {
+                                            Text(
+                                                item.name,
+                                                color = Color.White,
+                                                fontSize = 12.sp,
+                                                fontWeight = FontWeight.Bold
+                                            )
+                                            Text(
+                                                (category?.emoji ?: "🔹") + " " + (category?.label ?: item.category),
+                                                color = accent,
+                                                fontSize = 9.sp
+                                            )
+                                        }
+                                        Text(
+                                            item.code,
+                                            color = accent,
+                                            fontFamily = FontFamily.Monospace,
+                                            fontSize = if (item.isButtonSequence) 12.sp else 16.sp,
+                                            fontWeight = FontWeight.Black,
+                                            textAlign = TextAlign.End
+                                        )
+                                        IconButton(
+                                            onClick = { onCopy(item.code) },
+                                            modifier = Modifier.size(36.dp)
+                                        ) {
+                                            Icon(
+                                                Icons.Default.ContentCopy,
+                                                contentDescription = "Copiar código ${item.code}",
+                                                tint = accent,
+                                                modifier = Modifier.size(18.dp)
+                                            )
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                } else if (pick == null) {
                     Text(
                         "Não há senhas ou combinações reais disponíveis nesta biblioteca.",
                         color = Color(0xFFE2E8F0),
@@ -3048,13 +3236,6 @@ private fun RandomCodeDialog(
                     val (game, item) = pick
                     val category = categories.firstOrNull { it.id == item.category }
                     Text(game.title, color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Bold)
-                    Text(
-                        (category?.emoji ?: "🔹") + " " + (category?.label ?: item.category),
-                        color = accent,
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.Bold
-                    )
-
                     Surface(
                         color = Color(0xFF020617),
                         shape = RoundedCornerShape(12.dp),
@@ -3086,7 +3267,8 @@ private fun RandomCodeDialog(
                         },
                         modifier = Modifier
                             .fillMaxWidth()
-                            .onGloballyPositioned { answerFieldBounds = it.boundsInRoot() },
+                            .onGloballyPositioned { answerFieldBounds = it.boundsInWindow() }
+                            .onFocusChanged { answerFieldFocused = it.isFocused },
                         label = { Text("O que este código desbloqueia?") },
                         singleLine = true,
                         colors = OutlinedTextFieldDefaults.colors(
@@ -3131,28 +3313,36 @@ private fun RandomCodeDialog(
                     }
                     if (answerWasChecked) {
                         Text(
-                            if (answerIsCorrect) "Você acertou: " + item.name
-                            else "A resposta correta é: " + item.name,
+                            if (answerIsCorrect) "Você acertou o código, parabéns!"
+                            else "Código incorreto. Tente novamente.",
                             color = if (answerIsCorrect) Color(0xFF93C5FD) else Color(0xFFF87171),
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Bold
                         )
                     }
-                    if (answerWasRevealed) {
-                        Text(
-                            item.name + "\n" + item.description,
-                            color = Color(0xFFE2E8F0),
-                            fontSize = 11.sp,
-                            lineHeight = 16.sp
-                        )
+                    if (answerWasRevealed || (answerWasChecked && answerIsCorrect)) {
+                        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Text(
+                                item.name,
+                                color = Color.White,
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.Bold
+                            )
+                            Text(
+                                (category?.emoji ?: "🔹") + " " + (category?.label ?: item.category),
+                                color = accent,
+                                fontSize = 10.sp,
+                                fontWeight = FontWeight.Bold
+                            )
+                            Text(
+                                item.description,
+                                color = Color(0xFFE2E8F0),
+                                fontSize = 11.sp,
+                                lineHeight = 16.sp
+                            )
+                        }
                     }
 
-                    Text(
-                        "O sorteio percorre todos os jogos e categorias da plataforma. Códigos reais de veículos, vantagens, extras e combinações entram; desbloqueios apenas por fases, Power Bricks ou Studs ficam de fora.",
-                        color = Color(0xFF94A3B8),
-                        fontSize = 9.sp,
-                        lineHeight = 13.sp
-                    )
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -3583,13 +3773,13 @@ private fun SavedCodesDialog(
                 Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            if (isXbox360Ui) "🔖 SAVE CODE • XBOX 360" else "🔖 SAVE CODE • PS3",
+                            if (isXbox360Ui) "🔖 CÓDIGOS SALVOS • XBOX 360" else "🔖 CÓDIGOS SALVOS • PS3",
                             color = accent, fontSize = 17.sp, fontWeight = FontWeight.ExtraBold
                         )
                         Text("$totalSaved itens salvos • separados por jogo e plataforma", color = Color(0xFF94A3B8), fontSize = 11.sp)
                     }
                     IconButton(onClick = onDismiss) {
-                        Icon(Icons.Default.Close, contentDescription = "Fechar Save Code", tint = Color.White)
+                        Icon(Icons.Default.Close, contentDescription = "Fechar códigos salvos", tint = Color.White)
                     }
                 }
 

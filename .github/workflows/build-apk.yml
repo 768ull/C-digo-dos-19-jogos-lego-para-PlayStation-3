@@ -1,4 +1,4 @@
-name: Native Android APK — 1.6.3
+name: Native Android APK — 1.6.4
 
 on:
   push:
@@ -415,14 +415,16 @@ jobs:
           file "$DEST/red_power_brick.webp" | grep -qi 'Web/P'
           file app/src/main/res/drawable-nodpi/code_input_guide.webp | grep -qi 'Web/P'
 
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "$DEST/lego_logo.png" "$DEST/playstation_3_logo.png" "$DEST/playstation_3_wordmark.png" "$DEST/ps3_superslim_console.jpg" "$DEST/ps3_fat_prepared.webp" "$DEST/red_power_brick.webp" app/src/main/res/drawable-nodpi/code_input_guide.webp app/src/main/assets/ps3_app_icon_source.webp app/src/main/assets/ps3_xbox_launcher_source.webp app/src/main/assets/covers app/src/main/assets/games_data.json app/src/main/assets/games_data_xbox360.json app/src/main/res/mipmap-* tools/new_launcher_icon/part-*.b64
-          if ! git diff --cached --quiet; then
-            git commit -m "Add offline LEGO and PlayStation 3 image resources [skip ci]"
-            git fetch origin "${GITHUB_REF_NAME}"
-            git rebase "origin/${GITHUB_REF_NAME}"
-            git push origin "HEAD:${GITHUB_REF_NAME}"
+          if [[ "$GITHUB_EVENT_NAME" == "push" && "$GITHUB_REF" == "refs/heads/main" ]]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add "$DEST/lego_logo.png" "$DEST/playstation_3_logo.png" "$DEST/playstation_3_wordmark.png" "$DEST/ps3_superslim_console.jpg" "$DEST/ps3_fat_prepared.webp" "$DEST/red_power_brick.webp" app/src/main/res/drawable-nodpi/code_input_guide.webp app/src/main/assets/ps3_app_icon_source.webp app/src/main/assets/ps3_xbox_launcher_source.webp app/src/main/assets/covers app/src/main/assets/games_data.json app/src/main/assets/games_data_xbox360.json app/src/main/res/mipmap-* tools/new_launcher_icon/part-*.b64
+            if ! git diff --cached --quiet; then
+              git commit -m "Add offline LEGO and PlayStation 3 image resources [skip ci]"
+              git fetch origin "${GITHUB_REF_NAME}"
+              git rebase "origin/${GITHUB_REF_NAME}"
+              git push origin "HEAD:${GITHUB_REF_NAME}"
+            fi
           fi
 
       - name: Download and package original game-specific character figures
@@ -456,17 +458,19 @@ jobs:
           echo "FIGURES_MATCHED=$FIGURES_MATCHED" >> "$GITHUB_ENV"
           echo "FIGURES_LISTED=$FIGURES_LISTED" >> "$GITHUB_ENV"
 
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add app/src/main/assets/character_art_manifest.json app/src/main/assets/games_data.json app/src/main/assets/games_data_xbox360.json
-          if [ -d app/src/main/assets/characters ]; then
-            git add -A app/src/main/assets/characters
-          fi
-          if ! git diff --cached --quiet; then
-            git commit -m "Bundle verified offline LEGO character figures [skip ci]"
-            git fetch origin "${GITHUB_REF_NAME}"
-            git rebase "origin/${GITHUB_REF_NAME}"
-            git push origin "HEAD:${GITHUB_REF_NAME}"
+          if [[ "$GITHUB_EVENT_NAME" == "push" && "$GITHUB_REF" == "refs/heads/main" ]]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add app/src/main/assets/character_art_manifest.json app/src/main/assets/games_data.json app/src/main/assets/games_data_xbox360.json
+            if [ -d app/src/main/assets/characters ]; then
+              git add -A app/src/main/assets/characters
+            fi
+            if ! git diff --cached --quiet; then
+              git commit -m "Bundle verified offline LEGO character figures [skip ci]"
+              git fetch origin "${GITHUB_REF_NAME}"
+              git rebase "origin/${GITHUB_REF_NAME}"
+              git push origin "HEAD:${GITHUB_REF_NAME}"
+            fi
           fi
 
       - name: Build native debug APK
@@ -477,7 +481,7 @@ jobs:
         run: |
           set -euo pipefail
           APK="app/build/outputs/apk/debug/app-debug.apk"
-          RELEASE_APK="app/build/outputs/apk/debug/LEGO-Games-Cheat-Codes-v1.6.3.apk"
+          RELEASE_APK="app/build/outputs/apk/debug/LEGO-Games-Cheat-Codes-v1.6.4.apk"
           unzip -l "$APK" | grep -q "classes.dex"
           unzip -l "$APK" | grep -q "assets/games_data.json"
           unzip -l "$APK" | grep -q "assets/games_data_xbox360.json"
@@ -707,27 +711,29 @@ jobs:
               raise SystemExit("Xbox wordmark lettering must be white, matching the 360 lettering.")
           print("Verified: PS3 navy/slate/gold/blue UI palette across both libraries; Xbox 360 wordmark lettering is fully white.")
           PY
-          echo "Verified: native DEX, offline data, single unified Códigos Aleatórios feature, 20 PS3 and 21 Xbox games, vehicle passwords and BIONICLE button sequences, LEGO Star Wars II inventories, 21 Xbox 360 release dates, valid WebP images, and no WebView/PWA bundle."
+          echo "Verified: native DEX, offline data, single unified Códigos Aleatórios feature with complete code list, 20 PS3 and 21 Xbox games, 83 unique LEGO Indiana Jones PS3 codes (59 characters, 15 advantages, 9 extras), vehicle passwords and BIONICLE button sequences, LEGO Star Wars II inventories, 21 Xbox 360 release dates, valid WebP images, and no WebView/PWA bundle."
 
       - name: Upload native debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: LEGO-Games-Cheat-Codes-native-debug-apk-v1.6.3
-          path: app/build/outputs/apk/debug/LEGO-Games-Cheat-Codes-v1.6.3.apk
+          name: LEGO-Games-Cheat-Codes-native-debug-apk-v1.6.4
+          path: app/build/outputs/apk/debug/LEGO-Games-Cheat-Codes-v1.6.4.apk
           if-no-files-found: error
           retention-days: 30
 
       - name: Publish native APK in Versions
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.6.3-native
-          name: "LEGO Games: Cheat Codes — Android nativo 1.6.3"
+          tag_name: v1.6.4-native
+          name: "LEGO Games: Cheat Codes — Android nativo 1.6.4"
           body: |
-            LEGO Games: Cheat Codes — Android nativo 1.6.3 — duas bibliotecas de códigos independentes:
+            LEGO Games: Cheat Codes — Android nativo 1.6.4 — duas bibliotecas de códigos independentes:
             - Corrigido o buscador do menu lateral: ele só recebe foco e abre o teclado após um novo toque no campo, depois que o menu terminou de abrir.
             - PS3: 20 fichas. Inclui LEGO Star Wars II: The Original Trilogy como PS2 Classic/emulação, claramente identificado como não nativo de PS3.
             - Xbox 360: 21 jogos nativos, incluindo BIONICLE Heroes e LEGO Star Wars II: The Original Trilogy.
             - Banco Xbox independente: 905 senhas alfanuméricas e 8 combinações de botões do BIONICLE. LEGO Indiana Jones 1 (59 códigos) e LEGO The Lord of the Rings (35 códigos) têm listas próprias confirmadas para Xbox 360.
+            - LEGO Indiana Jones: The Original Adventures no PS3: 83 códigos exclusivos (59 personagens, 15 vantagens e 9 Extras), compatíveis com a edição de PS2; todos entram no sorteio e na lista completa de Códigos Aleatórios.
             - O menu Datas de lançamento também está disponível na interface Xbox 360, com uma data documentada para cada um dos 21 jogos e link da fonte.
             - LEGO Star Wars II no PS2 Classic: as mesmas 70 senhas de Cantina da edição nativa Xbox 360 — 36 personagens, 5 veículos e 27 Extras (19 de gameplay e 8 cosméticos; 21 senhas de gameplay devido a duas alternativas). O conjunto libera 68 itens. As entradas sem senha permanecem identificadas como desbloqueios por progresso/compra.
             - LEGO Star Wars II no Xbox 360: a mesma lista de 70 senhas de Cantina do PS2, organizada em 36 personagens, 5 veículos, 21 códigos de Vantagens e 8 códigos de Extras cosméticos. O Menu Debug YBBAAAXXXXYYYYY foi adicionado separadamente, exclusivo do disco físico original sem atualização.
@@ -741,7 +747,7 @@ jobs:
             - O painel Resumo dos jogos e toda a interface Xbox 360 usam a mesma paleta azul-marinho/ardósia/dourado da interface PS3.
             - O ícone combinado PS3 + Xbox 360 + LEGO e os recursos originais foram preservados.
             Os efeitos em conquistas e salvamento automático podem variar por jogo; consulte o aviso dentro de cada interface.
-          files: app/build/outputs/apk/debug/LEGO-Games-Cheat-Codes-v1.6.3.apk
+          files: app/build/outputs/apk/debug/LEGO-Games-Cheat-Codes-v1.6.4.apk
           fail_on_unmatched_files: true
           draft: false
           overwrite_files: true
