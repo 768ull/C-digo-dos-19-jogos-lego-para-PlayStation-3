@@ -711,7 +711,53 @@ jobs:
               raise SystemExit("Xbox wordmark lettering must be white, matching the 360 lettering.")
           print("Verified: PS3 navy/slate/gold/blue UI palette across both libraries; Xbox 360 wordmark lettering is fully white.")
           PY
-          echo "Verified: native DEX, offline data, single unified Códigos Aleatórios feature with complete code list, 20 PS3 and 21 Xbox games, 83 unique LEGO Indiana Jones PS3 codes (59 characters, 15 advantages, 9 extras), vehicle passwords and BIONICLE button sequences, LEGO Star Wars II inventories, 21 Xbox 360 release dates, valid WebP images, and no WebView/PWA bundle."
+          # Guard against platform drift: LEGO Indiana Jones 1 uses the same board passwords on PS2/PS3 and Xbox 360.
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          ps3_data = json.loads(Path("app/src/main/assets/games_data.json").read_text(encoding="utf-8"))
+          xbox_data = json.loads(Path("app/src/main/assets/games_data_xbox360.json").read_text(encoding="utf-8"))
+          ps3 = next(game for game in ps3_data["games"] if game["id"] == "lego-indy-1")
+          xbox = next(game for game in xbox_data["games"] if game["id"] == "x360-lego-indy-1")
+          expected_counts = {"personagens": 59, "vantagens": 15, "extras": 9}
+
+          def password_map(game):
+              entries = [
+                  item for item in game["items"]
+                  if item[0] in expected_counts and item[2] != "—"
+                  and len(item[2].strip()) == 6 and item[2].strip().isalnum()
+              ]
+              counts = {
+                  category: sum(1 for item in entries if item[0] == category)
+                  for category in expected_counts
+              }
+              codes = [item[2].strip().upper() for item in entries]
+              if counts != expected_counts or len(codes) != 83 or len(set(codes)) != 83:
+                  raise SystemExit(
+                      f"Invalid Indiana Jones codes for {game['title']}: "
+                      f"{len(codes)} entries, {counts} categories, {len(set(codes))} unique"
+                  )
+              return {item[2].strip().upper(): item[0] for item in entries}
+
+          ps3_codes = password_map(ps3)
+          xbox_codes = password_map(xbox)
+          if ps3_codes != xbox_codes:
+              missing_xbox = sorted(set(ps3_codes) - set(xbox_codes))
+              missing_ps3 = sorted(set(xbox_codes) - set(ps3_codes))
+              wrong_category = sorted(
+                  code for code in set(ps3_codes) & set(xbox_codes)
+                  if ps3_codes[code] != xbox_codes[code]
+              )
+              raise SystemExit(
+                  "LEGO Indiana Jones PS2/PS3 and Xbox 360 code lists differ: "
+                  f"missing Xbox={missing_xbox}, missing PS3={missing_ps3}, "
+                  f"category mismatches={wrong_category}"
+              )
+          print("Verified identical LEGO Indiana Jones lists on PS2/PS3 and Xbox 360: 83 codes (59 characters, 15 advantages, 9 Extras).")
+          PY
+
+          echo "Verified: native DEX, offline data, single unified Códigos Aleatórios feature with complete code list, 20 PS3 and 21 Xbox games, identical 83-code LEGO Indiana Jones lists on PS2/PS3 and Xbox 360 (59 characters, 15 advantages, 9 extras), vehicle passwords and BIONICLE button sequences, LEGO Star Wars II inventories, 21 Xbox 360 release dates, valid WebP images, and no WebView/PWA bundle."
 
       - name: Upload native debug APK
         uses: actions/upload-artifact@v4
@@ -732,8 +778,8 @@ jobs:
             - Corrigido o buscador do menu lateral: ele só recebe foco e abre o teclado após um novo toque no campo, depois que o menu terminou de abrir.
             - PS3: 20 fichas. Inclui LEGO Star Wars II: The Original Trilogy como PS2 Classic/emulação, claramente identificado como não nativo de PS3.
             - Xbox 360: 21 jogos nativos, incluindo BIONICLE Heroes e LEGO Star Wars II: The Original Trilogy.
-            - Banco Xbox independente: 905 senhas alfanuméricas e 8 combinações de botões do BIONICLE. LEGO Indiana Jones 1 (59 códigos) e LEGO The Lord of the Rings (35 códigos) têm listas próprias confirmadas para Xbox 360.
-            - LEGO Indiana Jones: The Original Adventures no PS3: 83 códigos exclusivos (59 personagens, 15 vantagens e 9 Extras), compatíveis com a edição de PS2; todos entram no sorteio e na lista completa de Códigos Aleatórios.
+            - Banco Xbox independente: 905 senhas alfanuméricas e 8 combinações de botões do BIONICLE. LEGO Indiana Jones 1 tem os mesmos 83 códigos de PS2/PS3 (59 personagens, 15 vantagens e 9 Extras) também no Xbox 360; LEGO The Lord of the Rings tem 35 códigos.
+            - LEGO Indiana Jones: The Original Adventures: a lista de 83 códigos é idêntica no PS2, PS3 e Xbox 360 (59 personagens, 15 vantagens e 9 Extras); todos entram no sorteio e na lista completa de Códigos Aleatórios das respectivas plataformas.
             - O menu Datas de lançamento também está disponível na interface Xbox 360, com uma data documentada para cada um dos 21 jogos e link da fonte.
             - LEGO Star Wars II no PS2 Classic: as mesmas 70 senhas de Cantina da edição nativa Xbox 360 — 36 personagens, 5 veículos e 27 Extras (19 de gameplay e 8 cosméticos; 21 senhas de gameplay devido a duas alternativas). O conjunto libera 68 itens. As entradas sem senha permanecem identificadas como desbloqueios por progresso/compra.
             - LEGO Star Wars II no Xbox 360: a mesma lista de 70 senhas de Cantina do PS2, organizada em 36 personagens, 5 veículos, 21 códigos de Vantagens e 8 códigos de Extras cosméticos. O Menu Debug YBBAAAXXXXYYYYY foi adicionado separadamente, exclusivo do disco físico original sem atualização.
