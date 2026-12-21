@@ -3293,7 +3293,7 @@
       "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/32510/library_600x900.jpg",
       "coverFallback": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/32510/header.jpg",
       "howTo": "Pause o jogo, entre em Extras e escolha Enter Secret Code.",
-      "note": "A biblioteca do aplicativo registra 179 recompensas com senha e 177 códigos distintos. Duas senhas aparecem associadas a dois personagens cada: 2KLW5R (Bossk e Robonino) e 5C62YQ (Chancellor Palpatine e Sionver Boll). A distribuição cadastrada é: 115 personagens, 44 veículos (15 terrestres e 29 voadores), 18 vantagens e 2 extras. N0CUT5 pula cutscenes e precisa ser inserido novamente após reiniciar o jogo. Segredo confirmado por código: Savage Opress é desbloqueado com MELL07. Não há comprovação de Indiana Jones como personagem desbloqueável em LEGO Star Wars III.",
+      "note": "A biblioteca do aplicativo registra 179 recompensas com senha e 177 códigos distintos. Duas senhas aparecem associadas a dois personagens cada: 2KLW5R (Bossk e Robonino) e 5C62YQ (Chancellor Palpatine e Sionver Boll). A distribuição cadastrada é: 115 personagens, 44 veículos (15 terrestres e 29 voadores), 18 vantagens e 2 extras. N0CUT5 pula cutscenes e precisa ser inserido novamente após reiniciar o jogo. Segredo confirmado por código: Savage Opress é desbloqueado com MELL07. Não há comprovação de Indiana Jones como personagem desbloqueável em LEGO Star Wars III. Easter eggs de Indiana Jones: The Hidden Enemy (Indiana e Henry Jones Sr.), Hostage Crisis (minijogo de Indy) e Ambush (Arca da Aliança) rendem Minikits, não personagens jogáveis nem códigos. Completar os 10 Minikits de cada missão libera, respectivamente, Greedo Classic, Tusken Raider Classic e Darth Vader Battle Damaged para compra.",
       "items": [
         [
           "personagens",
@@ -4368,6 +4368,24 @@
           "999.999.999 Studs",
           "NEO2HI",
           "Adiciona 999.999.999 Studs (moedas) ao saldo do jogo. Insira no menu de pausa > Extras > Enter Code."
+        ],
+        [
+          "segredos",
+          "Indiana Jones e Henry Jones Sr. — The Hidden Enemy",
+          "—",
+          "Easter egg sem código: em Free Play, na biblioteca da fase The Hidden Enemy, use os dois carros nos interruptores para abrir o compartimento secreto e libertar Indiana Jones e Henry Jones Sr. A recompensa imediata é 1 Minikit. Ao completar os 10 Minikits desta missão, Greedo (Classic) fica disponível para compra na sala dos Minikits."
+        ],
+        [
+          "segredos",
+          "Minijogo de Indiana Jones — Hostage Crisis",
+          "—",
+          "Easter egg sem código: em Free Play, use a alavanca para baixar a tela de projeção e iniciar o minijogo de Indiana Jones. Fique sobre o botão e salte para Indy superar todos os buracos; ao terminar, recebe 1 Minikit. Ao completar os 10 Minikits de Hostage Crisis, Tusken Raider (Classic) fica disponível para compra na sala dos Minikits."
+        ],
+        [
+          "segredos",
+          "Arca da Aliança — Ambush",
+          "—",
+          "Easter egg sem código: em Free Play, entre na caverna da área do segundo tanque, coloque os três objetos roxos nos suportes e use um personagem com gancho para abrir a Arca da Aliança. A recompensa é 1 Minikit. Ao completar os 10 Minikits de Ambush, Darth Vader (Battle Damaged / Classic) fica disponível para compra na sala dos Minikits."
         ]
       ],
       "releaseInfo": {
