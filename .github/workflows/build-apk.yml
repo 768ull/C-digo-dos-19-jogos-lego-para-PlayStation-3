@@ -720,7 +720,7 @@ jobs:
           xbox_data = json.loads(Path("app/src/main/assets/games_data_xbox360.json").read_text(encoding="utf-8"))
           ps3 = next(game for game in ps3_data["games"] if game["id"] == "lego-indy-1")
           xbox = next(game for game in xbox_data["games"] if game["id"] == "x360-lego-indy-1")
-          expected_counts = {"personagens": 59, "vantagens": 15, "extras": 9}
+          expected_counts = {"personagens": 59, "vantagens": 15, "extras": 8, "segredos": 1}
 
           def password_map(game):
               entries = [
