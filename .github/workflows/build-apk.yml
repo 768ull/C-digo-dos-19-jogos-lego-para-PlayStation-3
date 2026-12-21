@@ -757,6 +757,46 @@ jobs:
           print("Verified identical LEGO Indiana Jones lists on PS2/PS3 and Xbox 360: 83 codes (59 characters, 15 advantages, 9 Extras).")
           PY
 
+          # Verify the Indiana Jones crossover Easter eggs and their separate minikit unlock rewards.
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          expected = {
+              "Indiana Jones e Henry Jones Sr. — The Hidden Enemy": (
+                  "Minikit", "Greedo (Classic)"
+              ),
+              "Minijogo de Indiana Jones — Hostage Crisis": (
+                  "Minikit", "Tusken Raider (Classic)"
+              ),
+              "Arca da Aliança — Ambush": (
+                  "Minikit", "Darth Vader (Battle Damaged"
+              ),
+          }
+          for path, game_id in (
+              ("app/src/main/assets/games_data.json", "lsw-3"),
+              ("app/src/main/assets/games_data_xbox360.json", "x360-lsw-3"),
+          ):
+              data = json.loads(Path(path).read_text(encoding="utf-8"))
+              if not any(c.get("id") == "segredos" and c.get("emoji") == "🔐" for c in data["categories"]):
+                  raise SystemExit(f"Missing 🔐 Segredos category in {path}")
+              game = next((g for g in data["games"] if g["id"] == game_id), None)
+              if game is None:
+                  raise SystemExit(f"Missing LEGO Star Wars III in {path}")
+              entries = {item[1]: item for item in game["items"] if item[0] == "segredos"}
+              for name, terms in expected.items():
+                  item = entries.get(name)
+                  if item is None or item[2] != "—":
+                      raise SystemExit(f"Missing no-code Easter egg entry: {name} ({path})")
+                  description = item[3]
+                  if not all(term in description for term in terms):
+                      raise SystemExit(f"Missing minikit/reward details for {name} ({path})")
+              savage = entries.get("Savage Opress")
+              if savage is None or savage[2] != "MELL07":
+                  raise SystemExit(f"Savage Opress code MELL07 missing from {path}")
+          print("Verified 3 Indiana Jones Easter eggs (each grants a Minikit) and the correct 10-Minikit mission rewards in PS3 and Xbox 360 LEGO Star Wars III; Savage Opress remains code MELL07.")
+          PY
+
           echo "Verified: native DEX, offline data, single unified Códigos Aleatórios feature with complete code list, 20 PS3 and 21 Xbox games, identical 83-code LEGO Indiana Jones lists on PS2/PS3 and Xbox 360 (59 characters, 15 advantages, 9 extras), vehicle passwords and BIONICLE button sequences, LEGO Star Wars II inventories, 21 Xbox 360 release dates, valid WebP images, and no WebView/PWA bundle."
 
       - name: Upload native debug APK
@@ -780,6 +820,7 @@ jobs:
             - Xbox 360: 21 jogos nativos, incluindo BIONICLE Heroes e LEGO Star Wars II: The Original Trilogy.
             - Banco Xbox independente: 905 senhas alfanuméricas e 8 combinações de botões do BIONICLE. LEGO Indiana Jones 1 tem os mesmos 83 códigos de PS2/PS3 (59 personagens, 15 vantagens e 9 Extras) também no Xbox 360; LEGO The Lord of the Rings tem 35 códigos.
             - LEGO Indiana Jones: The Original Adventures: a lista de 83 códigos é idêntica no PS2, PS3 e Xbox 360 (59 personagens, 15 vantagens e 9 Extras); todos entram no sorteio e na lista completa de Códigos Aleatórios das respectivas plataformas.
+            - LEGO Star Wars III: três referências de Indiana Jones em The Hidden Enemy (Indy e Henry Jones Sr.), Hostage Crisis (minijogo de Indy) e Ambush (Arca da Aliança) rendem Minikits, não personagens jogáveis. Ao completar os 10 Minikits de cada missão, liberam-se Greedo Classic, Tusken Raider Classic e Darth Vader Battle Damaged, respectivamente. Savage Opress continua exclusivo do código MELL07.
             - O menu Datas de lançamento também está disponível na interface Xbox 360, com uma data documentada para cada um dos 21 jogos e link da fonte.
             - LEGO Star Wars II no PS2 Classic: as mesmas 70 senhas de Cantina da edição nativa Xbox 360 — 36 personagens, 5 veículos e 27 Extras (19 de gameplay e 8 cosméticos; 21 senhas de gameplay devido a duas alternativas). O conjunto libera 68 itens. As entradas sem senha permanecem identificadas como desbloqueios por progresso/compra.
             - LEGO Star Wars II no Xbox 360: a mesma lista de 70 senhas de Cantina do PS2, organizada em 36 personagens, 5 veículos, 21 códigos de Vantagens e 8 códigos de Extras cosméticos. O Menu Debug YBBAAAXXXXYYYYY foi adicionado separadamente, exclusivo do disco físico original sem atualização.
