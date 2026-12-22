@@ -775,6 +775,18 @@ jobs:
               raise SystemExit("LEGO Indiana Jones 2 PS3/Xbox platform-specific code distinction was lost.")
           print("Verified LEGO Indiana Jones 2 platform-specific character code: PS3 FGLKY5; Xbox 360 FGLKYS.")
           PY
+          # Keep the Xbox 360 Harry Potter 1-4 database complete against its own GameFAQs page.
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          data = json.loads(Path("app/src/main/assets/games_data_xbox360.json").read_text(encoding="utf-8"))
+          game = next(game for game in data["games"] if game["id"] == "x360-lego-hp-1-4")
+          item = next((item for item in game["items"] if item[2].strip().upper() == "MLAA8P"), None)
+          if item is None or item[1] != "Collect Ghost Studs" or item[0] != "vantagens":
+              raise SystemExit(f"Xbox 360 Harry Potter 1-4 is missing Collect Ghost Studs code MLAA8P: {item}")
+          print("Verified Xbox 360 LEGO Harry Potter Years 1-4 includes Collect Ghost Studs MLAA8P.")
+          PY
 
           # Verify crossover secrets in both Star Wars games and platform libraries.
           python3 - <<'PY'

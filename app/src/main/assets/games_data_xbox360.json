@@ -3037,7 +3037,7 @@
       "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/21130/library_600x900.jpg",
       "coverFallback": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/21130/header.jpg",
       "howTo": "No Beco Diagonal, entre em Wiseacre's Wizarding Supplies e suba ao andar superior. Use o ponto de entrada de códigos para vantagens, feitiços e Gold Bricks.",
-      "note": "Banco Xbox 360 compilado de GameFAQs, Vandal e XboxAchievements. Inclui 11 senhas de Gold Bricks, 23 extras/vantagens e 18 feitiços; o Gold Brick Detector é um detector, não um código que concede um bloco.",
+      "note": "Banco Xbox 360 compilado de GameFAQs, Vandal e XboxAchievements. Inclui 11 senhas de Gold Bricks, 23 extras/vantagens e 18 feitiços; o Gold Brick Detector é um detector, não um código que concede um bloco.\n\nCódigo adicional confirmado para Xbox 360: MLAA8P — Collect Ghost Studs (GameFAQs, seção Misc Passwords).",
       "items": [
         [
           "vantagens",
@@ -3350,6 +3350,12 @@
           "Spell Trip Jinx",
           "YZNRF6",
           "Senha verificada para a versão Xbox 360: Spell Trip Jinx."
+        ],
+        [
+          "vantagens",
+          "Collect Ghost Studs",
+          "MLAA8P",
+          "Código Xbox 360 confirmado na lista Misc Passwords do GameFAQs: ativa a vantagem Collect Ghost Studs."
         ]
       ],
       "releaseInfo": {
