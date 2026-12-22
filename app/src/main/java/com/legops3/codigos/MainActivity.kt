@@ -502,8 +502,6 @@ private fun SafeGuideImage(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
 @Composable
 private fun ResourceBackButton(onClick: () -> Unit) {
     TextButton(
@@ -520,6 +518,8 @@ private fun ResourceBackButton(onClick: () -> Unit) {
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
 private fun GameGuideDialog(
     selectedTab: Int,
     onTabChange: (Int) -> Unit,
