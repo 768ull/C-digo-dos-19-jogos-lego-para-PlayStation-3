@@ -32,7 +32,10 @@
         "O destaque amarelo/dourado fica nos seletores; os nomes dos jogos mantêm as cores próprias de cada plataforma: azul no PS3 e verde no Xbox 360.",
         "O seletor Salvos e Usados recebeu o mesmo contorno e brilho dourado da aba selecionada, com o efeito aparecendo por inteiro.",
         "Os nomes PS3 e Xbox 360 voltaram às suas cores próprias: azul para PS3 e verde para Xbox 360, tanto na tela inicial quanto no menu hambúrguer.",
-        "Os nomes dos jogos no menu hambúrguer usam novamente azul na interface PS3 e verde na interface Xbox 360; o amarelo permanece apenas nos seletores."
+        "Os nomes dos jogos no menu hambúrguer usam novamente azul na interface PS3 e verde na interface Xbox 360; o amarelo permanece apenas nos seletores.",
+        "A biblioteca ganhou a categoria 😂 Engraçados nas interfaces PlayStation 3 e Xbox 360, separando códigos de disfarces, brincadeiras, sons e efeitos cômicos.",
+        "Os códigos humorísticos foram reorganizados por jogo e plataforma, inclusive itens que antes estavam em Extras ou Vantagens. Efeitos visuais e utilitários que não são humorísticos continuam nas categorias originais.",
+        "A lista foi revisada com fontes de códigos para cada jogo; diferenças entre títulos foram preservadas. Por exemplo, BMEU6X é Singing Mandrake em Harry Potter Years 1–4 e Super Strength em Years 5–7."
       ],
       "replaced": [
         "O fundo azul-marinho da barra Configurações foi substituído pelo tom azul-acinzentado escuro usado para combinar com o estado pressionado dos botões.",
@@ -46,7 +49,8 @@
         "O seletor esticado pela largura disponível foi substituído por um trilho de largura controlada e alinhamento estável.",
         "O brilho que ficava preso ao recorte do trilho foi substituído por um halo externo que permanece visível.",
         "O destaque cinza simples da aba ativa em Salvos e Usados foi substituído por um indicador com borda e brilho dourados.",
-        "As cores neutras dos nomes de plataforma foram substituídas novamente pelo azul do PS3 e pelo verde do Xbox 360."
+        "As cores neutras dos nomes de plataforma foram substituídas novamente pelo azul do PS3 e pelo verde do Xbox 360.",
+        "A organização anterior deixava códigos humorísticos misturados a Extras e, em alguns jogos, a Vantagens; agora esses códigos aparecem em Engraçados, enquanto os demais efeitos continuam nas categorias originais."
       ],
       "notes": [
         "PlayStation 3: 951 registros confirmados.",

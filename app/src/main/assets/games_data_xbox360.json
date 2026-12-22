@@ -151,6 +151,14 @@
       "badgeClass": "bg-fuchsia-500/15 text-fuchsia-300 border-fuchsia-500/30",
       "borderClass": "border-fuchsia-500/30",
       "headerBg": "from-fuchsia-500/15 to-transparent"
+    },
+    {
+      "id": "engracados",
+      "label": "Engraçados",
+      "emoji": "😂",
+      "badgeClass": "bg-orange-500/15 text-orange-300 border-orange-500/30",
+      "borderClass": "border-orange-500/30",
+      "headerBg": "from-orange-500/15 to-transparent"
     }
   ],
   "games": [
@@ -524,10 +532,10 @@
           "Senha de Cantina. Preço na loja: 90.000 Studs. Fornece torpedos ilimitados nas missões de veículos e naves."
         ],
         [
-          "vantagens",
+          "engracados",
           "Self Destruct",
           "DRX728",
-          "Senha de Cantina. Preço na loja: 20.000 Studs. Permite a droides (exceto IG-88 e 4-LOM) autodestruírem-se pelo botão Especial."
+          "Permite que droides selecionados se autodestruam pelo botão Especial."
         ],
         [
           "vantagens",
@@ -536,52 +544,52 @@
           "Senha de Cantina. Preço na loja: 30.000 Studs. Adiciona personagens extras normalmente não jogáveis à seleção do Free Play, variando conforme o nível."
         ],
         [
-          "extras",
+          "engracados",
           "Disguise 1",
           "BRJ923",
-          "Senha de Cantina. Preço na loja: 10.000 Studs. Aplica máscara com óculos e bigode às personagens do grupo."
+          "Aplica uma máscara com óculos e bigode às personagens do grupo."
         ],
         [
-          "extras",
+          "engracados",
           "Disguise 2 (nariz vermelho)",
           "NBP398",
-          "Senha de Cantina. Preço na loja: sem preço informado; desbloqueio direto por código. Desbloqueio exclusivo por código: adiciona um nariz vermelho de palhaço às personagens."
+          "Adiciona um nariz vermelho de palhaço às personagens."
         ],
         [
-          "extras",
+          "engracados",
           "Disguise 3 (barba branca)",
           "TYH319",
-          "Senha de Cantina. Preço na loja: sem preço informado; desbloqueio direto por código. Desbloqueio exclusivo por código: adiciona uma barba branca às personagens."
+          "Adiciona uma barba branca às personagens."
         ],
         [
-          "extras",
+          "engracados",
           "Santa Hat and Red Clothes",
           "CL4U5H",
-          "Senha de Cantina. Preço na loja: sem preço informado; desbloqueio direto por código. Desbloqueio exclusivo por código: libera gorro e roupa vermelha no criador de personagens."
+          "Libera gorro de Papai Noel e roupa vermelha no criador de personagens."
         ],
         [
-          "extras",
+          "engracados",
           "Fertilizer",
           "6HUJ32",
-          "Senha de Cantina. Preço na loja: 10.000 Studs. Ao montar uma criatura, o botão Especial faz a criatura defecar."
+          "Ao montar uma criatura, o botão Especial faz a criatura defecar."
         ],
         [
-          "extras",
+          "engracados",
           "Daisy Chains",
           "KAU532",
-          "Senha de Cantina. Preço na loja: 5.000 Studs. Substitui os cabos do gancho por trepadeiras com flores."
+          "Substitui os cabos do gancho por trepadeiras com flores."
         ],
         [
-          "extras",
+          "engracados",
           "Chewbacca Carrying C-3PO",
           "5HD89A",
-          "Senha de Cantina. Preço na loja: 10.000 Studs. Coloca as peças desmontadas de C-3PO nas costas de Chewbacca."
+          "Coloca as peças desmontadas de C-3PO nas costas de Chewbacca."
         ],
         [
-          "extras",
+          "engracados",
           "Tow Death Star",
           "JNK32L",
-          "Senha de Cantina. Preço na loja: 5.000 Studs. Transforma as bombas rolantes em pequenas Estrelas da Morte."
+          "Transforma as bombas rolantes em pequenas Estrelas da Morte."
         ],
         [
           "personagens",
@@ -1462,31 +1470,31 @@
           "Libera uma bomba inteligente que destrói todos os inimigos próximos no ar."
         ],
         [
-          "extras",
+          "engracados",
           "Disguise",
           "BRJ437",
           "Coloca óculos e bigodes engraçados de disfarce em todos os personagens."
         ],
         [
-          "extras",
+          "engracados",
           "Poo Money",
           "PMN904",
           "Faz animais e montarias soltarem Studs no lugar de fezes."
         ],
         [
-          "extras",
+          "engracados",
           "Self Destruct",
           "DRX444",
-          "Adiciona um botão para autodestruir seu próprio personagem em peças LEGO."
+          "Adiciona um botão para autodestruir o próprio personagem em peças LEGO."
         ],
         [
-          "extras",
+          "engracados",
           "Super Slap",
           "294NMB",
-          "Transforma o ataque corpo a corpo em um tapa super forte e cômico."
+          "Transforma o ataque corpo a corpo em um tapa superforte e cômico."
         ],
         [
-          "extras",
+          "engracados",
           "Walkie Talkie Disable",
           "JKJ589",
           "Substitui os blasters dos soldados por walkie-talkies inofensivos."
@@ -2036,22 +2044,22 @@
           "Código 3X44AA. Ativa o Extra Secret Characters, que adiciona personagens especiais em fases específicas do Jogo Livre (como Santa, Dançarina 2, capangas e coveiros). Não é o desbloqueio de Han Solo."
         ],
         [
-          "extras",
+          "engracados",
           "Beep Beep",
           "VNF59Q",
-          "Adiciona buzinas engraçadas aos veículos do jogo."
+          "Adiciona buzinas divertidas aos veículos do jogo."
         ],
         [
-          "extras",
+          "engracados",
           "Disguises",
           "4ID1N6",
-          "Coloca disfarces cômicos (óculos e bigode) nos personagens."
+          "Coloca disfarces cômicos, como óculos e bigode, nos personagens."
         ],
         [
-          "extras",
+          "engracados",
           "Fertilizer",
           "B1GW1F",
-          "Faz os animais deixarem adubo pelo caminho."
+          "Ativa o Fertilizer: criaturas montadas podem deixar adubo pelo caminho."
         ],
         [
           "extras",
@@ -2060,7 +2068,7 @@
           "Deixa o chão escorregadio como uma pista de gelo."
         ],
         [
-          "extras",
+          "engracados",
           "Poo Treasure",
           "WWQ1SA",
           "Faz os animais soltarem Studs ao defecar."
@@ -2072,16 +2080,16 @@
           "Transforma os personagens em silhuetas negras."
         ],
         [
-          "extras",
+          "engracados",
           "Super Scream",
           "VN3R7S",
-          "Deixa o grito da Willie ainda mais potente para quebrar vidros à distância."
+          "Deixa o grito de Willie ainda mais potente, permitindo quebrar vidros à distância."
         ],
         [
-          "extras",
+          "engracados",
           "Super Slap",
           "0P1TA5",
-          "Substitui o soco normal por um tapa super forte e engraçado."
+          "Substitui o soco normal por um tapa superforte e cômico."
         ],
         [
           "segredos",
@@ -2628,13 +2636,13 @@
           "Melhoria de traje: aumenta o dano causado pela pistola sônica."
         ],
         [
-          "extras",
+          "engracados",
           "Beep Beep",
           "RAFTU8",
           "Adiciona efeitos de buzina divertidos aos veículos."
         ],
         [
-          "extras",
+          "engracados",
           "Disguise",
           "GEC3MD",
           "Coloca óculos e bigodes de disfarce nos personagens."
@@ -2984,16 +2992,16 @@
           "Impede que personagens sintam medo perto de cobras, aranhas ou insetos."
         ],
         [
-          "extras",
+          "engracados",
           "Beep Beep",
           "UU3VSC",
           "Adiciona buzinas divertidas aos veículos."
         ],
         [
-          "extras",
+          "engracados",
           "Disguise",
           "Y9TE98",
-          "Coloca óculos e bigodes engraçados nos personagens."
+          "Coloca óculos e bigodes de disfarce nos personagens."
         ],
         [
           "extras",
@@ -3002,10 +3010,10 @@
           "Deixa todas as superfícies escorregadias como gelo."
         ],
         [
-          "extras",
+          "engracados",
           "Poo Money",
           "SZFAAE",
-          "Faz animais soltarem Studs no chão."
+          "Faz os animais soltarem Studs no chão."
         ],
         [
           "extras",
@@ -3014,7 +3022,7 @@
           "Transforma os personagens em silhuetas negras."
         ],
         [
-          "extras",
+          "engracados",
           "Snake Whip",
           "2U7YCV",
           "Transforma o chicote de Indiana Jones em uma cobra viva."
@@ -3048,10 +3056,10 @@
       "note": "Banco Xbox 360 compilado de GameFAQs, Vandal e XboxAchievements. Inclui 11 senhas de Gold Bricks, 23 extras/vantagens e 18 feitiços; o Gold Brick Detector é um detector, não um código que concede um bloco.\n\nCódigo adicional confirmado para Xbox 360: MLAA8P — Collect Ghost Studs (GameFAQs, seção Misc Passwords).",
       "items": [
         [
-          "vantagens",
+          "engracados",
           "Carrot Wands",
           "AUC8EH",
-          "Senha verificada para a versão Xbox 360: Carrot Wands."
+          "Transforma as varinhas mágicas em cenouras, substituindo o visual normal por um objeto absurdo."
         ],
         [
           "vantagens",
@@ -3066,16 +3074,16 @@
           "Senha verificada para a versão Xbox 360: Character Token Detector."
         ],
         [
-          "extras",
+          "engracados",
           "Christmas",
           "T7PVVN",
-          "Senha verificada para a versão Xbox 360: Christmas."
+          "Coloca gorros de Papai Noel nos personagens."
         ],
         [
-          "extras",
+          "engracados",
           "Disguise",
           "4DMK2R",
-          "Senha verificada para a versão Xbox 360: Disguise."
+          "Coloca disfarces cômicos com óculos e bigode nos personagens."
         ],
         [
           "vantagens",
@@ -3174,10 +3182,10 @@
           "Senha verificada para a versão Xbox 360: Silhouettes."
         ],
         [
-          "extras",
+          "engracados",
           "Singing Mandrake",
           "BMEU6X",
-          "Senha verificada para a versão Xbox 360: Singing Mandrake."
+          "Faz as Mandrágoras cantarem em vez de emitir seus gritos característicos."
         ],
         [
           "vantagens",
@@ -3264,10 +3272,10 @@
           "Senha verificada para a versão Xbox 360: Spell Anteoculatia."
         ],
         [
-          "extras",
+          "engracados",
           "Spell Calvorio",
           "6DNR6L",
-          "Senha verificada para a versão Xbox 360: Spell Calvorio."
+          "Remove o cabelo do alvo atingido."
         ],
         [
           "extras",
@@ -3276,16 +3284,16 @@
           "Senha verificada para a versão Xbox 360: Spell Colovaria."
         ],
         [
-          "extras",
+          "engracados",
           "Spell Engorgio Skullus",
           "CD4JLX",
-          "Senha verificada para a versão Xbox 360: Spell Engorgio Skullus."
+          "Faz a cabeça do personagem atingido crescer enormemente."
         ],
         [
-          "extras",
+          "engracados",
           "Spell Entomorphis",
           "MYN3NB",
-          "Senha verificada para a versão Xbox 360: Spell Entomorphis."
+          "Transforma temporariamente o alvo em um inseto gigante."
         ],
         [
           "extras",
@@ -3300,10 +3308,10 @@
           "Senha verificada para a versão Xbox 360: Spell Glacius."
         ],
         [
-          "extras",
+          "engracados",
           "Spell Herbifors",
           "H8FTHL",
-          "Senha verificada para a versão Xbox 360: Spell Herbifors."
+          "Faz flores brotarem na cabeça do alvo."
         ],
         [
           "extras",
@@ -3324,22 +3332,22 @@
           "Senha verificada para a versão Xbox 360: Spell Multicorfors."
         ],
         [
-          "extras",
+          "engracados",
           "Spell Redactum Skullus",
           "UW8LRH",
-          "Senha verificada para a versão Xbox 360: Spell Redactum Skullus."
+          "Encolhe a cabeça do alvo atingido."
         ],
         [
-          "extras",
+          "engracados",
           "Spell Rictusempra",
           "2UCA3M",
-          "Senha verificada para a versão Xbox 360: Spell Rictusempra."
+          "Feitiço de cócegas que faz o inimigo cair rindo."
         ],
         [
-          "extras",
+          "engracados",
           "Spell Slugulus Eructo",
           "U6EE8X",
-          "Senha verificada para a versão Xbox 360: Spell Slugulus Eructo."
+          "Faz o alvo vomitar lesmas."
         ],
         [
           "extras",
@@ -3348,16 +3356,16 @@
           "Senha verificada para a versão Xbox 360: Spell Stupefy."
         ],
         [
-          "extras",
+          "engracados",
           "Spell Tarantallegra",
           "KWWQ44",
-          "Senha verificada para a versão Xbox 360: Spell Tarantallegra."
+          "Faz o alvo dançar incontrolavelmente."
         ],
         [
-          "extras",
+          "engracados",
           "Spell Trip Jinx",
           "YZNRF6",
-          "Senha verificada para a versão Xbox 360: Spell Trip Jinx."
+          "Desbloqueia a azaração que faz inimigos tropeçarem."
         ],
         [
           "vantagens",
@@ -4668,10 +4676,10 @@
           "Senha Xbox 360: Advanced Guide. Algumas senhas diferem da lista PS3/PC."
         ],
         [
-          "extras",
+          "engracados",
           "Carrot Wands",
           "AUC8EH",
-          "Senha Xbox 360: Carrot Wands. Algumas senhas diferem da lista PS3/PC."
+          "Transforma as varinhas mágicas em cenouras, substituindo o visual normal por um objeto absurdo."
         ],
         [
           "vantagens",
@@ -4686,10 +4694,10 @@
           "Senha Xbox 360: Character Token Detector. Algumas senhas diferem da lista PS3/PC."
         ],
         [
-          "extras",
+          "engracados",
           "Christmas",
           "T7PVVN",
-          "Senha Xbox 360: Christmas. Algumas senhas diferem da lista PS3/PC."
+          "Coloca gorros de Papai Noel nos personagens."
         ],
         [
           "vantagens",
@@ -4698,16 +4706,16 @@
           "Senha Xbox 360: Collect Ghost Studs. Algumas senhas diferem da lista PS3/PC."
         ],
         [
-          "extras",
+          "engracados",
           "Comedy Specs",
           "HZBVX7",
-          "Senha Xbox 360: Comedy Specs. Algumas senhas diferem da lista PS3/PC."
+          "Ativa Comedy Specs: quando o personagem usa os Óculos Espectrais, as lentes ficam parecidas com olhos esbugalhados e engraçados."
         ],
         [
-          "extras",
+          "engracados",
           "Disguise",
           "4DMK2R",
-          "Senha Xbox 360: Disguise. Algumas senhas diferem da lista PS3/PC."
+          "Coloca disfarces cômicos com óculos e bigode nos personagens."
         ],
         [
           "vantagens",
@@ -4882,10 +4890,10 @@
           "Código Xbox 360: Harley Quinn's Motorbike."
         ],
         [
-          "extras",
+          "engracados",
           "Beep Beep",
           "ZHAXFH",
-          "Código Xbox 360: Beep Beep."
+          "Adiciona buzinas divertidas aos veículos do jogo."
         ],
         [
           "vantagens",
@@ -4894,10 +4902,10 @@
           "Código Xbox 360: Character Studs."
         ],
         [
-          "extras",
+          "engracados",
           "Disguises",
           "BWQ2MS",
-          "Código Xbox 360: Disguises."
+          "Ativa o extra Disguises, colocando disfarces cômicos nos personagens."
         ],
         [
           "vantagens",
@@ -5000,10 +5008,10 @@
       "note": "Lista de 35 códigos Xbox 360 documentada em AbsoluteCheats, GameRevolution e guia GameFAQs Xbox 360. Entre no menu de pausa > Extras para digitar as senhas.",
       "items": [
         [
-          "extras",
+          "engracados",
           "8-Bit Music",
           "GD35HC",
-          "Código Xbox 360 para 8-Bit Music. Digite em Extras no menu de pausa."
+          "Substitui a trilha sonora por versões retrô em 8-Bit."
         ],
         [
           "vantagens",
@@ -5036,10 +5044,10 @@
           "Código Xbox 360 para Boromir (Captain). Digite em Extras no menu de pausa."
         ],
         [
-          "extras",
+          "engracados",
           "Boss Disguises",
           "F3H14H",
-          "Código Xbox 360 para Boss Disguises. Digite em Extras no menu de pausa."
+          "Coloca disfarces cômicos nos chefes do jogo."
         ],
         [
           "vantagens",
@@ -5054,10 +5062,10 @@
           "Código Xbox 360 para Denethor. Digite em Extras no menu de pausa."
         ],
         [
-          "extras",
+          "engracados",
           "Disguises",
           "MX26RJ",
-          "Código Xbox 360 para Disguises. Digite em Extras no menu de pausa."
+          "Coloca óculos e bigodes de disfarce nos personagens."
         ],
         [
           "personagens",
@@ -5168,10 +5176,10 @@
           "Código Xbox 360 para Mouth of Sauron. Digite em Extras no menu de pausa."
         ],
         [
-          "extras",
+          "engracados",
           "Poo Studs",
           "D49TXY",
-          "Código Xbox 360 para Poo Studs. Digite em Extras no menu de pausa."
+          "Faz cavalos e outros animais soltarem Studs no chão."
         ],
         [
           "vantagens",
@@ -5350,6 +5358,12 @@
           "Studs x2 (Red Brick)",
           "UZFBG4",
           "Senha Xbox 360: Studs x2 (Red Brick)."
+        ],
+        [
+          "engracados",
+          "Disguises",
+          "XYCK04",
+          "Desbloqueia o extra Disguises (Disfarces), um efeito cosmético aplicado aos personagens."
         ]
       ],
       "releaseInfo": {
@@ -5898,16 +5912,16 @@
           "Mostra indicadores apontando para missões secundárias nos planetas e hubs."
         ],
         [
-          "extras",
+          "engracados",
           "Festive Hats",
           "PHHGPH",
           "Coloca gorros festivos de Natal nos personagens."
         ],
         [
-          "extras",
+          "engracados",
           "Fight Captions",
           "EWTPKA",
-          "Exibe balões de onomatopeias estilo HQ (\"POW!\", \"BAM!\") durante as lutas."
+          "Exibe balões de onomatopeias de quadrinhos, como “POW!” e “BAM!”, durante as lutas."
         ]
       ],
       "releaseInfo": {
