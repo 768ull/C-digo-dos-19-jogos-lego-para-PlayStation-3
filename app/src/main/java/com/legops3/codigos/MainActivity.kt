@@ -33,8 +33,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
-import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.Menu
@@ -1487,9 +1485,6 @@ fun LegoCodesApp(
     var menuFilterReady by remember { mutableStateOf(false) }
     var drawerPointerPressed by remember { mutableStateOf(false) }
     LaunchedEffect(drawerState.currentValue, drawerState.targetValue) {
-        if (drawerState.currentValue == DrawerValue.Closed && drawerState.targetValue == DrawerValue.Closed) {
-            resourcesPageOpen = false
-        }
         menuFilterReady = false
         menuFilterActive = false
         focusManager.clearFocus(force = true)
@@ -1811,11 +1806,7 @@ fun LegoCodesApp(
                                         color = Color(0xFF94A3B8), fontSize = 10.sp
                                     )
                                 }
-                                Icon(
-                                    Icons.Filled.ChevronRight,
-                                    contentDescription = "Abrir Recursos",
-                                    tint = platformAccentBright
-                                )
+                                Text("➡️", fontSize = 18.sp)
                             }
                         }
 
@@ -1937,11 +1928,7 @@ fun LegoCodesApp(
                                     .background(platformCard)
                                     .border(1.dp, platformBorder, RoundedCornerShape(12.dp))
                             ) {
-                                Icon(
-                                    Icons.Filled.ArrowBack,
-                                    contentDescription = "Voltar para a lista de jogos",
-                                    tint = platformAccentBright
-                                )
+                                Text("↩️", fontSize = 21.sp)
                             }
                             Column(modifier = Modifier.weight(1f)) {
                                 Text("Recursos", color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.ExtraBold)
@@ -2100,34 +2087,36 @@ fun LegoCodesApp(
                         }
                     }
 
-                    HorizontalDivider(color = platformCard)
-                    Surface(
-                        onClick = {
-                            scope.launch {
-                                drawerState.close()
-                                showSettings = true
-                            }
-                        },
-                        color = platformSurface,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .windowInsetsPadding(WindowInsets.navigationBars)
-                    ) {
-                        Row(
+                    if (!resourcesPageOpen) {
+                        HorizontalDivider(color = platformCard)
+                        Surface(
+                            onClick = {
+                                scope.launch {
+                                    drawerState.close()
+                                    showSettings = true
+                                }
+                            },
+                            color = platformSurface,
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .heightIn(min = 64.dp)
-                                .padding(horizontal = 22.dp, vertical = 12.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(14.dp)
+                                .windowInsetsPadding(WindowInsets.navigationBars)
                         ) {
-                            Text("⚙️", fontSize = 22.sp)
-                            Text(
-                                "Configurações",
-                                color = Color.White,
-                                fontSize = 15.sp,
-                                fontWeight = FontWeight.SemiBold
-                            )
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .heightIn(min = 64.dp)
+                                    .padding(horizontal = 22.dp, vertical = 12.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(14.dp)
+                            ) {
+                                Text("⚙️", fontSize = 22.sp)
+                                Text(
+                                    "Configurações",
+                                    color = Color.White,
+                                    fontSize = 15.sp,
+                                    fontWeight = FontWeight.SemiBold
+                                )
+                            }
                         }
                     }
                     }
