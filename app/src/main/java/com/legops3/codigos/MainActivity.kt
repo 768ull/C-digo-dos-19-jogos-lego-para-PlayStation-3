@@ -1693,18 +1693,26 @@ fun LegoCodesApp(
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            if (resourcesPageOpen) {
+                            if (resourcesPageOpen || showSettings) {
                                 Row(
                                     verticalAlignment = Alignment.CenterVertically,
                                     horizontalArrangement = Arrangement.spacedBy(10.dp)
                                 ) {
                                     TextButton(
-                                        onClick = { resourcesPageOpen = false },
+                                        onClick = {
+                                            resourcesPageOpen = false
+                                            showSettings = false
+                                        },
                                         contentPadding = PaddingValues(horizontal = 8.dp, vertical = 6.dp)
                                     ) {
                                         Text("⬅️ Voltar", color = platformAccentBright, fontSize = 13.sp, fontWeight = FontWeight.Bold)
                                     }
-                                    Text("🧰 Recursos", color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.ExtraBold)
+                                    Text(
+                                        if (resourcesPageOpen) "🧰 Recursos" else "⚙️ Configurações",
+                                        color = Color.White,
+                                        fontSize = 16.sp,
+                                        fontWeight = FontWeight.ExtraBold
+                                    )
                                 }
                             } else {
                                 Text(
@@ -1726,7 +1734,7 @@ fun LegoCodesApp(
                         }
                         // O seletor aparece somente na página principal do menu;
                         // a página Recursos mantém apenas sua navegação interna.
-                        if (!resourcesPageOpen) {
+                        if (!resourcesPageOpen && !showSettings) {
                             PlatformSwipeSelector(
                                 isXbox360 = isXbox360Ui,
                                 thumbProgress = platformTransitionProgress,
@@ -1738,7 +1746,7 @@ fun LegoCodesApp(
 
                     HorizontalDivider(color = platformCard)
 
-                    if (!resourcesPageOpen) {
+                    if (!resourcesPageOpen && !showSettings) {
                     Surface(
                         color = platformBackground,
                         shape = RoundedCornerShape(999.dp),
@@ -1805,7 +1813,7 @@ fun LegoCodesApp(
                         games.filter { q.isEmpty() || it.title.lowercase().contains(q) || it.year.toString().contains(q) }
                     }
 
-                    if (!resourcesPageOpen) {
+                    if (!resourcesPageOpen && !showSettings) {
                         // Recursos abre uma página interna do próprio menu, sem expandir a lista de jogos.
                         Surface(
                             onClick = {
@@ -1938,7 +1946,7 @@ fun LegoCodesApp(
                                 }
                             }
                         }
-                    } else {
+                    } else if (resourcesPageOpen) {
                         // Os atalhos de Recursos permanecem dentro do próprio menu hambúrguer.
                         LazyColumn(
                             modifier = Modifier
@@ -2129,10 +2137,47 @@ fun LegoCodesApp(
                                 }
                             }
                         }
+                    } else {
+                        // Configurações também fica dentro do painel lateral, deixando o app visível ao fundo.
+                        Column(
+                            modifier = Modifier
+                                .weight(1f)
+                                .fillMaxWidth()
+                                .verticalScroll(rememberScrollState())
+                                .padding(16.dp),
+                            verticalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            Surface(
+                                onClick = {
+                                    scope.launch {
+                                        drawerState.close()
+                                        showSettings = false
+                                        showAppInfo = true
+                                    }
+                                },
+                                color = platformCard,
+                                shape = RoundedCornerShape(14.dp),
+                                border = BorderStroke(1.dp, platformBorder),
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Row(
+                                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 16.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                                ) {
+                                    Text("ℹ️", fontSize = 22.sp)
+                                    Column(modifier = Modifier.weight(1f)) {
+                                        Text("Informações do aplicativo", color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                                        Text("Versão, novidades e histórico de alterações", color = Color(0xFF94A3B8), fontSize = 11.sp)
+                                    }
+                                    Text("›", color = platformAccentBright, fontSize = 26.sp, fontWeight = FontWeight.Bold)
+                                }
+                            }
+                        }
                     }
 
                     // O progresso fica no rodapé apenas da lista principal do menu.
-                    if (!resourcesPageOpen) {
+                    if (!resourcesPageOpen && !showSettings) {
                         Surface(
                             color = platformCard,
                             shape = RoundedCornerShape(10.dp),
@@ -2183,14 +2228,14 @@ fun LegoCodesApp(
                         }
                     }
 
-                    if (!resourcesPageOpen) {
+                    if (!resourcesPageOpen && !showSettings) {
                         HorizontalDivider(color = platformCard)
                         Surface(
                             onClick = {
-                                scope.launch {
-                                    drawerState.close()
-                                    showSettings = true
-                                }
+                                menuFilterActive = false
+                                focusManager.clearFocus(force = true)
+                                keyboardController?.hide()
+                                showSettings = true
                             },
                             color = platformSurface,
                             modifier = Modifier
@@ -3027,95 +3072,9 @@ fun LegoCodesApp(
         }
     }
 
-    // Configurações é uma tela independente: voltar fecha a tela e revela o app,
-    // sem reabrir o menu hambúrguer (diferente da navegação interna de Recursos).
+    // Voltar fecha a subseção Configurações e retorna à lista do menu hambúrguer.
     BackHandler(enabled = showSettings) {
         showSettings = false
-    }
-
-    if (showSettings) {
-        Surface(
-            color = platformBackground,
-            modifier = Modifier
-                .fillMaxSize()
-                .windowInsetsPadding(WindowInsets.statusBars)
-                .windowInsetsPadding(WindowInsets.navigationBars)
-        ) {
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .background(platformBackground)
-            ) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .background(platformSurface)
-                        .padding(horizontal = 12.dp, vertical = 10.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(10.dp)
-                ) {
-                    TextButton(
-                        onClick = {
-                            showSettings = false
-                        },
-                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 8.dp)
-                    ) {
-                        Text(
-                            "← Voltar",
-                            color = platformAccentBright,
-                            fontSize = 14.sp,
-                            fontWeight = FontWeight.Bold
-                        )
-                    }
-                    Text(
-                        "⚙️ Configurações",
-                        color = Color.White,
-                        fontSize = 19.sp,
-                        fontWeight = FontWeight.ExtraBold
-                    )
-                }
-                HorizontalDivider(color = platformBorder)
-                Column(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp)
-                ) {
-                    Surface(
-                        onClick = {
-                            showSettings = false
-                            showAppInfo = true
-                        },
-                        color = platformCard,
-                        shape = RoundedCornerShape(14.dp),
-                        border = BorderStroke(1.dp, platformBorder),
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Row(
-                            modifier = Modifier.padding(horizontal = 14.dp, vertical = 16.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(12.dp)
-                        ) {
-                            Text("ℹ️", fontSize = 22.sp)
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text(
-                                    "Informações do aplicativo",
-                                    color = Color.White,
-                                    fontSize = 14.sp,
-                                    fontWeight = FontWeight.Bold
-                                )
-                                Text(
-                                    "Versão, novidades e histórico de alterações",
-                                    color = Color(0xFF94A3B8),
-                                    fontSize = 11.sp
-                                )
-                            }
-                            Text("›", color = platformAccentBright, fontSize = 26.sp, fontWeight = FontWeight.Bold)
-                        }
-                    }
-                }
-            }
-        }
     }
 
     if (showAppInfo) {
@@ -3153,6 +3112,7 @@ fun LegoCodesApp(
                             onClick = {
                                 showAppInfo = false
                                 showSettings = true
+                                scope.launch { drawerState.open() }
                             },
                             contentPadding = PaddingValues(horizontal = 6.dp, vertical = 4.dp)
                         ) {
