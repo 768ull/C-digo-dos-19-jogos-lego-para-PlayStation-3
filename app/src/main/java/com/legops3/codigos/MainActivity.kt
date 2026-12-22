@@ -3885,11 +3885,11 @@ private fun SavedAndUsedCodesDialog(
                 ) {
                     games.forEach { game ->
                         val currentItems = game.items.filter { item ->
-                            item.hasCodeActions && activeKeys.contains("\${game.id}::\${item.code}::\${item.name}")
+                            item.hasCodeActions && activeKeys.contains("${game.id}::${item.code}::${item.name}")
                         }
                         val isExpanded = expandedGames[game.id] ?: currentItems.isNotEmpty()
 
-                        item(key = "\${if (showingUsed) "used" else "saved"}-game-\${game.id}") {
+                        item(key = "${if (showingUsed) "used" else "saved"}-game-${game.id}") {
                             Surface(
                                 onClick = { expandedGames[game.id] = !isExpanded },
                                 color = if (isExpanded) card else background,
@@ -3910,8 +3910,8 @@ private fun SavedAndUsedCodesDialog(
                                                 if (showingUsed) "Nenhum código marcado como usado"
                                                 else "Nenhum código salvo"
                                             } else {
-                                                if (showingUsed) "\${currentItems.size} código(s) usado(s)"
-                                                else "\${currentItems.size} código(s) salvo(s)"
+                                                if (showingUsed) "${currentItems.size} código(s) usado(s)"
+                                                else "${currentItems.size} código(s) salvo(s)"
                                             },
                                             color = Color(0xFF94A3B8), fontSize = 10.sp
                                         )
@@ -3931,7 +3931,7 @@ private fun SavedAndUsedCodesDialog(
                         }
 
                         if (isExpanded && currentItems.isEmpty()) {
-                            item(key = "\${if (showingUsed) "used" else "saved"}-empty-\${game.id}") {
+                            item(key = "${if (showingUsed) "used" else "saved"}-empty-${game.id}") {
                                 Text(
                                     if (showingUsed) "Nenhum código deste jogo foi marcado como usado."
                                     else "Nenhum código deste jogo foi salvo ainda.",
@@ -3942,9 +3942,9 @@ private fun SavedAndUsedCodesDialog(
                         } else if (isExpanded) {
                             items(
                                 currentItems,
-                                key = { item -> "\${if (showingUsed) "used" else "saved"}-\${game.id}::\${item.code}::\${item.name}" }
+                                key = { item -> "${if (showingUsed) "used" else "saved"}-${game.id}::${item.code}::${item.name}" }
                             ) { item ->
-                                val itemKey = "\${game.id}::\${item.code}::\${item.name}"
+                                val itemKey = "${game.id}::${item.code}::${item.name}"
                                 val category = categories.firstOrNull { it.id == item.category }
                                 Surface(
                                     color = background,
@@ -3967,7 +3967,7 @@ private fun SavedAndUsedCodesDialog(
                                             }
                                             Surface(color = card, shape = RoundedCornerShape(999.dp)) {
                                                 Text(
-                                                    if (category == null) item.category else "\${category.emoji} \${category.label}",
+                                                    if (category == null) item.category else "${category.emoji} ${category.label}",
                                                     color = Color(0xFFCBD5E1), fontSize = 10.sp, fontWeight = FontWeight.Bold,
                                                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
                                                 )
