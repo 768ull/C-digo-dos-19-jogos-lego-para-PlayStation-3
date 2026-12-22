@@ -1336,6 +1336,7 @@ fun LegoCodesApp(
     val scope = rememberCoroutineScope()
     val focusManager = LocalFocusManager.current
     val keyboardController = LocalSoftwareKeyboardController.current
+    val drawerWidth = (LocalConfiguration.current.screenWidthDp.dp * 0.94f).coerceAtMost(440.dp)
 
     val platformBackground = Color(0xFF020617)
     val platformSurface = Color(0xFF0F172A)
@@ -1375,6 +1376,7 @@ fun LegoCodesApp(
     var showReleaseDates by remember { mutableStateOf(false) }
     var showCodeSafetyWarning by remember { mutableStateOf(false) }
     var showRandomCodes by remember { mutableStateOf(false) }
+    var showSettings by remember { mutableStateOf(false) }
     var randomCodePick by remember { mutableStateOf<Pair<LegoGame, CodeItem>?>(null) }
     val randomCodePlatformSuffix = if (isXbox360Ui) "xbox360" else "ps3"
     val randomCodeUsedKey = "randomCodesUsed_" + randomCodePlatformSuffix
@@ -1578,7 +1580,7 @@ fun LegoCodesApp(
                 // A faixa reservada para a câmera fica no azul escuro de disfarce.
                 drawerContainerColor = platformBackground,
                 modifier = Modifier
-                    .width(310.dp)
+                    .width(drawerWidth)
                     .fillMaxHeight()
             ) {
                 Column(
@@ -1963,6 +1965,7 @@ fun LegoCodesApp(
                     }
 
                     // Somente os jogos pertencem à área rolável do menu.
+                    // A faixa de Configurações fica fixa abaixo desta lista.
                     LazyColumn(
                         modifier = Modifier.weight(1f).padding(8.dp),
                         verticalArrangement = Arrangement.spacedBy(4.dp)
@@ -2062,6 +2065,43 @@ fun LegoCodesApp(
                                     }
                                 }
                             }
+                        }
+                    }
+
+                    HorizontalDivider(color = platformCard)
+                    Surface(
+                        onClick = {
+                            scope.launch {
+                                drawerState.close()
+                                showSettings = true
+                            }
+                        },
+                        color = platformSurface,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .windowInsetsPadding(WindowInsets.navigationBars)
+                    ) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .heightIn(min = 64.dp)
+                                .clickable {
+                                    scope.launch {
+                                        drawerState.close()
+                                        showSettings = true
+                                    }
+                                }
+                                .padding(horizontal = 22.dp, vertical = 12.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(14.dp)
+                        ) {
+                            Text("⚙️", fontSize = 22.sp)
+                            Text(
+                                "Configurações",
+                                color = Color.White,
+                                fontSize = 15.sp,
+                                fontWeight = FontWeight.SemiBold
+                            )
                         }
                     }
                     }
@@ -2835,6 +2875,46 @@ fun LegoCodesApp(
                                 }
                             }
                     }
+                }
+            }
+        }
+    }
+
+    if (showSettings) {
+        Dialog(
+            onDismissRequest = { showSettings = false },
+            properties = DialogProperties(dismissOnBackPress = true, dismissOnClickOutside = false)
+        ) {
+            Surface(
+                color = platformSurface,
+                shape = RoundedCornerShape(20.dp),
+                border = BorderStroke(1.dp, platformBorder),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .widthIn(max = 420.dp)
+                    .heightIn(min = 320.dp, max = 560.dp)
+            ) {
+                Column(
+                    modifier = Modifier.fillMaxSize().padding(16.dp)
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            "⚙️ Configurações",
+                            color = Color.White,
+                            fontSize = 18.sp,
+                            fontWeight = FontWeight.ExtraBold,
+                            modifier = Modifier.weight(1f)
+                        )
+                        IconButton(onClick = { showSettings = false }) {
+                            Icon(Icons.Default.Close, contentDescription = "Fechar Configurações", tint = Color.White)
+                        }
+                    }
+                    HorizontalDivider(color = platformBorder)
+                    // Página intencionalmente vazia por enquanto; nenhum login ou conta.
+                    Spacer(modifier = Modifier.weight(1f))
                 }
             }
         }
