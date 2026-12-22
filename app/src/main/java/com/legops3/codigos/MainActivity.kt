@@ -1095,6 +1095,34 @@ private fun GameUnlockSummaryCard(
     }
 }
 @Composable
+private fun PlayStation3Wordmark(
+    contentDescription: String,
+    modifier: Modifier = Modifier
+) {
+    // Three subtly offset copies create a heavier, bolder wordmark while
+    // preserving the original PlayStation 3 artwork and proportions.
+    Box(modifier = modifier, contentAlignment = Alignment.Center) {
+        listOf(
+            androidx.compose.ui.unit.IntOffset(-1, 0),
+            androidx.compose.ui.unit.IntOffset(1, 0),
+            androidx.compose.ui.unit.IntOffset(0, -1),
+            androidx.compose.ui.unit.IntOffset(0, 1),
+            androidx.compose.ui.unit.IntOffset.Zero
+        ).forEach { offset ->
+            Image(
+                painter = painterResource(id = R.drawable.playstation_3_wordmark),
+                contentDescription = if (offset == androidx.compose.ui.unit.IntOffset.Zero) contentDescription else null,
+                modifier = Modifier
+                    .matchParentSize()
+                    .offset(x = offset.x.dp / 3, y = offset.y.dp / 3),
+                contentScale = ContentScale.Fit,
+                colorFilter = ColorFilter.tint(Color(0xFFF1F5F9))
+            )
+        }
+    }
+}
+
+@Composable
 private fun Ps3ConsoleArtwork(modifier: Modifier = Modifier) {
     Image(
         painter = painterResource(id = R.drawable.ps3_fat_prepared),
@@ -2155,14 +2183,11 @@ fun LegoCodesApp(
                                         contentScale = ContentScale.Fit
                                     )
                                     Spacer(modifier = Modifier.width(10.dp))
-                                    Image(
-                                        painter = painterResource(id = R.drawable.playstation_3_wordmark),
+                                    PlayStation3Wordmark(
                                         contentDescription = "Logotipo escrito PlayStation 3",
                                         modifier = Modifier
                                             .width(130.dp)
-                                            .height(28.dp),
-                                        contentScale = ContentScale.Fit,
-                                        colorFilter = ColorFilter.tint(Color(0xFFF1F5F9))
+                                            .height(28.dp)
                                     )
                                 }
 
@@ -2858,14 +2883,11 @@ fun LegoCodesApp(
                                     contentScale = ContentScale.Fit
                                 )
                             } else {
-                                Image(
-                                    painter = painterResource(id = R.drawable.playstation_3_wordmark),
+                                PlayStation3Wordmark(
                                     contentDescription = "Logotipo oficial PlayStation 3",
                                     modifier = Modifier
                                         .width(178.dp)
-                                        .height(42.dp),
-                                    contentScale = ContentScale.Fit,
-                                    colorFilter = ColorFilter.tint(Color(0xFFF1F5F9))
+                                        .height(42.dp)
                                 )
                             }
                         }
