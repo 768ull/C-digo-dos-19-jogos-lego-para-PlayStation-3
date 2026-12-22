@@ -153,7 +153,7 @@
       "cover": "https://images.launchbox-app.com/56e6be02-799d-4b83-aab5-27ec0ea86a55.jpg",
       "coverFallback": "https://retrospillkongen.no/cdn/shop/files/MG_0386.webp?v=1730470155&width=1200",
       "howTo": "Edição nativa Xbox 360. Na Cantina de Mos Eisley, vá ao balcão, escolha Enter Code (?) e digite uma senha de seis caracteres. O Menu Debug usa uma sequência no controle, fora da Cantina.",
-      "note": "Minikit Detector e Score x10 têm dois códigos válidos cada. Personagens e veículos ainda precisam ser comprados com Studs.\n\nSem senha: Bossk (75 mil), Dengar (70 mil), Rebel Trooper (10 mil) e Adaptive Difficulty. Use Old Save não tem senha: custa 250 mil Studs, importa o save de LEGO Star Wars I e é a única forma de obter Darth Maul.\n\nGreedo: NAH118 • Tusken Raider: PEJ821 (não PRJ821). YBBAAAXXXXYYYYY abre o Menu Debug somente na primeira edição física Xbox 360 sem atualização; não é senha da Cantina. Extras com senha permanecem listados apesar da divergência das fontes; não incluir códigos DS/Action Replay/GameShark/CodeBreaker.",
+      "note": "Minikit Detector e Score x10 têm dois códigos válidos cada. Personagens e veículos ainda precisam ser comprados com Studs.\n\nSem senha: Bossk (75 mil), Dengar (70 mil), Rebel Trooper (10 mil) e Adaptive Difficulty. Use Old Save não tem senha: custa 250 mil Studs, importa o save de LEGO Star Wars I e é a única forma de obter Darth Maul.\n\nGreedo: NAH118 • Tusken Raider: PEJ821 (não PRJ821). YBBAAAXXXXYYYYY abre o Menu Debug somente na primeira edição física Xbox 360 sem atualização; não é senha da Cantina. Extras com senha permanecem listados apesar da divergência das fontes; não incluir códigos DS/Action Replay/GameShark/CodeBreaker.\n\nSegredo do pátio externo: a porta lateral também serve para ver os modelos dos Minikits já coletados. Depois de concluir a História e reunir 60 Gold Bricks, construa as peças douradas junto à parede externa para formar o grande ponto de interrogação e abrir a fase bônus LEGO City; o objetivo é reunir 1.000.000 de Studs. É uma fase bônus, não um código.",
       "items": [
         [
           "personagens",
@@ -610,6 +610,12 @@
           "Menu Debug (disco Xbox 360 original)",
           "YBBAAAXXXXYYYYY",
           "Sequência de botões do controle: Y, B, B, A, A, A, X, X, X, X, Y, Y, Y, Y, Y. Abre o Menu Debug abaixo de Quit. Exclusivo da primeira tiragem física do disco Xbox 360 sem atualização; não funciona por retrocompatibilidade no Xbox One/Series X|S. Para evitar a atualização que removeu o acesso, os relatos recomendam desconectar a consola da internet ou limpar a cache. Não é senha de Cantina."
+        ],
+        [
+          "segredos",
+          "Pátio da Cantina — modelos de Minikits e LEGO City",
+          "—",
+          "Sem código: saia pela porta externa da Cantina de Mos Eisley para ver os modelos dos Minikits que você já coletou. No pátio, após concluir o modo História e obter 60 Gold Bricks, construa as peças douradas junto à parede até formar o grande ponto de interrogação e abrir a fase bônus LEGO City. Dentro dela, o objetivo é coletar 1.000.000 de Studs."
         ]
       ],
       "releaseInfo": {
@@ -713,7 +719,7 @@
       "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/32440/library_600x900.jpg",
       "coverFallback": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/32440/header.jpg",
       "howTo": "Na Cantina de Mos Eisley, vá ao balcão e selecione Enter Code. Extras são ligados/desligados no menu Extras durante a pausa.",
-      "note": "A lista de códigos é compartilhada entre PC, PS3, Xbox 360 e Wii.. Os registros de código foram verificados para Xbox 360 na fonte indicada; não foi presumida compatibilidade apenas por ser a mesma franquia. Fonte: CheatArcade, revisão 10/11/2026. Segredo de crossover: assistir ao trailer de LEGO Indiana Jones na sala de Bônus libera Indiana Jones para compra por 50.000 Studs; não há código para esse desbloqueio. Segredos adicionais: minijogo Jedi Bowling na Cantina; Indiana Jones após assistir ao trailer; Fantasmas da Força após concluir a História; Slave I após os 360 Minikits; Anakin's Flight após 30 Gold Bricks (e Naboo Starfighter ao completar a missão); LEGO City após 10 Gold Bricks; New Town após 50 Gold Bricks; sala de missões de caçadores de recompensa após comprar os seis caçadores; fonte de Studs e visualização de todas as cenas após os 160 Gold Bricks.",
+      "note": "A lista de códigos é compartilhada entre PC, PS3, Xbox 360 e Wii.. Os registros de código foram verificados para Xbox 360 na fonte indicada; não foi presumida compatibilidade apenas por ser a mesma franquia. Fonte: CheatArcade, revisão 10/11/2026. Segredo de crossover: assistir ao trailer de LEGO Indiana Jones na sala de Bônus libera Indiana Jones para compra por 50.000 Studs; não há código para esse desbloqueio. Segredos adicionais: minijogo Jedi Bowling na Cantina; Indiana Jones após assistir ao trailer; Fantasmas da Força após concluir a História; Slave I após os 360 Minikits; Anakin's Flight após 30 Gold Bricks (e Naboo Starfighter ao completar a missão); LEGO City após 10 Gold Bricks; New Town após 50 Gold Bricks; sala de missões de caçadores de recompensa após comprar os seis caçadores; fonte de Studs e visualização de todas as cenas após os 160 Gold Bricks.\n\nA Cantina também aparece como easter egg em City of Danger, de LEGO Indiana Jones: The Original Adventures. No Complete Saga, a área externa acessada pela abertura à esquerda do balcão é um ferro-velho redesenhado em relação ao LSW II: exibe os Minikits em um só lugar, tem uma pequena pista de carros e concentra os desafios dos Caçadores de Recompensas e o prêmio final dos 160 Gold Bricks.",
       "items": [
         [
           "personagens",
@@ -1536,6 +1542,12 @@
           "Todas as cenas — visualização secreta",
           "—",
           "Desbloqueio sem código: obtenha todos os 160 Gold Bricks para liberar a opção de assistir a todas as cenas da história na Cantina."
+        ],
+        [
+          "segredos",
+          "Ferro-velho externo — exposição dos Minikits e pista de carros",
+          "—",
+          "Sem código: saia pela abertura à esquerda do balcão da Cantina para acessar o ferro-velho externo. Ali você pode visualizar todos os Minikits coletados em um só lugar e brincar em uma pequena pista de carros. A área também concentra os desafios dos Caçadores de Recompensas (após comprar os seis caçadores) e o prêmio final liberado com 160 Gold Bricks. O pátio é uma área de exposição e desafios; não é preciso recolher novamente os modelos de Minikit."
         ]
       ],
       "releaseInfo": {
@@ -1563,7 +1575,7 @@
       "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/32330/library_600x900.jpg",
       "coverFallback": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/32330/header.jpg",
       "howTo": "Barnett College: entre na sala de Matemática e digite os códigos na lousa (blackboard). Não use o método de menu de pausa de outros títulos.",
-      "note": "Lista completa de 83 códigos Xbox 360: 59 códigos de personagens, 15 de vantagens e 9 de Extras. Os 24 códigos de vantagens e Extras também estão documentados para Xbox 360; todos podem ser inseridos no quadro-negro da sala de Matemática do Barnett College. Personagens desbloqueados precisam ser comprados com Studs. Segredo de crossover: encontrar C-3PO, Luke Skywalker, Chewbacca, Princesa Leia e R2-D2 nas fases libera Han Solo para compra por 100.000 Studs; não há código direto para Han Solo.",
+      "note": "Lista completa de 83 códigos Xbox 360: 59 códigos de personagens, 15 de vantagens e 9 de Extras. Os 24 códigos de vantagens e Extras também estão documentados para Xbox 360; todos podem ser inseridos no quadro-negro da sala de Matemática do Barnett College. Personagens desbloqueados precisam ser comprados com Studs. Segredo de crossover: encontrar C-3PO, Luke Skywalker, Chewbacca, Princesa Leia e R2-D2 nas fases libera Han Solo para compra por 100.000 Studs; não há código direto para Han Solo.\n\nEaster eggs de Star Wars confirmados em City of Danger (Raiders of the Lost Ark, fase 3): uma área com antenas parabólicas esconde o Artefato #6; a passagem secreta leva a uma recriação da Cantina de Mos Eisley, onde Chewbacca fica escondido em um duto e a pista de dança concede o Extra Treasure x2.",
       "items": [
         [
           "personagens",
@@ -2068,6 +2080,24 @@
           "Han Solo (segredo Star Wars)",
           "—",
           "Desbloqueio sem código: encontre os cinco personagens escondidos de Star Wars nas fases — C-3PO (The Lost Temple), Luke Skywalker (Into the Mountains), Chewbacca (City of Danger), Princesa Leia (Free the Slaves) e R2-D2 (Desert Ambush). Depois, compre Han Solo na Biblioteca de Barnett College por 100.000 Studs. Os cinco personagens encontrados são colecionáveis e não personagens jogáveis."
+        ],
+        [
+          "segredos",
+          "Antenas parabólicas do Cairo — Artefato #6",
+          "—",
+          "Em City of Danger, na terceira área (Bazar com Camelos), use um disfarce inimigo para entrar pela guarita no pequeno pátio cheio de antenas parabólicas. Monte a grande antena com as peças soltas sobre a tela/monitor; o Artefato #6 aparece. As antenas menores ao redor também podem ser destruídas para obter Studs e corações."
+        ],
+        [
+          "segredos",
+          "Cantina de Mos Eisley — Chewbacca escondido",
+          "—",
+          "Easter egg sem código: na última área de City of Danger (fase 3 de Raiders of the Lost Ark), jogue em Free Play e use um personagem acadêmico para decifrar o painel de hieróglifos atrás do caminhão e abrir a porta. Você entrará em uma recriação da Cantina de Mos Eisley. No nicho do fundo, use um personagem pequeno para atravessar a abertura baixa e encontrar Chewbacca escondido. Ele é um dos cinco personagens secretos de Star Wars; encontrar os cinco libera Han Solo para compra na Biblioteca do Barnett College por 100.000 Studs."
+        ],
+        [
+          "segredos",
+          "Pista de dança da Cantina — Extra Treasure x2",
+          "—",
+          "Easter egg sem código: na mesma Cantina de Mos Eisley escondida em City of Danger, reconstrua os dois alto-falantes com as pilhas de peças LEGO, uma de cada lado da pista. Quando a música começar, use dois personagens para pisar nos pares de círculos luminosos conforme acendem, repetindo a sequência até iluminar toda a pista. O pacote aparece no centro; leve-o à caixa postal à direita. Depois de terminar a fase, volte ao Mail Room do Barnett College para comprar o Extra Treasure x2 por 1.000.000 de Studs."
         ]
       ],
       "releaseInfo": {
