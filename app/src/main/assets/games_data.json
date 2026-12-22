@@ -73,6 +73,14 @@
       "headerBg": "from-slate-500/15 to-transparent"
     },
     {
+      "id": "pendentes_confirmacao",
+      "label": "Pendentes de confirmação",
+      "emoji": "🔎",
+      "badgeClass": "bg-slate-500/15 text-slate-300 border-slate-500/30",
+      "borderClass": "border-slate-500/30",
+      "headerBg": "from-slate-500/15 to-transparent"
+    },
+    {
       "id": "segredos",
       "label": "Segredos",
       "emoji": "🔐",
@@ -5776,205 +5784,205 @@
       "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co8ghf.jpg",
       "coverFallback": "",
       "howTo": "Pause o jogo, entre no menu \"Extras\" e selecione \"Enter Code\" (Inserir Código) no topo da lista.",
-      "note": "LEGO Dimensions partilha os mesmos 33 códigos alfanuméricos nas versões PS3, Xbox 360 e Xbox One: 4 códigos exclusivos de Peças Vermelhas e 29 códigos listados pela comunidade para Studs. POWH42 aparece na lista comunitária de Studs e também é associado à Peça Vermelha Boosted Busting em guias de cheats; é contado apenas uma vez. Os códigos de Studs são de uso único segundo testes comunitários e concedem 10.000 Studs (20.000 com Dwarf's Bounty x2 ativo). Há 31 Peças Vermelhas no jogo, mas a maioria é obtida por exploração, não por código. Não há códigos alfanuméricos conhecidos para desbloquear personagens ou veículos.",
+      "note": "Auditoria por fontes externas: seis códigos confirmados para PS3 e Xbox 360 — RY7P8Z (Dwarf's Bounty, Studs x2), 5MZ73E (The Way of the Brick, construção rápida), JYJAFX (Rare Artifact Detector/Minikit Detector), HY83NB (Faulty Flux Drive), POWH42 (Boosted Busting) e JG17LG (20.000 Studs). As outras 27 sequências da lista comunitária anterior foram preservadas como Pendentes de confirmação: não encontrei confirmação independente suficiente de seus efeitos. Elas continuam visíveis para consulta, mas não são contadas como códigos confirmados e não participam de Códigos Aleatórios. Fontes de conferência: Dicas e Detonados (PS3), CheatMasters (PS3), Cheat Code Central (Xbox 360) e GameFAQs/SuperCheats (Xbox 360).",
       "items": [
         [
           "vantagens",
           "Dwarf's Bounty (Studs x2)",
           "RY7P8Z",
-          "Peça Vermelha de O Senhor dos Anéis: duplica os Studs recolhidos. Há relatos de jogadores de que este código pode não funcionar em algumas versões; o resultado pode variar."
+          "Código confirmado: ativa Dwarf's Bounty, multiplicador de Studs x2."
         ],
         [
           "vantagens",
           "The Way of the Brick (Fast Build)",
           "5MZ73E",
-          "Peça Vermelha de Ninjago: acelera as construções e os blocos de construção rápida."
+          "Código confirmado: ativa The Way of the Brick e acelera as construções."
         ],
         [
           "vantagens",
           "Rare Artifact Detector (Minikit Detector)",
           "JYJAFX",
-          "Peça Vermelha de The LEGO Movie: ajuda a localizar Minikits escondidos nas fases."
+          "Código confirmado: ativa Rare Artifact Detector (R.A.D.), que detecta Minikits."
         ],
         [
           "extras",
           "Faulty Flux Drive",
           "HY83NB",
-          "Peça Vermelha de Back to the Future: adiciona efeitos especiais de energia aos veículos."
+          "Código confirmado: ativa Faulty Flux Drive."
         ],
         [
-          "vantagens",
-          "10.000 Studs #01",
+          "pendentes_confirmacao",
+          "Registro comunitário pendente #01",
           "GH1K2F",
-          "Código de Studs de uso único segundo testes da comunidade: concede 10.000 Studs; com Dwarf's Bounty (x2) ativo, o total passa a 20.000."
+          "Sequência preservada da lista comunitária de Studs incorporada anteriormente ao aplicativo. O efeito de 10.000 Studs não foi confirmado por uma fonte independente; mantida apenas para referência e excluída do sorteio, do contador de códigos confirmados e das ações de copiar/salvar."
         ],
         [
-          "vantagens",
-          "10.000 Studs #02",
+          "pendentes_confirmacao",
+          "Registro comunitário pendente #02",
           "BV4LVR",
-          "Código de Studs de uso único segundo testes da comunidade: concede 10.000 Studs; com Dwarf's Bounty (x2) ativo, o total passa a 20.000."
+          "Sequência preservada da lista comunitária de Studs incorporada anteriormente ao aplicativo. O efeito de 10.000 Studs não foi confirmado por uma fonte independente; mantida apenas para referência e excluída do sorteio, do contador de códigos confirmados e das ações de copiar/salvar."
         ],
         [
-          "vantagens",
-          "10.000 Studs #03",
+          "pendentes_confirmacao",
+          "Registro comunitário pendente #03",
           "S9HTLW",
-          "Código de Studs de uso único segundo testes da comunidade: concede 10.000 Studs; com Dwarf's Bounty (x2) ativo, o total passa a 20.000."
+          "Sequência preservada da lista comunitária de Studs incorporada anteriormente ao aplicativo. O efeito de 10.000 Studs não foi confirmado por uma fonte independente; mantida apenas para referência e excluída do sorteio, do contador de códigos confirmados e das ações de copiar/salvar."
         ],
         [
-          "vantagens",
-          "10.000 Studs #04",
+          "pendentes_confirmacao",
+          "Registro comunitário pendente #04",
           "BRHI51",
-          "Código de Studs de uso único segundo testes da comunidade: concede 10.000 Studs; com Dwarf's Bounty (x2) ativo, o total passa a 20.000."
+          "Sequência preservada da lista comunitária de Studs incorporada anteriormente ao aplicativo. O efeito de 10.000 Studs não foi confirmado por uma fonte independente; mantida apenas para referência e excluída do sorteio, do contador de códigos confirmados e das ações de copiar/salvar."
         ],
         [
-          "vantagens",
-          "10.000 Studs #05",
+          "pendentes_confirmacao",
+          "Registro comunitário pendente #05",
           "DC0946",
-          "Código de Studs de uso único segundo testes da comunidade: concede 10.000 Studs; com Dwarf's Bounty (x2) ativo, o total passa a 20.000."
+          "Sequência preservada da lista comunitária de Studs incorporada anteriormente ao aplicativo. O efeito de 10.000 Studs não foi confirmado por uma fonte independente; mantida apenas para referência e excluída do sorteio, do contador de códigos confirmados e das ações de copiar/salvar."
         ],
         [
-          "vantagens",
-          "10.000 Studs #06",
+          "pendentes_confirmacao",
+          "Registro comunitário pendente #06",
           "JSPK47",
-          "Código de Studs de uso único segundo testes da comunidade: concede 10.000 Studs; com Dwarf's Bounty (x2) ativo, o total passa a 20.000."
+          "Sequência preservada da lista comunitária de Studs incorporada anteriormente ao aplicativo. O efeito de 10.000 Studs não foi confirmado por uma fonte independente; mantida apenas para referência e excluída do sorteio, do contador de códigos confirmados e das ações de copiar/salvar."
         ],
         [
-          "vantagens",
-          "10.000 Studs #07",
+          "pendentes_confirmacao",
+          "Registro comunitário pendente #07",
           "DDEL45",
-          "Código de Studs de uso único segundo testes da comunidade: concede 10.000 Studs; com Dwarf's Bounty (x2) ativo, o total passa a 20.000."
+          "Sequência preservada da lista comunitária de Studs incorporada anteriormente ao aplicativo. O efeito de 10.000 Studs não foi confirmado por uma fonte independente; mantida apenas para referência e excluída do sorteio, do contador de códigos confirmados e das ações de copiar/salvar."
         ],
         [
-          "vantagens",
-          "10.000 Studs #08",
+          "pendentes_confirmacao",
+          "Registro comunitário pendente #08",
           "GWQP48",
-          "Código de Studs de uso único segundo testes da comunidade: concede 10.000 Studs; com Dwarf's Bounty (x2) ativo, o total passa a 20.000."
+          "Sequência preservada da lista comunitária de Studs incorporada anteriormente ao aplicativo. O efeito de 10.000 Studs não foi confirmado por uma fonte independente; mantida apenas para referência e excluída do sorteio, do contador de códigos confirmados e das ações de copiar/salvar."
         ],
         [
           "vantagens",
-          "Boosted Busting / Studs #09",
+          "Boosted Busting",
           "POWH42",
-          "Divergência entre fontes: portais de cheats associam o código à Peça Vermelha Boosted Busting; a lista comunitária extraída dos ficheiros também o inclui entre os códigos de Studs de uso único. O código usa a letra O, não o algarismo zero."
+          "Código confirmado para LEGO Dimensions: ativa a Peça Vermelha Boosted Busting. Não é um dos códigos de recompensa de Studs."
         ],
         [
-          "vantagens",
-          "10.000 Studs #10",
+          "pendentes_confirmacao",
+          "Registro comunitário pendente #09",
           "KFDE58",
-          "Código de Studs de uso único segundo testes da comunidade: concede 10.000 Studs; com Dwarf's Bounty (x2) ativo, o total passa a 20.000."
+          "Sequência preservada da lista comunitária de Studs incorporada anteriormente ao aplicativo. O efeito de 10.000 Studs não foi confirmado por uma fonte independente; mantida apenas para referência e excluída do sorteio, do contador de códigos confirmados e das ações de copiar/salvar."
         ],
         [
-          "vantagens",
-          "10.000 Studs #11",
+          "pendentes_confirmacao",
+          "Registro comunitário pendente #10",
           "NMHI85",
-          "Código de Studs de uso único segundo testes da comunidade: concede 10.000 Studs; com Dwarf's Bounty (x2) ativo, o total passa a 20.000."
+          "Sequência preservada da lista comunitária de Studs incorporada anteriormente ao aplicativo. O efeito de 10.000 Studs não foi confirmado por uma fonte independente; mantida apenas para referência e excluída do sorteio, do contador de códigos confirmados e das ações de copiar/salvar."
         ],
         [
-          "vantagens",
-          "10.000 Studs #12",
+          "pendentes_confirmacao",
+          "Registro comunitário pendente #11",
           "AS1H57",
-          "Código de Studs de uso único segundo testes da comunidade: concede 10.000 Studs; com Dwarf's Bounty (x2) ativo, o total passa a 20.000."
+          "Sequência preservada da lista comunitária de Studs incorporada anteriormente ao aplicativo. O efeito de 10.000 Studs não foi confirmado por uma fonte independente; mantida apenas para referência e excluída do sorteio, do contador de códigos confirmados e das ações de copiar/salvar."
         ],
         [
-          "vantagens",
-          "10.000 Studs #13",
+          "pendentes_confirmacao",
+          "Registro comunitário pendente #12",
           "ASHW56",
-          "Código de Studs de uso único segundo testes da comunidade: concede 10.000 Studs; com Dwarf's Bounty (x2) ativo, o total passa a 20.000."
+          "Sequência preservada da lista comunitária de Studs incorporada anteriormente ao aplicativo. O efeito de 10.000 Studs não foi confirmado por uma fonte independente; mantida apenas para referência e excluída do sorteio, do contador de códigos confirmados e das ações de copiar/salvar."
         ],
         [
-          "vantagens",
-          "10.000 Studs #14",
+          "pendentes_confirmacao",
+          "Registro comunitário pendente #13",
           "AS9O44",
-          "Código de Studs de uso único segundo testes da comunidade: concede 10.000 Studs; com Dwarf's Bounty (x2) ativo, o total passa a 20.000."
+          "Sequência preservada da lista comunitária de Studs incorporada anteriormente ao aplicativo. O efeito de 10.000 Studs não foi confirmado por uma fonte independente; mantida apenas para referência e excluída do sorteio, do contador de códigos confirmados e das ações de copiar/salvar."
         ],
         [
-          "vantagens",
-          "10.000 Studs #15",
+          "pendentes_confirmacao",
+          "Registro comunitário pendente #14",
           "NMB453",
-          "Código de Studs de uso único segundo testes da comunidade: concede 10.000 Studs; com Dwarf's Bounty (x2) ativo, o total passa a 20.000."
+          "Sequência preservada da lista comunitária de Studs incorporada anteriormente ao aplicativo. O efeito de 10.000 Studs não foi confirmado por uma fonte independente; mantida apenas para referência e excluída do sorteio, do contador de códigos confirmados e das ações de copiar/salvar."
         ],
         [
-          "vantagens",
-          "10.000 Studs #16",
+          "pendentes_confirmacao",
+          "Registro comunitário pendente #15",
           "KLW244",
-          "Código de Studs de uso único segundo testes da comunidade: concede 10.000 Studs; com Dwarf's Bounty (x2) ativo, o total passa a 20.000."
+          "Sequência preservada da lista comunitária de Studs incorporada anteriormente ao aplicativo. O efeito de 10.000 Studs não foi confirmado por uma fonte independente; mantida apenas para referência e excluída do sorteio, do contador de códigos confirmados e das ações de copiar/salvar."
         ],
         [
-          "vantagens",
-          "10.000 Studs #17",
+          "pendentes_confirmacao",
+          "Registro comunitário pendente #16",
           "FS2T86",
-          "Código de Studs de uso único segundo testes da comunidade: concede 10.000 Studs; com Dwarf's Bounty (x2) ativo, o total passa a 20.000."
+          "Sequência preservada da lista comunitária de Studs incorporada anteriormente ao aplicativo. O efeito de 10.000 Studs não foi confirmado por uma fonte independente; mantida apenas para referência e excluída do sorteio, do contador de códigos confirmados e das ações de copiar/salvar."
         ],
         [
-          "vantagens",
-          "10.000 Studs #18",
+          "pendentes_confirmacao",
+          "Registro comunitário pendente #17",
           "MNVB64",
-          "Código de Studs de uso único segundo testes da comunidade: concede 10.000 Studs; com Dwarf's Bounty (x2) ativo, o total passa a 20.000."
+          "Sequência preservada da lista comunitária de Studs incorporada anteriormente ao aplicativo. O efeito de 10.000 Studs não foi confirmado por uma fonte independente; mantida apenas para referência e excluída do sorteio, do contador de códigos confirmados e das ações de copiar/salvar."
         ],
         [
-          "vantagens",
-          "10.000 Studs #19",
+          "pendentes_confirmacao",
+          "Registro comunitário pendente #18",
           "BVDE66",
-          "Código de Studs de uso único segundo testes da comunidade: concede 10.000 Studs; com Dwarf's Bounty (x2) ativo, o total passa a 20.000."
+          "Sequência preservada da lista comunitária de Studs incorporada anteriormente ao aplicativo. O efeito de 10.000 Studs não foi confirmado por uma fonte independente; mantida apenas para referência e excluída do sorteio, do contador de códigos confirmados e das ações de copiar/salvar."
         ],
         [
-          "vantagens",
-          "10.000 Studs #20",
+          "pendentes_confirmacao",
+          "Registro comunitário pendente #19",
           "ALO148",
-          "Código de Studs de uso único segundo testes da comunidade: concede 10.000 Studs; com Dwarf's Bounty (x2) ativo, o total passa a 20.000."
+          "Sequência preservada da lista comunitária de Studs incorporada anteriormente ao aplicativo. O efeito de 10.000 Studs não foi confirmado por uma fonte independente; mantida apenas para referência e excluída do sorteio, do contador de códigos confirmados e das ações de copiar/salvar."
         ],
         [
-          "vantagens",
-          "10.000 Studs #21",
+          "pendentes_confirmacao",
+          "Registro comunitário pendente #20",
           "UET267",
-          "Código de Studs de uso único segundo testes da comunidade: concede 10.000 Studs; com Dwarf's Bounty (x2) ativo, o total passa a 20.000."
+          "Sequência preservada da lista comunitária de Studs incorporada anteriormente ao aplicativo. O efeito de 10.000 Studs não foi confirmado por uma fonte independente; mantida apenas para referência e excluída do sorteio, do contador de códigos confirmados e das ações de copiar/salvar."
         ],
         [
-          "vantagens",
-          "10.000 Studs #22",
+          "pendentes_confirmacao",
+          "Registro comunitário pendente #21",
           "LLWU54",
-          "Código de Studs de uso único segundo testes da comunidade: concede 10.000 Studs; com Dwarf's Bounty (x2) ativo, o total passa a 20.000."
+          "Sequência preservada da lista comunitária de Studs incorporada anteriormente ao aplicativo. O efeito de 10.000 Studs não foi confirmado por uma fonte independente; mantida apenas para referência e excluída do sorteio, do contador de códigos confirmados e das ações de copiar/salvar."
         ],
         [
-          "vantagens",
-          "10.000 Studs #23",
+          "pendentes_confirmacao",
+          "Registro comunitário pendente #22",
           "XHEI55",
-          "Código de Studs de uso único segundo testes da comunidade: concede 10.000 Studs; com Dwarf's Bounty (x2) ativo, o total passa a 20.000."
+          "Sequência preservada da lista comunitária de Studs incorporada anteriormente ao aplicativo. O efeito de 10.000 Studs não foi confirmado por uma fonte independente; mantida apenas para referência e excluída do sorteio, do contador de códigos confirmados e das ações de copiar/salvar."
         ],
         [
-          "vantagens",
-          "10.000 Studs #24",
+          "pendentes_confirmacao",
+          "Registro comunitário pendente #23",
           "UTRE80",
-          "Código de Studs de uso único segundo testes da comunidade: concede 10.000 Studs; com Dwarf's Bounty (x2) ativo, o total passa a 20.000."
+          "Sequência preservada da lista comunitária de Studs incorporada anteriormente ao aplicativo. O efeito de 10.000 Studs não foi confirmado por uma fonte independente; mantida apenas para referência e excluída do sorteio, do contador de códigos confirmados e das ações de copiar/salvar."
         ],
         [
           "vantagens",
-          "10.000 Studs #25 (20.000 com x2)",
+          "20.000 Studs",
           "JG17LG",
-          "Código de Studs de uso único segundo testes da comunidade: concede 10.000 Studs; com Dwarf's Bounty (x2) ativo, o total passa a 20.000."
+          "Código confirmado: concede 20.000 Studs (não 10.000)."
         ],
         [
-          "vantagens",
-          "10.000 Studs #26",
+          "pendentes_confirmacao",
+          "Registro comunitário pendente #24",
           "EI5HPQ",
-          "Código de Studs de uso único segundo testes da comunidade: concede 10.000 Studs; com Dwarf's Bounty (x2) ativo, o total passa a 20.000."
+          "Sequência preservada da lista comunitária de Studs incorporada anteriormente ao aplicativo. O efeito de 10.000 Studs não foi confirmado por uma fonte independente; mantida apenas para referência e excluída do sorteio, do contador de códigos confirmados e das ações de copiar/salvar."
         ],
         [
-          "vantagens",
-          "10.000 Studs #27",
+          "pendentes_confirmacao",
+          "Registro comunitário pendente #25",
           "JM9POL",
-          "Código de Studs de uso único segundo testes da comunidade: concede 10.000 Studs; com Dwarf's Bounty (x2) ativo, o total passa a 20.000."
+          "Sequência preservada da lista comunitária de Studs incorporada anteriormente ao aplicativo. O efeito de 10.000 Studs não foi confirmado por uma fonte independente; mantida apenas para referência e excluída do sorteio, do contador de códigos confirmados e das ações de copiar/salvar."
         ],
         [
-          "vantagens",
-          "10.000 Studs #28",
+          "pendentes_confirmacao",
+          "Registro comunitário pendente #26",
           "CP82B4",
-          "Código de Studs de uso único segundo testes da comunidade: concede 10.000 Studs; com Dwarf's Bounty (x2) ativo, o total passa a 20.000."
+          "Sequência preservada da lista comunitária de Studs incorporada anteriormente ao aplicativo. O efeito de 10.000 Studs não foi confirmado por uma fonte independente; mantida apenas para referência e excluída do sorteio, do contador de códigos confirmados e das ações de copiar/salvar."
         ],
         [
-          "vantagens",
-          "10.000 Studs #29",
+          "pendentes_confirmacao",
+          "Registro comunitário pendente #27",
           "JK1146",
-          "Código de Studs de uso único segundo testes da comunidade: concede 10.000 Studs; com Dwarf's Bounty (x2) ativo, o total passa a 20.000."
+          "Sequência preservada da lista comunitária de Studs incorporada anteriormente ao aplicativo. O efeito de 10.000 Studs não foi confirmado por uma fonte independente; mantida apenas para referência e excluída do sorteio, do contador de códigos confirmados e das ações de copiar/salvar."
         ]
       ],
       "releaseInfo": {

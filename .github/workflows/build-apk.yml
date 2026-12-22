@@ -787,6 +787,42 @@ jobs:
               raise SystemExit(f"Xbox 360 Harry Potter 1-4 is missing Collect Ghost Studs code MLAA8P: {item}")
           print("Verified Xbox 360 LEGO Harry Potter Years 1-4 includes Collect Ghost Studs MLAA8P.")
           PY
+          # Keep LEGO Dimensions' confirmed code list separate from 27 community-only submissions.
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          expected = {
+              "RY7P8Z": "Dwarf's Bounty (Studs x2)",
+              "5MZ73E": "The Way of the Brick (Fast Build)",
+              "JYJAFX": "Rare Artifact Detector (Minikit Detector)",
+              "HY83NB": "Faulty Flux Drive",
+              "POWH42": "Boosted Busting",
+              "JG17LG": "20.000 Studs",
+          }
+          databases = (
+              ("app/src/main/assets/games_data.json", "lego-dimensions"),
+              ("app/src/main/assets/games_data_xbox360.json", "x360-lego-dimensions"),
+          )
+          for path, game_id in databases:
+              data = json.loads(Path(path).read_text(encoding="utf-8"))
+              if not any(c.get("id") == "pendentes_confirmacao" for c in data["categories"]):
+                  raise SystemExit(f"Missing Pendentes de confirmação category in {path}")
+              game = next(g for g in data["games"] if g["id"] == game_id)
+              by_code = {item[2].strip().upper(): item for item in game["items"] if item[2].strip()}
+              for code, name in expected.items():
+                  item = by_code.get(code)
+                  if item is None or item[1] != name or item[0] == "pendentes_confirmacao":
+                      raise SystemExit(f"Incorrect confirmed LEGO Dimensions code {code} in {path}: {item}")
+              pending = [item for item in game["items"] if item[0] == "pendentes_confirmacao"]
+              if len(pending) != 27:
+                  raise SystemExit(f"Expected 27 preserved pending community entries in {path}; found {len(pending)}")
+              if any(item[2].strip().upper() in expected for item in pending):
+                  raise SystemExit(f"A confirmed LEGO Dimensions code is duplicated in pending entries in {path}")
+              if len(game["items"]) != 33:
+                  raise SystemExit(f"LEGO Dimensions total entries changed unexpectedly in {path}: {len(game['items'])}")
+          print("Verified LEGO Dimensions: 6 corroborated codes and 27 preserved but clearly pending community entries on PS3 and Xbox 360.")
+          PY
 
           # Verify crossover secrets in both Star Wars games and platform libraries.
           python3 - <<'PY'
@@ -877,7 +913,7 @@ jobs:
             - A mesma janela reúne sorteio, dica, verificação/revelação do item, cópia do código e ciclo sem repetição salvo separadamente para PS3 e Xbox 360.
             - O PS3 continua como interface inicial; Xbox 360 é a segunda opção do seletor.
             - Toda a interface Xbox 360 usa a mesma identidade visual da interface PS3: azul-marinho, ardósia, dourado e azul. Removidos os indicadores verdes de progresso, códigos usados e respostas; o wordmark Xbox 360 foi recolorido para dourado/cinza. Banco de dados, nomes dos jogos e funções Xbox foram preservados.
-            - LEGO Dimensions: os mesmos 33 códigos nas interfaces PS3 e Xbox 360 (4 códigos exclusivos de Peças Vermelhas + 29 códigos comunitários de Studs), com a divergência do POWH42 documentada.
+            - LEGO Dimensions: seis códigos corroborados no PS3 e Xbox 360. POWH42 é Boosted Busting e JG17LG concede 20.000 Studs. As outras 27 sequências da lista comunitária foram preservadas como Pendentes de confirmação e não entram no contador nem no sorteio.
             - O painel Resumo dos jogos e toda a interface Xbox 360 usam a mesma paleta azul-marinho/ardósia/dourado da interface PS3.
             - O ícone combinado PS3 + Xbox 360 + LEGO e os recursos originais foram preservados.
             Os efeitos em conquistas e salvamento automático podem variar por jogo; consulte o aviso dentro de cada interface.

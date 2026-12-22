@@ -114,8 +114,11 @@ data class CodeItem(
 ) {
     // Prepared once when the offline database is parsed.
     val isInformationOnly: Boolean = category == "informacoes"
+    // Community-submitted entries without independent confirmation remain visible,
+    // but never enter counters, code actions or the random challenge pool.
+    val isUnverifiedEntry: Boolean = category == "pendentes_confirmacao"
     val isButtonSequence: Boolean = category == "combinacoes" || category.startsWith("bionicle_")
-    val isDigitavel: Boolean = !isInformationOnly &&
+    val isDigitavel: Boolean = !isInformationOnly && !isUnverifiedEntry &&
         (DIGITABLE_CODE_REGEX.matches(code.trim()) || isButtonSequence)
     // Only real passwords and button sequences can be copied or saved.
     // Progression/Power Brick unlockables remain visible but are not treated as codes.
@@ -838,8 +841,8 @@ private fun GameUnlockSummaryCard(
         .map { it.code.trim().uppercase() }
         .filter { it.isNotEmpty() }
         .distinct()
-    val rewardCount = game.items.count { !it.isInformationOnly }
-    val noCodeCount = game.items.count { !it.isDigitavel && !it.isInformationOnly }
+    val rewardCount = game.items.count { !it.isInformationOnly && !it.isUnverifiedEntry }
+    val noCodeCount = game.items.count { !it.isDigitavel && !it.isInformationOnly && !it.isUnverifiedEntry }
     val invincibilityCombos = game.items.count { it.category.startsWith("bionicle_inv_") }
     val studBonusCombos = game.items.count { it.category == "bionicle_studs" }
 
@@ -1113,7 +1116,7 @@ private fun CodesInventorySummary(
     val summaryDividerColor = Color(0xFF334155)
     val allItems = remember(games) { games.flatMap { it.items } }
     val codeEntries = remember(allItems) { allItems.filter { it.isDigitavel } }
-    val specialEntries = remember(allItems) { allItems.filter { !it.isDigitavel && !it.isInformationOnly } }
+    val specialEntries = remember(allItems) { allItems.filter { !it.isDigitavel && !it.isInformationOnly && !it.isUnverifiedEntry } }
     val uniqueSequencesAcrossGames = remember(games) {
         games.sumOf { game ->
             game.items.asSequence()
@@ -1133,7 +1136,7 @@ private fun CodesInventorySummary(
             Triple(
                 gameCodes.size,
                 gameCodes.map { it.code.trim().uppercase() }.distinct().size,
-                game.items.count { !it.isDigitavel && !it.isInformationOnly }
+                game.items.count { !it.isDigitavel && !it.isInformationOnly && !it.isUnverifiedEntry }
             )
         }
     }
@@ -2693,13 +2696,16 @@ fun LegoCodesApp(
                                                     border = BorderStroke(1.dp, platformBorder)
                                                 ) {
                                                     Text(
-                                                        text = if (item.isInformationOnly) "Informação da plataforma • sem senha"
-                                                     else if (item.isDigitavel) item.code
-                                                     else "Desbloqueio especial • sem código",
+                                                        text = when {
+                                                        item.isInformationOnly -> "Informação da plataforma • sem senha"
+                                                        item.isUnverifiedEntry -> "${item.code} • pendente"
+                                                        item.isDigitavel -> item.code
+                                                        else -> "Desbloqueio especial • sem código"
+                                                    },
                                                         color = if (item.isDigitavel) platformAccentBright else Color(0xFF94A3B8),
-                                                        fontFamily = if (item.isDigitavel) FontFamily.Monospace else FontFamily.Default,
+                                                        fontFamily = if (item.isDigitavel || item.isUnverifiedEntry) FontFamily.Monospace else FontFamily.Default,
                                                         fontWeight = FontWeight.Bold,
-                                                        fontSize = if (item.isDigitavel) 15.sp else 10.sp,
+                                                        fontSize = if (item.isDigitavel || item.isUnverifiedEntry) 13.sp else 10.sp,
                                                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
                                                     )
                                                 }
