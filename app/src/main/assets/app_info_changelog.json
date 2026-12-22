@@ -24,7 +24,11 @@
         "As bibliotecas permanecem separadas: 20 jogos na interface PlayStation 3 e 21 jogos na interface Xbox 360.",
         "Códigos Aleatórios percorre os jogos da plataforma selecionada, inclui códigos de veículos e outras categorias digitáveis e evita repetições até completar o ciclo.",
         "Salvos e Usados mantém estados independentes e listas organizadas por jogo.",
-        "Datas de lançamento, Guia e Avisos ficam disponíveis como atalhos dentro da seção Recursos do menu hambúrguer."
+        "Datas de lançamento, Guia e Avisos ficam disponíveis como atalhos dentro da seção Recursos do menu hambúrguer.",
+        "A troca entre PS3 e Xbox 360 atualiza os jogos sem recriar a tela inteira, mantendo o menu hambúrguer aberto e estável.",
+        "O seletor da tela inicial mantém a largura correta de 280 dp e fica centralizado, sem esticar o indicador além do trilho.",
+        "O brilho do indicador de plataforma tem uma área própria e aparece completo, sem ser cortado pelo contorno arredondado.",
+        "PS3 e Xbox 360 usam o mesmo destaque dourado no seletor e nos títulos dos jogos, sem o verde da interface Xbox."
       ],
       "replaced": [
         "O cabeçalho de Recursos passou a ser reorganizado dentro do painel hambúrguer, mantendo os atalhos nessa mesma área.",
@@ -32,12 +36,16 @@
         "O seletor compacto antigo do menu foi substituído pelo mesmo seletor deslizante de 280 × 44 dp da tela inicial, somente na página principal do menu.",
         "O contador que dividia a linha do seletor foi substituído por um cartão compacto com barra de progresso no rodapé do menu e abaixo do seletor na tela inicial.",
         "O antigo contador de códigos no cabeçalho foi removido para não truncar o título e a descrição.",
-        "O acesso antigo de salvar códigos foi reorganizado em Salvos e Usados, sem misturar os estados."
+        "O acesso antigo de salvar códigos foi reorganizado em Salvos e Usados, sem misturar os estados.",
+        "A troca de plataforma que recriava toda a tela foi substituída por atualização do catálogo dentro da mesma composição.",
+        "O seletor esticado pela largura disponível foi substituído por um trilho de largura controlada e alinhamento estável.",
+        "O brilho que ficava preso ao recorte do trilho foi substituído por um halo externo que permanece visível."
       ],
       "notes": [
         "PlayStation 3: 951 registros confirmados.",
         "Xbox 360: 939 códigos alfanuméricos confirmados e 9 sequências de controle. Registros pendentes de confirmação permanecem separados.",
-        "As alterações deste registro fazem parte da linha 1.6.4; a versão só deve ser alterada quando a publicação de uma nova versão for solicitada."
+        "As alterações deste registro fazem parte da linha 1.6.4; a versão só deve ser alterada quando a publicação de uma nova versão for solicitada.",
+        "Os filtros, a seleção de jogo e a categoria continuam separados por plataforma; a troca não fecha o menu hambúrguer."
       ]
     }
   ]
