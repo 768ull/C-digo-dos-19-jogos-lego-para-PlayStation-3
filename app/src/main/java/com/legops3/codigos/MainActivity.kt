@@ -1900,7 +1900,7 @@ fun LegoCodesApp(
                                 Text("⬅️", fontSize = 21.sp)
                             }
                             Column(modifier = Modifier.weight(1f)) {
-                                Text("Recursos", color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.ExtraBold)
+                                Text("🧰 Recursos", color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.ExtraBold)
                                 Text("Escolha uma ferramenta", color = Color(0xFF94A3B8), fontSize = 10.sp)
                             }
                         }
