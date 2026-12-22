@@ -30,6 +30,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.ContentCopy
@@ -71,6 +73,7 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
@@ -1431,9 +1434,6 @@ fun LegoCodesApp(
     val usedPct = if (totalCodes > 0) (usedCount * 100) / totalCodes else 0
 
     val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
-    val drawerWidthPx = with(LocalDensity.current) {
-        minOf(310.dp, LocalConfiguration.current.screenWidthDp.dp).toPx()
-    }
 
     // A drawer-opening gesture must finish before its search can receive a new tap.
     var menuFilterReady by remember { mutableStateOf(false) }
@@ -1957,61 +1957,8 @@ fun LegoCodesApp(
         }
     ) {
         Scaffold(
-            modifier = Modifier.pointerInput(drawerState, drawerWidthPx) {
-                awaitPointerEventScope {
-                    var blockMainContent = false
-                    var allowDrawerSwipe = false
-                    var startX = 0f
-                    var startY = 0f
-                    while (true) {
-                        val event = awaitPointerEvent(PointerEventPass.Initial)
-                        val newlyPressed = event.changes.firstOrNull {
-                            it.pressed && !it.previousPressed
-                        }
-                        if (newlyPressed != null) {
-                            val offset = drawerState.currentOffset
-                            val visibleDrawerWidth = if (offset.isNaN()) {
-                                if (drawerState.currentValue == DrawerValue.Open) drawerWidthPx else 0f
-                            } else {
-                                (drawerWidthPx + offset).coerceIn(0f, drawerWidthPx)
-                            }
-                            blockMainContent =
-                                newlyPressed.position.x >= visibleDrawerWidth &&
-                                    (
-                                        drawerState.currentValue != DrawerValue.Closed ||
-                                            drawerState.targetValue != DrawerValue.Closed ||
-                                            (!offset.isNaN() && kotlin.math.abs(offset) < drawerWidthPx)
-                                    )
-                            allowDrawerSwipe = false
-                            startX = newlyPressed.position.x
-                            startY = newlyPressed.position.y
-                        }
-
-                        if (blockMainContent && !allowDrawerSwipe) {
-                            val change = event.changes.firstOrNull {
-                                it.pressed || it.previousPressed
-                            }
-                            if (change != null) {
-                                val dx = change.position.x - startX
-                                val dy = change.position.y - startY
-                                val pastTouchSlop =
-                                    kotlin.math.abs(dx) > viewConfiguration.touchSlop ||
-                                        kotlin.math.abs(dy) > viewConfiguration.touchSlop
-                                if (pastTouchSlop && kotlin.math.abs(dx) > kotlin.math.abs(dy)) {
-                                    allowDrawerSwipe = true
-                                } else if (pastTouchSlop || !change.pressed) {
-                                    event.changes.forEach { it.consume() }
-                                }
-                            }
-                        }
-
-                        if (event.changes.none { it.pressed }) {
-                            blockMainContent = false
-                            allowDrawerSwipe = false
-                        }
-                    }
-                }
-            },
+            // ModalNavigationDrawer owns the scrim and its gestures; a second
+            // gesture interceptor here allowed held/dragged touches to reach the home screen.
             containerColor = platformBackground,
             topBar = {
                 Surface(
@@ -2996,11 +2943,7 @@ private fun RandomCodeDialog(
     val keyboardController = LocalSoftwareKeyboardController.current
     val dialogWindow = (LocalView.current.parent as? DialogWindowProvider)?.window
     var answerFieldBounds by remember { mutableStateOf<Rect?>(null) }
-    var dialogRootCoordinates by remember {
-        mutableStateOf<androidx.compose.ui.layout.LayoutCoordinates?>(null)
-    }
     val latestAnswerFieldBounds = rememberUpdatedState(answerFieldBounds)
-    val latestAnswerFieldFocused = rememberUpdatedState(answerFieldFocused)
 
     fun clearAnswerFocus() {
         keyboardController?.hide()
@@ -3009,6 +2952,7 @@ private fun RandomCodeDialog(
                 .hide(WindowInsetsCompat.Type.ime())
         }
         focusManager.clearFocus(force = true)
+        answerFieldFocused = false
     }
 
     // Random Codes is hosted by a separate Android Dialog window, unlike the
@@ -3031,7 +2975,7 @@ private fun RandomCodeDialog(
             val imeVisibilityListener = ViewTreeObserver.OnGlobalLayoutListener {
                 val imeIsVisible = ViewCompat.getRootWindowInsets(decorView)
                     ?.isVisible(WindowInsetsCompat.Type.ime()) == true
-                if (imeWasVisible && !imeIsVisible && latestAnswerFieldFocused.value) {
+                if (imeWasVisible && !imeIsVisible) {
                     focusManager.clearFocus(force = true)
                 }
                 imeWasVisible = imeIsVisible
@@ -3079,7 +3023,6 @@ private fun RandomCodeDialog(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .onGloballyPositioned { dialogRootCoordinates = it }
                 .pointerInput(Unit) {
                     awaitPointerEventScope {
                         while (true) {
@@ -3088,9 +3031,9 @@ private fun RandomCodeDialog(
                                 it.pressed && !it.previousPressed
                             }
                             if (newlyPressed != null) {
-                                val tapInWindow = dialogRootCoordinates?.localToWindow(newlyPressed.position)
-                                val tappedAnswerField = tapInWindow != null &&
-                                    latestAnswerFieldBounds.value?.contains(tapInWindow) == true
+                                // Pointer position and field bounds share this Dialog root.
+                                val tappedAnswerField =
+                                    latestAnswerFieldBounds.value?.contains(newlyPressed.position) == true
                                 if (!tappedAnswerField) {
                                     clearAnswerFocus()
                                 }
@@ -3262,10 +3205,14 @@ private fun RandomCodeDialog(
                         },
                         modifier = Modifier
                             .fillMaxWidth()
-                            .onGloballyPositioned { answerFieldBounds = it.boundsInWindow() }
+                            .onGloballyPositioned { answerFieldBounds = it.boundsInRoot() }
                             .onFocusChanged { answerFieldFocused = it.isFocused },
                         label = { Text("O que este código desbloqueia?") },
                         singleLine = true,
+                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                        keyboardActions = KeyboardActions(
+                            onDone = { clearAnswerFocus() }
+                        ),
                         colors = OutlinedTextFieldDefaults.colors(
                             focusedTextColor = Color.White,
                             unfocusedTextColor = Color.White,
