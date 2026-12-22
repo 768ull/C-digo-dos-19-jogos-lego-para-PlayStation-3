@@ -2995,73 +2995,92 @@ fun LegoCodesApp(
         }
     }
 
+    BackHandler(enabled = showSettings) {
+        showSettings = false
+        scope.launch { drawerState.open() }
+    }
+
     if (showSettings) {
-        Dialog(
-            onDismissRequest = { showSettings = false },
-            properties = DialogProperties(dismissOnBackPress = true, dismissOnClickOutside = false)
+        Surface(
+            color = platformBackground,
+            modifier = Modifier
+                .fillMaxSize()
+                .windowInsetsPadding(WindowInsets.statusBars)
+                .windowInsetsPadding(WindowInsets.navigationBars)
         ) {
-            Surface(
-                color = platformSurface,
-                shape = RoundedCornerShape(20.dp),
-                border = BorderStroke(1.dp, platformBorder),
+            Column(
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .widthIn(max = 420.dp)
-                    .heightIn(min = 320.dp, max = 560.dp)
+                    .fillMaxSize()
+                    .background(platformBackground)
             ) {
-                Column(
-                    modifier = Modifier.fillMaxSize().padding(16.dp)
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .background(platformSurface)
+                        .padding(horizontal = 12.dp, vertical = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically
+                    TextButton(
+                        onClick = {
+                            showSettings = false
+                            scope.launch { drawerState.open() }
+                        },
+                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 8.dp)
                     ) {
                         Text(
-                            "⚙️ Configurações",
-                            color = Color.White,
-                            fontSize = 18.sp,
-                            fontWeight = FontWeight.ExtraBold,
-                            modifier = Modifier.weight(1f)
+                            "← Voltar",
+                            color = platformAccentBright,
+                            fontSize = 14.sp,
+                            fontWeight = FontWeight.Bold
                         )
-                        IconButton(onClick = { showSettings = false }) {
-                            Icon(Icons.Default.Close, contentDescription = "Fechar Configurações", tint = Color.White)
-                        }
                     }
-                    HorizontalDivider(color = platformBorder)
-                    Spacer(modifier = Modifier.height(12.dp))
+                    Text(
+                        "⚙️ Configurações",
+                        color = Color.White,
+                        fontSize = 19.sp,
+                        fontWeight = FontWeight.ExtraBold
+                    )
+                }
+                HorizontalDivider(color = platformBorder)
+                Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
                     Surface(
                         onClick = {
                             showSettings = false
                             showAppInfo = true
                         },
                         color = platformCard,
-                        shape = RoundedCornerShape(12.dp),
+                        shape = RoundedCornerShape(14.dp),
                         border = BorderStroke(1.dp, platformBorder),
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Row(
-                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 14.dp),
+                            modifier = Modifier.padding(horizontal = 14.dp, vertical = 16.dp),
                             verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(10.dp)
+                            horizontalArrangement = Arrangement.spacedBy(12.dp)
                         ) {
-                            Text("ℹ️", fontSize = 20.sp)
+                            Text("ℹ️", fontSize = 22.sp)
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
                                     "Informações do aplicativo",
                                     color = Color.White,
-                                    fontSize = 13.sp,
+                                    fontSize = 14.sp,
                                     fontWeight = FontWeight.Bold
                                 )
                                 Text(
                                     "Versão, novidades e histórico de alterações",
                                     color = Color(0xFF94A3B8),
-                                    fontSize = 10.sp
+                                    fontSize = 11.sp
                                 )
                             }
-                            Text("›", color = platformAccentBright, fontSize = 24.sp, fontWeight = FontWeight.Bold)
+                            Text("›", color = platformAccentBright, fontSize = 26.sp, fontWeight = FontWeight.Bold)
                         }
                     }
-                    Spacer(modifier = Modifier.weight(1f))
                 }
             }
         }
