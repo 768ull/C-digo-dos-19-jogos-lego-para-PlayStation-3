@@ -4035,7 +4035,7 @@ private fun PlatformSwipeSelector(
                     ) {
                         Text(
                             "PS3",
-                            color = if (!isXbox360) Color(0xFFFDE68A) else Color(0xFF94A3B8),
+                            color = Color(0xFF3B82F6),
                             fontSize = 11.sp,
                             fontWeight = FontWeight.ExtraBold,
                             letterSpacing = 0.5.sp
@@ -4051,7 +4051,7 @@ private fun PlatformSwipeSelector(
                     ) {
                         Text(
                             "XBOX 360",
-                            color = if (isXbox360) Color(0xFFFDE68A) else Color(0xFF94A3B8),
+                            color = Color(0xFF22C55E),
                             fontSize = 11.sp,
                             fontWeight = FontWeight.ExtraBold,
                             letterSpacing = 0.5.sp
@@ -4388,80 +4388,110 @@ private fun SavedAndUsedCodesDialog(
                 HorizontalDivider(color = border)
 
                 Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                    // Mantém uma faixa externa para que o brilho dourado não seja cortado.
                     Box(
                         modifier = Modifier
                             .width(tabWidth)
-                            .height(44.dp)
-                            .clip(RoundedCornerShape(999.dp))
-                            .background(panel)
-                            .border(1.dp, border, RoundedCornerShape(999.dp))
-                            .pointerInput(showingUsed) {
-                                detectDragGestures(
-                                    onDragStart = { dragDistance = 0f },
-                                    onDragEnd = {
-                                        when {
-                                            dragDistance > dragThreshold -> showingUsed = true
-                                            dragDistance < -dragThreshold -> showingUsed = false
-                                        }
-                                        dragDistance = 0f
-                                    },
-                                    onDragCancel = { dragDistance = 0f },
-                                    onDrag = { change, amount ->
-                                        change.consume()
-                                        dragDistance += amount.x
-                                    }
-                                )
-                            }
+                            .height(52.dp)
                     ) {
-                        Box(
-                            modifier = Modifier
-                                .align(Alignment.CenterStart)
-                                .offset(x = tabThumbOffset)
-                                .width(tabThumbWidth)
-                                .fillMaxHeight()
-                                .padding(3.dp)
-                                .clip(RoundedCornerShape(999.dp))
-                                .background(Color(0xFF39465A))
-                        )
+                        Canvas(modifier = Modifier.fillMaxSize()) {
+                            val leftPx = tabThumbOffset.toPx() + 3.dp.toPx()
+                            val glowWidth = (tabThumbWidth.toPx() - 6.dp.toPx()).coerceAtLeast(0f)
+                            drawRoundRect(
+                                color = Color(0x24FBBF24),
+                                topLeft = Offset(leftPx, 0f),
+                                size = Size(glowWidth, size.height),
+                                cornerRadius = CornerRadius(26.dp.toPx())
+                            )
+                            drawRoundRect(
+                                color = Color(0x18FBBF24),
+                                topLeft = Offset(leftPx, 2.dp.toPx()),
+                                size = Size(glowWidth, (size.height - 4.dp.toPx()).coerceAtLeast(0f)),
+                                cornerRadius = CornerRadius(24.dp.toPx())
+                            )
+                        }
 
                         Box(
                             modifier = Modifier
                                 .align(Alignment.Center)
-                                .width(2.dp)
-                                .fillMaxHeight()
-                                .background(border)
-                        )
+                                .fillMaxWidth()
+                                .height(44.dp)
+                                .clip(RoundedCornerShape(999.dp))
+                                .background(panel)
+                                .border(1.dp, border, RoundedCornerShape(999.dp))
+                                .pointerInput(Unit) {
+                                    detectDragGestures(
+                                        onDragStart = { dragDistance = 0f },
+                                        onDragEnd = {
+                                            when {
+                                                dragDistance > dragThreshold -> showingUsed = true
+                                                dragDistance < -dragThreshold -> showingUsed = false
+                                            }
+                                            dragDistance = 0f
+                                        },
+                                        onDragCancel = { dragDistance = 0f },
+                                        onDrag = { change, amount ->
+                                            change.consume()
+                                            dragDistance += amount.x
+                                        }
+                                    )
+                                }
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                    .align(Alignment.CenterStart)
+                                    .offset(x = tabThumbOffset)
+                                    .width(tabThumbWidth)
+                                    .fillMaxHeight()
+                                    .padding(3.dp)
+                                    .clip(RoundedCornerShape(999.dp))
+                                    .background(Color(0xFF39465A))
+                                    .border(
+                                        1.dp,
+                                        Color(0x99FBBF24),
+                                        RoundedCornerShape(999.dp)
+                                    )
+                            )
 
-                        Row(modifier = Modifier.fillMaxSize()) {
                             Box(
                                 modifier = Modifier
-                                    .weight(1f)
+                                    .align(Alignment.Center)
+                                    .width(2.dp)
                                     .fillMaxHeight()
-                                    .clickable { showingUsed = false },
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Text(
-                                    "SALVOS",
-                                    color = accent,
-                                    fontSize = 11.sp,
-                                    fontWeight = FontWeight.ExtraBold,
-                                    letterSpacing = 0.5.sp
-                                )
-                            }
-                            Box(
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .fillMaxHeight()
-                                    .clickable { showingUsed = true },
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Text(
-                                    "USADOS",
-                                    color = accent,
-                                    fontSize = 11.sp,
-                                    fontWeight = FontWeight.ExtraBold,
-                                    letterSpacing = 0.5.sp
-                                )
+                                    .background(border)
+                            )
+
+                            Row(modifier = Modifier.fillMaxSize()) {
+                                Box(
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .fillMaxHeight()
+                                        .clickable { showingUsed = false },
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Text(
+                                        "SALVOS",
+                                        color = accent,
+                                        fontSize = 11.sp,
+                                        fontWeight = FontWeight.ExtraBold,
+                                        letterSpacing = 0.5.sp
+                                    )
+                                }
+                                Box(
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .fillMaxHeight()
+                                        .clickable { showingUsed = true },
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Text(
+                                        "USADOS",
+                                        color = accent,
+                                        fontSize = 11.sp,
+                                        fontWeight = FontWeight.ExtraBold,
+                                        letterSpacing = 0.5.sp
+                                    )
+                                }
                             }
                         }
                     }
