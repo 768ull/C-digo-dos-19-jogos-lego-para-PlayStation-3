@@ -3027,9 +3027,10 @@ fun LegoCodesApp(
         }
     }
 
+    // Configurações é uma tela independente: voltar fecha a tela e revela o app,
+    // sem reabrir o menu hambúrguer (diferente da navegação interna de Recursos).
     BackHandler(enabled = showSettings) {
         showSettings = false
-        scope.launch { drawerState.open() }
     }
 
     if (showSettings) {
@@ -3056,7 +3057,6 @@ fun LegoCodesApp(
                     TextButton(
                         onClick = {
                             showSettings = false
-                            scope.launch { drawerState.open() }
                         },
                         contentPadding = PaddingValues(horizontal = 8.dp, vertical = 8.dp)
                     ) {
