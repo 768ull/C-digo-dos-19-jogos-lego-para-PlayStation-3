@@ -509,7 +509,7 @@ private fun ResourceBackButton(onClick: () -> Unit) {
         contentPadding = PaddingValues(horizontal = 4.dp, vertical = 2.dp)
     ) {
         Text(
-            "⬅️ Recursos",
+            "⬅️ 🧰 Recursos",
             color = Color(0xFFFCD34D),
             fontSize = 10.sp,
             fontWeight = FontWeight.Bold,
