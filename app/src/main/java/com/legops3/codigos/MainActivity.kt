@@ -706,6 +706,8 @@ class MainActivity : ComponentActivity() {
                     onSurface = Color(0xFFF1F5F9)
                 )
             ) {
+                // Preserve drawer open/closed state while the keyed platform content is recreated.
+                val platformDrawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
                 // Keep the selector animation above the keyed app subtree. The platform content
                 // is intentionally recreated on switch, but the thumb must keep moving smoothly.
                 val platformSelectorProgress by animateFloatAsState(
@@ -720,6 +722,7 @@ class MainActivity : ComponentActivity() {
                             categories = activeCatalog.first,
                             games = activeCatalog.second,
                             isXbox360Ui = isXbox360Interface,
+                            drawerState = platformDrawerState,
                             platformTransitionProgress = platformSelectorProgress,
                             onPlatformChange = { isXbox360Interface = it }
                         )
@@ -1323,6 +1326,7 @@ fun LegoCodesApp(
     categories: List<CategoryInfo>,
     games: List<LegoGame>,
     isXbox360Ui: Boolean,
+    drawerState: DrawerState,
     platformTransitionProgress: Float,
     onPlatformChange: (Boolean) -> Unit
 ) {
@@ -1473,8 +1477,6 @@ fun LegoCodesApp(
         count
     }
     val usedPct = if (totalCodes > 0) (usedCount * 100) / totalCodes else 0
-
-    val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
 
     // A drawer-opening gesture must finish before its search can receive a new tap.
     var menuFilterReady by remember { mutableStateOf(false) }
@@ -1678,7 +1680,7 @@ fun LegoCodesApp(
                                     ) {
                                         Text(
                                             "PS3",
-                                            color = Color(0xFF60A5FA),
+                                            color = Color(0xFF3B82F6),
                                             fontSize = 10.sp,
                                             fontWeight = FontWeight.ExtraBold
                                         )
@@ -1692,7 +1694,7 @@ fun LegoCodesApp(
                                     ) {
                                         Text(
                                             "XBOX",
-                                            color = Color(0xFFFCD34D),
+                                            color = Color(0xFF22C55E),
                                             fontSize = 10.sp,
                                             fontWeight = FontWeight.ExtraBold
                                         )
