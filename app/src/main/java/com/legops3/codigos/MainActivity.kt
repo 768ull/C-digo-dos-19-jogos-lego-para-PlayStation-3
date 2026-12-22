@@ -2085,12 +2085,6 @@ fun LegoCodesApp(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .heightIn(min = 64.dp)
-                                .clickable {
-                                    scope.launch {
-                                        drawerState.close()
-                                        showSettings = true
-                                    }
-                                }
                                 .padding(horizontal = 22.dp, vertical = 12.dp),
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(14.dp)
