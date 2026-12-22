@@ -2266,7 +2266,8 @@ fun LegoCodesApp(
                                 keyboardController?.hide()
                                 showSettings = true
                             },
-                            color = platformSurface,
+                            // Mesmo tom azul-acinzentado escuro do estado pressionado dos botões.
+                            color = Color(0xFF1E293B),
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .windowInsetsPadding(WindowInsets.navigationBars)
