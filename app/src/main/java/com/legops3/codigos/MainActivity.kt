@@ -1386,10 +1386,6 @@ fun LegoCodesApp(
     var releaseDialogGameId by remember { mutableStateOf<String?>(null) }
     var guideTab by remember { mutableIntStateOf(0) }
 
-    BackHandler(enabled = drawerState.isOpen && resourcesPageOpen) {
-        resourcesPageOpen = false
-    }
-
     LaunchedEffect(prefs, isXbox360Ui) {
         val platformStateSuffix = if (isXbox360Ui) "xbox360" else "ps3"
         snapshotFlow {
@@ -1586,6 +1582,9 @@ fun LegoCodesApp(
             },
         drawerState = drawerState,
         drawerContent = {
+            BackHandler(enabled = drawerState.isOpen && resourcesPageOpen) {
+                resourcesPageOpen = false
+            }
             ModalDrawerSheet(
                 // A faixa reservada para a câmera fica no azul escuro de disfarce.
                 drawerContainerColor = platformBackground,
