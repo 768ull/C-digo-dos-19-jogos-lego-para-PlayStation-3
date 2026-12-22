@@ -1928,7 +1928,7 @@ fun LegoCodesApp(
                                     .background(platformCard)
                                     .border(1.dp, platformBorder, RoundedCornerShape(12.dp))
                             ) {
-                                Text("↩️", fontSize = 21.sp)
+                                Text("⬅️", fontSize = 21.sp)
                             }
                             Column(modifier = Modifier.weight(1f)) {
                                 Text("Recursos", color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.ExtraBold)
