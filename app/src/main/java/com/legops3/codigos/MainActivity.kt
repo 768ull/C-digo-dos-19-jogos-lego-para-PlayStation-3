@@ -2206,16 +2206,6 @@ fun LegoCodesApp(
                                     )
                                     Spacer(modifier = Modifier.width(10.dp))
                                     Image(
-                                        painter = painterResource(id = R.drawable.playstation_3_logo),
-                                        contentDescription = "Logo PS3",
-                                        modifier = Modifier
-                                            .width(76.dp)
-                                            .height(34.dp),
-                                        contentScale = ContentScale.Fit,
-                                        colorFilter = ColorFilter.tint(Color(0xFFF1F5F9))
-                                    )
-                                    Spacer(modifier = Modifier.width(10.dp))
-                                    Image(
                                         painter = painterResource(id = R.drawable.playstation_3_wordmark),
                                         contentDescription = "Logotipo escrito PlayStation 3",
                                         modifier = Modifier
@@ -3450,7 +3440,7 @@ private fun PlatformSwipeSelector(
             )
 
             Row(modifier = Modifier.fillMaxSize()) {
-                // PRIMEIRO BOTÃO: PS3. A seleção de plataforma usa o mesmo estilo para as duas opções.
+                // PRIMEIRO BOTÃO: PS3 em azul quando selecionado.
                 Box(
                     modifier = Modifier
                         .weight(1f)
@@ -3460,14 +3450,14 @@ private fun PlatformSwipeSelector(
                 ) {
                     Text(
                         "PS3",
-                        color = if (!isXbox360) Color.White else Color(0xFF94A3B8),
+                        color = if (!isXbox360) Color(0xFF3B82F6) else Color(0xFF94A3B8),
                         fontSize = 11.sp,
                         fontWeight = FontWeight.ExtraBold,
                         letterSpacing = 0.5.sp
                     )
                 }
 
-                // SEGUNDO BOTÃO: Xbox 360 usa a mesma paleta visual do PS3.
+                // SEGUNDO BOTÃO: Xbox 360 em amarelo quando selecionado.
                 Box(
                     modifier = Modifier
                         .weight(1f)
@@ -3477,7 +3467,7 @@ private fun PlatformSwipeSelector(
                 ) {
                     Text(
                         "XBOX 360",
-                        color = if (isXbox360) Color.White else Color(0xFF94A3B8),
+                        color = if (isXbox360) Color(0xFFFBBF24) else Color(0xFF94A3B8),
                         fontSize = 11.sp,
                         fontWeight = FontWeight.ExtraBold,
                         letterSpacing = 0.5.sp
