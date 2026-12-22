@@ -2226,15 +2226,17 @@ fun LegoCodesApp(
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.ExtraBold
                             )
-                            if (isXbox360Ui) {
-                                Text(
-                                    "Banco de códigos e combinações exclusivo da plataforma Xbox 360. As entradas não confirmadas ficam identificadas como informação, não como senha.",
-                                    color = Color(0xFF94A3B8),
-                                    fontSize = 9.sp,
-                                    lineHeight = 13.sp,
-                                    textAlign = TextAlign.Center
-                                )
-                            }
+                            Text(
+                                if (isXbox360Ui) {
+                                    "Banco de códigos e combinações exclusivo da plataforma Xbox 360. As entradas não confirmadas ficam identificadas como informação, não como senha."
+                                } else {
+                                    "Banco de códigos e combinações da biblioteca PlayStation 3. As entradas não confirmadas ficam identificadas como informação, não como senha."
+                                },
+                                color = Color(0xFF94A3B8),
+                                fontSize = 9.sp,
+                                lineHeight = 13.sp,
+                                textAlign = TextAlign.Center
+                            )
                         }
                     }
                 }
