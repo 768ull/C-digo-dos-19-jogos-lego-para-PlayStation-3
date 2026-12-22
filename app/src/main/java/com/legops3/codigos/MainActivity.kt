@@ -3450,7 +3450,7 @@ private fun PlatformSwipeSelector(
                 ) {
                     Text(
                         "PS3",
-                        color = if (!isXbox360) Color(0xFF3B82F6) else Color(0xFF94A3B8),
+                        color = Color(0xFF3B82F6),
                         fontSize = 11.sp,
                         fontWeight = FontWeight.ExtraBold,
                         letterSpacing = 0.5.sp
@@ -3467,7 +3467,7 @@ private fun PlatformSwipeSelector(
                 ) {
                     Text(
                         "XBOX 360",
-                        color = if (isXbox360) Color(0xFFFBBF24) else Color(0xFF94A3B8),
+                        color = Color(0xFFFBBF24),
                         fontSize = 11.sp,
                         fontWeight = FontWeight.ExtraBold,
                         letterSpacing = 0.5.sp
