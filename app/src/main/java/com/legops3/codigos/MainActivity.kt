@@ -43,6 +43,7 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.ui.Alignment
@@ -705,6 +706,12 @@ class MainActivity : ComponentActivity() {
                     onSurface = Color(0xFFF1F5F9)
                 )
             ) {
+                // Keep the selector animation above the keyed app subtree. The platform content
+                // is intentionally recreated on switch, but the thumb must keep moving smoothly.
+                val platformSelectorProgress by animateFloatAsState(
+                    targetValue = if (isXbox360Interface) 1f else 0f,
+                    label = "root-platform-selector-progress"
+                )
                 val allCatalogs = offlineData
                 val activeCatalog = if (isXbox360Interface) allCatalogs?.second else allCatalogs?.first
                 if (activeCatalog != null) {
@@ -713,6 +720,7 @@ class MainActivity : ComponentActivity() {
                             categories = activeCatalog.first,
                             games = activeCatalog.second,
                             isXbox360Ui = isXbox360Interface,
+                            platformTransitionProgress = platformSelectorProgress,
                             onPlatformChange = { isXbox360Interface = it }
                         )
                     }
@@ -1315,6 +1323,7 @@ fun LegoCodesApp(
     categories: List<CategoryInfo>,
     games: List<LegoGame>,
     isXbox360Ui: Boolean,
+    platformTransitionProgress: Float,
     onPlatformChange: (Boolean) -> Unit
 ) {
     val context = LocalContext.current
@@ -2118,6 +2127,7 @@ fun LegoCodesApp(
                 item(key = "platform-selector") {
                     PlatformSwipeSelector(
                         isXbox360 = isXbox360Ui,
+                        thumbProgress = platformTransitionProgress,
                         onPlatformChange = onPlatformChange,
                         modifier = Modifier.fillMaxWidth()
                     )
@@ -3360,6 +3370,7 @@ private fun RandomCodeDialog(
 @Composable
 private fun PlatformSwipeSelector(
     isXbox360: Boolean,
+    thumbProgress: Float,
     onPlatformChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -3371,10 +3382,9 @@ private fun PlatformSwipeSelector(
     // O menu hambúrguer mantém seus gestos laterais normais de abrir e fechar.
     val trackWidth = 280.dp
     val thumbWidth = trackWidth / 2
-    val thumbOffset by animateDpAsState(
-        targetValue = if (isXbox360) thumbWidth else 0.dp,
-        label = "platform-selector-thumb"
-    )
+    // The animated progress is hoisted above the platform-keyed screen, so it survives
+    // the content replacement and the thumb visibly slides across the full selector.
+    val thumbOffset = thumbWidth * thumbProgress.coerceIn(0f, 1f)
 
     Column(
         modifier = modifier,
