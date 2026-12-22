@@ -2402,6 +2402,7 @@ fun LegoCodesApp(
                         isXbox360 = isXbox360Ui,
                         thumbProgress = platformTransitionProgress,
                         onPlatformChange = onPlatformChange,
+                        trackWidth = 280.dp,
                         modifier = Modifier.fillMaxWidth()
                     )
                 }
