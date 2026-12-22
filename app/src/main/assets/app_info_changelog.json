@@ -28,9 +28,10 @@
         "A troca entre PS3 e Xbox 360 atualiza os jogos sem recriar a tela inteira, mantendo o menu hambúrguer aberto e estável.",
         "O seletor da tela inicial mantém a largura correta de 280 dp e fica centralizado, sem esticar o indicador além do trilho.",
         "O brilho do indicador de plataforma tem uma área própria e aparece completo, sem ser cortado pelo contorno arredondado.",
-        "PS3 e Xbox 360 usam o mesmo destaque dourado no seletor e nos títulos dos jogos, sem o verde da interface Xbox.",
+        "O destaque amarelo/dourado fica nos seletores; os nomes dos jogos mantêm as cores próprias de cada plataforma: azul no PS3 e verde no Xbox 360.",
         "O seletor Salvos e Usados recebeu o mesmo contorno e brilho dourado da aba selecionada, com o efeito aparecendo por inteiro.",
-        "Os nomes PS3 e Xbox 360 voltaram às suas cores próprias: azul para PS3 e verde para Xbox 360, tanto na tela inicial quanto no menu hambúrguer."
+        "Os nomes PS3 e Xbox 360 voltaram às suas cores próprias: azul para PS3 e verde para Xbox 360, tanto na tela inicial quanto no menu hambúrguer.",
+        "Os nomes dos jogos no menu hambúrguer usam novamente azul na interface PS3 e verde na interface Xbox 360; o amarelo permanece apenas nos seletores."
       ],
       "replaced": [
         "O cabeçalho de Recursos passou a ser reorganizado dentro do painel hambúrguer, mantendo os atalhos nessa mesma área.",
