@@ -79,6 +79,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
@@ -1405,6 +1406,7 @@ fun LegoCodesApp(
     val platformAccent = Color(0xFFFBBF24)
     val platformAccentBright = Color(0xFFFCD34D)
     val platformLink = Color(0xFF93C5FD)
+    val drawerAppTitle = "🎮 LEGO Games: Cheat Codes"
 
     val appVersionInfo = remember(context) {
         runCatching {
@@ -1455,6 +1457,8 @@ fun LegoCodesApp(
     var showSettings by remember { mutableStateOf(false) }
     var showAppInfo by remember { mutableStateOf(false) }
     var resourcesPageOpen by remember { mutableStateOf(false) }
+    var drawerSelectorStartPx by remember { mutableIntStateOf(0) }
+    var drawerSelectorWidthPx by remember { mutableIntStateOf(0) }
     var randomCodePick by remember { mutableStateOf<Pair<LegoGame, CodeItem>?>(null) }
     val randomCodePlatformSuffix = if (isXbox360Ui) "xbox360" else "ps3"
     val randomCodeUsedKey = "randomCodesUsed_" + randomCodePlatformSuffix
@@ -1716,10 +1720,17 @@ fun LegoCodesApp(
                                 }
                             } else {
                                 Text(
-                                    text = "🎮 LEGO Games: Cheat Codes",
+                                    text = drawerAppTitle,
                                     color = platformAccent,
                                     fontSize = 12.sp,
-                                    fontWeight = FontWeight.ExtraBold
+                                    fontWeight = FontWeight.ExtraBold,
+                                    onTextLayout = { layout ->
+                                        val firstLetter = layout.getBoundingBox(drawerAppTitle.indexOf("LEGO"))
+                                        val lastLetter = layout.getBoundingBox(drawerAppTitle.lastIndex)
+                                        drawerSelectorStartPx = firstLetter.left.toInt()
+                                        drawerSelectorWidthPx =
+                                            (lastLetter.right - firstLetter.left).toInt().coerceAtLeast(1)
+                                    }
                                 )
                             }
                             IconButton(
@@ -1739,7 +1750,14 @@ fun LegoCodesApp(
                                 isXbox360 = isXbox360Ui,
                                 thumbProgress = platformTransitionProgress,
                                 onPlatformChange = onPlatformChange,
-                                modifier = Modifier.fillMaxWidth()
+                                trackWidth = with(LocalDensity.current) {
+                                    drawerSelectorWidthPx.toDp()
+                                }.coerceAtLeast(140.dp),
+                                modifier = Modifier.padding(
+                                    start = with(LocalDensity.current) {
+                                        drawerSelectorStartPx.toDp()
+                                    }
+                                )
                             )
                         }
                     }
@@ -3905,27 +3923,26 @@ private fun PlatformSwipeSelector(
     isXbox360: Boolean,
     thumbProgress: Float,
     onPlatformChange: (Boolean) -> Unit,
+    trackWidth: Dp,
     modifier: Modifier = Modifier
 ) {
     val density = LocalDensity.current
     val dragThreshold = with(density) { 38.dp.toPx() }
     var dragDistance by remember { mutableFloatStateOf(0f) }
 
-    // Comportamento anterior: toque nos botões ou deslize horizontal para trocar.
-    // O menu hambúrguer mantém seus gestos laterais normais de abrir e fechar.
-    val trackWidth = 280.dp
+    // A largura e a posição do seletor acompanham as letras do título do aplicativo.
     val thumbWidth = trackWidth / 2
     // The animated progress is hoisted above the platform-keyed screen, so it survives
     // the content replacement and the thumb visibly slides across the full selector.
     val thumbOffset = thumbWidth * thumbProgress.coerceIn(0f, 1f)
 
     Column(
-        modifier = modifier,
-        horizontalAlignment = Alignment.CenterHorizontally
+        modifier = modifier.width(trackWidth),
+        horizontalAlignment = Alignment.Start
     ) {
         Box(
             modifier = Modifier
-                .width(trackWidth)
+                .fillMaxWidth()
                 .height(44.dp)
                 .clip(RoundedCornerShape(999.dp))
                 .background(Color(0xFF0F172A))
