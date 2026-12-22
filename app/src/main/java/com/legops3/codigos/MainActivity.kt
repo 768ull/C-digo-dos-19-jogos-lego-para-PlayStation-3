@@ -1629,6 +1629,13 @@ fun LegoCodesApp(
                         OutlinedTextField(
                             value = menuFilter,
                             onValueChange = { menuFilter = it },
+                            leadingIcon = {
+                                Icon(
+                                    Icons.Default.Search,
+                                    contentDescription = "Buscar jogo no menu",
+                                    tint = Color(0xFF94A3B8)
+                                )
+                            },
                             placeholder = { Text("Filtrar jogo no menu...", fontSize = 13.sp, color = Color(0xFF64748B)) },
                             singleLine = true,
                             modifier = Modifier
