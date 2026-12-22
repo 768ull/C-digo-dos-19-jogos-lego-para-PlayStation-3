@@ -1392,18 +1392,36 @@ fun LegoCodesApp(
         }
     }
 
-    // Saved codes are independent from "Usado" and persist by game + item.
+    // Codes marked as used are also added to Saved Codes.
+    // Migrate existing used marks once so they also appear in the saved list.
     val savedCodes = remember {
+        val storedSaved = prefs.getStringSet("savedCodes", emptySet()) ?: emptySet()
+        val previouslyUsed = prefs.getStringSet("usedCodes", emptySet()) ?: emptySet()
+        val initialSaved = storedSaved + previouslyUsed
+        if (initialSaved != storedSaved) {
+            prefs.edit().putStringSet("savedCodes", initialSaved).apply()
+        }
         mutableStateMapOf<String, Boolean>().apply {
-            prefs.getStringSet("savedCodes", emptySet())?.forEach { put(it, true) }
+            initialSaved.forEach { put(it, true) }
         }
     }
 
     fun toggleUsed(key: String) {
-        if (usedCodes[key] == true) usedCodes.remove(key) else usedCodes[key] = true
-        val snapshot = usedCodes.keys.toSet()
+        val markAsUsed = usedCodes[key] != true
+        if (markAsUsed) {
+            usedCodes[key] = true
+            savedCodes[key] = true
+        } else {
+            usedCodes.remove(key)
+        }
+
+        val usedSnapshot = usedCodes.keys.toSet()
+        val savedSnapshot = savedCodes.keys.toSet()
         scope.launch(Dispatchers.IO) {
-            prefs.edit().putStringSet("usedCodes", snapshot).apply()
+            prefs.edit()
+                .putStringSet("usedCodes", usedSnapshot)
+                .putStringSet("savedCodes", savedSnapshot)
+                .apply()
         }
     }
 
@@ -3874,7 +3892,7 @@ private fun SavedCodesDialog(
                 }
 
                 Text(
-                    "Os itens ficam organizados dentro do jogo e da plataforma correspondente. Salvar ou remover não altera a marcação de item usado.",
+                    "Marcar um código como Usado também o adiciona a esta lista. Remover daqui não altera a marcação de uso.",
                     color = Color(0xFF94A3B8), fontSize = 10.sp, lineHeight = 14.sp
                 )
             }
