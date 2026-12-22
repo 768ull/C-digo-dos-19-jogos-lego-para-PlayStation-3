@@ -1617,18 +1617,88 @@ fun LegoCodesApp(
                                 Icon(Icons.Default.Menu, contentDescription = "Fechar menu lateral", tint = platformAccent)
                             }
                         }
-                        Surface(
-                            color = Color(0x26FBBF24),
-                            shape = RoundedCornerShape(999.dp),
-                            border = BorderStroke(1.dp, Color(0x66FBBF24))
+                        // Aproveita a linha já existente do indicador de progresso:
+                        // o seletor não cria outra faixa nem reduz a área rolável dos jogos.
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
-                            Text(
-                                text = "$usedCount/$totalCodes usados ($usedPct%)",
-                                color = Color(0xFFFCD34D),
-                                fontSize = 12.sp,
-                                fontWeight = FontWeight.Bold,
-                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
-                            )
+                            Surface(
+                                color = Color(0x26FBBF24),
+                                shape = RoundedCornerShape(999.dp),
+                                border = BorderStroke(1.dp, Color(0x66FBBF24)),
+                                modifier = Modifier.weight(1f)
+                            ) {
+                                Text(
+                                    text = "$usedCount/$totalCodes usados ($usedPct%)",
+                                    color = Color(0xFFFCD34D),
+                                    fontSize = 11.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                                )
+                            }
+
+                            Box(
+                                modifier = Modifier
+                                    .width(112.dp)
+                                    .height(32.dp)
+                                    .clip(RoundedCornerShape(999.dp))
+                                    .background(platformBackground)
+                                    .border(1.dp, platformBorder, RoundedCornerShape(999.dp))
+                            ) {
+                                Box(
+                                    modifier = Modifier
+                                        .align(Alignment.CenterStart)
+                                        .offset(x = 56.dp * platformTransitionProgress.coerceIn(0f, 1f))
+                                        .width(56.dp)
+                                        .fillMaxHeight()
+                                        .padding(2.dp)
+                                        .clip(RoundedCornerShape(999.dp))
+                                        .background(Color(0xFF39465A))
+                                )
+
+                                Box(
+                                    modifier = Modifier
+                                        .align(Alignment.Center)
+                                        .width(2.dp)
+                                        .fillMaxHeight()
+                                        .background(platformBorder)
+                                )
+
+                                Row(modifier = Modifier.fillMaxSize()) {
+                                    Box(
+                                        modifier = Modifier
+                                            .weight(1f)
+                                            .fillMaxHeight()
+                                            .clickable { onPlatformChange(false) },
+                                        contentAlignment = Alignment.Center
+                                    ) {
+                                        Text(
+                                            "PS3",
+                                            color = Color(0xFF60A5FA),
+                                            fontSize = 10.sp,
+                                            fontWeight = FontWeight.ExtraBold
+                                        )
+                                    }
+                                    Box(
+                                        modifier = Modifier
+                                            .weight(1f)
+                                            .fillMaxHeight()
+                                            .clickable { onPlatformChange(true) },
+                                        contentAlignment = Alignment.Center
+                                    ) {
+                                        Text(
+                                            "XBOX",
+                                            color = Color(0xFFFCD34D),
+                                            fontSize = 10.sp,
+                                            fontWeight = FontWeight.ExtraBold
+                                        )
+                                    }
+                                }
+                            }
                         }
                     }
 
