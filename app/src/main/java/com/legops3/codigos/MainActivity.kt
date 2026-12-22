@@ -3417,15 +3417,14 @@ private fun PlatformSwipeSelector(
                     .background(Color(0xFF39465A))
             )
 
-            // Divisor central fixo entre PS3 e Xbox 360, no mesmo cinza
-            // acinzentado do indicador de seleção.
+            // Divisor central ocupa toda a altura interna do seletor e usa
+            // exatamente a cor da borda externa para manter o alinhamento visual.
             Box(
                 modifier = Modifier
                     .align(Alignment.Center)
                     .width(2.dp)
-                    .height(28.dp)
-                    .clip(RoundedCornerShape(999.dp))
-                    .background(Color(0xFF39465A))
+                    .fillMaxHeight()
+                    .background(Color(0xFF334155))
             )
 
             Row(modifier = Modifier.fillMaxSize()) {
