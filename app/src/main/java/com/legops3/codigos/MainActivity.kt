@@ -99,6 +99,48 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
 
+private data class AppInfoRelease(
+    val version: String,
+    val date: String,
+    val title: String,
+    val changes: List<String>,
+    val replaced: List<String>,
+    val notes: List<String>
+)
+
+private fun appInfoStringList(json: JSONObject, key: String): List<String> {
+    val array = json.optJSONArray(key) ?: return emptyList()
+    return buildList {
+        for (index in 0 until array.length()) {
+            val value = array.optString(index).trim()
+            if (value.isNotEmpty()) add(value)
+        }
+    }
+}
+
+private fun loadAppInfoReleases(context: Context): List<AppInfoRelease> = runCatching {
+    val root = context.assets.open("app_info_changelog.json")
+        .bufferedReader(Charsets.UTF_8)
+        .use { JSONObject(it.readText()) }
+    val releases = root.optJSONArray("releases") ?: return@runCatching emptyList()
+
+    buildList {
+        for (index in 0 until releases.length()) {
+            val release = releases.optJSONObject(index) ?: continue
+            add(
+                AppInfoRelease(
+                    version = release.optString("version", "—"),
+                    date = release.optString("date", ""),
+                    title = release.optString("title", ""),
+                    changes = appInfoStringList(release, "changes"),
+                    replaced = appInfoStringList(release, "replaced"),
+                    notes = appInfoStringList(release, "notes")
+                )
+            )
+        }
+    }
+}.getOrElse { emptyList() }
+
 data class CategoryInfo(
     val id: String,
     val label: String,
@@ -1376,6 +1418,9 @@ fun LegoCodesApp(
             "$name • código $code"
         }.getOrDefault("1.6.4 • código 48")
     }
+
+    // The About screen always reads the repository-managed changelog bundled in APK assets.
+    val appInfoReleases = remember(context) { loadAppInfoReleases(context) }
 
     var selectedGameId by remember {
         mutableStateOf(prefs.getString("selectedGameId_${if (isXbox360Ui) "xbox360" else "ps3"}", games.firstOrNull()?.id ?: "all") ?: "all")
@@ -3110,50 +3155,91 @@ fun LegoCodesApp(
                             }
                         }
 
-                        Text(
-                            "O QUE MUDOU",
-                            color = platformAccentBright,
-                            fontSize = 11.sp,
-                            fontWeight = FontWeight.ExtraBold
-                        )
-                        Text(
-                            "• Bibliotecas independentes: 20 jogos na interface PlayStation 3 e 21 jogos na interface Xbox 360.\n" +
-                            "• Códigos Aleatórios percorre a biblioteca inteira da plataforma, inclui códigos de veículos e evita repetir até completar o ciclo.\n" +
-                            "• Salvos e Usados mantém duas listas separadas, organizadas por jogo.\n" +
-                            "• Datas de lançamento, Guia e Avisos continuam disponíveis nos Recursos.\n" +
-                            "• O menu ganhou seletor de plataforma no mesmo tamanho da tela inicial e indicador de códigos usados com barra de progresso.",
-                            color = Color(0xFFCBD5E1),
-                            fontSize = 11.sp,
-                            lineHeight = 16.sp
-                        )
+                        if (appInfoReleases.isEmpty()) {
+                            Text(
+                                "O histórico de alterações ainda não foi cadastrado neste projeto.",
+                                color = Color(0xFFCBD5E1),
+                                fontSize = 11.sp,
+                                lineHeight = 16.sp
+                            )
+                        }
 
-                        Text(
-                            "O QUE FOI SUBSTITUÍDO",
-                            color = platformAccentBright,
-                            fontSize = 11.sp,
-                            fontWeight = FontWeight.ExtraBold
-                        )
-                        Text(
-                            "• A antiga expansão de Recursos foi substituída por uma página interna, com ➡️ para entrar e ⬅️ para voltar.\n" +
-                            "• O contador de códigos usados saiu da linha do seletor e foi para um rodapé compacto no menu; na tela inicial ele aparece logo abaixo do seletor.\n" +
-                            "• O antigo acesso único de salvar códigos foi reorganizado em Salvos e Usados, sem misturar os estados.",
-                            color = Color(0xFFCBD5E1),
-                            fontSize = 11.sp,
-                            lineHeight = 16.sp
-                        )
-
-                        Text(
-                            "BANCOS DE CÓDIGOS",
-                            color = platformAccentBright,
-                            fontSize = 11.sp,
-                            fontWeight = FontWeight.ExtraBold
-                        )
-                        Text(
-                            "PS3: 951 registros confirmados. Xbox 360: 939 códigos alfanuméricos confirmados e 9 sequências de controle. Entradas pendentes de confirmação ficam separadas e não entram nas contagens.",
-                            color = Color(0xFFCBD5E1),
-                            fontSize = 11.sp,
-                            lineHeight = 16.sp
-                        )
+                        appInfoReleases.forEach { release ->
+                            Surface(
+                                color = platformCard,
+                                shape = RoundedCornerShape(12.dp),
+                                border = BorderStroke(1.dp, platformBorder),
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Column(
+                                    modifier = Modifier.padding(12.dp),
+                                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                                ) {
+                                    Text(
+                                        "VERSÃO ${release.version}" + if (release.date.isNotBlank()) " • ${release.date}" else "",
+                                        color = platformAccentBright,
+                                        fontSize = 11.sp,
+                                        fontWeight = FontWeight.ExtraBold
+                                    )
+                                    if (release.title.isNotBlank()) {
+                                        Text(
+                                            release.title,
+                                            color = Color.White,
+                                            fontSize = 13.sp,
+                                            fontWeight = FontWeight.Bold
+                                        )
+                                    }
+                                    if (release.changes.isNotEmpty()) {
+                                        Text(
+                                            "O QUE MUDOU",
+                                            color = platformAccentBright,
+                                            fontSize = 10.sp,
+                                            fontWeight = FontWeight.ExtraBold
+                                        )
+                                        release.changes.forEach { change ->
+                                            Text(
+                                                "• " + change,
+                                                color = Color(0xFFCBD5E1),
+                                                fontSize = 11.sp,
+                                                lineHeight = 16.sp
+                                            )
+                                        }
+                                    }
+                                    if (release.replaced.isNotEmpty()) {
+                                        Text(
+                                            "O QUE FOI SUBSTITUÍDO",
+                                            color = platformAccentBright,
+                                            fontSize = 10.sp,
+                                            fontWeight = FontWeight.ExtraBold
+                                        )
+                                        release.replaced.forEach { replacement ->
+                                            Text(
+                                                "• " + replacement,
+                                                color = Color(0xFFCBD5E1),
+                                                fontSize = 11.sp,
+                                                lineHeight = 16.sp
+                                            )
+                                        }
+                                    }
+                                    if (release.notes.isNotEmpty()) {
+                                        Text(
+                                            "OBSERVAÇÕES",
+                                            color = platformAccentBright,
+                                            fontSize = 10.sp,
+                                            fontWeight = FontWeight.ExtraBold
+                                        )
+                                        release.notes.forEach { note ->
+                                            Text(
+                                                "• " + note,
+                                                color = Color(0xFFCBD5E1),
+                                                fontSize = 10.sp,
+                                                lineHeight = 15.sp
+                                            )
+                                        }
+                                    }
+                                }
+                            }
+                        }
                     }
 
                     Spacer(modifier = Modifier.height(10.dp))
