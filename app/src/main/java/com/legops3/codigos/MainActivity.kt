@@ -3061,7 +3061,7 @@ fun LegoCodesApp(
                             contentPadding = PaddingValues(horizontal = 6.dp, vertical = 4.dp)
                         ) {
                             Text(
-                                "⬅️ Configurações",
+                                "⚙️ Configurações",
                                 color = platformAccentBright,
                                 fontSize = 11.sp,
                                 fontWeight = FontWeight.Bold,
