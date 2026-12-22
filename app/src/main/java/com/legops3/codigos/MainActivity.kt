@@ -3423,10 +3423,7 @@ private fun PlatformSwipeSelector(
                     modifier = Modifier
                         .weight(1f)
                         .fillMaxHeight()
-                        .clickable(
-                            interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() },
-                            indication = null
-                        ) { onPlatformChange(false) },
+                        .clickable { onPlatformChange(false) },
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
@@ -3443,10 +3440,7 @@ private fun PlatformSwipeSelector(
                     modifier = Modifier
                         .weight(1f)
                         .fillMaxHeight()
-                        .clickable(
-                            interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() },
-                            indication = null
-                        ) { onPlatformChange(true) },
+                        .clickable { onPlatformChange(true) },
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
