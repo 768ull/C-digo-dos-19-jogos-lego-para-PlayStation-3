@@ -504,10 +504,27 @@ private fun SafeGuideImage(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
+@Composable
+private fun ResourceBackButton(onClick: () -> Unit) {
+    TextButton(
+        onClick = onClick,
+        contentPadding = PaddingValues(horizontal = 4.dp, vertical = 2.dp)
+    ) {
+        Text(
+            "⬅️ Recursos",
+            color = Color(0xFFFCD34D),
+            fontSize = 10.sp,
+            fontWeight = FontWeight.Bold,
+            maxLines = 1
+        )
+    }
+}
+
 private fun GameGuideDialog(
     selectedTab: Int,
     onTabChange: (Int) -> Unit,
     isXbox360Ui: Boolean,
+    onBackToResources: () -> Unit,
     onDismiss: () -> Unit
 ) {
     val uriHandler = LocalUriHandler.current
@@ -539,6 +556,7 @@ private fun GameGuideDialog(
                         )
                         Text("Onde inserir códigos e encontrar coletáveis", color = Color(0xFFCBD5E1), fontSize = 10.sp)
                     }
+                    ResourceBackButton(onClick = onBackToResources)
                     IconButton(onClick = onDismiss) {
                         Icon(Icons.Default.Close, contentDescription = "Fechar guia", tint = Color.White)
                     }
@@ -1470,6 +1488,16 @@ fun LegoCodesApp(
         prefs.edit().putStringSet(randomCodeUsedKey, updatedUsed).apply()
         randomCodePick = next
     }
+    fun returnToResources(closeCurrentDialog: () -> Unit) {
+        closeCurrentDialog()
+        resourcesPageOpen = true
+        scope.launch {
+            withFrameNanos { }
+            withFrameNanos { }
+            drawerState.open()
+        }
+    }
+
     val usedCount = remember(usedCodes.size, games) {
         var count = 0
         games.forEach { game ->
@@ -1625,89 +1653,13 @@ fun LegoCodesApp(
                                 Icon(Icons.Default.Menu, contentDescription = "Fechar menu lateral", tint = platformAccent)
                             }
                         }
-                        // Aproveita a linha já existente do indicador de progresso:
-                        // o seletor não cria outra faixa nem reduz a área rolável dos jogos.
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            Surface(
-                                color = Color(0x26FBBF24),
-                                shape = RoundedCornerShape(999.dp),
-                                border = BorderStroke(1.dp, Color(0x66FBBF24)),
-                                modifier = Modifier.weight(1f)
-                            ) {
-                                Text(
-                                    text = "$usedCount/$totalCodes usados ($usedPct%)",
-                                    color = Color(0xFFFCD34D),
-                                    fontSize = 11.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
-                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
-                                )
-                            }
-
-                            Box(
-                                modifier = Modifier
-                                    .width(112.dp)
-                                    .height(32.dp)
-                                    .clip(RoundedCornerShape(999.dp))
-                                    .background(platformBackground)
-                                    .border(1.dp, platformBorder, RoundedCornerShape(999.dp))
-                            ) {
-                                Box(
-                                    modifier = Modifier
-                                        .align(Alignment.CenterStart)
-                                        .offset(x = 56.dp * platformTransitionProgress.coerceIn(0f, 1f))
-                                        .width(56.dp)
-                                        .fillMaxHeight()
-                                        .padding(2.dp)
-                                        .clip(RoundedCornerShape(999.dp))
-                                        .background(Color(0xFF39465A))
-                                )
-
-                                Box(
-                                    modifier = Modifier
-                                        .align(Alignment.Center)
-                                        .width(2.dp)
-                                        .fillMaxHeight()
-                                        .background(platformBorder)
-                                )
-
-                                Row(modifier = Modifier.fillMaxSize()) {
-                                    Box(
-                                        modifier = Modifier
-                                            .weight(1f)
-                                            .fillMaxHeight()
-                                            .clickable { onPlatformChange(false) },
-                                        contentAlignment = Alignment.Center
-                                    ) {
-                                        Text(
-                                            "PS3",
-                                            color = Color(0xFF3B82F6),
-                                            fontSize = 10.sp,
-                                            fontWeight = FontWeight.ExtraBold
-                                        )
-                                    }
-                                    Box(
-                                        modifier = Modifier
-                                            .weight(1f)
-                                            .fillMaxHeight()
-                                            .clickable { onPlatformChange(true) },
-                                        contentAlignment = Alignment.Center
-                                    ) {
-                                        Text(
-                                            "XBOX",
-                                            color = Color(0xFF22C55E),
-                                            fontSize = 10.sp,
-                                            fontWeight = FontWeight.ExtraBold
-                                        )
-                                    }
-                                }
-                            }
-                        }
+                        // Mesmo seletor da tela inicial: dois segmentos, 280 × 44 dp.
+                        PlatformSwipeSelector(
+                            isXbox360 = isXbox360Ui,
+                            thumbProgress = platformTransitionProgress,
+                            onPlatformChange = onPlatformChange,
+                            modifier = Modifier.fillMaxWidth()
+                        )
                     }
 
                     HorizontalDivider(color = platformCard)
@@ -2082,6 +2034,56 @@ fun LegoCodesApp(
                                             fontWeight = FontWeight.Bold
                                         )
                                     }
+                                }
+                            }
+                        }
+                    }
+
+                    // Indicador compacto de progresso: fixo no rodapé e sem cobrir a lista.
+                    Surface(
+                        color = platformCard,
+                        shape = RoundedCornerShape(10.dp),
+                        border = BorderStroke(1.dp, platformBorder),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 12.dp, vertical = 6.dp)
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
+                            verticalArrangement = Arrangement.spacedBy(5.dp)
+                        ) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Text(
+                                    "📊 $usedCount/$totalCodes usados",
+                                    color = Color(0xFFFCD34D),
+                                    fontSize = 10.sp,
+                                    fontWeight = FontWeight.Bold
+                                )
+                                Spacer(modifier = Modifier.weight(1f))
+                                Text(
+                                    "$usedPct%",
+                                    color = Color(0xFFFCD34D),
+                                    fontSize = 10.sp,
+                                    fontWeight = FontWeight.ExtraBold
+                                )
+                            }
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(5.dp)
+                                    .clip(RoundedCornerShape(999.dp))
+                                    .background(platformBackground)
+                            ) {
+                                if (usedPct > 0) {
+                                    Box(
+                                        modifier = Modifier
+                                            .fillMaxHeight()
+                                            .fillMaxWidth(usedPct / 100f)
+                                            .background(platformAccent)
+                                    )
                                 }
                             }
                         }
@@ -2947,6 +2949,7 @@ fun LegoCodesApp(
                 cm.setPrimaryClip(ClipData.newPlainText("LEGO Code", code))
                 Toast.makeText(context, "Código $code copiado!", Toast.LENGTH_SHORT).show()
             },
+            onBackToResources = { returnToResources { showRandomCodes = false } },
             onDismiss = { showRandomCodes = false }
         )
     }
@@ -2954,6 +2957,7 @@ fun LegoCodesApp(
     if (showCodeSafetyWarning) {
         CodeSafetyWarningDialog(
             isXbox360Ui = isXbox360Ui,
+            onBackToResources = { returnToResources { showCodeSafetyWarning = false } },
             onDismiss = { showCodeSafetyWarning = false }
         )
     }
@@ -2963,6 +2967,7 @@ fun LegoCodesApp(
             selectedTab = guideTab,
             onTabChange = { guideTab = it },
             isXbox360Ui = isXbox360Ui,
+            onBackToResources = { returnToResources { showGuide = false } },
             onDismiss = { showGuide = false }
         )
     }
@@ -2981,6 +2986,7 @@ fun LegoCodesApp(
             },
             onRemoveSaved = { key -> toggleSaved(key) },
             onToggleUsed = { key -> toggleUsed(key) },
+            onBackToResources = { returnToResources { showSavedCodes = false } },
             onDismiss = { showSavedCodes = false }
         )
     }
@@ -2994,6 +3000,12 @@ fun LegoCodesApp(
             totalRegionalRecords = totalReleaseEntries,
             onOpenSource = { url ->
                 if (url.isNotBlank()) runCatching { uriHandler.openUri(url) }
+            },
+            onBackToResources = {
+                returnToResources {
+                    showReleaseDates = false
+                    releaseDialogGameId = null
+                }
             },
             onDismiss = {
                 showReleaseDates = false
@@ -3139,6 +3151,7 @@ private fun RandomCodeDialog(
     isXbox360Ui: Boolean,
     onDrawAnother: () -> Unit,
     onCopy: (String) -> Unit,
+    onBackToResources: () -> Unit,
     onDismiss: () -> Unit
 ) {
     val panel = Color(0xFF0F172A)
@@ -3277,6 +3290,7 @@ private fun RandomCodeDialog(
                         fontWeight = FontWeight.ExtraBold,
                         modifier = Modifier.weight(1f)
                     )
+                    ResourceBackButton(onClick = onBackToResources)
                     IconButton(onClick = onDismiss) {
                         Icon(Icons.Default.Close, contentDescription = "Fechar códigos aleatórios", tint = Color.White)
                     }
@@ -3654,6 +3668,7 @@ private fun ReleaseDatesDialog(
     totalRegions: Int,
     totalRegionalRecords: Int,
     onOpenSource: (String) -> Unit,
+    onBackToResources: () -> Unit,
     onDismiss: () -> Unit
 ) {
     val dialogBackground = Color(0xFF0F172A)
@@ -3709,6 +3724,7 @@ private fun ReleaseDatesDialog(
                             fontSize = 10.sp
                         )
                     }
+                    ResourceBackButton(onClick = onBackToResources)
                     IconButton(onClick = onDismiss) {
                         Icon(Icons.Default.Close, contentDescription = "Fechar datas de lançamento", tint = Color.White)
                     }
@@ -3914,6 +3930,7 @@ private fun SavedAndUsedCodesDialog(
     onCopy: (String) -> Unit,
     onRemoveSaved: (String) -> Unit,
     onToggleUsed: (String) -> Unit,
+    onBackToResources: () -> Unit,
     onDismiss: () -> Unit
 ) {
     var showingUsed by remember { mutableStateOf(false) }
@@ -3960,6 +3977,7 @@ private fun SavedAndUsedCodesDialog(
                             color = Color(0xFF94A3B8), fontSize = 10.sp
                         )
                     }
+                    ResourceBackButton(onClick = onBackToResources)
                     IconButton(onClick = onDismiss) {
                         Icon(Icons.Default.Close, contentDescription = "Fechar Salvos e Usados", tint = Color.White)
                     }
@@ -4256,6 +4274,7 @@ private fun LegoCoverImage(
 @Composable
 private fun CodeSafetyWarningDialog(
     isXbox360Ui: Boolean,
+    onBackToResources: () -> Unit,
     onDismiss: () -> Unit
 ) {
     val gameNotes = if (isXbox360Ui) {
@@ -4331,6 +4350,7 @@ private fun CodeSafetyWarningDialog(
                         color = accent, fontSize = 14.sp, fontWeight = FontWeight.ExtraBold,
                         modifier = Modifier.weight(1f)
                     )
+                    ResourceBackButton(onClick = onBackToResources)
                     IconButton(onClick = onDismiss) {
                         Icon(Icons.Default.Close, contentDescription = "Fechar aviso", tint = Color.White)
                     }
