@@ -1392,36 +1392,18 @@ fun LegoCodesApp(
         }
     }
 
-    // Codes marked as used are also added to Saved Codes.
-    // Migrate existing used marks once so they also appear in the saved list.
+    // Saved and used codes are two independent lists.
     val savedCodes = remember {
-        val storedSaved = prefs.getStringSet("savedCodes", emptySet()) ?: emptySet()
-        val previouslyUsed = prefs.getStringSet("usedCodes", emptySet()) ?: emptySet()
-        val initialSaved = storedSaved + previouslyUsed
-        if (initialSaved != storedSaved) {
-            prefs.edit().putStringSet("savedCodes", initialSaved).apply()
-        }
         mutableStateMapOf<String, Boolean>().apply {
-            initialSaved.forEach { put(it, true) }
+            prefs.getStringSet("savedCodes", emptySet())?.forEach { put(it, true) }
         }
     }
 
     fun toggleUsed(key: String) {
-        val markAsUsed = usedCodes[key] != true
-        if (markAsUsed) {
-            usedCodes[key] = true
-            savedCodes[key] = true
-        } else {
-            usedCodes.remove(key)
-        }
-
-        val usedSnapshot = usedCodes.keys.toSet()
-        val savedSnapshot = savedCodes.keys.toSet()
+        if (usedCodes[key] == true) usedCodes.remove(key) else usedCodes[key] = true
+        val snapshot = usedCodes.keys.toSet()
         scope.launch(Dispatchers.IO) {
-            prefs.edit()
-                .putStringSet("usedCodes", usedSnapshot)
-                .putStringSet("savedCodes", savedSnapshot)
-                .apply()
+            prefs.edit().putStringSet("usedCodes", snapshot).apply()
         }
     }
 
@@ -1727,7 +1709,7 @@ fun LegoCodesApp(
                             Column(modifier = Modifier.weight(1f)) {
                                 Text("Recursos", color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.ExtraBold)
                                 Text(
-                                    "Códigos Aleatórios • Salvar Códigos • Datas • Guia • Aviso",
+                                    "Códigos Aleatórios • Salvos e Usados • Datas • Guia • Aviso",
                                     color = Color(0xFF94A3B8), fontSize = 10.sp
                                 )
                             }
@@ -1760,14 +1742,19 @@ fun LegoCodesApp(
                                 ) {
                                     Text("🔖", fontSize = 16.sp)
                                     Text(
-                                        "Salvar Códigos",
+                                        "Salvos e Usados",
                                         color = Color.White,
                                         fontSize = 12.sp,
                                         fontWeight = FontWeight.Bold,
                                         modifier = Modifier.weight(1f)
                                     )
                                     Badge(containerColor = platformAccent) {
-                                        Text(savedCodes.size.toString(), color = platformBackground, fontWeight = FontWeight.Bold)
+                                        Text(
+                                            "${savedCodes.size}S • ${usedCodes.size}U",
+                                            color = platformBackground,
+                                            fontWeight = FontWeight.Bold,
+                                            fontSize = 9.sp
+                                        )
                                     }
                                 }
                             }
@@ -2804,17 +2791,19 @@ fun LegoCodesApp(
     }
 
     if (showSavedCodes) {
-        SavedCodesDialog(
+        SavedAndUsedCodesDialog(
             games = games,
             categories = categories,
             savedCodeKeys = savedCodes.keys.toSet(),
+            usedCodeKeys = usedCodes.keys.toSet(),
             isXbox360Ui = isXbox360Ui,
             onCopy = { code ->
                 val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
                 cm.setPrimaryClip(ClipData.newPlainText("LEGO Code", code))
                 Toast.makeText(context, "Código $code copiado!", Toast.LENGTH_SHORT).show()
             },
-            onRemove = { key -> toggleSaved(key) },
+            onRemoveSaved = { key -> toggleSaved(key) },
+            onToggleUsed = { key -> toggleUsed(key) },
             onDismiss = { showSavedCodes = false }
         )
     }
@@ -3739,22 +3728,38 @@ private fun ReleaseDatesDialog(
 }
 
 @Composable
-private fun SavedCodesDialog(
+private fun SavedAndUsedCodesDialog(
     games: List<LegoGame>,
     categories: List<CategoryInfo>,
     savedCodeKeys: Set<String>,
+    usedCodeKeys: Set<String>,
     isXbox360Ui: Boolean,
     onCopy: (String) -> Unit,
-    onRemove: (String) -> Unit,
+    onRemoveSaved: (String) -> Unit,
+    onToggleUsed: (String) -> Unit,
     onDismiss: () -> Unit
 ) {
-    val expandedGames = remember(games) { mutableStateMapOf<String, Boolean>() }
+    var showingUsed by remember { mutableStateOf(false) }
+    val expandedGames = remember(games, showingUsed) { mutableStateMapOf<String, Boolean>() }
     val totalSaved = savedCodeKeys.size
+    val totalUsed = usedCodeKeys.size
+    val activeKeys = if (showingUsed) usedCodeKeys else savedCodeKeys
+    val activeTotal = activeKeys.size
     val panel = Color(0xFF0F172A)
     val card = Color(0xFF111C30)
     val background = Color(0xFF020617)
     val border = Color(0xFF334155)
     val accent = Color(0xFFFCD34D)
+
+    val tabWidth = 280.dp
+    val tabThumbWidth = tabWidth / 2
+    val tabThumbOffset by animateDpAsState(
+        targetValue = if (showingUsed) tabThumbWidth else 0.dp,
+        label = "saved-used-selector-thumb"
+    )
+    val density = LocalDensity.current
+    val dragThreshold = with(density) { 38.dp.toPx() }
+    var dragDistance by remember { mutableFloatStateOf(0f) }
 
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(dismissOnBackPress = false, dismissOnClickOutside = false)) {
         Surface(
@@ -3770,29 +3775,121 @@ private fun SavedCodesDialog(
                 Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            if (isXbox360Ui) "🔖 CÓDIGOS SALVOS • XBOX 360" else "🔖 CÓDIGOS SALVOS • PS3",
-                            color = accent, fontSize = 17.sp, fontWeight = FontWeight.ExtraBold
+                            if (isXbox360Ui) "📚 SALVOS E USADOS • XBOX 360" else "📚 SALVOS E USADOS • PS3",
+                            color = accent, fontSize = 16.sp, fontWeight = FontWeight.ExtraBold
                         )
-                        Text("$totalSaved itens salvos • separados por jogo e plataforma", color = Color(0xFF94A3B8), fontSize = 11.sp)
+                        Text(
+                            "$totalSaved salvos • $totalUsed usados • separados por jogo",
+                            color = Color(0xFF94A3B8), fontSize = 10.sp
+                        )
                     }
                     IconButton(onClick = onDismiss) {
-                        Icon(Icons.Default.Close, contentDescription = "Fechar códigos salvos", tint = Color.White)
+                        Icon(Icons.Default.Close, contentDescription = "Fechar Salvos e Usados", tint = Color.White)
                     }
                 }
 
                 HorizontalDivider(color = border)
+
+                Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                    Box(
+                        modifier = Modifier
+                            .width(tabWidth)
+                            .height(44.dp)
+                            .clip(RoundedCornerShape(999.dp))
+                            .background(panel)
+                            .border(1.dp, border, RoundedCornerShape(999.dp))
+                            .pointerInput(showingUsed) {
+                                detectDragGestures(
+                                    onDragStart = { dragDistance = 0f },
+                                    onDragEnd = {
+                                        when {
+                                            dragDistance > dragThreshold -> showingUsed = true
+                                            dragDistance < -dragThreshold -> showingUsed = false
+                                        }
+                                        dragDistance = 0f
+                                    },
+                                    onDragCancel = { dragDistance = 0f },
+                                    onDrag = { change, amount ->
+                                        change.consume()
+                                        dragDistance += amount.x
+                                    }
+                                )
+                            }
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .align(Alignment.CenterStart)
+                                .offset(x = tabThumbOffset)
+                                .width(tabThumbWidth)
+                                .fillMaxHeight()
+                                .padding(3.dp)
+                                .clip(RoundedCornerShape(999.dp))
+                                .background(Color(0xFF39465A))
+                        )
+
+                        Box(
+                            modifier = Modifier
+                                .align(Alignment.Center)
+                                .width(2.dp)
+                                .fillMaxHeight()
+                                .background(border)
+                        )
+
+                        Row(modifier = Modifier.fillMaxSize()) {
+                            Box(
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .fillMaxHeight()
+                                    .clickable { showingUsed = false },
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text(
+                                    "SALVOS",
+                                    color = accent,
+                                    fontSize = 11.sp,
+                                    fontWeight = FontWeight.ExtraBold,
+                                    letterSpacing = 0.5.sp
+                                )
+                            }
+                            Box(
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .fillMaxHeight()
+                                    .clickable { showingUsed = true },
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text(
+                                    "USADOS",
+                                    color = accent,
+                                    fontSize = 11.sp,
+                                    fontWeight = FontWeight.ExtraBold,
+                                    letterSpacing = 0.5.sp
+                                )
+                            }
+                        }
+                    }
+                }
+
+                Text(
+                    if (showingUsed) "$activeTotal código(s) marcado(s) como Usado na tela inicial"
+                    else "$activeTotal código(s) adicionado(s) pelo botão Salvar",
+                    color = Color(0xFF94A3B8),
+                    fontSize = 10.sp,
+                    modifier = Modifier.fillMaxWidth(),
+                    textAlign = TextAlign.Center
+                )
 
                 LazyColumn(
                     modifier = Modifier.fillMaxWidth().weight(1f),
                     verticalArrangement = Arrangement.spacedBy(7.dp)
                 ) {
                     games.forEach { game ->
-                        val savedItems = game.items.filter { item ->
-                            item.hasCodeActions && savedCodeKeys.contains("${game.id}::${item.code}::${item.name}")
+                        val currentItems = game.items.filter { item ->
+                            item.hasCodeActions && activeKeys.contains("\${game.id}::\${item.code}::\${item.name}")
                         }
-                        val isExpanded = expandedGames[game.id] ?: savedItems.isNotEmpty()
+                        val isExpanded = expandedGames[game.id] ?: currentItems.isNotEmpty()
 
-                        item(key = "save-game-${game.id}") {
+                        item(key = "\${if (showingUsed) "used" else "saved"}-game-\${game.id}") {
                             Surface(
                                 onClick = { expandedGames[game.id] = !isExpanded },
                                 color = if (isExpanded) card else background,
@@ -3809,31 +3906,45 @@ private fun SavedCodesDialog(
                                     Column(modifier = Modifier.weight(1f)) {
                                         Text(game.title, color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.Bold)
                                         Text(
-                                            if (savedItems.isEmpty()) "Nenhum código salvo"
-                                            else "${savedItems.size} item(ns) salvo(s)",
+                                            if (currentItems.isEmpty()) {
+                                                if (showingUsed) "Nenhum código marcado como usado"
+                                                else "Nenhum código salvo"
+                                            } else {
+                                                if (showingUsed) "\${currentItems.size} código(s) usado(s)"
+                                                else "\${currentItems.size} código(s) salvo(s)"
+                                            },
                                             color = Color(0xFF94A3B8), fontSize = 10.sp
                                         )
                                     }
                                     Surface(color = background, shape = RoundedCornerShape(999.dp)) {
-                                        Text(savedItems.size.toString(), color = accent, fontSize = 11.sp,
-                                            fontWeight = FontWeight.Bold, modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp))
+                                        Text(
+                                            currentItems.size.toString(),
+                                            color = accent,
+                                            fontSize = 11.sp,
+                                            fontWeight = FontWeight.Bold,
+                                            modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp)
+                                        )
                                     }
                                     Text(if (isExpanded) "−" else "+", color = accent, fontSize = 20.sp, fontWeight = FontWeight.Bold)
                                 }
                             }
                         }
 
-                        if (isExpanded && savedItems.isEmpty()) {
-                            item(key = "save-empty-${game.id}") {
+                        if (isExpanded && currentItems.isEmpty()) {
+                            item(key = "\${if (showingUsed) "used" else "saved"}-empty-\${game.id}") {
                                 Text(
-                                    "Nenhum código deste jogo foi salvo ainda.",
+                                    if (showingUsed) "Nenhum código deste jogo foi marcado como usado."
+                                    else "Nenhum código deste jogo foi salvo ainda.",
                                     color = Color(0xFF64748B), fontSize = 11.sp,
                                     modifier = Modifier.padding(start = 12.dp, top = 2.dp, bottom = 7.dp)
                                 )
                             }
                         } else if (isExpanded) {
-                            items(savedItems, key = { item -> "saved-${game.id}::${item.code}::${item.name}" }) { item ->
-                                val itemKey = "${game.id}::${item.code}::${item.name}"
+                            items(
+                                currentItems,
+                                key = { item -> "\${if (showingUsed) "used" else "saved"}-\${game.id}::\${item.code}::\${item.name}" }
+                            ) { item ->
+                                val itemKey = "\${game.id}::\${item.code}::\${item.name}"
                                 val category = categories.firstOrNull { it.id == item.category }
                                 Surface(
                                     color = background,
@@ -3856,7 +3967,7 @@ private fun SavedCodesDialog(
                                             }
                                             Surface(color = card, shape = RoundedCornerShape(999.dp)) {
                                                 Text(
-                                                    if (category == null) item.category else "${category.emoji} ${category.label}",
+                                                    if (category == null) item.category else "\${category.emoji} \${category.label}",
                                                     color = Color(0xFFCBD5E1), fontSize = 10.sp, fontWeight = FontWeight.Bold,
                                                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
                                                 )
@@ -3880,8 +3991,16 @@ private fun SavedCodesDialog(
                                                     fontSize = 11.sp
                                                 )
                                             }
-                                            TextButton(onClick = { onRemove(itemKey) }) {
-                                                Text("Remover", color = Color(0xFFFCA5A5), fontSize = 11.sp)
+                                            TextButton(
+                                                onClick = {
+                                                    if (showingUsed) onToggleUsed(itemKey) else onRemoveSaved(itemKey)
+                                                }
+                                            ) {
+                                                Text(
+                                                    if (showingUsed) "Desmarcar Usado" else "Remover",
+                                                    color = Color(0xFFFCA5A5),
+                                                    fontSize = 11.sp
+                                                )
                                             }
                                         }
                                     }
@@ -3892,7 +4011,8 @@ private fun SavedCodesDialog(
                 }
 
                 Text(
-                    "Marcar um código como Usado também o adiciona a esta lista. Remover daqui não altera a marcação de uso.",
+                    if (showingUsed) "A aba Usados mostra os códigos marcados como Usado na tela inicial. Desmarcar aqui também atualiza essa marcação."
+                    else "A aba Salvos contém somente os códigos adicionados pelo botão Salvar. Ela é independente da marcação Usado.",
                     color = Color(0xFF94A3B8), fontSize = 10.sp, lineHeight = 14.sp
                 )
             }
