@@ -1667,13 +1667,16 @@ fun LegoCodesApp(
                                 Icon(Icons.Default.Menu, contentDescription = "Fechar menu lateral", tint = platformAccent)
                             }
                         }
-                        // Mesmo seletor da tela inicial: dois segmentos, 280 × 44 dp.
-                        PlatformSwipeSelector(
-                            isXbox360 = isXbox360Ui,
-                            thumbProgress = platformTransitionProgress,
-                            onPlatformChange = onPlatformChange,
-                            modifier = Modifier.fillMaxWidth()
-                        )
+                        // O seletor aparece somente na página principal do menu;
+                        // a página Recursos mantém apenas sua navegação interna.
+                        if (!resourcesPageOpen) {
+                            PlatformSwipeSelector(
+                                isXbox360 = isXbox360Ui,
+                                thumbProgress = platformTransitionProgress,
+                                onPlatformChange = onPlatformChange,
+                                modifier = Modifier.fillMaxWidth()
+                            )
+                        }
                     }
 
                     HorizontalDivider(color = platformCard)
