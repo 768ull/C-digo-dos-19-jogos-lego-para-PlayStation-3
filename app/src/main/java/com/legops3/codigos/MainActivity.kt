@@ -1653,12 +1653,7 @@ fun LegoCodesApp(
                             horizontalArrangement = Arrangement.spacedBy(10.dp)
                         ) {
                             // Keep the search icon in the same fixed slot before and after focus.
-                            Icon(
-                                Icons.Default.Search,
-                                contentDescription = "Buscar jogo no menu",
-                                tint = Color(0xFF94A3B8),
-                                modifier = Modifier.size(24.dp)
-                            )
+                            Text("🔍", fontSize = 18.sp)
                             Box(modifier = Modifier.weight(1f)) {
                                 if (menuFilter.isEmpty()) {
                                     Text(
@@ -2255,7 +2250,7 @@ fun LegoCodesApp(
                             OutlinedTextField(
                                 value = searchQuery,
                                 onValueChange = { searchQuery = it },
-                                leadingIcon = { Icon(Icons.Default.Search, contentDescription = null, tint = Color(0xFF94A3B8)) },
+                                leadingIcon = { Text("🔍", fontSize = 18.sp) },
                                 trailingIcon = {
                                     if (searchQuery.isNotEmpty()) {
                                         IconButton(onClick = { searchQuery = "" }) {
@@ -3239,6 +3234,7 @@ private fun RandomCodeDialog(
                             .onGloballyPositioned { answerFieldBounds = it.boundsInRoot() }
                             .onFocusChanged { answerFieldFocused = it.isFocused },
                         label = { Text("O que este código desbloqueia?") },
+                        shape = RoundedCornerShape(999.dp),
                         singleLine = true,
                         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
                         keyboardActions = KeyboardActions(
@@ -3382,7 +3378,7 @@ private fun PlatformSwipeSelector(
                 .width(trackWidth)
                 .height(44.dp)
                 .clip(RoundedCornerShape(999.dp))
-                .background(Color(0xFF020617))
+                .background(platformSurface)
                 .border(
                     1.dp,
                     Color(0xFF334155),
