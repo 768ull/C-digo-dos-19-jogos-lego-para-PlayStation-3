@@ -11,6 +11,7 @@
       "date": "2026-12-22",
       "title": "Menu reorganizado e Informações do aplicativo",
       "changes": [
+        "Recursos agora abre uma página independente em tela cheia, com o cabeçalho 🧰 Recursos e o botão ← Voltar; o nome do aplicativo deixa de aparecer nessa página.",
         "O indicador de códigos usados mostra quantidade, percentual e barra de progresso logo abaixo do seletor PS3 / Xbox 360 na tela inicial.",
         "O menu hambúrguer mantém o indicador de progresso compacto no rodapé, acima de Configurações, sem cobrir a lista de jogos.",
         "O cabeçalho foi simplificado: o contador antigo de códigos foi removido para preservar o título e a descrição do aplicativo.",
@@ -25,6 +26,7 @@
         "Datas de lançamento, Guia e Avisos ficam disponíveis na página Recursos."
       ],
       "replaced": [
+        "O conteúdo de Recursos deixou de ocupar o painel hambúrguer e passou a usar uma página própria, seguindo a navegação de Configurações.",
         "A antiga expansão de Recursos foi substituída por uma página interna com navegação no próprio menu.",
         "O seletor compacto antigo do menu foi substituído pelo mesmo seletor deslizante de 280 × 44 dp da tela inicial, somente na página principal do menu.",
         "O contador que dividia a linha do seletor foi substituído por um cartão compacto com barra de progresso no rodapé do menu e abaixo do seletor na tela inicial.",
