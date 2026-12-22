@@ -16,6 +16,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.compose.BackHandler
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -42,8 +43,10 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.ui.Alignment
@@ -52,7 +55,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.ImageBitmap
@@ -767,27 +773,25 @@ class MainActivity : ComponentActivity() {
                     onSurface = Color(0xFFF1F5F9)
                 )
             ) {
-                // Preserve drawer open/closed state while the keyed platform content is recreated.
+                // Keep the same drawer and screen composition during platform changes.
+                // Recreating this subtree caused the open hamburger panel and selectors to jump.
                 val platformDrawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
-                // Keep the selector animation above the keyed app subtree. The platform content
-                // is intentionally recreated on switch, but the thumb must keep moving smoothly.
                 val platformSelectorProgress by animateFloatAsState(
                     targetValue = if (isXbox360Interface) 1f else 0f,
+                    animationSpec = tween(durationMillis = 280, easing = FastOutSlowInEasing),
                     label = "root-platform-selector-progress"
                 )
                 val allCatalogs = offlineData
                 val activeCatalog = if (isXbox360Interface) allCatalogs?.second else allCatalogs?.first
                 if (activeCatalog != null) {
-                    key(isXbox360Interface) {
-                        LegoCodesApp(
-                            categories = activeCatalog.first,
-                            games = activeCatalog.second,
-                            isXbox360Ui = isXbox360Interface,
-                            drawerState = platformDrawerState,
-                            platformTransitionProgress = platformSelectorProgress,
-                            onPlatformChange = { isXbox360Interface = it }
-                        )
-                    }
+                    LegoCodesApp(
+                        categories = activeCatalog.first,
+                        games = activeCatalog.second,
+                        isXbox360Ui = isXbox360Interface,
+                        drawerState = platformDrawerState,
+                        platformTransitionProgress = platformSelectorProgress,
+                        onPlatformChange = { isXbox360Interface = it }
+                    )
                 } else {
                     Box(
                         modifier = Modifier.fillMaxSize().background(
@@ -1424,19 +1428,19 @@ fun LegoCodesApp(
     // The About screen always reads the repository-managed changelog bundled in APK assets.
     val appInfoReleases = remember(context) { loadAppInfoReleases(context) }
 
-    var selectedGameId by remember {
+    var selectedGameId by remember(isXbox360Ui) {
         mutableStateOf(prefs.getString("selectedGameId_${if (isXbox360Ui) "xbox360" else "ps3"}", games.firstOrNull()?.id ?: "all") ?: "all")
     }
-    var searchScope by remember {
+    var searchScope by remember(isXbox360Ui) {
         mutableStateOf(prefs.getString("searchScope_${if (isXbox360Ui) "xbox360" else "ps3"}", "game") ?: "game")
     }
-    var activeCategory by remember {
+    var activeCategory by remember(isXbox360Ui) {
         mutableStateOf(prefs.getString("activeCategory_${if (isXbox360Ui) "xbox360" else "ps3"}", "all") ?: "all")
     }
-    var searchQuery by remember {
+    var searchQuery by remember(isXbox360Ui) {
         mutableStateOf(prefs.getString("searchQuery_${if (isXbox360Ui) "xbox360" else "ps3"}", "") ?: "")
     }
-    var menuFilter by remember {
+    var menuFilter by remember(isXbox360Ui) {
         mutableStateOf(prefs.getString("menuFilter_${if (isXbox360Ui) "xbox360" else "ps3"}", "") ?: "")
     }
     // Bounds are used to distinguish taps inside a search field from taps elsewhere.
@@ -1446,6 +1450,13 @@ fun LegoCodesApp(
     val latestMenuSearchBounds = rememberUpdatedState(menuSearchBounds)
     // The drawer filter stays non-focusable until the user deliberately taps it.
     var menuFilterActive by remember { mutableStateOf(false) }
+    LaunchedEffect(isXbox360Ui) {
+        if (menuFilterActive) {
+            menuFilterActive = false
+            focusManager.clearFocus(force = true)
+            keyboardController?.hide()
+        }
+    }
     val latestMenuFilterActive = rememberUpdatedState(menuFilterActive)
     val menuFilterFocusRequester = remember { FocusRequester() }
     var selectedCoverGame by remember { mutableStateOf<LegoGame?>(null) }
@@ -1745,14 +1756,14 @@ fun LegoCodesApp(
                         }
                         // O seletor aparece somente na página principal do menu;
                         // a página Recursos mantém apenas sua navegação interna.
-                        if (!resourcesPageOpen && !showSettings) {
+                        if (!resourcesPageOpen && !showSettings && drawerSelectorWidthPx > 0) {
                             PlatformSwipeSelector(
                                 isXbox360 = isXbox360Ui,
                                 thumbProgress = platformTransitionProgress,
                                 onPlatformChange = onPlatformChange,
                                 trackWidth = with(LocalDensity.current) {
                                     drawerSelectorWidthPx.toDp()
-                                }.coerceAtLeast(140.dp),
+                                }.coerceAtLeast(1.dp),
                                 modifier = Modifier.padding(
                                     start = with(LocalDensity.current) {
                                         drawerSelectorStartPx.toDp()
@@ -1943,7 +1954,7 @@ fun LegoCodesApp(
                                             )
                                             Text(
                                                 text = game.title,
-                                                color = if (isXbox360Ui) Color(0xFF39FF14) else Color(0xFF60A5FA),
+                                                color = Color(0xFFFCD34D),
                                                 fontSize = 14.sp,
                                                 fontWeight = FontWeight.SemiBold
                                             )
@@ -3931,105 +3942,126 @@ private fun PlatformSwipeSelector(
     val dragThreshold = with(density) { 38.dp.toPx() }
     var dragDistance by remember { mutableFloatStateOf(0f) }
 
-    // A largura e a posição do seletor acompanham as letras do título do aplicativo.
     val thumbWidth = trackWidth / 2
-    // The animated progress is hoisted above the platform-keyed screen, so it survives
-    // the content replacement and the thumb visibly slides across the full selector.
-    val thumbOffset = thumbWidth * thumbProgress.coerceIn(0f, 1f)
+    val progress = thumbProgress.coerceIn(0f, 1f)
+    val thumbOffset = thumbWidth * progress
+    val trackShape = RoundedCornerShape(999.dp)
+    val thumbShape = RoundedCornerShape(999.dp)
 
+    // O contêiner externo reserva espaço para o halo. O trilho interno tem
+    // recorte próprio, portanto o brilho não é cortado pela borda do seletor.
     Column(
-        modifier = modifier.width(trackWidth),
-        horizontalAlignment = Alignment.Start
+        modifier = modifier,
+        horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Box(
             modifier = Modifier
-                .fillMaxWidth()
-                .height(44.dp)
-                .clip(RoundedCornerShape(999.dp))
-                .background(Color(0xFF0F172A))
-                .border(
-                    1.dp,
-                    Color(0xFF334155),
-                    RoundedCornerShape(999.dp)
-                )
-                .pointerInput(isXbox360) {
-                    detectDragGestures(
-                        onDragStart = { dragDistance = 0f },
-                        onDragEnd = {
-                            when {
-                                dragDistance > dragThreshold -> onPlatformChange(true)
-                                dragDistance < -dragThreshold -> onPlatformChange(false)
-                            }
-                            dragDistance = 0f
-                        },
-                        onDragCancel = { dragDistance = 0f },
-                        onDrag = { change, amount ->
-                            change.consume()
-                            dragDistance += amount.x
-                        }
-                    )
-                }
+                .width(trackWidth)
+                .height(52.dp)
         ) {
-            Box(
-                modifier = Modifier
-                    .align(Alignment.CenterStart)
-                    .offset(x = thumbOffset)
-                    .width(thumbWidth)
-                    .fillMaxHeight()
-                    .padding(3.dp)
-                    .clip(RoundedCornerShape(999.dp))
-                    .background(Color(0xFF39465A))
-            )
+            Canvas(modifier = Modifier.fillMaxSize()) {
+                val halfWidthPx = size.width / 2f
+                val leftPx = halfWidthPx * progress
+                val sideInset = 3.dp.toPx()
+                val glowWidth = (halfWidthPx - sideInset * 2f).coerceAtLeast(0f)
 
-            // Divisor central ocupa toda a altura interna do seletor e usa
-            // exatamente a cor da borda externa para manter o alinhamento visual.
+                drawRoundRect(
+                    color = Color(0x24FBBF24),
+                    topLeft = Offset(leftPx + sideInset, 0f),
+                    size = Size(glowWidth, size.height),
+                    cornerRadius = CornerRadius(26.dp.toPx())
+                )
+                drawRoundRect(
+                    color = Color(0x18FBBF24),
+                    topLeft = Offset(leftPx + sideInset, 2.dp.toPx()),
+                    size = Size(glowWidth, (size.height - 4.dp.toPx()).coerceAtLeast(0f)),
+                    cornerRadius = CornerRadius(24.dp.toPx())
+                )
+            }
+
             Box(
                 modifier = Modifier
                     .align(Alignment.Center)
-                    .width(2.dp)
-                    .fillMaxHeight()
-                    .background(Color(0xFF334155))
-            )
-
-            Row(modifier = Modifier.fillMaxSize()) {
-                // PRIMEIRO BOTÃO: PS3 em azul quando selecionado.
+                    .fillMaxWidth()
+                    .height(44.dp)
+                    .clip(trackShape)
+                    .background(Color(0xFF0F172A))
+                    .border(1.dp, Color(0xFF334155), trackShape)
+                    .pointerInput(Unit) {
+                        detectDragGestures(
+                            onDragStart = { dragDistance = 0f },
+                            onDragEnd = {
+                                when {
+                                    dragDistance > dragThreshold -> onPlatformChange(true)
+                                    dragDistance < -dragThreshold -> onPlatformChange(false)
+                                }
+                                dragDistance = 0f
+                            },
+                            onDragCancel = { dragDistance = 0f },
+                            onDrag = { change, amount ->
+                                change.consume()
+                                dragDistance += amount.x
+                            }
+                        )
+                    }
+            ) {
                 Box(
                     modifier = Modifier
-                        .weight(1f)
+                        .align(Alignment.CenterStart)
+                        .offset(x = thumbOffset)
+                        .width(thumbWidth)
                         .fillMaxHeight()
-                        .clickable { onPlatformChange(false) },
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text(
-                        "PS3",
-                        color = Color(0xFF3B82F6),
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.ExtraBold,
-                        letterSpacing = 0.5.sp
-                    )
-                }
+                        .padding(3.dp)
+                        .clip(thumbShape)
+                        .background(Color(0xFF334155))
+                        .border(1.dp, Color(0x99FBBF24), thumbShape)
+                )
 
-                // SEGUNDO BOTÃO: Xbox 360 em amarelo quando selecionado.
                 Box(
                     modifier = Modifier
-                        .weight(1f)
+                        .align(Alignment.Center)
+                        .width(2.dp)
                         .fillMaxHeight()
-                        .clickable { onPlatformChange(true) },
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text(
-                        "XBOX 360",
-                        color = Color(0xFF22C55E),
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.ExtraBold,
-                        letterSpacing = 0.5.sp
-                    )
+                        .background(Color(0xFF334155))
+                )
+
+                Row(modifier = Modifier.fillMaxSize()) {
+                    Box(
+                        modifier = Modifier
+                            .weight(1f)
+                            .fillMaxHeight()
+                            .clickable { onPlatformChange(false) },
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            "PS3",
+                            color = if (!isXbox360) Color(0xFFFDE68A) else Color(0xFF94A3B8),
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.ExtraBold,
+                            letterSpacing = 0.5.sp
+                        )
+                    }
+
+                    Box(
+                        modifier = Modifier
+                            .weight(1f)
+                            .fillMaxHeight()
+                            .clickable { onPlatformChange(true) },
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            "XBOX 360",
+                            color = if (isXbox360) Color(0xFFFDE68A) else Color(0xFF94A3B8),
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.ExtraBold,
+                            letterSpacing = 0.5.sp
+                        )
+                    }
                 }
             }
         }
     }
 }
-
 @Composable
 private fun ReleaseDatesDialog(
     games: List<LegoGame>,
