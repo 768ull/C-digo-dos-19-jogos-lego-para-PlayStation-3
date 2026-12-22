@@ -1549,11 +1549,10 @@ fun LegoCodesApp(
     }
     fun returnToResources(closeCurrentDialog: () -> Unit) {
         closeCurrentDialog()
-        resourcesPageOpen = true
         scope.launch {
             withFrameNanos { }
             withFrameNanos { }
-            drawerState.open()
+            resourcesPageOpen = true
         }
     }
 
@@ -1664,9 +1663,6 @@ fun LegoCodesApp(
             },
         drawerState = drawerState,
         drawerContent = {
-            BackHandler(enabled = drawerState.isOpen && resourcesPageOpen) {
-                resourcesPageOpen = false
-            }
             ModalDrawerSheet(
                 // A faixa reservada para a câmera fica no azul escuro de disfarce.
                 drawerContainerColor = platformBackground,
@@ -1800,7 +1796,10 @@ fun LegoCodesApp(
                                 menuFilterActive = false
                                 focusManager.clearFocus(force = true)
                                 keyboardController?.hide()
-                                resourcesPageOpen = true
+                                scope.launch {
+                                    drawerState.close()
+                                    resourcesPageOpen = true
+                                }
                             },
                             color = platformCard,
                             shape = RoundedCornerShape(12.dp),
@@ -1927,178 +1926,7 @@ fun LegoCodesApp(
                             }
                         }
                     } else {
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = 10.dp, vertical = 8.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            IconButton(
-                                onClick = { resourcesPageOpen = false },
-                                modifier = Modifier
-                                    .size(42.dp)
-                                    .clip(RoundedCornerShape(12.dp))
-                                    .background(platformCard)
-                                    .border(1.dp, platformBorder, RoundedCornerShape(12.dp))
-                            ) {
-                                Text("⬅️", fontSize = 21.sp)
-                            }
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text("🧰 Recursos", color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.ExtraBold)
-                                Text("Escolha uma ferramenta", color = Color(0xFF94A3B8), fontSize = 10.sp)
-                            }
-                        }
-                        HorizontalDivider(color = platformCard)
-
-                        LazyColumn(
-                            modifier = Modifier.weight(1f).padding(horizontal = 10.dp, vertical = 8.dp),
-                            verticalArrangement = Arrangement.spacedBy(7.dp)
-                        ) {
-                            item {
-                                Surface(
-                                    onClick = {
-                                        resourcesPageOpen = false
-                                        scope.launch {
-                                            drawerState.close()
-                                            showSavedCodes = true
-                                        }
-                                    },
-                                    color = platformSurface,
-                                    shape = RoundedCornerShape(10.dp),
-                                    border = BorderStroke(1.dp, platformBorder),
-                                    modifier = Modifier.fillMaxWidth()
-                                ) {
-                                    Row(
-                                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 12.dp),
-                                        verticalAlignment = Alignment.CenterVertically,
-                                        horizontalArrangement = Arrangement.spacedBy(9.dp)
-                                    ) {
-                                        Text("🔖", fontSize = 18.sp)
-                                        Text("Salvos e Usados", color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
-                                        Badge(containerColor = platformAccent) {
-                                            Text("${savedCodes.size}S • ${usedCodes.size}U", color = platformBackground, fontWeight = FontWeight.Bold, fontSize = 9.sp)
-                                        }
-                                    }
-                                }
-                            }
-                            item {
-                                Surface(
-                                    onClick = {
-                                        resourcesPageOpen = false
-                                        drawRandomCode()
-                                        scope.launch {
-                                            drawerState.close()
-                                            showRandomCodes = true
-                                        }
-                                    },
-                                    color = platformSurface,
-                                    shape = RoundedCornerShape(10.dp),
-                                    border = BorderStroke(1.dp, platformBorder),
-                                    modifier = Modifier.fillMaxWidth()
-                                ) {
-                                    Row(
-                                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 12.dp),
-                                        verticalAlignment = Alignment.CenterVertically,
-                                        horizontalArrangement = Arrangement.spacedBy(9.dp)
-                                    ) {
-                                        Text("🎲", fontSize = 18.sp)
-                                        Column(modifier = Modifier.weight(1f)) {
-                                            Text("Códigos Aleatórios", color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Bold)
-                                            Text(
-                                                if (selectedGameId == "all" || searchScope == "all") "Sortear em todos os jogos desta plataforma" else "Sortear no jogo selecionado",
-                                                color = Color(0xFF94A3B8), fontSize = 10.sp
-                                            )
-                                        }
-                                        Badge(containerColor = platformAccent) {
-                                            Text(randomCodePool.size.toString(), color = platformBackground, fontWeight = FontWeight.Bold)
-                                        }
-                                    }
-                                }
-                            }
-                            item {
-                                Surface(
-                                    onClick = {
-                                        resourcesPageOpen = false
-                                        scope.launch {
-                                            drawerState.close()
-                                            releaseDialogGameId = null
-                                            showReleaseDates = true
-                                        }
-                                    },
-                                    color = platformSurface,
-                                    shape = RoundedCornerShape(10.dp),
-                                    border = BorderStroke(1.dp, platformBorder),
-                                    modifier = Modifier.fillMaxWidth()
-                                ) {
-                                    Row(
-                                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 12.dp),
-                                        verticalAlignment = Alignment.CenterVertically,
-                                        horizontalArrangement = Arrangement.spacedBy(9.dp)
-                                    ) {
-                                        Text("📅", fontSize = 18.sp)
-                                        Text("Datas de lançamento", color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
-                                        Badge(containerColor = platformAccent) {
-                                            Text(totalReleaseEntries.toString(), color = platformBackground, fontWeight = FontWeight.Bold)
-                                        }
-                                    }
-                                }
-                            }
-                            item {
-                                Surface(
-                                    onClick = {
-                                        resourcesPageOpen = false
-                                        scope.launch {
-                                            drawerState.close()
-                                            guideTab = 0
-                                            showGuide = true
-                                        }
-                                    },
-                                    color = platformSurface,
-                                    shape = RoundedCornerShape(10.dp),
-                                    border = BorderStroke(1.dp, platformBorder),
-                                    modifier = Modifier.fillMaxWidth()
-                                ) {
-                                    Row(
-                                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 12.dp),
-                                        verticalAlignment = Alignment.CenterVertically,
-                                        horizontalArrangement = Arrangement.spacedBy(9.dp)
-                                    ) {
-                                        Text("📘", fontSize = 18.sp)
-                                        Text("Guia", color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Bold)
-                                    }
-                                }
-                            }
-                            item {
-                                Surface(
-                                    onClick = {
-                                        resourcesPageOpen = false
-                                        scope.launch {
-                                            drawerState.close()
-                                            showCodeSafetyWarning = true
-                                        }
-                                    },
-                                    color = platformSurface,
-                                    shape = RoundedCornerShape(10.dp),
-                                    border = BorderStroke(1.dp, platformBorder),
-                                    modifier = Modifier.fillMaxWidth()
-                                ) {
-                                    Row(
-                                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 12.dp),
-                                        verticalAlignment = Alignment.CenterVertically,
-                                        horizontalArrangement = Arrangement.spacedBy(9.dp)
-                                    ) {
-                                        Text("⚠️", fontSize = 18.sp)
-                                        Text(
-                                            if (isXbox360Ui) "Aviso sobre códigos e conquistas" else "Aviso sobre códigos e troféus",
-                                            color = Color.White,
-                                            fontSize = 13.sp,
-                                            fontWeight = FontWeight.Bold
-                                        )
-                                    }
-                                }
-                            }
-                        }
+                        Spacer(modifier = Modifier.weight(1f))
                     }
 
                     // Indicador compacto de progresso: fixo no rodapé e sem cobrir a lista.
@@ -2991,6 +2819,206 @@ fun LegoCodesApp(
                             }
                     }
                 }
+            }
+        }
+    }
+
+    BackHandler(enabled = resourcesPageOpen) {
+        resourcesPageOpen = false
+        scope.launch { drawerState.open() }
+    }
+
+    if (resourcesPageOpen) {
+        Surface(
+            color = platformBackground,
+            modifier = Modifier
+                .fillMaxSize()
+                .windowInsetsPadding(WindowInsets.statusBars)
+                .windowInsetsPadding(WindowInsets.navigationBars)
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(platformBackground)
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .background(platformSurface)
+                        .padding(horizontal = 12.dp, vertical = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    TextButton(
+                        onClick = {
+                            resourcesPageOpen = false
+                            scope.launch { drawerState.open() }
+                        },
+                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 8.dp)
+                    ) {
+                        Text(
+                            "← Voltar",
+                            color = platformAccentBright,
+                            fontSize = 14.sp,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+                    Text(
+                        "🧰 Recursos",
+                        color = Color.White,
+                        fontSize = 19.sp,
+                        fontWeight = FontWeight.ExtraBold
+                    )
+                }
+                HorizontalDivider(color = platformBorder)
+                                                LazyColumn(
+                                    modifier = Modifier.weight(1f).padding(horizontal = 10.dp, vertical = 8.dp),
+                                    verticalArrangement = Arrangement.spacedBy(7.dp)
+                                ) {
+                                    item {
+                                        Surface(
+                                            onClick = {
+                                                resourcesPageOpen = false
+                                                scope.launch {
+                                                    drawerState.close()
+                                                    showSavedCodes = true
+                                                }
+                                            },
+                                            color = platformSurface,
+                                            shape = RoundedCornerShape(10.dp),
+                                            border = BorderStroke(1.dp, platformBorder),
+                                            modifier = Modifier.fillMaxWidth()
+                                        ) {
+                                            Row(
+                                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 12.dp),
+                                                verticalAlignment = Alignment.CenterVertically,
+                                                horizontalArrangement = Arrangement.spacedBy(9.dp)
+                                            ) {
+                                                Text("🔖", fontSize = 18.sp)
+                                                Text("Salvos e Usados", color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+                                                Badge(containerColor = platformAccent) {
+                                                    Text("${savedCodes.size}S • ${usedCodes.size}U", color = platformBackground, fontWeight = FontWeight.Bold, fontSize = 9.sp)
+                                                }
+                                            }
+                                        }
+                                    }
+                                    item {
+                                        Surface(
+                                            onClick = {
+                                                resourcesPageOpen = false
+                                                drawRandomCode()
+                                                scope.launch {
+                                                    drawerState.close()
+                                                    showRandomCodes = true
+                                                }
+                                            },
+                                            color = platformSurface,
+                                            shape = RoundedCornerShape(10.dp),
+                                            border = BorderStroke(1.dp, platformBorder),
+                                            modifier = Modifier.fillMaxWidth()
+                                        ) {
+                                            Row(
+                                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 12.dp),
+                                                verticalAlignment = Alignment.CenterVertically,
+                                                horizontalArrangement = Arrangement.spacedBy(9.dp)
+                                            ) {
+                                                Text("🎲", fontSize = 18.sp)
+                                                Column(modifier = Modifier.weight(1f)) {
+                                                    Text("Códigos Aleatórios", color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                                                    Text(
+                                                        if (selectedGameId == "all" || searchScope == "all") "Sortear em todos os jogos desta plataforma" else "Sortear no jogo selecionado",
+                                                        color = Color(0xFF94A3B8), fontSize = 10.sp
+                                                    )
+                                                }
+                                                Badge(containerColor = platformAccent) {
+                                                    Text(randomCodePool.size.toString(), color = platformBackground, fontWeight = FontWeight.Bold)
+                                                }
+                                            }
+                                        }
+                                    }
+                                    item {
+                                        Surface(
+                                            onClick = {
+                                                resourcesPageOpen = false
+                                                scope.launch {
+                                                    drawerState.close()
+                                                    releaseDialogGameId = null
+                                                    showReleaseDates = true
+                                                }
+                                            },
+                                            color = platformSurface,
+                                            shape = RoundedCornerShape(10.dp),
+                                            border = BorderStroke(1.dp, platformBorder),
+                                            modifier = Modifier.fillMaxWidth()
+                                        ) {
+                                            Row(
+                                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 12.dp),
+                                                verticalAlignment = Alignment.CenterVertically,
+                                                horizontalArrangement = Arrangement.spacedBy(9.dp)
+                                            ) {
+                                                Text("📅", fontSize = 18.sp)
+                                                Text("Datas de lançamento", color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+                                                Badge(containerColor = platformAccent) {
+                                                    Text(totalReleaseEntries.toString(), color = platformBackground, fontWeight = FontWeight.Bold)
+                                                }
+                                            }
+                                        }
+                                    }
+                                    item {
+                                        Surface(
+                                            onClick = {
+                                                resourcesPageOpen = false
+                                                scope.launch {
+                                                    drawerState.close()
+                                                    guideTab = 0
+                                                    showGuide = true
+                                                }
+                                            },
+                                            color = platformSurface,
+                                            shape = RoundedCornerShape(10.dp),
+                                            border = BorderStroke(1.dp, platformBorder),
+                                            modifier = Modifier.fillMaxWidth()
+                                        ) {
+                                            Row(
+                                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 12.dp),
+                                                verticalAlignment = Alignment.CenterVertically,
+                                                horizontalArrangement = Arrangement.spacedBy(9.dp)
+                                            ) {
+                                                Text("📘", fontSize = 18.sp)
+                                                Text("Guia", color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                                            }
+                                        }
+                                    }
+                                    item {
+                                        Surface(
+                                            onClick = {
+                                                resourcesPageOpen = false
+                                                scope.launch {
+                                                    drawerState.close()
+                                                    showCodeSafetyWarning = true
+                                                }
+                                            },
+                                            color = platformSurface,
+                                            shape = RoundedCornerShape(10.dp),
+                                            border = BorderStroke(1.dp, platformBorder),
+                                            modifier = Modifier.fillMaxWidth()
+                                        ) {
+                                            Row(
+                                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 12.dp),
+                                                verticalAlignment = Alignment.CenterVertically,
+                                                horizontalArrangement = Arrangement.spacedBy(9.dp)
+                                            ) {
+                                                Text("⚠️", fontSize = 18.sp)
+                                                Text(
+                                                    if (isXbox360Ui) "Aviso sobre códigos e conquistas" else "Aviso sobre códigos e troféus",
+                                                    color = Color.White,
+                                                    fontSize = 13.sp,
+                                                    fontWeight = FontWeight.Bold
+                                                )
+                                            }
+                                        }
+                                    }
+                                }
             }
         }
     }
