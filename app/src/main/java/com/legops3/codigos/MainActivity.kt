@@ -3467,7 +3467,7 @@ private fun PlatformSwipeSelector(
                 ) {
                     Text(
                         "XBOX 360",
-                        color = Color(0xFFFBBF24),
+                        color = Color(0xFF22C55E),
                         fontSize = 11.sp,
                         fontWeight = FontWeight.ExtraBold,
                         letterSpacing = 0.5.sp
