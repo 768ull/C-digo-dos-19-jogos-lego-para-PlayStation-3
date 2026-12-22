@@ -34,3 +34,5 @@ Sempre que uma tarefa alterar comportamento, interface, recursos, dados apresent
 O Gradle já empacota todo arquivo dentro de `app/src/main/assets`. Portanto, quando o JSON for atualizado no repositório e um APK for criado depois, a tela Informações do aplicativo exibirá o histórico atualizado sem precisar alterar novamente a interface Kotlin.
 
 A versão mostrada como instalada continua sendo lida dos metadados reais do APK (`versionName` e `versionCode`); o texto do histórico não substitui esses metadados.
+
+9. Respeite exclusões explícitas do usuário: se ele disser que uma correção técnica de ícone, imagem, asset, empacotamento ou manutenção não deve aparecer em **Informações do aplicativo**, não registre essa tarefa em `app_info_changelog.json`. Essa exclusão específica prevalece sobre a regra geral de registrar alterações visíveis.
