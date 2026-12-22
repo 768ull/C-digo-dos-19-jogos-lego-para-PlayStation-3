@@ -1364,6 +1364,19 @@ fun LegoCodesApp(
     val platformAccentBright = Color(0xFFFCD34D)
     val platformLink = Color(0xFF93C5FD)
 
+    val appVersionInfo = remember(context) {
+        runCatching {
+            val packageInfo = context.packageManager.getPackageInfo(context.packageName, 0)
+            val name = packageInfo.versionName?.takeIf { it.isNotBlank() } ?: "—"
+            val code = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                packageInfo.longVersionCode
+            } else {
+                packageInfo.versionCode.toLong()
+            }
+            "$name • código $code"
+        }.getOrDefault("1.6.4 • código 48")
+    }
+
     var selectedGameId by remember {
         mutableStateOf(prefs.getString("selectedGameId_${if (isXbox360Ui) "xbox360" else "ps3"}", games.firstOrNull()?.id ?: "all") ?: "all")
     }
@@ -1395,6 +1408,7 @@ fun LegoCodesApp(
     var showCodeSafetyWarning by remember { mutableStateOf(false) }
     var showRandomCodes by remember { mutableStateOf(false) }
     var showSettings by remember { mutableStateOf(false) }
+    var showAppInfo by remember { mutableStateOf(false) }
     var resourcesPageOpen by remember { mutableStateOf(false) }
     var randomCodePick by remember { mutableStateOf<Pair<LegoGame, CodeItem>?>(null) }
     val randomCodePlatformSuffix = if (isXbox360Ui) "xbox360" else "ps3"
@@ -2262,6 +2276,55 @@ fun LegoCodesApp(
                     )
                 }
 
+                item(key = "code-usage-progress") {
+                    Surface(
+                        color = platformCard,
+                        shape = RoundedCornerShape(10.dp),
+                        border = BorderStroke(1.dp, platformBorder),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                            verticalArrangement = Arrangement.spacedBy(5.dp)
+                        ) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Text(
+                                    "📊 $usedCount/$totalCodes usados",
+                                    color = Color(0xFFFCD34D),
+                                    fontSize = 11.sp,
+                                    fontWeight = FontWeight.Bold
+                                )
+                                Spacer(modifier = Modifier.weight(1f))
+                                Text(
+                                    "$usedPct%",
+                                    color = Color(0xFFFCD34D),
+                                    fontSize = 11.sp,
+                                    fontWeight = FontWeight.ExtraBold
+                                )
+                            }
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(5.dp)
+                                    .clip(RoundedCornerShape(999.dp))
+                                    .background(platformBackground)
+                            ) {
+                                if (usedPct > 0) {
+                                    Box(
+                                        modifier = Modifier
+                                            .fillMaxHeight()
+                                            .fillMaxWidth(usedPct / 100f)
+                                            .background(platformAccent)
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+
                 // As plataformas mantêm seus bancos e rótulos próprios, mas compartilham a identidade visual escura azul/dourada da interface PS3.
                 item(key = "brand-hero") {
                     Surface(
@@ -2930,8 +2993,195 @@ fun LegoCodesApp(
                         }
                     }
                     HorizontalDivider(color = platformBorder)
-                    // Página intencionalmente vazia por enquanto; nenhum login ou conta.
+                    Spacer(modifier = Modifier.height(12.dp))
+                    Surface(
+                        onClick = {
+                            showSettings = false
+                            showAppInfo = true
+                        },
+                        color = platformCard,
+                        shape = RoundedCornerShape(12.dp),
+                        border = BorderStroke(1.dp, platformBorder),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 14.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(10.dp)
+                        ) {
+                            Text("ℹ️", fontSize = 20.sp)
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    "Informações do aplicativo",
+                                    color = Color.White,
+                                    fontSize = 13.sp,
+                                    fontWeight = FontWeight.Bold
+                                )
+                                Text(
+                                    "Versão, novidades e histórico de alterações",
+                                    color = Color(0xFF94A3B8),
+                                    fontSize = 10.sp
+                                )
+                            }
+                            Text("›", color = platformAccentBright, fontSize = 24.sp, fontWeight = FontWeight.Bold)
+                        }
+                    }
                     Spacer(modifier = Modifier.weight(1f))
+                }
+            }
+        }
+    }
+
+    if (showAppInfo) {
+        Dialog(
+            onDismissRequest = { showAppInfo = false },
+            properties = DialogProperties(dismissOnBackPress = true, dismissOnClickOutside = false)
+        ) {
+            Surface(
+                color = platformSurface,
+                shape = RoundedCornerShape(20.dp),
+                border = BorderStroke(1.dp, platformBorder),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .widthIn(max = 440.dp)
+                    .heightIn(max = 640.dp)
+            ) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(max = 640.dp)
+                        .padding(16.dp)
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            "ℹ️ Informações do aplicativo",
+                            color = Color.White,
+                            fontSize = 17.sp,
+                            fontWeight = FontWeight.ExtraBold,
+                            modifier = Modifier.weight(1f)
+                        )
+                        IconButton(onClick = { showAppInfo = false }) {
+                            Icon(Icons.Default.Close, contentDescription = "Fechar informações do aplicativo", tint = Color.White)
+                        }
+                    }
+                    HorizontalDivider(color = platformBorder)
+
+                    Column(
+                        modifier = Modifier
+                            .weight(1f, fill = false)
+                            .verticalScroll(rememberScrollState()),
+                        verticalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        Surface(
+                            color = platformCard,
+                            shape = RoundedCornerShape(12.dp),
+                            border = BorderStroke(1.dp, platformBorder),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Column(
+                                modifier = Modifier.padding(12.dp),
+                                verticalArrangement = Arrangement.spacedBy(5.dp)
+                            ) {
+                                Text(
+                                    "🎮 LEGO Games: Cheat Codes",
+                                    color = platformAccentBright,
+                                    fontSize = 14.sp,
+                                    fontWeight = FontWeight.ExtraBold
+                                )
+                                Text(
+                                    "Android nativo • 100% offline",
+                                    color = Color(0xFFCBD5E1),
+                                    fontSize = 11.sp
+                                )
+                                Text(
+                                    "Versão instalada: $appVersionInfo",
+                                    color = Color.White,
+                                    fontSize = 12.sp,
+                                    fontWeight = FontWeight.Bold
+                                )
+                            }
+                        }
+
+                        Text(
+                            "O QUE MUDOU",
+                            color = platformAccentBright,
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.ExtraBold
+                        )
+                        Text(
+                            "• Bibliotecas independentes: 20 jogos na interface PlayStation 3 e 21 jogos na interface Xbox 360.\n" +
+                            "• Códigos Aleatórios percorre a biblioteca inteira da plataforma, inclui códigos de veículos e evita repetir até completar o ciclo.\n" +
+                            "• Salvos e Usados mantém duas listas separadas, organizadas por jogo.\n" +
+                            "• Datas de lançamento, Guia e Avisos continuam disponíveis nos Recursos.\n" +
+                            "• O menu ganhou seletor de plataforma no mesmo tamanho da tela inicial e indicador de códigos usados com barra de progresso.",
+                            color = Color(0xFFCBD5E1),
+                            fontSize = 11.sp,
+                            lineHeight = 16.sp
+                        )
+
+                        Text(
+                            "O QUE FOI SUBSTITUÍDO",
+                            color = platformAccentBright,
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.ExtraBold
+                        )
+                        Text(
+                            "• A antiga expansão de Recursos foi substituída por uma página interna, com ➡️ para entrar e ⬅️ para voltar.\n" +
+                            "• O contador de códigos usados saiu da linha do seletor e foi para um rodapé compacto no menu; na tela inicial ele aparece logo abaixo do seletor.\n" +
+                            "• O antigo acesso único de salvar códigos foi reorganizado em Salvos e Usados, sem misturar os estados.",
+                            color = Color(0xFFCBD5E1),
+                            fontSize = 11.sp,
+                            lineHeight = 16.sp
+                        )
+
+                        Text(
+                            "BANCOS DE CÓDIGOS",
+                            color = platformAccentBright,
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.ExtraBold
+                        )
+                        Text(
+                            "PS3: 951 registros confirmados. Xbox 360: 939 códigos alfanuméricos confirmados e 9 sequências de controle. Entradas pendentes de confirmação ficam separadas e não entram nas contagens.",
+                            color = Color(0xFFCBD5E1),
+                            fontSize = 11.sp,
+                            lineHeight = 16.sp
+                        )
+                    }
+
+                    Spacer(modifier = Modifier.height(10.dp))
+                    Surface(
+                        onClick = {
+                            val intent = android.content.Intent(
+                                android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS
+                            ).apply {
+                                data = android.net.Uri.fromParts("package", context.packageName, null)
+                            }
+                            runCatching { context.startActivity(intent) }
+                        },
+                        color = platformCard,
+                        shape = RoundedCornerShape(10.dp),
+                        border = BorderStroke(1.dp, platformBorder),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 11.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(9.dp)
+                        ) {
+                            Text("⚙️", fontSize = 17.sp)
+                            Text(
+                                "Abrir informações do Android",
+                                color = Color.White,
+                                fontSize = 11.sp,
+                                fontWeight = FontWeight.Bold,
+                                modifier = Modifier.weight(1f)
+                            )
+                            Text("↗", color = platformAccentBright, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                        }
+                    }
                 }
             }
         }
