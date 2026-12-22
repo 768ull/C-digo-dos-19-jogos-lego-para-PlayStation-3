@@ -53,6 +53,7 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.ColorFilter
@@ -1676,6 +1677,7 @@ fun LegoCodesApp(
                                             color = Color.White,
                                             fontSize = 13.sp
                                         ),
+                                        cursorBrush = SolidColor(Color(0xFFFACC15)),
                                         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                                         modifier = Modifier
                                             .fillMaxWidth()
