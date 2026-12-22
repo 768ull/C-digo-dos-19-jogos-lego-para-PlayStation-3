@@ -2195,19 +2195,6 @@ fun LegoCodesApp(
                                 )
                             }
                         }
-                        Surface(
-                            color = platformCard,
-                            shape = RoundedCornerShape(999.dp),
-                            border = BorderStroke(1.dp, platformBorder)
-                        ) {
-                            Text(
-                                text = if (isXbox360Ui) "$totalCodes códigos" else "$totalCodes códigos",
-                                color = Color(0xFFCBD5E1),
-                                fontSize = 11.sp,
-                                fontWeight = FontWeight.Bold,
-                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
-                            )
-                        }
                     }
                 }
             }
@@ -3063,6 +3050,21 @@ fun LegoCodesApp(
                             fontWeight = FontWeight.ExtraBold,
                             modifier = Modifier.weight(1f)
                         )
+                        TextButton(
+                            onClick = {
+                                showAppInfo = false
+                                showSettings = true
+                            },
+                            contentPadding = PaddingValues(horizontal = 6.dp, vertical = 4.dp)
+                        ) {
+                            Text(
+                                "⬅️ Configurações",
+                                color = platformAccentBright,
+                                fontSize = 11.sp,
+                                fontWeight = FontWeight.Bold,
+                                maxLines = 1
+                            )
+                        }
                         IconButton(onClick = { showAppInfo = false }) {
                             Icon(Icons.Default.Close, contentDescription = "Fechar informações do aplicativo", tint = Color.White)
                         }
