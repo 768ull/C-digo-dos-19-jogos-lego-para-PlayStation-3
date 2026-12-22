@@ -754,7 +754,26 @@ jobs:
                   f"missing Xbox={missing_xbox}, missing PS3={missing_ps3}, "
                   f"category mismatches={wrong_category}"
               )
-          print("Verified identical LEGO Indiana Jones lists on PS2/PS3 and Xbox 360: 83 codes (59 characters, 15 advantages, 9 Extras).")
+          print("Verified identical LEGO Indiana Jones 1 lists on PS2/PS3 and Xbox 360: 83 codes (59 characters, 15 advantages, 9 Extras).")
+          PY
+          # LEGO Indiana Jones 2 has a platform-specific variant for Indiana Jones: 2.
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          ps3_data = json.loads(Path("app/src/main/assets/games_data.json").read_text(encoding="utf-8"))
+          xbox_data = json.loads(Path("app/src/main/assets/games_data_xbox360.json").read_text(encoding="utf-8"))
+          ps3 = next(game for game in ps3_data["games"] if game["id"] == "lego-indy-2")
+          xbox = next(game for game in xbox_data["games"] if game["id"] == "x360-lego-indy-2")
+          ps3_item = next((item for item in ps3["items"] if item[1] == "Indiana Jones: 2"), None)
+          xbox_item = next((item for item in xbox["items"] if item[1] == "Indiana Jones: 2"), None)
+          if ps3_item is None or ps3_item[2] != "FGLKY5":
+              raise SystemExit(f"LEGO Indiana Jones 2 PS3 must use FGLKY5, got: {ps3_item}")
+          if xbox_item is None or xbox_item[2] != "FGLKYS":
+              raise SystemExit(f"LEGO Indiana Jones 2 Xbox 360 must use FGLKYS, got: {xbox_item}")
+          if ps3_item[2] == xbox_item[2]:
+              raise SystemExit("LEGO Indiana Jones 2 PS3/Xbox platform-specific code distinction was lost.")
+          print("Verified LEGO Indiana Jones 2 platform-specific character code: PS3 FGLKY5; Xbox 360 FGLKYS.")
           PY
 
           # Verify crossover secrets in both Star Wars games and platform libraries.

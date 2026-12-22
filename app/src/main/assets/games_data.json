@@ -2127,7 +2127,7 @@
       "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/32450/library_600x900.jpg",
       "coverFallback": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/32450/header.jpg",
       "howTo": "Durante o jogo, aperte Start, selecione \"Extras\" e depois \"Enter Secret Code\" (Inserir Código Secreto).",
-      "note": "Diferente do primeiro jogo, aqui os personagens e veículos desbloqueados por código ficam liberados diretamente.",
+      "note": "Diferente do primeiro jogo, aqui os personagens e veículos desbloqueados por código ficam liberados diretamente.\n\nCompatibilidade de plataforma: o código de Indiana Jones: 2 é FGLKY5 no PS3 (fonte GameFAQs PS3) e FGLKYS no Xbox 360 (lista Xbox separada).",
       "items": [
         [
           "personagens",
@@ -2156,8 +2156,8 @@
         [
           "personagens",
           "Indiana Jones: 2",
-          "FGLKYS",
-          "Desbloqueia Indiana Jones (versão 2)."
+          "FGLKY5",
+          "Senha específica da versão PS3: libera Indiana Jones (versão 2). Não confundir com FGLKYS, que aparece na lista Xbox 360."
         ],
         [
           "personagens",
