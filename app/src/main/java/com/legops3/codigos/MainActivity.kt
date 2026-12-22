@@ -3417,6 +3417,17 @@ private fun PlatformSwipeSelector(
                     .background(Color(0xFF39465A))
             )
 
+            // Divisor central fixo entre PS3 e Xbox 360, no mesmo cinza
+            // acinzentado do indicador de seleção.
+            Box(
+                modifier = Modifier
+                    .align(Alignment.Center)
+                    .width(2.dp)
+                    .height(28.dp)
+                    .clip(RoundedCornerShape(999.dp))
+                    .background(Color(0xFF39465A))
+            )
+
             Row(modifier = Modifier.fillMaxSize()) {
                 // PRIMEIRO BOTÃO: PS3 em azul quando selecionado.
                 Box(
