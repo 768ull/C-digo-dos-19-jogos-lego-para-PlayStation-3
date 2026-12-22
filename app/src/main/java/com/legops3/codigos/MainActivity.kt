@@ -3378,7 +3378,7 @@ private fun PlatformSwipeSelector(
                 .width(trackWidth)
                 .height(44.dp)
                 .clip(RoundedCornerShape(999.dp))
-                .background(platformSurface)
+                .background(Color(0xFF0F172A))
                 .border(
                     1.dp,
                     Color(0xFF334155),
