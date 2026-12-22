@@ -1627,7 +1627,7 @@ fun LegoCodesApp(
 
                     Surface(
                         color = platformBackground,
-                        shape = RoundedCornerShape(10.dp),
+                        shape = RoundedCornerShape(999.dp),
                         border = BorderStroke(
                             if (menuFilterActive) 1.5.dp else 1.dp,
                             if (menuFilterActive) platformAccent else platformBorder
@@ -2268,7 +2268,7 @@ fun LegoCodesApp(
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .onGloballyPositioned { mainSearchBounds = it.boundsInRoot() },
-                                shape = RoundedCornerShape(12.dp),
+                                shape = RoundedCornerShape(999.dp),
                                 colors = OutlinedTextFieldDefaults.colors(
                                     focusedBorderColor = platformAccent,
                                     unfocusedBorderColor = platformBorder,
